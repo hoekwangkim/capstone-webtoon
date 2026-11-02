@@ -9,7 +9,9 @@
 | 파일 | 내용 |
 | --- | --- |
 | `docs/manual/캡디_기획서.md` | 기획서 원본 |
+| `docs/manual/문서_작성가이드.md` | 기획서 양식(B형), 문체와 근거 표기, Notion 제출 방법 |
 | `docs/manual/hyper_waterfall.md` | 작업 방식: 작업 흐름, 승인 규칙, 품질 관문 |
+| `docs/tech/지난_실험_함정.md` | 테스트를 설계하기 전에 읽을 지난 실험의 함정 12개 |
 | `AGENTS.md` | AI가 따를 규칙 (`CLAUDE.md`는 이 파일을 불러옵니다) |
 
 **한 줄 요약:** Issue → 계획서 PR → 단계 보고 PR → 최종 보고 PR. 모든 PR은 작업 담당자를 뺀 팀원 2명이 approve한 뒤 merge합니다.

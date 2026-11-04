@@ -22,7 +22,7 @@
 | --- | --- |
 | `docs/manual/` | 기획서, 작업 방식, 문서 양식(`templates/`) |
 | `docs/tech/` | 기술 작업(모델 학습, 데이터 수집 등)의 방법과 주의사항 |
-| `docs/work/orders/YYYYMMDD.md` | 그날 진행 중인 Issue, 현재 단계, 승인 대기 상태 |
+| `docs/work/orders/YYYYMMDD.md` | 미팅까지 할 일의 상세. 파일 이름은 미팅 날짜입니다. 담당자, 마감, 완료 체크는 할 일 Issue에 있습니다. |
 | `docs/work/plans/task_{issue}_plan.md` | 계획서 |
 | `docs/work/working/task_{issue}_stage{N}.md` | 단계 보고서 |
 | `docs/work/report/task_{issue}_report.md` | 최종 보고서 |

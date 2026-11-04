@@ -20,6 +20,7 @@
 
 ## 문서
 
+- 작업을 시작할 때 진행 중인 할 일 Issue와 거기 연결된 `docs/work/orders/{미팅 날짜}.md`를 먼저 읽습니다. 담당자, 마감, 완료 여부는 Issue를 기준으로 합니다.
 - 계획서 `docs/work/plans/task_{issue}_plan.md`
 - 단계 보고서 `docs/work/working/task_{issue}_stage{N}.md`
 - 최종 보고서 `docs/work/report/task_{issue}_report.md`

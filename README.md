@@ -14,7 +14,7 @@
 | `docs/tech/지난_실험_함정.md` | 테스트를 설계하기 전에 읽을 지난 실험의 함정 12개 |
 | `AGENTS.md` | AI가 따를 규칙 (`CLAUDE.md`는 이 파일을 불러옵니다) |
 
-**한 줄 요약:** Issue → 계획서 PR → 단계 보고 PR → 최종 보고 PR. 모든 PR은 작업 담당자를 뺀 팀원 2명이 approve한 뒤 merge합니다.
+**한 줄 요약:** Issue → 계획서 PR → 단계 보고 PR → 최종 보고 PR. PR은 작업 담당자를 뺀 팀원 2명이 approve한 뒤 merge합니다. 미팅까지 할 일 상세 문서(`docs/work/orders/`)만 1명입니다.
 
 ## 폴더
 

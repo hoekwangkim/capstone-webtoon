@@ -1,0 +1,353 @@
+<title>오류 위치 표기 비교</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 위에 한 회차 예시(시트 + 컷 4개), 아래에 세 안을 같은 예시로 나란히 비교 */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#16181D; --muted:#5A6170; --line:#D6DBE3;
+  --mark:#D92D38; --mark-soft:#FCE8E9; --ok:#1F8A4C; --ok-soft:#E3F4EA; --sheet:#2F5FD0; --sheet-soft:#E7EDFB;
+  --code-bg:#F6F7F9;
+  --panel:#FFFFFF; --pl:#16181D; --skin:#F6D8C3; --hair-a:#2A2B33; --hair-b:#B4682A; --hair-c:#6E5AA8;
+  --shirt:#8DB2EC; --shirt-b:#9DD3B2; --prop:#F2B53D;
+  --display:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111318; --surface:#1A1D24; --ink:#ECEEF2; --muted:#9BA3B2; --line:#2D323C;
+  --mark:#FF5C64; --mark-soft:#3A1C20; --ok:#4CC27E; --ok-soft:#173023; --sheet:#86A6FF; --sheet-soft:#1D2744;
+  --code-bg:#14161B; --panel:#E8EBF0; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111318; --surface:#1A1D24; --ink:#ECEEF2; --muted:#9BA3B2; --line:#2D323C;
+  --mark:#FF5C64; --mark-soft:#3A1C20; --ok:#4CC27E; --ok-soft:#173023; --sheet:#86A6FF; --sheet-soft:#1D2744;
+  --code-bg:#14161B; --panel:#E8EBF0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:44px 72px;display:grid;gap:60px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,50px);line-height:1.1}
+h2{font-size:28px;line-height:1.2}
+h3{font-size:20px;line-height:1.3}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.sec{display:grid;gap:20px}
+.sec-head{display:grid;gap:8px;max-width:44em}
+code,.mono{font-family:var(--mono);font-size:13px}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;border-radius:999px;padding:2px 10px;border:1px solid currentColor}
+.pill.rec{color:var(--ok);background:var(--ok-soft)}
+
+svg.cut{display:block;width:100%;height:auto;background:var(--panel);border:2px solid var(--pl);border-radius:2px}
+.ln{stroke:var(--pl);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.redpen{fill:none;stroke:var(--mark);stroke-width:3.2;stroke-linecap:round}
+.cut text{font-family:var(--mono);font-size:11px;fill:var(--pl)}
+
+/* 예시 회차 */
+.episode{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+.sheets{display:grid;gap:12px}
+.sheet{background:var(--surface);border:2px solid var(--sheet);border-radius:10px;padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.sheet b{font-size:15px}
+.sheet ul{margin:2px 0 0;padding-left:1em;font-size:12.5px;color:var(--muted);line-height:1.55}
+.cuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cuts figure{margin:0;display:grid;gap:4px}
+.cuts figcaption{font-size:12.5px;color:var(--muted)}
+.cuts figcaption b{color:var(--ink);font-family:var(--mono);font-weight:500}
+.cuts figcaption .err{color:var(--mark);font-weight:700}
+
+/* 세 안 */
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.opt.rec{border:2px solid var(--ok)}
+.opt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lbl{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.pd{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px}
+.pd .q{color:var(--mark);font-weight:700}
+.pros{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.pros li{padding-left:18px;position:relative}
+.pros li::before{position:absolute;left:0;font-family:var(--mono);font-weight:500}
+.pros .p::before{content:"+";color:var(--ok)}
+.pros .m::before{content:"−";color:var(--mark)}
+
+/* 비교표 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);background:var(--code-bg)}
+tr:last-child td{border-bottom:0}
+td.rec{background:var(--ok-soft)}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* 채점 */
+.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.row .v{font-family:var(--mono);font-size:12px;font-weight:500;border-radius:6px;padding:2px 6px;text-align:center}
+.v.tp{background:var(--ok-soft);color:var(--ok)}
+.v.fp,.v.fn{background:var(--mark-soft);color:var(--mark)}
+.row p{font-size:13.5px}
+.row code{display:block;margin-bottom:2px;overflow-wrap:anywhere}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.score .f{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+
+.vocab{display:flex;flex-wrap:wrap;gap:8px}
+.vocab span{font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;font-size:14px}
+.case b{font-size:14.5px}
+.warn{border:2px dashed var(--sheet);background:var(--sheet-soft);border-radius:12px;padding:16px 18px;display:grid;gap:8px;font-size:14px}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:900px){
+  .options{grid-template-columns:minmax(0,1fr)}
+  .grade{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .episode{grid-template-columns:minmax(0,1fr)}
+  .cases{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:460px){ .cuts{grid-template-columns:minmax(0,1fr)} }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fig" viewBox="0 0 120 140">
+      <path d="M33 63 Q30 20 60 18 Q90 20 87 63 L88 80 Q80 66 78 52 L42 52 Q40 66 32 80Z" fill="var(--h, var(--hair-a))" class="ln"/>
+      <path d="M32 140 L37 99 Q60 86 83 99 L88 140Z" fill="var(--s, var(--shirt))" class="ln"/>
+      <rect x="54" y="72" width="12" height="18" fill="var(--skin)" class="ln"/>
+      <circle cx="60" cy="55" r="22" fill="var(--skin)" class="ln"/>
+      <path d="M37 52 Q37 28 60 28 Q83 28 83 52 Q74 41 64 43 Q57 36 49 45 Q42 45 37 52Z" fill="var(--h, var(--hair-a))" class="ln"/>
+      <circle cx="52" cy="58" r="2.4" fill="var(--pl)"/>
+      <circle cx="68" cy="58" r="2.4" fill="var(--pl)"/>
+      <path d="M55 67 Q60 70 65 67" fill="none" class="ln"/>
+    </symbol>
+    <!-- 팔: 시계가 화면 왼쪽 손목 -->
+    <symbol id="armsL" viewBox="0 0 120 140">
+      <path d="M39 104 L28 128" stroke="var(--s, var(--shirt))" stroke-width="9" stroke-linecap="round"/>
+      <path d="M81 104 L92 128" stroke="var(--s, var(--shirt))" stroke-width="9" stroke-linecap="round"/>
+      <rect x="24" y="121" width="11" height="7" rx="1.5" fill="var(--prop)" class="ln" transform="rotate(24 29 124)"/>
+      <circle cx="27" cy="132" r="6" fill="var(--skin)" class="ln"/><circle cx="93" cy="132" r="6" fill="var(--skin)" class="ln"/>
+    </symbol>
+    <!-- 팔: 시계가 화면 오른쪽 손목 (오류) -->
+    <symbol id="armsR" viewBox="0 0 120 140">
+      <path d="M39 104 L28 128" stroke="var(--s, var(--shirt))" stroke-width="9" stroke-linecap="round"/>
+      <path d="M81 104 L92 128" stroke="var(--s, var(--shirt))" stroke-width="9" stroke-linecap="round"/>
+      <rect x="85" y="121" width="11" height="7" rx="1.5" fill="var(--prop)" class="ln" transform="rotate(-24 90 124)"/>
+      <circle cx="27" cy="132" r="6" fill="var(--skin)" class="ln"/><circle cx="93" cy="132" r="6" fill="var(--skin)" class="ln"/>
+    </symbol>
+    <symbol id="armsB" viewBox="0 0 120 140">
+      <path d="M39 104 L28 128" stroke="var(--shirt-b)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M81 104 L92 128" stroke="var(--shirt-b)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="27" cy="132" r="6" fill="var(--skin)" class="ln"/><circle cx="93" cy="132" r="6" fill="var(--skin)" class="ln"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+
+  <header class="sec-head">
+    <span class="eyebrow">결정 전 비교안 · 2026-11-16</span>
+    <h1>오류 위치를 어떻게 적을까</h1>
+    <p class="muted">model의 답과 정답지에 "오류가 어디 있는지"를 어느 단위로 적을지 정해야 합니다. 같은 예시 회차 하나로 세 가지 안을 비교합니다. 추천은 <b>B안 (컷 번호 + 인물 + 부위)</b>입니다. 팀이 정하기 전까지는 제안입니다.</p>
+  </header>
+
+  <!-- 예시 회차 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">예시 회차</span>
+      <h2>시트 2장, 컷 4개, 오류 2개</h2>
+      <p class="muted">아래 세 안은 모두 이 회차를 기준으로 씁니다.</p>
+    </div>
+    <div class="episode">
+      <div class="sheets">
+        <div class="sheet">
+          <svg class="cut" viewBox="0 0 120 140" role="img" aria-label="인물 A 시트 그림"><use href="#fig" width="120" height="140"/><use href="#armsL" width="120" height="140"/></svg>
+          <div><b>시트 · 인물 A</b><ul><li>머리: 검정</li><li>상의: 하늘색 셔츠</li><li>소품: 손목시계 (화면 왼쪽 손)</li></ul></div>
+        </div>
+        <div class="sheet">
+          <svg class="cut" viewBox="0 0 120 140" role="img" aria-label="인물 B 시트 그림"><g style="--h:var(--hair-c);--s:var(--shirt-b)"><use href="#fig" width="120" height="140"/><use href="#armsB" width="120" height="140"/></g></svg>
+          <div><b>시트 · 인물 B</b><ul><li>머리: 보라</li><li>상의: 민트 티셔츠</li><li>소품: 없음</li></ul></div>
+        </div>
+      </div>
+
+      <div class="cuts">
+        <figure>
+          <svg class="cut" viewBox="0 0 240 150" role="img" aria-label="컷 1, 인물 A 혼자, 정상">
+            <g transform="translate(60 6)"><use href="#fig" width="120" height="140"/><use href="#armsL" width="120" height="140"/></g>
+            <text x="8" y="16">CUT 1</text>
+          </svg>
+          <figcaption><b>컷 1</b> · A · 정상</figcaption>
+        </figure>
+        <figure>
+          <svg class="cut" viewBox="0 0 240 150" role="img" aria-label="컷 2, 인물 A와 B, 정상">
+            <g transform="translate(4 14) scale(.95)"><use href="#fig" width="120" height="140"/><use href="#armsL" width="120" height="140"/></g>
+            <g transform="translate(120 14) scale(.95)" style="--h:var(--hair-c);--s:var(--shirt-b)"><use href="#fig" width="120" height="140"/><use href="#armsB" width="120" height="140"/></g>
+            <text x="8" y="16">CUT 2</text>
+          </svg>
+          <figcaption><b>컷 2</b> · A, B · 정상</figcaption>
+        </figure>
+        <figure>
+          <svg class="cut" viewBox="0 0 240 150" role="img" aria-label="컷 3, 인물 A의 머리가 갈색, 오류">
+            <g transform="translate(4 14) scale(.95)" style="--h:var(--hair-b)"><use href="#fig" width="120" height="140"/><use href="#armsL" width="120" height="140"/></g>
+            <g transform="translate(120 14) scale(.95)" style="--h:var(--hair-c);--s:var(--shirt-b)"><use href="#fig" width="120" height="140"/><use href="#armsB" width="120" height="140"/></g>
+            <ellipse cx="61" cy="48" rx="36" ry="27" class="redpen"/>
+            <text x="8" y="16">CUT 3</text>
+          </svg>
+          <figcaption><b>컷 3</b> · A, B · <span class="err">오류 ①</span> A의 머리가 갈색</figcaption>
+        </figure>
+        <figure>
+          <svg class="cut" viewBox="0 0 240 150" role="img" aria-label="컷 4, 인물 A의 시계가 반대 손, 오류">
+            <g transform="translate(60 6)"><use href="#fig" width="120" height="140"/><use href="#armsR" width="120" height="140"/></g>
+            <circle cx="150" cy="130" r="14" class="redpen"/>
+            <text x="8" y="16">CUT 4</text>
+          </svg>
+          <figcaption><b>컷 4</b> · A · <span class="err">오류 ②</span> 시계가 반대 손</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 세 안 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">세 가지 안</span>
+      <h2>같은 오류 2개를 각 안으로 적으면</h2>
+    </div>
+    <div class="options">
+
+      <article class="opt">
+        <div class="opt-head"><h3>A안 · 컷 번호만</h3></div>
+        <div><div class="lbl">정답지</div>
+<pre>{"cut": 3, "code": "색속성"}
+{"cut": 4, "code": "좌우"}</pre></div>
+        <div><div class="lbl">PD가 보는 것</div>
+          <div class="pd">컷 3에 색 오류가 있습니다. <span class="q">누구의 어디인지는 PD가 찾아야 합니다.</span></div></div>
+        <ul class="pros">
+          <li class="p">정답지 만들기와 채점이 가장 쉬움</li>
+          <li class="m">컷 3처럼 인물이 둘이면 누구 오류인지 모름</li>
+          <li class="m">"어디인지 짚어 준다"는 목표에 못 미침</li>
+        </ul>
+      </article>
+
+      <article class="opt rec">
+        <div class="opt-head"><h3>B안 · 컷 + 인물 + 부위</h3><span class="pill rec">추천</span></div>
+        <div><div class="lbl">정답지</div>
+<pre>{"cut": 3, "character": "A",
+ "part": "머리", "code": "색속성"}
+{"cut": 4, "character": "A",
+ "part": "소품:시계", "code": "좌우"}</pre></div>
+        <div><div class="lbl">PD가 보는 것</div>
+          <div class="pd">컷 3, 인물 A의 머리색이 시트와 다릅니다. 컷 4, 인물 A의 시계가 반대 손에 있습니다.</div></div>
+        <ul class="pros">
+          <li class="p">사람이 컷을 보고 바로 적을 수 있음 (그리기 없음)</li>
+          <li class="p">캐릭터 시트 구조와 그대로 맞음</li>
+          <li class="p">PD가 바로 찾아갈 수 있음</li>
+          <li class="m">부위 이름을 미리 고정해 둬야 함 (아래 목록)</li>
+        </ul>
+      </article>
+
+      <article class="opt">
+        <div class="opt-head"><h3>C안 · bbox 좌표</h3></div>
+        <div><div class="lbl">정답지</div>
+<pre>{"cut": 3, "code": "색속성",
+ "bbox": [22, 18, 98, 64]}
+{"cut": 4, "code": "좌우",
+ "bbox": [138, 118, 162, 142]}</pre></div>
+        <div><div class="lbl">PD가 보는 것</div>
+          <div class="pd">컷 위에 빨간 상자가 그려집니다.</div></div>
+        <ul class="pros">
+          <li class="p">가장 정확하게 짚음</li>
+          <li class="m">사람이 오류마다 상자를 그려야 함</li>
+          <li class="m">AI Hub 095에는 인물 좌표가 없음 → 시험셋 전부 직접 그려야 함</li>
+          <li class="m">상자가 얼마나 겹쳐야 맞는지(IoU 기준)까지 정해야 함</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 비교표 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">비용 비교</span>
+      <h2>누가, 얼마나 손이 가나</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th></th><th>A안 · 컷만</th><th>B안 · 컷+인물+부위</th><th>C안 · bbox</th></tr></thead>
+        <tbody>
+          <tr><td>합성 오류 정답지</td><td>스크립트 자동</td><td class="rec">스크립트 자동 (넣은 인물·부위를 앎)</td><td>스크립트 자동 (mask에서 상자가 나옴)</td></tr>
+          <tr><td>실제 오류 정답지</td><td>사람, 오류당 몇 초</td><td class="rec">사람, 오류당 몇 초 (Claude 보조 가능)</td><td>사람이 상자를 그림</td></tr>
+          <tr><td>AI Hub 시험셋</td><td>사람 2명</td><td class="rec">사람 2명, 적는 칸만 늘어남</td><td>사람 2명이 전부 그림. 좌표 원본 없음</td></tr>
+          <tr><td>채점</td><td>컷 번호 + 코드 일치</td><td class="rec">컷 + 인물 + 코드 일치, 부위는 따로</td><td>코드 일치 + IoU 기준</td></tr>
+          <tr><td>model 출력</td><td>쉬움</td><td class="rec">글로 답하면 됨. 지금 prompt 형식과 맞음</td><td>좌표를 출력해야 함 (Qwen-VL은 가능하나 학습 난이도 오름)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:13.5px">B안을 써도 합성 오류 정답지에는 bbox 칸을 같이 채워 둡니다. 비용이 들지 않고, 나중에 C안으로 넓힐 때 다시 만들 필요가 없습니다. 채점에는 쓰지 않습니다.</p>
+  </section>
+
+  <!-- 채점 예시 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">B안 채점 예시 (제안)</span>
+      <h2>model이 이렇게 답했다면</h2>
+      <p class="muted">맞음 기준: <b>컷 + 인물 + 오류코드</b>가 정답과 모두 같으면 맞음. 부위는 맞은 것들 중 부위까지 맞힌 비율을 따로 적습니다.</p>
+    </div>
+    <div class="grade">
+      <div class="rows">
+        <div class="row"><span class="v tp">맞음</span><p><code>(컷 3, A, 머리, 색속성)</code>정답 ①과 컷·인물·코드가 같습니다.</p></div>
+        <div class="row"><span class="v fp">오탐</span><p><code>(컷 2, B, 상의, 색속성)</code>정답지에 없습니다. 컷 2는 정상입니다.</p></div>
+        <div class="row"><span class="v fp">오탐</span><p><code>(컷 4, B, 소품:시계, 좌우)</code>컷 4에 B는 없습니다. 인물이 틀리면 오류를 짚은 것이 아닙니다.</p></div>
+        <div class="row"><span class="v fn">놓침</span><p><code>정답 ② (컷 4, A, 소품:시계, 좌우)</code>위 답과 인물이 달라 맞음으로 치지 않습니다.</p></div>
+      </div>
+      <div class="score">
+        <div class="lbl">이 예시의 점수</div>
+        <div class="f">precision = 1 / 3 = 0.33</div>
+        <div class="f">recall &nbsp;&nbsp;&nbsp;= 1 / 2 = 0.50</div>
+        <div class="f">F1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 0.40</div>
+        <div class="f">부위 정확도 = 1 / 1</div>
+        <p class="muted" style="font-size:13px">세 번째 답처럼 인물만 틀린 경우를 맞음으로 칠지는 팀이 정합니다. 여기서는 엄격하게 오탐 1 + 놓침 1로 셌습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 부위 목록 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">B안을 고르면 같이 정할 것</span>
+      <h2>부위 이름 목록 (초안)</h2>
+      <p class="muted">자유롭게 쓰면 "머리카락", "헤어", "머리"가 섞여 채점이 안 됩니다. 정답지와 prompt에 같은 목록을 씁니다. 소품은 이름을 붙입니다.</p>
+    </div>
+    <div class="vocab">
+      <span>머리</span><span>얼굴</span><span>상의</span><span>하의</span><span>손·팔</span><span>신발</span><span>소품:이름 (예: 소품:시계)</span>
+    </div>
+  </section>
+
+  <!-- 애매한 경우 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">애매한 경우</span>
+      <h2>미리 정해 둘 규칙 (제안)</h2>
+    </div>
+    <div class="cases">
+      <div class="case"><b>한 컷에 오류가 2개</b><span class="muted">정답지에 줄을 2개 씁니다. 한 줄에 오류 하나입니다.</span></div>
+      <div class="case"><b>들고 있던 소품이 사라짐</b><span class="muted">부위는 사라진 물건으로 씁니다: <code>소품:컵</code>. 손이 아닙니다.</span></div>
+      <div class="case"><b>시트에 없는 엑스트라</b><span class="muted">범위 밖입니다. 정답지에 적지 않고, model이 짚어도 채점에서 뺍니다.</span></div>
+      <div class="case"><b>여러 컷에 계속 나오는 변화 (흉터 등)</b><span class="muted">오류가 아닙니다. 시트를 갱신하고, 갱신 전 컷도 정답지에 넣지 않습니다.</span></div>
+    </div>
+  </section>
+
+  <!-- 입력 단위 -->
+  <section class="sec">
+    <div class="warn">
+      <b>같이 정해야 하는 것: 입력에 컷을 몇 장 넣나</b>
+      <span>시트 + 컷 1장을 넣으면 컷 번호는 입력에서 이미 정해지므로, model은 인물·부위·코드만 답하면 됩니다. 시트 + 컷 여러 장(또는 회차 전체)을 넣어야 컷 번호를 답하는 의미가 있습니다. 선배가 말한 "비교 웹툰"이 어느 쪽인지는 확인이 필요합니다.</span>
+    </div>
+  </section>
+
+  <p class="foot">그림은 설명을 위해 새로 그린 예시이며 실제 웹툰 원고가 아닙니다. 근거: <code>docs/work/feedback/20261116_선배_멘토링.md</code>, <code>docs/tech/지난_실험_함정.md</code> 4번, <code>docs/work/plans/task_미정_캐릭터시트_plan.md</code> (095에 인물 좌표 없음).</p>
+</main>

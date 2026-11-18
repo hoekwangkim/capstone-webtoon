@@ -1,6 +1,7 @@
 # 오류사례_목록.xlsx의 줄마다 오류 컷이 회차 그림의 어느 세로 위치(y)에 있는지 찾아 적는다.
 # 쓰는 법
 #   1) python3 fill_error_y.py locate error_y.jsonl          오류 컷 파일의 조각마다 회차 그림 안 위치를 찾는다
+#      python3 fill_error_y.py relocate error_y.jsonl        못 찾은 조각이 있는 파일만 다시 찾는다
 #   2) python3 fill_error_y.py fill error_y.jsonl            무엇을 채울지 보여 주기만 한다
 #   3) python3 fill_error_y.py fill error_y.jsonl --write    백업한 뒤 스프레드시트에 적는다
 # 채우는 규칙 (틀리게 채우느니 비워 둔다)
@@ -9,6 +10,7 @@
 #   - 회차 그림에서도 같은 간격으로 붙어 있는 조각(그림 + 자막 띠)은 한 컷으로 합친다.
 #   - 메모가 "1,2번째"처럼 컷 여러 개를 가리키면 컷마다 줄을 나눈다(2026-11-19 담당자 결정).
 #   - 이미 채운 줄("자동", "사람 확인")은 다시 돌려도 건드리지 않는다. "확인 필요"와 "위치 못 찾음"인 줄만 고친다.
+#   - 조각째로 못 찾으면 더 잘게 나누고 좌우 흰 여백을 잘라 다시 찾는다(컷의 일부만 오려 둔 그림, 좁은 간격으로 붙인 컷).
 #   - 그 밖에는 y를 비우고 「위치 확인」 칸에 후보를 적는다. 사람이 골라야 한다.
 # 위치를 찾는 방법과 조각 기준은 measure_cut_distance.py와 같다. 그림은 읽기만 하고 레포에 넣지 않는다.
 import collections
@@ -21,9 +23,11 @@ import time
 from copy import copy
 
 import cv2
+import numpy as np
 import openpyxl
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import measure_cut_distance as mcd  # noqa: E402
 from measure_cut_distance import F, N, find_root, load_gray, locate, locate_scaled, pieces, resolve  # noqa: E402
 
 COLS = ["오류 위치 시작 y", "오류 위치 끝 y", "위치 확인"]
@@ -52,6 +56,81 @@ def data_rows(ws):
     return out
 
 
+def subs(gray):
+    """조각을 더 잘게(빈 줄 8px 이상) 나누고 좌우 흰 여백을 잘라 낸다. (위, 아래, 왼쪽, 오른쪽)"""
+    keep = mcd.MINGAP, mcd.MINSEG
+    mcd.MINGAP, mcd.MINSEG = 8, 40
+    try:
+        segs = pieces(gray) or [(0, gray.shape[0])]
+    finally:
+        mcd.MINGAP, mcd.MINSEG = keep
+    out = []
+    for s, t in segs:
+        a = gray[s:t]
+        cols = np.where((a.max(axis=0).astype(int) - a.min(axis=0)) > mcd.TOL)[0]
+        if len(cols):
+            out.append((s, t, int(cols[0]), int(cols[-1]) + 1))
+    return out
+
+
+def locate_sub(ep, small, g):
+    """컷의 일부만 오린 그림처럼 가로가 좁은 그림을 찾는다. 크기 0.3~2.5배를 바꿔 가며 찾고,
+    같은 크기에서 맞으면 원본 크기로 ±8px를 다시 맞춘다."""
+    best = None
+    for sc in np.arange(0.3, 2.51, 0.05):
+        tw, th = int(g.shape[1] * sc / F), int(g.shape[0] * sc / F)
+        if tw < 8 or th < 8 or tw > small.shape[1] or th > small.shape[0]:
+            continue
+        ts = cv2.resize(g, (tw, th), interpolation=cv2.INTER_AREA)
+        _, v, _, loc = cv2.minMaxLoc(cv2.matchTemplate(small, ts, cv2.TM_CCOEFF_NORMED))
+        if best is None or v > best[0]:
+            best = (float(v), loc[0] * F, loc[1] * F, tw * F, th * F, round(float(sc), 2))
+    if best is None or best[0] < 0.8:
+        return None
+    v, x, y, w, h, sc = best
+    if sc == 1.0:
+        ya, yb = max(0, y - 8), min(ep.shape[0], y + g.shape[0] + 8)
+        xa, xb = max(0, x - 8), min(ep.shape[1], x + g.shape[1] + 8)
+        win = ep[ya:yb, xa:xb]
+        if win.shape[0] >= g.shape[0] and win.shape[1] >= g.shape[1]:
+            _, fine, _, l2 = cv2.minMaxLoc(cv2.matchTemplate(win, g, cv2.TM_CCOEFF_NORMED))
+            if fine >= 0.9:
+                return {"y0": int(ya + l2[1]), "y1": int(ya + l2[1] + g.shape[0]), "score": round(float(fine), 3),
+                        "scale": 1.0, "x0": int(xa + l2[0]), "x1": int(xa + l2[0] + g.shape[1])}
+    return {"y0": int(y), "y1": int(y + h), "score": round(v, 3), "scale": sc, "x0": int(x), "x1": int(x + w)}
+
+
+def locate_file(data, e):
+    """오류 컷 파일 하나의 기록을 만든다. 조각째로 못 찾으면 잘게 나눠 다시 찾는다."""
+    rec = {"error_cut": e}
+    pe, pep = resolve(data, e), resolve(data, os.path.dirname(e) + "/episode.png")
+    if not (pe and pep):
+        rec["status"] = "오류 컷 파일 없음" if not pe else "회차 그림 없음"
+        return rec
+    ep, tpl = load_gray(pep), load_gray(pe)
+    H, W = ep.shape
+    small = cv2.resize(ep, (W // F, H // F), interpolation=cv2.INTER_AREA)
+    parts = []
+    for s, t in pieces(tpl) or [(0, tpl.shape[0])]:
+        part = tpl[s:t]
+        r = locate(ep, small, part)
+        if r and (r["fine"] or 0) >= 0.9:
+            parts.append({"y0": r["y0"], "y1": r["y1"], "score": r["fine"], "scale": 1.0})
+            continue
+        r2 = locate_scaled(small, part)
+        if r2:
+            parts.append(r2)
+            continue
+        for ss, tt, x0, x1 in subs(part):
+            parts.append(locate_sub(ep, small, part[ss:tt, x0:x1]) or {"missed": True})
+    rec.update({"status": "ok", "W": W, "H": H, "parts": [{"i": i, **q} for i, q in enumerate(parts, 1)]})
+    return rec
+
+
+def show(rec):
+    print(rec["error_cut"], rec["status"], [("x" if q.get("missed") else q["y0"]) for q in rec.get("parts", [])], rec.get("sec"), flush=True)
+
+
 def do_locate(out_path):
     root = find_root()
     data = resolve(root, "webtoon_data")
@@ -61,29 +140,26 @@ def do_locate(out_path):
     with open(out_path, "w") as out:
         for e in paths:
             t0 = time.time()
-            rec = {"error_cut": e}
-            pe, pep = resolve(data, e), resolve(data, os.path.dirname(e) + "/episode.png")
-            if not (pe and pep):
-                rec["status"] = "오류 컷 파일 없음" if not pe else "회차 그림 없음"
-            else:
-                ep, tpl = load_gray(pep), load_gray(pe)
-                H, W = ep.shape
-                small = cv2.resize(ep, (W // F, H // F), interpolation=cv2.INTER_AREA)
-                parts = []
-                for i, (s, t) in enumerate(pieces(tpl) or [(0, tpl.shape[0])], 1):
-                    part = tpl[s:t]
-                    r = locate(ep, small, part)
-                    if r and (r["fine"] or 0) >= 0.9:
-                        parts.append({"i": i, "y0": r["y0"], "y1": r["y1"], "score": r["fine"], "scale": 1.0})
-                        continue
-                    r2 = locate_scaled(small, part)
-                    parts.append({"i": i, **r2} if r2 else {"i": i, "missed": True})
-                rec.update({"status": "ok", "W": W, "H": H, "parts": parts})
-                del ep, small
+            rec = locate_file(data, e)
             rec["sec"] = round(time.time() - t0)
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out.flush()
-            print(e, rec["status"], [("x" if p.get("missed") else p["y0"]) for p in rec.get("parts", [])], rec["sec"], flush=True)
+            show(rec)
+
+
+def do_relocate(path):
+    """못 찾은 조각이 있는 파일만 다시 찾아 jsonl을 고쳐 쓴다."""
+    data = resolve(find_root(), "webtoon_data")
+    recs = [json.loads(x) for x in open(path)]
+    for k, rec in enumerate(recs):
+        if any(q.get("missed") for q in rec.get("parts", [])):
+            t0 = time.time()
+            recs[k] = locate_file(data, rec["error_cut"])
+            recs[k]["sec"] = round(time.time() - t0)
+            show(recs[k])
+    with open(path, "w") as out:
+        for rec in recs:
+            out.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
 # 규칙으로 정할 수 없어 메모를 읽고 정한 줄. 사례 번호 -> (쓸 묶음 순번, 이유)
@@ -92,13 +168,14 @@ OVERRIDES = {
 }
 
 
-def groups(parts, tpl_segs):
+def groups(parts, tpl_segs, W):
     """오류 컷 파일의 조각 중 회차 그림에서도 같은 간격으로 붙어 있는 것은 한 컷으로 합친다.
     (그림 아래 자막 띠처럼, 한 컷을 조각 기준이 둘로 자른 경우)"""
     out = []
     for p in parts:
         g = {"y0": p.get("y0"), "y1": p.get("y1"), "missed": bool(p.get("missed")),
-             "scale": p.get("scale"), "score": p.get("score"), "n": 1, "i": p["i"]}
+             "scale": p.get("scale"), "score": p.get("score"), "n": 1, "i": p["i"],
+             "crop": "x0" in p and (p["x1"] - p["x0"]) < 0.9 * W}
         prev = out[-1] if out else None
         if prev and not prev["missed"] and not g["missed"] and prev["scale"] == 1.0 and g["scale"] == 1.0 \
                 and tpl_segs and len(tpl_segs) == len(parts):
@@ -114,7 +191,8 @@ def groups(parts, tpl_segs):
 def note_of(g):
     if g["scale"] != 1.0:
         return f"자동, 확인 필요: 크기를 {g['scale']}배로 맞춰 찾음 (일치 {g['score']})"
-    return f"자동 (일치 {g['score']}" + (f", 붙어 있는 조각 {g['n']}개를 합침)" if g["n"] > 1 else ")")
+    return f"자동 (일치 {g['score']}" + (f", 붙어 있는 조각 {g['n']}개를 합침" if g["n"] > 1 else "") \
+        + (", 컷의 일부만 오린 그림의 세로 범위" if g["crop"] else "") + ")"
 
 
 def plan(rows, recs, tpl_pieces=None):
@@ -130,7 +208,7 @@ def plan(rows, recs, tpl_pieces=None):
                 out[r] = [(None, None, rec["status"] if rec else "측정 안 함")]
             continue
         parts = rec["parts"]
-        G = groups(parts, tpl_pieces(e) if tpl_pieces and len(parts) > 1 else None)
+        G = groups(parts, tpl_pieces(e) if tpl_pieces and len(parts) > 1 else None, rec["W"])
         cand = " / ".join("못 찾음" if g["missed"] else f"{g['y0']}~{g['y1']}" for g in G)
         every = [n for _, orders, _ in lst for n in orders]
         if len(G) == 1 and all(set(orders) <= {1} for _, orders, _ in lst):
@@ -245,5 +323,7 @@ def do_fill(jsonl, write):
 if __name__ == "__main__":
     if sys.argv[1] == "locate":
         do_locate(sys.argv[2])
+    elif sys.argv[1] == "relocate":
+        do_relocate(sys.argv[2])
     else:
         do_fill(sys.argv[2], "--write" in sys.argv)

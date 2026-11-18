@@ -162,9 +162,14 @@ def do_relocate(path):
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-# 규칙으로 정할 수 없어 메모를 읽고 정한 줄. 사례 번호 -> (쓸 묶음 순번, 이유)
+# 규칙으로 정할 수 없어 메모를 읽거나 그림을 보고 정한 줄. 사례 번호 -> (쓸 컷 순번들, 이유)
+# 순번은 groups()가 돌려주는 순서(오류 컷 파일의 위에서부터)다. 여러 개면 컷마다 줄을 나눈다.
 OVERRIDES = {
-    "C043": (1, "메모 확인: 오류컷 2번째는 같은 장면의 확대본이라 1번째 위치만 적음"),
+    "C043": ([1], "메모 확인: 오류컷 2번째는 같은 장면의 확대본이라 1번째 위치만 적음"),
+    "C028": ([2], "Claude가 그림으로 확인(2026-11-19): 후보 y 78355~79085에는 손이 보이지 않아 제외"),
+    "C020": ([1, 2], "Claude가 그림으로 확인(2026-11-19): 두 컷 모두 작업복 앞면에 문구가 없음"),
+    "C009": ([3, 5, 2], "Claude가 그림으로 확인(2026-11-19): 일체형 스마트폰이 보이는 컷. "
+                        "후보 y 22944~24072는 전화기 형태를 알아볼 수 없어 넣지 않음(확인 필요), y 143693~143924는 말풍선뿐이라 제외"),
 }
 
 
@@ -218,9 +223,13 @@ def plan(rows, recs, tpl_pieces=None):
         else:
             pick = {}
         for r, orders, case in lst:
-            if case in OVERRIDES and not G[OVERRIDES[case][0] - 1]["missed"]:
-                g = G[OVERRIDES[case][0] - 1]
-                out[r] = [(g["y0"], g["y1"], note_of(g) + " · " + OVERRIDES[case][1])]
+            if case in OVERRIDES and not any(G[k - 1]["missed"] for k in OVERRIDES[case][0]):
+                gs, why = [G[k - 1] for k in OVERRIDES[case][0]], OVERRIDES[case][1]
+                if len(gs) == 1:
+                    out[r] = [(gs[0]["y0"], gs[0]["y1"], note_of(gs[0]) + " · " + why)]
+                else:
+                    out[r] = [(gs[0]["y0"], gs[0]["y1"], note_of(gs[0]) + f" · 같은 오류가 컷 {len(gs)}개에 있어 아래 줄로 나눔 · {why}")]
+                    out[r] += [(g["y0"], g["y1"], note_of(g) + " · 윗줄과 같은 오류의 다른 컷 · " + why) for g in gs[1:]]
             elif r not in pick:
                 out[r] = [(None, None, "위치 못 찾음" if all(g["missed"] for g in G)
                            else f"확인 필요: 오류 컷 파일의 컷 {len(G)}개, 후보 y {cand}")]

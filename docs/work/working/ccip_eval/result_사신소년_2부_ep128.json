@@ -4,17 +4,17 @@
   "그림": 115,
   "조각 범위 밖이라 뺀 것": 0,
   "UNSURE로 뺀 것": 5,
-  "인물 ID가 붙은 것": 103,
-  "NOT_PERSON": 4,
+  "인물 ID가 붙은 것": 102,
+  "NOT_PERSON": 5,
   "MULTI": 8,
-  "ID 수": 19,
+  "ID 수": 18,
   "같은 인물이 한 조각에 두 번 나온 경우": 0
  },
  "thr": {
   "dev": "사신소년_2부_ep058",
   "tA": 0.195,
   "tB": 0.23,
-  "dev_f1_A": 0.748,
+  "dev_f1_A": 0.751,
   "dev_f1_B": 0.589
  },
  "res": {
@@ -50,11 +50,11 @@
     0,
     null
    ],
-   "pair_precision": 0.748,
+   "pair_precision": 0.757,
    "pair_recall": 0.83,
-   "pair_f1": 0.787,
+   "pair_f1": 0.792,
    "same_pairs": 1233,
-   "all_pairs": 5253,
+   "all_pairs": 5151,
    "recall_옷 같은 쌍": [
     1233,
     0.83
@@ -96,11 +96,11 @@
     0,
     null
    ],
-   "pair_precision": 0.887,
+   "pair_precision": 0.897,
    "pair_recall": 0.978,
-   "pair_f1": 0.93,
+   "pair_f1": 0.936,
    "same_pairs": 1233,
-   "all_pairs": 5253,
+   "all_pairs": 5151,
    "recall_옷 같은 쌍": [
     1233,
     0.978

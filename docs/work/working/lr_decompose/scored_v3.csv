@@ -1,0 +1,67 @@
+cut,split,type,gold,V,B1u,B2u,S,H,B_forced,gate_B,gate_S,H_only,route
+r006_e,dev,손만 크게,R,yes,?,R,R,R,R,,,R,R
+r006_n,dev,전신·상반신,L,yes,front,L,R,R,R,R,L,R,L
+r007_e,dev,전신·상반신,L,yes,front,R,R,L,R,L,L,L,L
+r007_n,dev,손만 크게,R,yes,back,R,R,L,R,R,R,L,R
+r008_e,dev,전신·상반신,L,yes,front,R,R,R,R,L,L,R,L
+r008_n,dev,손만 크게,R,yes,?,R,R,R,R,,,R,R
+r016_e,test,손만 크게,R,yes,front,R,L,R,L,L,R,R,R
+r016_n,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r017_e,test,전신·상반신,R,no,front,L,R,R,R,,,R,R
+r017_n,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r018_e,test,전신·상반신,R,yes,front,L,L,R,R,R,R,R,R
+r018_n,test,전신·상반신,R,yes,front,L,L,L,R,R,R,L,R
+r019_e,test,전신·상반신,R,yes,front,L,R,L,R,R,L,L,L
+r019_n,test,손만 크게,L,yes,front,L,R,L,R,R,L,L,L
+r022_e,test,전신·상반신,R,yes,front,L,R,R,R,R,L,R,L
+r022_n,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r026_e,dev,여러 인물이 겹침,R,yes,back,L,R,L,L,L,R,L,R
+r026_n,dev,여러 인물이 겹침,L,no,front,L,R,L,R,,,L,L
+r029_e,test,여러 인물이 겹침,L,yes,back,L,R,R,R,L,R,R,R
+r029_n,test,전신·상반신,R,yes,front,L,R,L,R,R,L,L,L
+r030_e,dev,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r030_n,dev,전신·상반신,R,yes,front,L,R,R,R,R,L,R,L
+r031_e,dev,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r031_n,dev,전신·상반신,R,yes,front,L,R,R,R,R,L,R,L
+r032_e,dev,전신·상반신,L,no,back,R,R,R,R,,,R,R
+r032_n,dev,전신·상반신,R,yes,front,R,R,R,R,L,L,R,L
+r034_e,dev,전신·상반신,L,yes,front,R,R,R,R,L,L,R,L
+r034_n,dev,전신·상반신,R,yes,front,R,R,R,R,L,L,R,L
+r036_e,dev,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r036_n,dev,전신·상반신,R,yes,front,L,R,R,R,R,L,R,L
+r041_e,dev,전신·상반신,R,yes,front,L,L,L,R,R,R,L,R
+r041_n,dev,얼굴만 크게,L,yes,front,L,R,L,R,R,L,L,L
+r042_e,dev,전신·상반신,R,yes,back,R,R,?,R,R,R,,R
+r042_n,dev,전신·상반신,L,yes,front,R,R,L,L,L,L,L,L
+r045_e,test,인물이 작음,R,yes,back,R,R,R,R,R,R,R,R
+r045_n,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r047_e,test,얼굴만 크게,R,no,front,L,L,L,R,,,L,L
+r047_n,test,전신·상반신,L,yes,back,L,L,R,R,L,L,R,L
+r048_e,test,얼굴만 크게,R,no,front,R,R,L,L,,,L,L
+r048_n,test,전신·상반신,L,yes,back,R,R,L,L,R,R,L,R
+r049_e,test,인물이 작음,L,yes,back,L,R,L,L,L,R,L,R
+r049_n,test,전신·상반신,R,yes,front,R,R,R,L,L,L,R,L
+r052_e,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r052_n,test,인물이 작음,R,yes,front,R,R,R,R,L,L,R,L
+r053_e,test,전신·상반신,R,yes,front,L,R,L,R,R,L,L,L
+r053_n,test,전신·상반신,L,yes,front,R,R,L,L,L,L,L,L
+r057_e,test,인물이 작음,R,yes,back,R,R,R,R,R,R,R,R
+r057_n,test,전신·상반신,L,yes,back,L,R,R,L,L,R,R,R
+r062_e,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r062_n,test,전신·상반신,R,yes,front,L,R,R,R,R,L,R,L
+r064_e,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L
+r064_n,test,여러 인물이 겹침,R,yes,back,L,R,L,L,L,R,L,R
+r066_e,test,인물이 작음,L,no,back,R,R,L,R,,,L,L
+r066_n,test,전신·상반신,R,yes,front,L,R,L,R,R,L,L,L
+r069_e,test,손만 크게,L,yes,?,R,R,R,R,,,R,R
+r069_n,test,전신·상반신,R,yes,front,R,R,R,L,L,L,R,L
+r070_e,test,전신·상반신,R,yes,front,L,R,R,R,R,L,R,L
+r070_n,test,손만 크게,L,yes,front,R,L,R,L,L,R,R,R
+r075_e,test,손만 크게,L,yes,back,L,L,L,L,L,L,L,L
+r075_n,test,전신·상반신,R,yes,back,R,R,L,R,R,R,L,R
+r076_e,test,전신·상반신,L,yes,back,L,R,L,L,L,R,L,R
+r076_n,test,전신·상반신,R,yes,back,R,R,L,R,R,R,L,R
+r078_e,test,여러 인물이 겹침,L,yes,back,R,R,L,R,R,R,L,R
+r078_n,test,전신·상반신,R,yes,back,L,R,R,R,L,R,R,R
+r079_e,test,전신·상반신,R,yes,back,R,R,R,R,R,R,R,R
+r079_n,test,전신·상반신,L,yes,front,R,R,R,L,L,L,R,L

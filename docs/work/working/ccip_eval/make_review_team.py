@@ -7,6 +7,8 @@
 # 남의 답은 제출된 뒤에만 보이고, 그것도 본인이 제출한 뒤에만 화면에 비교로 띄운다.
 # MULTI(두 명 이상이 함께 든 그림)는 들어 있는 인물을 고르게 한다. 라벨 CSV의 multi_ids를 초벌로 보여 주고,
 #   검수자가 고른 것은 multi 필드(태그 → 그림 → 인물 ID 목록)로 저장·제출한다. (2026-11-19 추가)
+# 저장소에 쓸 수 없는 계정(링크로만 들어온 사람)도 고를 수 있다. 기록은 localStorage에 남고 「답 보내기」로 JSON을 복사해 보낸다.
+#   받은 JSON은 파일로 저장해 merge_reviews.py의 입력 폴더에 넣으면 된다(키가 reviews 문서와 같다). (2026-11-19 추가)
 # 화면 (2026-11-19 고침): 인물 목차, 걸러 보기, 그림 크기, 줄마다 「확인함」과 접기, 얼굴을 보고 고르는 아래 막대.
 #   확인한 줄은 seen 필드(태그 → 인물 ID)로 본인 기록에만 저장하고, progress에는 줄 수만 올린다. 제출(reviews)에는 넣지 않는다.
 import csv
@@ -133,6 +135,11 @@ details.box summary small{font-weight:400;color:var(--sub);margin-left:8px}
 .multi label{display:inline-flex;gap:4px;align-items:center;font-size:13px;white-space:nowrap}
 #multiHint{font-size:12px;color:var(--sub);flex-basis:100%}
 #multiHint.err{color:var(--bad);font-weight:600}
+.hint{margin:8px 0 0;color:var(--sub);font-size:13px;max-width:72ch}
+.exrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ex{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.exrow .ex{flex:1 1 180px;width:auto}
+textarea.ex{font-family:var(--f-mono);font-size:12px;resize:vertical}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <header class="wrap" id="head"><div class="top">
@@ -150,11 +157,17 @@ details.box summary small{font-weight:400;color:var(--sub);margin-left:8px}
 <li>줄을 다 봤으면 「이 줄 확인함」을 체크합니다. 회차를 다 보면 맨 아래 「이 회차 다 봤음」을 체크합니다.</li>
 <li>회차 네 개를 다 보면 위의 「검수 결과 제출」을 누릅니다. 고친 뒤 다시 누르면 덮어씁니다.</li>
 </ol>
+<p>링크로만 들어온 계정은 기록이 이 기기에만 남습니다. 그때는 다 본 뒤 아래 「답 보내기」로 보내 주세요.</p>
 <p>기록은 자동으로 저장되고 본인만 볼 수 있습니다. 다른 팀원에게는 진행 상황만 보입니다. 제출한 사람끼리는 답이 다른 그림이 보라색 테두리로 표시됩니다.</p>
 <p>그림 아래 회색 글은 라벨을 먼저 붙인 AI가 남긴 메모이고, 「초벌 포함」은 AI가 먼저 적은 포함 인물입니다.</p>
 </details>
 <details class="box" id="team"><summary>팀 진행 상황<small id="teamSum">아직 아무도 시작하지 않았습니다</small></summary>
 <div class="ptable" id="people"><p class="empty">첫 그림을 고치면 여기에 이름이 나옵니다.</p></div></details>
+<details class="box" id="export"><summary>답 보내기<small id="exportSum"></small></summary>
+<p class="hint" id="exportHint">기록이 자동으로 저장되지 않는 계정에서 씁니다. 다 본 뒤 「답 복사」를 누르고, 복사된 글을 담당자에게 메신저로 보내 주세요.</p>
+<div class="exrow"><input type="text" class="ex" id="who" placeholder="이름" aria-label="이름"><button type="button" id="copy">답 복사</button></div>
+<textarea class="ex" id="exportText" rows="4" readonly aria-label="보낼 답"></textarea>
+<p class="status" id="copyMsg"></p></details>
 <div class="tools">
 <div class="chips" id="chips" role="group" aria-label="그림 걸러 보기"></div>
 <div class="opts">
@@ -198,7 +211,18 @@ const nSeen = ep => ep.people.filter(p => seenIn(ep.tag)[p.id]).length;
 const rowId = id => "row-" + id;
 function status(t, err) { const s = $("status"); s.textContent = t; s.className = "status" + (err ? " err" : ""); }
 
+// 기록은 언제나 이 브라우저에도 남긴다. 저장소에 쓸 수 없는 계정(링크로만 들어온 사람 등)은 「답 보내기」로 복사해 보낸다.
+const LS = "review-answers";
+const LOCAL_MSG = "기록은 이 기기에만 저장됩니다. 다 보면 「답 보내기」로 보내 주세요.";
+let localAt = 0;
+function saveLocal() { localAt = Date.now(); try { localStorage.setItem(LS, JSON.stringify({st, who: $("who").value, updatedAt: localAt})); } catch (e) {} updateExport(); }
+function updateExport() {
+  $("exportText").value = JSON.stringify({v: 1, who: $("who").value.trim(), changes: st.changes, newIds: st.newIds, done: st.done, multi: st.multi});
+  $("exportSum").textContent = `고침 ${nChanged()}개 · 다 본 회차 ${DATA.filter(ep => st.done[ep.tag]).length}/${DATA.length}`;
+}
 function scheduleSave() {
+  saveLocal();
+  if (!canWrite) { status(LOCAL_MSG); return; }
   dirty = true; status("저장 대기…");
   clearTimeout(saveTimer); saveTimer = setTimeout(flush, 800);
 }
@@ -306,7 +330,7 @@ function list() {
       fb.onclick = () => { const f = r.classList.toggle("folded"); f ? unfolded.delete(p.id) : unfolded.add(p.id); fb.textContent = f ? "펼치기" : "접기"; };
       acts.append(fb);
     }
-    if (canWrite) {
+    {
       const ab = el("button", "nofold", "이 줄 전체 선택");
       ab.onclick = () => { const crops = items.map(([it]) => it.crop), allOn = crops.every(x => sel.has(x)); crops.forEach(x => allOn ? sel.delete(x) : sel.add(x)); syncSel(r); bar(); };
       acts.append(ab);
@@ -318,7 +342,7 @@ function list() {
       rb.onclick = () => { if (rep) { rep.remove(); rep = null; repOpen.delete(p.id); } else { showRep(); repOpen.add(p.id); } };
       acts.append(rb);
     }
-    if (canWrite) {
+    {
       const sb = el("label", "seenbox"), cb = el("input"); cb.type = "checkbox"; cb.id = "seen-" + p.id; cb.checked = seen;
       cb.onchange = () => { const s = st.seen[ep.tag] || (st.seen[ep.tag] = {}); if (cb.checked) s[p.id] = true; else delete s[p.id]; unfolded.delete(p.id); scheduleSave(); render(); renderPeople(); };
       sb.append(cb, document.createTextNode("이 줄 확인함")); acts.append(sb);
@@ -339,7 +363,7 @@ function list() {
       }
       if (f.diff) box.append(el("div", "cmp", "다른 답: " + f.oth.join(", ")));
       if (it.note) box.append(el("div", "cap", it.note));
-      const toggle = () => { if (!canWrite) return; sel.has(it.crop) ? sel.delete(it.crop) : sel.add(it.crop); syncSel(box.parentNode); bar(); };
+      const toggle = () => { sel.has(it.crop) ? sel.delete(it.crop) : sel.add(it.crop); syncSel(box.parentNode); bar(); };
       box.onclick = toggle; box.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
       g.append(box);
     });
@@ -350,7 +374,7 @@ function list() {
     b.onclick = () => { filter = "all"; render(); }; e.append(b); v.append(e); return;
   }
   if (filter !== "all") return;
-  const fin = el("div", "finish"), lab = el("label"), cb = el("input"); cb.type = "checkbox"; cb.id = "done-" + ep.tag; cb.checked = !!st.done[ep.tag]; cb.disabled = !canWrite;
+  const fin = el("div", "finish"), lab = el("label"), cb = el("input"); cb.type = "checkbox"; cb.id = "done-" + ep.tag; cb.checked = !!st.done[ep.tag];
   cb.onchange = () => { st.done[ep.tag] = cb.checked; scheduleSave(); render(); renderPeople(); };
   lab.append(cb, document.createTextNode("이 회차 다 봤음")); fin.append(lab, el("span", "rdesc", `줄 ${nSeen(ep)}/${ep.people.length} 확인`));
   const order = DATA.map((_, k) => (cur + 1 + k) % DATA.length), nx = order.find(k => k !== cur && !st.done[DATA[k].tag]);
@@ -468,31 +492,45 @@ $("submit").onclick = async () => {
   b.disabled = false;
 };
 
+try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && s.st) { st = Object.assign({changes:{}, newIds:{}, done:{}, multi:{}, seen:{}}, s.st); $("who").value = s.who || ""; localAt = s.updatedAt || 0; } } catch (e) {}
+$("who").oninput = saveLocal;
+$("copy").onclick = () => {
+  updateExport(); const t = $("exportText"), msg = $("copyMsg");
+  const manual = () => { t.focus(); t.select(); msg.textContent = "자동 복사가 막혔습니다. 위 글이 선택돼 있으니 직접 복사해 주세요."; };
+  try { navigator.clipboard.writeText(t.value).then(() => { msg.textContent = "복사했습니다. 담당자에게 메신저로 붙여 넣어 보내 주세요."; }, manual); } catch (e) { manual(); }
+};
+updateExport();
 render();
 (async () => {
-  const timer = setTimeout(() => status("저장소에 연결하지 못했습니다. 그림은 볼 수 있지만 기록은 남지 않습니다.", true), 10000);
+  const localMode = () => { status(LOCAL_MSG); $("export").open = true; };
+  const timer = setTimeout(localMode, 10000);
   const claude = window.claude;
   [db, user] = await Promise.all([claude?.use?.("db") ?? null, claude?.use?.("user") ?? null]);
-  if (!db || !user) { clearTimeout(timer); $("me").textContent = "로그인한 팀원만 기록할 수 있습니다."; return; }
+  if (!db || !user) { clearTimeout(timer); $("me").textContent = "저장소에 연결되지 않은 계정"; localMode(); return; }
   uid = await user.id();
   canWrite = !!uid && (await user.can("data.write")) !== false;
-  try { const me = await user.me(); $("me").textContent = (me.name || "나") + (canWrite ? "" : " · 보기 전용"); } catch (e) {}
+  try { const me = await user.me(); $("me").textContent = (me.name || "나") + (canWrite ? "" : " · 저장소에 쓸 수 없는 계정"); if (!$("who").value && me.name) $("who").value = me.name; } catch (e) {}
+  let pushLocal = false;
   if (uid) {
     try {
       const snap = await db.doc(`data/users/${uid}/review`).get();
-      if (snap.exists) { const d = snap.data(); st = {changes: d.changes || {}, newIds: d.newIds || {}, done: d.done || {}, multi: d.multi || {}, seen: d.seen || {}}; }
+      const d = snap.exists ? snap.data() : null;
+      if (d && (d.updatedAt || 0) >= localAt) st = {changes: d.changes || {}, newIds: d.newIds || {}, done: d.done || {}, multi: d.multi || {}, seen: d.seen || {}};
+      else pushLocal = localAt > 0;       // 이 기기에만 있던 기록을 저장소로 올린다
     } catch (e) {}
   }
   clearTimeout(timer);
   $("submit").disabled = !canWrite;
-  status(canWrite ? "기록은 자동 저장됩니다." : "이 계정은 보기만 할 수 있습니다.");
+  if (canWrite) { status("기록은 자동 저장됩니다."); $("exportHint").textContent = "이 계정은 기록이 자동으로 저장되므로 보낼 필요가 없습니다. 저장이 안 될 때만 쓰세요."; }
+  else localMode();
   db.collection("progress").onSnapshot(s => { progress = {}; s.docs.forEach(d => progress[d.id] = d.data()); renderPeople(); }, () => {});
   db.collection("reviews").onSnapshot(s => {
     reviews = {}; s.docs.forEach(d => reviews[d.id] = d.data());
     if (uid && reviews[uid]) mySubmittedAt = reviews[uid].submittedAt || mySubmittedAt;
     render(); renderPeople();
   }, () => {});
-  render();
+  updateExport(); render();
+  if (pushLocal && canWrite) scheduleSave();
 })();
 </script>
 """

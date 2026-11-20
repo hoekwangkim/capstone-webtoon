@@ -1,0 +1,972 @@
+[
+ {
+  "id": "h098",
+  "holds": "예",
+  "object": "소총",
+  "hand": "양손",
+  "basis": "두 손이 총 몸통과 손잡이를 함께 잡음",
+  "confidence": "중간",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h099",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 팔이 화면 왼쪽 어깨에서 나옴",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": "아래쪽 다른 인물도 칼을 쥠"
+ },
+ {
+  "id": "h100",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 쥔 팔이 화면 오른쪽 어깨 쪽에서 이어짐",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "앞쪽 인물에 가려 팔 연결이 불분명"
+ },
+ {
+  "id": "h101",
+  "holds": "예",
+  "object": "무전기",
+  "hand": "오른손",
+  "basis": "정면 인물, 무전기 손이 화면 왼쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h102",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 왼쪽, 다른 손은 얼굴",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h103",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "머리 위로 두 손이 한 칼자루를 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h104",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 왼쪽 아래",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h105",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 착석 인물, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h106",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "여러 인물이 겹쳐 쥔 손의 주인과 팔 연결 불분명",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "물건을 쥔 사람이 둘"
+ },
+ {
+  "id": "h107",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "두 손이 한 칼자루를 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h108",
+  "holds": "예",
+  "object": "컵",
+  "hand": "오른손",
+  "basis": "화면 왼쪽을 향한 인물, 컵 쥔 팔이 화면 왼쪽 어깨에서 나옴",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": "손이 그림 경계에 걸림"
+ },
+ {
+  "id": "h109",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "두 인물이 겹쳐 각 손의 주인 판별 어려움",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "물건을 쥔 사람이 둘"
+ },
+ {
+  "id": "h110",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h111",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 전신, 어깨에 멘 칼을 화면 왼쪽 손이 쥠",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h112",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "뒤·옆 모습이라 쥔 팔의 어깨 연결이 불분명",
+  "confidence": "낮음",
+  "cut_type": "전신·상반신",
+  "note": "다른 손은 칼집을 쥠"
+ },
+ {
+  "id": "h113",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "뒷모습, 두 손이 한 칼자루를 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h114",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h115",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "뒷모습, 두 손에 각각 다른 칼",
+  "confidence": "낮음",
+  "cut_type": "전신·상반신",
+  "note": "양손에 서로 다른 칼"
+ },
+ {
+  "id": "h116",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "뒷모습, 칼 쥔 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h117",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "뒷모습, 칼 쥔 손이 화면 오른쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h118",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "가운데 정면 인물, 칼 쥔 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": "앞쪽 다른 인물들도 칼을 쥠"
+ },
+ {
+  "id": "h119",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 아래 긴 칼을 화면 오른쪽 손이 쥠",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": "화면 왼쪽(오른손)에도 다른 칼을 쥠"
+ },
+ {
+  "id": "h120",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "칼자루 손이 그림 위 경계에 걸려 팔 연결 불분명",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "다른 손은 칼집을 쥠"
+ },
+ {
+  "id": "h121",
+  "holds": "아니오",
+  "object": "",
+  "hand": "손이 안 보임",
+  "basis": "칼은 등에 메고 있고 손이 없음",
+  "confidence": "높음",
+  "cut_type": "얼굴만 크게",
+  "note": ""
+ },
+ {
+  "id": "h122",
+  "holds": "판단불가",
+  "object": "칼",
+  "hand": "손이 안 보임",
+  "basis": "칼 코등이만 보이고 손은 화면 밖",
+  "confidence": "중간",
+  "cut_type": "얼굴만 크게",
+  "note": "그림이 잘려 손이 안 보임"
+ },
+ {
+  "id": "h123",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h124",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "위쪽 인물이 두 손으로 한 칼을 쥠",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": "아래 인물도 칼을 쥠"
+ },
+ {
+  "id": "h125",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "뒷모습, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h126",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 전신, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h127",
+  "holds": "예",
+  "object": "소총",
+  "hand": "양손",
+  "basis": "두 손으로 총을 잡음",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h128",
+  "holds": "예",
+  "object": "휴대폰",
+  "hand": "왼손",
+  "basis": "정면 인물, 휴대폰 손이 화면 오른쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h129",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 든 팔이 화면 왼쪽 어깨에서 올라감",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h130",
+  "holds": "예",
+  "object": "휴대폰",
+  "hand": "오른손",
+  "basis": "손바닥 쪽이 보이고 엄지가 화면 오른쪽",
+  "confidence": "낮음",
+  "cut_type": "손만 크게",
+  "note": "몸이 안 보여 손 모양만으로 추정"
+ },
+ {
+  "id": "h131",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 얼굴, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "얼굴만 크게",
+  "note": ""
+ },
+ {
+  "id": "h132",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "위에서 본 모습, 두 손이 한 칼자루를 잡음",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h133",
+  "holds": "예",
+  "object": "컵",
+  "hand": "오른손",
+  "basis": "정면 인물, 컵 쥔 손이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "얼굴만 크게",
+  "note": ""
+ },
+ {
+  "id": "h134",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 얼굴, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "얼굴만 크게",
+  "note": ""
+ },
+ {
+  "id": "h135",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "고개 숙인 정면 인물, 칼 쥔 팔이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": "손이 그림 경계에 걸림"
+ },
+ {
+  "id": "h136",
+  "holds": "예",
+  "object": "태블릿",
+  "hand": "왼손",
+  "basis": "정면 인물, 태블릿 쥔 손이 화면 오른쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h137",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 쪽 인물, 칼 쥔 팔이 화면 오른쪽 어깨에서 이어짐",
+  "confidence": "낮음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h138",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "탁자 짚은 팔이 화면 오른쪽 어깨, 칼 쥔 팔은 화면 왼쪽 어깨",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h139",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "화면 왼쪽으로 몸을 튼 인물, 칼 든 팔이 앞쪽 어깨에서 올라감",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "아래 다른 인물"
+ },
+ {
+  "id": "h140",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "두 손이 한 칼자루를 잡음",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h141",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "두 손이 한 칼자루를 잡음",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h142",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼자루 손이 화면 왼쪽, 다른 손은 빈 주먹",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h143",
+  "holds": "예",
+  "object": "마이크 스탠드",
+  "hand": "오른손",
+  "basis": "정면 인물, 쥔 손이 화면 왼쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h144",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "정면, 두 손이 한 칼자루를 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h145",
+  "holds": "예",
+  "object": "소총",
+  "hand": "양손",
+  "basis": "두 손으로 총을 잡음",
+  "confidence": "중간",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h146",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "앞쪽 인물이 두 손으로 한 칼을 쥠",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": "뒤쪽 인물도 칼을 쥠"
+ },
+ {
+  "id": "h147",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 든 팔이 화면 오른쪽 어깨에서 올라감",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h148",
+  "holds": "예",
+  "object": "붉은 천",
+  "hand": "양손",
+  "basis": "두 손이 한 천을 쥠",
+  "confidence": "중간",
+  "cut_type": "얼굴만 크게",
+  "note": "칼자루가 옆에 있으나 쥐고 있는지 불분명"
+ },
+ {
+  "id": "h149",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 오른쪽 위",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": ""
+ },
+ {
+  "id": "h150",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 쪽 인물, 칼자루 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": "다른 손은 붉은 천을 쥠"
+ },
+ {
+  "id": "h151",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "망토에 몸이 가려 팔 연결이 안 보임",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h152",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "옆모습, 칼집 쥔 팔이 몸 뒤라 좌우 판별 어려움",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "위쪽 다른 인물도 칼을 쥠"
+ },
+ {
+  "id": "h153",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "뒤쪽 정면 인물, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": "왼쪽 아래 다른 인물도 칼을 쥠"
+ },
+ {
+  "id": "h154",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "두 손이 한 칼자루를 잡음",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h155",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼자루 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h156",
+  "holds": "예",
+  "object": "판",
+  "hand": "알 수 없음",
+  "basis": "인물이 작아 손과 물건 구분이 어려움",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": "양손에 각각 물건이 있어 보임"
+ },
+ {
+  "id": "h157",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "칼 쥔 팔이 몸 앞을 가로질러 화면 오른쪽으로 감",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "앞쪽 다른 인물도 칼을 쥠"
+ },
+ {
+  "id": "h158",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 착석 인물, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h159",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 든 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h160",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "한 손은 칼자루, 다른 손은 칼날 끝을 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h161",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "두 손이 칼자루 쪽을 함께 잡음",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h162",
+  "holds": "판단불가",
+  "object": "칼",
+  "hand": "손이 안 보임",
+  "basis": "뒷모습, 칼이 어깨 위에 있고 손은 화면 밖",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": "그림이 잘림"
+ },
+ {
+  "id": "h163",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "뒷모습, 칼 쥔 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h164",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 팔이 화면 왼쪽 어깨에서 나옴",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": "뒤쪽 다른 인물들"
+ },
+ {
+  "id": "h165",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "몸을 비틀어 칼 쥔 팔의 어깨 연결 불분명",
+  "confidence": "낮음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h166",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 쥔 주먹의 팔이 화면 오른쪽 어깨로 이어짐",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h167",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "누운 인물, 칼 쥔 팔이 화면 왼쪽 어깨에서 나옴",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": ""
+ },
+ {
+  "id": "h168",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 든 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": ""
+ },
+ {
+  "id": "h169",
+  "holds": "예",
+  "object": "무전기",
+  "hand": "오른손",
+  "basis": "정면 인물, 무전기 손이 화면 왼쪽 소매에서 나옴",
+  "confidence": "높음",
+  "cut_type": "손만 크게",
+  "note": ""
+ },
+ {
+  "id": "h170",
+  "holds": "예",
+  "object": "권총",
+  "hand": "양손",
+  "basis": "두 손으로 권총을 잡음",
+  "confidence": "중간",
+  "cut_type": "여러 인물이 겹침",
+  "note": "아래 다른 인물도 권총을 쥠"
+ },
+ {
+  "id": "h171",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "칼 쥔 손이 위 경계에 걸려 잘림",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": "그림이 잘려 손이 경계에 걸림"
+ },
+ {
+  "id": "h172",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "손이 작고 팔 연결이 가려짐",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h173",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 화면 왼쪽 팔이 칼 코등이 쪽으로 뻗음",
+  "confidence": "낮음",
+  "cut_type": "전신·상반신",
+  "note": "손이 코등이에 가려짐"
+ },
+ {
+  "id": "h174",
+  "holds": "예",
+  "object": "권총",
+  "hand": "양손",
+  "basis": "두 손으로 총을 잡음",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": ""
+ },
+ {
+  "id": "h175",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 주먹이 화면 왼쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": "손이 경계에 걸림"
+ },
+ {
+  "id": "h176",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "팔이 소매에 가려 연결 불분명",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": ""
+ },
+ {
+  "id": "h177",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "한 손은 칼자루, 다른 손은 칼집",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": "칼을 뽑는 자세"
+ },
+ {
+  "id": "h178",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "두 손이 한 칼자루를 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h179",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "화면 왼쪽을 향한 인물, 앞쪽 팔이 칼을 쥠",
+  "confidence": "낮음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h180",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "칼 든 팔이 화면 왼쪽 어깨에서 올라감",
+  "confidence": "낮음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h181",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "정면, 두 손이 한 칼자루를 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h182",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "인물이 작아 팔 연결 판별 어려움",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h183",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "두 손이 한 칼자루를 잡음",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h184",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 전신, 칼 쥔 손이 화면 오른쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h185",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 왼쪽",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": "다른 손은 위로 무언가를 잡음"
+ },
+ {
+  "id": "h186",
+  "holds": "예",
+  "object": "소총",
+  "hand": "양손",
+  "basis": "두 손으로 총을 잡음",
+  "confidence": "중간",
+  "cut_type": "인물이 작음",
+  "note": ""
+ },
+ {
+  "id": "h187",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 쥔 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h188",
+  "holds": "예",
+  "object": "칼",
+  "hand": "알 수 없음",
+  "basis": "인물이 작고 팔 연결 불분명",
+  "confidence": "낮음",
+  "cut_type": "인물이 작음",
+  "note": "왼쪽 위 다른 인물도 칼을 쥠"
+ },
+ {
+  "id": "h189",
+  "holds": "예",
+  "object": "무전기",
+  "hand": "오른손",
+  "basis": "손이 얼굴 중앙에서 약간 화면 왼쪽",
+  "confidence": "낮음",
+  "cut_type": "얼굴만 크게",
+  "note": ""
+ },
+ {
+  "id": "h190",
+  "holds": "예",
+  "object": "칼",
+  "hand": "왼손",
+  "basis": "정면 인물, 칼 든 손이 화면 오른쪽",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h191",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "손이 코등이 뒤에 모여 있음",
+  "confidence": "낮음",
+  "cut_type": "여러 인물이 겹침",
+  "note": "손이 가려짐"
+ },
+ {
+  "id": "h192",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "칼 쥔 팔이 화면 왼쪽 어깨, 다른 손이 그 팔을 잡음",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h193",
+  "holds": "예",
+  "object": "칼",
+  "hand": "오른손",
+  "basis": "정면 인물, 칼 든 팔이 화면 왼쪽 어깨에서 올라감",
+  "confidence": "중간",
+  "cut_type": "전신·상반신",
+  "note": ""
+ },
+ {
+  "id": "h194",
+  "holds": "예",
+  "object": "칼",
+  "hand": "양손",
+  "basis": "화면 왼쪽 손이 칼자루, 오른쪽 손이 칼집",
+  "confidence": "높음",
+  "cut_type": "전신·상반신",
+  "note": "칼을 뽑는 자세"
+ }
+]

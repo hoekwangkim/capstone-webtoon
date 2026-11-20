@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손 라벨 대상 확인</title>
+<style>
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1d201c;--sub:#5f675d;--line:#d9ddd6;--accent:#2f6f4f;--soft:#e3efe7;--warn:#9a6c00;--bad:#c23b2f;--onaccent:#fff;
+--f-ui:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--f-mono:ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161816;--card:#202320;--ink:#e8ebe6;--sub:#9aa396;--line:#353a33;--accent:#6cc092;--soft:#22382c;--warn:#e0b33c;--bad:#ff7a6b;--onaccent:#0f140f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161816;--card:#202320;--ink:#e8ebe6;--sub:#9aa396;--line:#353a33;--accent:#6cc092;--soft:#22382c;--warn:#e0b33c;--bad:#ff7a6b;--onaccent:#0f140f;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 0}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+h1{font-size:17px;margin:0}
+.sub{color:var(--sub);font-size:13px}
+.grow{flex:1}
+.meter{display:flex;align-items:center;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.track{width:140px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.fill{display:block;height:100%;background:var(--accent)}
+details.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:12px 0}
+details.box summary{cursor:pointer;font-weight:600}
+details.box ul{margin:8px 0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start;margin:12px 0 24px}
+@media (max-width:760px){.stage{grid-template-columns:1fr}}
+.pic{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center}
+.pic img{display:block;margin:0 auto;max-width:100%;max-height:78vh;height:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px;position:sticky;top:70px}
+.cid{font:600 15px var(--f-mono)}
+.q{font-weight:600;margin:0 0 6px}
+.btns{display:grid;gap:6px}
+.btns.row{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--sub)}
+button kbd{font:12px var(--f-mono);color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px;background:var(--card)}
+button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:600}
+button.on kbd{color:inherit;background:transparent;border-color:currentColor}
+button.on.hm{background:var(--warn);border-color:var(--warn)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hand[hidden]{display:none}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{flex:1;text-align:center}
+input.memo{font:inherit;width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.send{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 40px}
+.send textarea{width:100%;font:12px/1.4 var(--f-mono);min-height:70px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><div class="wrap top"><h1>손 라벨 대상 확인</h1><span class="sub" id="status"></span><span class="grow"></span>
+<span class="meter"><span id="meterText"></span><span class="track"><span class="fill" id="meterFill"></span></span></span></div></header>
+<main class="wrap">
+<details class="box" open><summary>확인 방법</summary><ul>
+<li><b>빨간 테두리</b>가 이번에 묻는 인물(대상)입니다. <b>회색 테두리</b>는 같은 그림에서 따로 잡힌 다른 인물입니다.</li>
+<li>먼저 그림 안에서 <b>물건을 쥔 사람</b>이 몇 명인지 고릅니다.
+<ul><li><b>1 한 명이 쥠</b>: 물건을 쥔 사람이 한 명뿐입니다. 다른 사람이 보여도 물건을 쥐지 않았으면 여기입니다.</li>
+<li><b>2 여러 명이 쥠 · 누구인지 알겠음</b>: 물건을 쥔 사람이 둘 이상이지만, 빨간 테두리가 그중 한 사람을 가리키는 것이 보입니다(예: 다른 사람에게 회색 테두리가 따로 있음). 그다음 그 사람이 쥔 손을 고릅니다(그 인물 자신의 왼손·오른손).</li>
+<li><b>3 여러 명이 쥠 · 누구인지 모르겠음</b>: 물건을 쥔 사람이 둘 이상이고, 빨간 테두리가 그 사람들을 한꺼번에 감싸고 있어 누구를 묻는지 고를 수 없습니다. 이 그림은 시험셋에서 뺍니다.</li></ul></li>
+<li>키보드: <kbd>1</kbd> 한 명 · <kbd>2</kbd> 여러 명 · <kbd>3</kbd> 대상 불명 · 여러 명일 때 <kbd>Q</kbd> 왼손 <kbd>W</kbd> 오른손 <kbd>E</kbd> 양손 <kbd>R</kbd> 알 수 없음 <kbd>T</kbd> 안 쥠 · <kbd>←</kbd><kbd>→</kbd> 앞뒤. 답하면 다음 그림으로 넘어갑니다.</li>
+<li>답은 이 브라우저에 자동으로 남습니다. 다 보면 맨 아래 「답 복사」로 Claude에게 붙여 넣어 주세요.</li>
+</ul></details>
+<div class="stage">
+<div class="pic"><img id="img" alt=""></div>
+<div class="panel">
+<div class="cid" id="cid"></div>
+<div><p class="q">물건을 쥔 사람은?</p><div class="btns" id="who"></div></div>
+<div class="hand" id="handBox" hidden><p class="q">빨간 테두리 인물이 물건을 쥔 손은?</p><div class="btns row" id="hand"></div></div>
+<input class="memo" id="memo" type="text" placeholder="메모 (선택)" aria-label="메모">
+<div class="nav"><button type="button" id="prev">← 이전</button><button type="button" id="nextTodo">안 본 그림</button><button type="button" id="next">다음 →</button></div>
+<div class="counts" id="counts"></div>
+</div></div>
+<div class="send"><p class="q">답 보내기</p><p class="sub" id="sendSum"></p>
+<div class="nav" style="max-width:360px;margin:8px 0"><button type="button" id="copy">답 복사</button><button type="button" id="dl">파일로 저장</button></div>
+<textarea id="out" readonly aria-label="보낼 답"></textarea><p class="sub" id="msg" role="status"></p></div>
+</main>
+<script>const IMGS = __IMGS__;</script>
+<script>
+const NAMES = __NAMES__;
+const LS = "handreview-target";
+const WHO = [["one", "한 명이 쥠", "1", ""], ["multi", "여러 명이 쥠 · 빨간 테두리가 누구인지 알겠음", "2", ""], ["unclear", "여러 명이 쥠 · 빨간 테두리가 누구인지 모르겠음", "3", "hm"]];
+const HAND = [["L", "왼손", "q"], ["R", "오른손", "w"], ["both", "양손", "e"], ["unknown", "알 수 없음", "r"], ["none", "안 쥠", "t"]];
+let st = {ans: {}, memo: {}}, cur = 0;
+try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && s.ans) st = {ans: s.ans, memo: s.memo || {}}; if (s && Number.isInteger(s.cur)) cur = s.cur; } catch (e) {}
+const $ = id => document.getElementById(id);
+const done = h => { const a = st.ans[h]; return !!a && (a.who !== "multi" || !!a.hand); };
+function save() { try { localStorage.setItem(LS, JSON.stringify({...st, cur})); } catch (e) {} }
+function mk(list, box, onPick, isOn) {
+  box.innerHTML = "";
+  list.forEach(([v, name, k, cls]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; if (cls) b.classList.add(cls);
+    const kb = document.createElement("kbd"); kb.textContent = k.toUpperCase(); b.append(kb, document.createTextNode(name)); b.onclick = () => onPick(v); box.append(b); });
+}
+function syncButtons() {
+  const h = NAMES[cur], a = st.ans[h] || {};
+  [...$("who").children].forEach(b => { const on = a.who === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  [...$("hand").children].forEach(b => { const on = a.hand === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  $("handBox").hidden = a.who !== "multi";
+}
+function head() {
+  const n = NAMES.filter(done).length; $("meterText").textContent = `${n}/${NAMES.length}`; $("meterFill").style.width = Math.round(n / NAMES.length * 100) + "%";
+  const c = {one: 0, multi: 0, unclear: 0}; NAMES.forEach(h => { const a = st.ans[h]; if (a && c[a.who] != null) c[a.who]++; });
+  $("counts").textContent = `한 명 ${c.one} · 여러 명 ${c.multi} · 대상 불명 ${c.unclear}`;
+  $("out").value = JSON.stringify({v: 1, page: "손 라벨 대상 확인", n, ans: st.ans, memo: st.memo});
+  $("sendSum").textContent = n === NAMES.length ? "모든 그림에 답했습니다." : `아직 ${NAMES.length - n}장 남았습니다. 남은 상태로도 보낼 수 있습니다.`;
+}
+function show(i) {
+  cur = Math.max(0, Math.min(NAMES.length - 1, i)); const h = NAMES[cur];
+  $("img").src = IMGS[h]; $("img").alt = `확인할 그림 ${h}, 빨간 테두리가 대상 인물`;
+  $("cid").textContent = `${h} · ${cur + 1}/${NAMES.length}` + (done(h) ? " · 답함" : "");
+  $("memo").value = st.memo[h] || ""; syncButtons(); head(); save();
+}
+function nextTodo(from) { for (let k = 1; k <= NAMES.length; k++) { const j = (from + k) % NAMES.length; if (!done(NAMES[j])) return j; } return -1; }
+function advance() { setTimeout(() => { const j = nextTodo(cur); if (j >= 0) show(j); else { show(cur); $("status").textContent = "모든 그림에 답했습니다. 「답 복사」를 눌러 주세요."; } }, 160); }
+function pickWho(v) { const h = NAMES[cur], a = st.ans[h] = st.ans[h] || {}; a.who = v; if (v !== "multi") delete a.hand; syncButtons(); head(); save(); $("cid").textContent = `${h} · ${cur + 1}/${NAMES.length}` + (done(h) ? " · 답함" : ""); if (v !== "multi") advance(); }
+function pickHand(v) { const h = NAMES[cur], a = st.ans[h]; if (!a || a.who !== "multi") return; a.hand = v; syncButtons(); head(); save(); advance(); }
+mk(WHO, $("who"), pickWho); mk(HAND, $("hand"), pickHand);
+$("memo").oninput = () => { const h = NAMES[cur], t = $("memo").value.trim(); if (t) st.memo[h] = t; else delete st.memo[h]; head(); save(); };
+$("prev").onclick = () => show(cur - 1); $("next").onclick = () => show(cur + 1);
+$("nextTodo").onclick = () => { const j = nextTodo(cur); if (j >= 0) show(j); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(), w = WHO.find(x => x[2] === k), hd = HAND.find(x => x[2] === k);
+  if (w) { pickWho(w[0]); e.preventDefault(); } else if (hd) { pickHand(hd[0]); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); } else if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
+});
+$("copy").onclick = () => { head(); const t = $("out"); const manual = () => { t.focus(); t.select(); $("msg").textContent = "자동 복사가 막혔습니다. 선택된 글을 직접 복사해 주세요."; };
+  try { navigator.clipboard.writeText(t.value).then(() => { $("msg").textContent = "복사했습니다. Claude 대화창에 붙여 넣으세요."; }, manual); } catch (e) { manual(); } };
+$("dl").onclick = () => { head(); const b = new Blob([$("out").value], {type: "application/json"}); const u = URL.createObjectURL(b); const x = document.createElement("a"); x.href = u; x.download = "손라벨_대상확인_답.json"; document.body.append(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); $("msg").textContent = "다운로드 폴더에 손라벨_대상확인_답.json으로 저장했습니다."; };
+show(cur);
+</script>
+</body></html>

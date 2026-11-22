@@ -31,6 +31,12 @@ def render(bgr, side):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def write_page(out, items, title, lskey):
+    page = open(os.path.join(HERE, "pair_check_page.html"), encoding="utf-8").read()
+    page = page.replace("__TITLE__", title).replace("__LSKEY__", lskey)
+    open(out, "w", encoding="utf-8").write(page.replace("__ITEMS__", json.dumps(items, ensure_ascii=False)))
+
+
 def main(n, out):
     rows = []
     for p in sorted(glob.glob(os.path.join(HERE, "pairs_*.jsonl"))):
@@ -47,8 +53,7 @@ def main(n, out):
         items.append({"id": f"p{k:02d}", "prev": render(cache[ep], r["prev"]), "cur": render(cache[ep], r["query"])})
     json.dump({"seed": SEED, "n": n, "pairs": [{"id": f"p{k:02d}", **r} for k, r in enumerate(pick, 1)]},
               open(os.path.join(HERE, "pair_check_sample.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    page = open(os.path.join(HERE, "pair_check_page.html"), encoding="utf-8").read()
-    open(out, "w", encoding="utf-8").write(page.replace("__ITEMS__", json.dumps(items)))
+    write_page(out, items, "비교 쌍 확인", "paircheck-stage2")
     print(out, n, "쌍", round(os.path.getsize(out) / 1e6, 1), "MB")
 
 

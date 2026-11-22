@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>비교 쌍 확인</title>
+<title>__TITLE__</title>
 <style>
 :root{--bg:#f4f5f3;--card:#fff;--ink:#1d201c;--sub:#5f675d;--line:#d9ddd6;--accent:#2f6f4f;--warn:#9a6c00;--bad:#c23b2f;--onaccent:#fff;
 --f-ui:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--f-mono:ui-monospace,"SF Mono",Menlo,monospace}
@@ -18,6 +18,8 @@ h1{font-size:17px;margin:0}
 section.pair{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 16px}
 section.pair.done{border-color:var(--accent)}
 .pid{font:600 14px var(--f-mono);margin-bottom:6px}
+.desc{margin:0 0 8px;font-size:14px}
+.q{margin:10px 0 0;font-size:14px;font-weight:600}
 .imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:640px){.imgs{grid-template-columns:1fr}}
 .imgs figure{margin:0;background:var(--bg);border-radius:8px;padding:4px}
@@ -32,7 +34,7 @@ button.on.hm{background:var(--warn);border-color:var(--warn)}
 .send{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 40px}
 .send textarea{width:100%;font:12px/1.4 var(--f-mono);min-height:60px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px}
 </style></head><body>
-<header><div class="wrap top"><h1>비교 쌍 확인</h1><span class="sub">빨간 테두리 두 개가 같은 인물인가</span><span class="grow"></span><span id="prog"></span></div></header>
+<header><div class="wrap top"><h1>__TITLE__</h1><span class="sub">빨간 테두리 두 개가 같은 인물인가</span><span class="grow"></span><span id="prog"></span></div></header>
 <main class="wrap">
 <div class="intro"><p>model이 "같은 인물"이라고 짝지은 두 컷입니다. 왼쪽이 앞 컷, 오른쪽이 검사할 컷입니다. 두 <b>빨간 테두리 안의 인물</b>이 같은 사람인지 골라 주세요. 다 고르면 맨 아래 「답 복사」를 눌러 Claude에게 붙여 넣어 주세요.</p>
 <p class="sub">테두리 안에 여러 명이 있으면 테두리 한가운데의 주된 인물을 기준으로 봅니다.</p></div>
@@ -43,29 +45,35 @@ button.on.hm{background:var(--warn);border-color:var(--warn)}
 </main>
 <script>
 const ITEMS = __ITEMS__;
-const LS = "paircheck-stage2";
+const LS = "__LSKEY__";
 const OPTS = [["same", "같은 인물", ""], ["diff", "다른 인물", "no"], ["unsure", "모르겠음", "hm"]];
+const OPTS_T = [["yes", "맞음", ""], ["no", "아님", "no"], ["unsure", "모르겠음", "hm"]];
+const keys = i => i.q2 ? [i.id + "_t", i.id] : [i.id];
 let ans = {};
 try { ans = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { ans = {}; }
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 function sync() {
   try { localStorage.setItem(LS, JSON.stringify(ans)); } catch (e) {}
-  const n = ITEMS.filter(i => ans[i.id]).length;
+  const n = ITEMS.filter(i => keys(i).every(k => ans[k])).length;
   $("prog").textContent = `${n}/${ITEMS.length}`;
   $("sum").textContent = n === ITEMS.length ? "모두 골랐습니다." : `${ITEMS.length - n}쌍 남음`;
-  $("out").value = JSON.stringify({v: 1, page: "비교 쌍 확인", ans});
-  ITEMS.forEach(i => { const s = document.getElementById(i.id); s.classList.toggle("done", !!ans[i.id]);
-    s.querySelectorAll("button").forEach(b => { const on = ans[i.id] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); });
+  $("out").value = JSON.stringify({v: 1, page: "__TITLE__", ans});
+  ITEMS.forEach(i => { const s = document.getElementById(i.id); s.classList.toggle("done", keys(i).every(k => ans[k]));
+    s.querySelectorAll("button").forEach(b => { const on = ans[b.dataset.k] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); });
 }
 ITEMS.forEach(it => {
   const s = el("section", "pair"); s.id = it.id; s.append(el("div", "pid", it.id));
   const g = el("div", "imgs");
   [["앞 컷", it.prev], ["검사할 컷", it.cur]].forEach(([cap, src]) => { const f = el("figure"); f.append(el("figcaption", "", cap)); const im = el("img"); im.src = src; im.alt = `${it.id} ${cap}, 빨간 테두리가 대상 인물`; f.append(im); g.append(f); });
+  if (it.desc) s.append(el("p", "desc", it.desc));
   s.append(g);
-  const b = el("div", "btns");
-  OPTS.forEach(([v, name, cls]) => { const x = el("button", cls, name); x.type = "button"; x.dataset.v = v; x.onclick = () => { ans[it.id] = v; sync(); }; b.append(x); });
-  s.append(b); $("list").append(s);
+  const row = (k, opts, q) => { if (q) s.append(el("p", "q", q)); const b = el("div", "btns");
+    opts.forEach(([v, name, cls]) => { const x = el("button", cls, name); x.type = "button"; x.dataset.v = v; x.dataset.k = k; x.onclick = () => { ans[k] = v; sync(); }; b.append(x); });
+    s.append(b); };
+  if (it.q2) row(it.id + "_t", OPTS_T, it.q2);
+  row(it.id, OPTS, it.q2 ? "② 왼쪽(앞 컷)과 오른쪽 빨간 테두리가 같은 인물인가" : "");
+  $("list").append(s);
 });
 $("copy").onclick = () => { sync(); const t = $("out"); const manual = () => { t.focus(); t.select(); $("msg").textContent = "자동 복사가 막혔습니다. 선택된 글을 직접 복사해 주세요."; };
   try { navigator.clipboard.writeText(t.value).then(() => { $("msg").textContent = "복사했습니다. Claude 대화창에 붙여 넣으세요."; }, manual); } catch (e) { manual(); } };

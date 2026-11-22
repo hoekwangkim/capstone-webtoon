@@ -1,0 +1,93 @@
+{
+ "복학왕_ep003": {
+  "size": [
+   828,
+   125288
+  ],
+  "margin": 0,
+  "pieces_all": 81,
+  "pieces_used": 81,
+  "repeat_from_piece": null,
+  "appearances": 138,
+  "pairs": 123,
+  "first_appearances": 15,
+  "ccip_threshold": 0.1013,
+  "sec": 53
+ },
+ "복학왕_ep049": {
+  "size": [
+   1080,
+   176811
+  ],
+  "margin": 0,
+  "pieces_all": 161,
+  "pieces_used": 80,
+  "repeat_from_piece": 80,
+  "repeat_y_shift": 88552,
+  "appearances": 108,
+  "pairs": 86,
+  "first_appearances": 22,
+  "ccip_threshold": 0.1013,
+  "sec": 51
+ },
+ "사신소년_2부_ep034": {
+  "size": [
+   828,
+   234240
+  ],
+  "margin": 0,
+  "pieces_all": 109,
+  "pieces_used": 109,
+  "repeat_from_piece": null,
+  "appearances": 92,
+  "pairs": 76,
+  "first_appearances": 16,
+  "ccip_threshold": 0.1462,
+  "sec": 51
+ },
+ "사신소년_2부_ep035": {
+  "size": [
+   828,
+   248528
+  ],
+  "margin": 0,
+  "pieces_all": 141,
+  "pieces_used": 141,
+  "repeat_from_piece": null,
+  "appearances": 188,
+  "pairs": 174,
+  "first_appearances": 14,
+  "ccip_threshold": 0.1462,
+  "sec": 78
+ },
+ "사신소년_2부_ep036": {
+  "size": [
+   828,
+   249004
+  ],
+  "margin": 0,
+  "pieces_all": 139,
+  "pieces_used": 139,
+  "repeat_from_piece": null,
+  "appearances": 188,
+  "pairs": 168,
+  "first_appearances": 20,
+  "ccip_threshold": 0.1462,
+  "sec": 76
+ },
+ "사신소년_1부_ep045": {
+  "size": [
+   828,
+   159108
+  ],
+  "margin": 0,
+  "pieces_all": 108,
+  "pieces_used": 108,
+  "repeat_from_piece": null,
+  "appearances": 110,
+  "pairs": 101,
+  "first_appearances": 9,
+  "ccip_threshold": 0.1462,
+  "sec": 53
+ }
+}

@@ -1,0 +1,56 @@
+# end-to-end 기준선 단계 2 검증: 비교 쌍 표본을 사람이 보고 "같은 인물인가"를 고르는 단독 HTML(그림 내장)을 만든다.
+# 쓰는 법: python make_pair_check.py <표본 수> <만들 html>   (pairs_*.jsonl 전부에서 seed 20261122로 무작위로 뽑는다)
+# 그림: 앞 등장 조각과 검사 등장 조각에 대상 상자를 빨간 테두리로 그린다. 표본 목록은 pair_check_sample.json에 남긴다.
+import base64
+import glob
+import io
+import json
+import os
+import random
+import sys
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "episode_size"))
+from measure_cut_distance import find_root, resolve  # noqa: E402
+
+SEED = 20261122
+
+
+def render(bgr, side):
+    im = Image.fromarray(cv2.cvtColor(bgr[side["y0"]:side["y1"]], cv2.COLOR_BGR2RGB))
+    ImageDraw.Draw(im).rectangle(side["box"], outline=(255, 40, 30), width=6)
+    sc = min(1.0, 560 / im.width, 900 / im.height)
+    if sc < 1:
+        im = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=80)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def main(n, out):
+    rows = []
+    for p in sorted(glob.glob(os.path.join(HERE, "pairs_*.jsonl"))):
+        rows += [r for r in map(json.loads, open(p, encoding="utf-8")) if r["prev"]]
+    rng = random.Random(SEED)
+    pick = rng.sample(rows, n)
+    data = resolve(find_root(), "webtoon_data")
+    cache, items = {}, []
+    for k, r in enumerate(pick, 1):
+        ep = r["episode"]
+        if ep not in cache:
+            cache.clear()
+            cache[ep] = cv2.imdecode(np.fromfile(resolve(data, ep + "/episode.png"), dtype=np.uint8), cv2.IMREAD_COLOR)
+        items.append({"id": f"p{k:02d}", "prev": render(cache[ep], r["prev"]), "cur": render(cache[ep], r["query"])})
+    json.dump({"seed": SEED, "n": n, "pairs": [{"id": f"p{k:02d}", **r} for k, r in enumerate(pick, 1)]},
+              open(os.path.join(HERE, "pair_check_sample.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    page = open(os.path.join(HERE, "pair_check_page.html"), encoding="utf-8").read()
+    open(out, "w", encoding="utf-8").write(page.replace("__ITEMS__", json.dumps(items)))
+    print(out, n, "쌍", round(os.path.getsize(out) / 1e6, 1), "MB")
+
+
+if __name__ == "__main__":
+    main(int(sys.argv[1]), sys.argv[2])

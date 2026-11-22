@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비교 쌍 확인</title>
+<style>
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1d201c;--sub:#5f675d;--line:#d9ddd6;--accent:#2f6f4f;--warn:#9a6c00;--bad:#c23b2f;--onaccent:#fff;
+--f-ui:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--f-mono:ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161816;--card:#202320;--ink:#e8ebe6;--sub:#9aa396;--line:#353a33;--accent:#6cc092;--warn:#e0b33c;--bad:#ff7a6b;--onaccent:#0f140f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161816;--card:#202320;--ink:#e8ebe6;--sub:#9aa396;--line:#353a33;--accent:#6cc092;--warn:#e0b33c;--bad:#ff7a6b;--onaccent:#0f140f;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 0}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+h1{font-size:17px;margin:0}
+.sub{color:var(--sub);font-size:13px}
+.grow{flex:1}
+.intro{margin:14px 0;max-width:75ch}
+section.pair{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 16px}
+section.pair.done{border-color:var(--accent)}
+.pid{font:600 14px var(--f-mono);margin-bottom:6px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.imgs{grid-template-columns:1fr}}
+.imgs figure{margin:0;background:var(--bg);border-radius:8px;padding:4px}
+.imgs figcaption{font-size:13px;color:var(--sub);margin:0 0 4px 4px}
+.imgs img{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:600}
+button.on.no{background:var(--bad);border-color:var(--bad)}
+button.on.hm{background:var(--warn);border-color:var(--warn)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.send{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 40px}
+.send textarea{width:100%;font:12px/1.4 var(--f-mono);min-height:60px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px}
+</style></head><body>
+<header><div class="wrap top"><h1>비교 쌍 확인</h1><span class="sub">빨간 테두리 두 개가 같은 인물인가</span><span class="grow"></span><span id="prog"></span></div></header>
+<main class="wrap">
+<div class="intro"><p>model이 "같은 인물"이라고 짝지은 두 컷입니다. 왼쪽이 앞 컷, 오른쪽이 검사할 컷입니다. 두 <b>빨간 테두리 안의 인물</b>이 같은 사람인지 골라 주세요. 다 고르면 맨 아래 「답 복사」를 눌러 Claude에게 붙여 넣어 주세요.</p>
+<p class="sub">테두리 안에 여러 명이 있으면 테두리 한가운데의 주된 인물을 기준으로 봅니다.</p></div>
+<div id="list"></div>
+<div class="send"><p><b>답 보내기</b> <span class="sub" id="sum"></span></p>
+<button type="button" id="copy">답 복사</button>
+<textarea id="out" readonly aria-label="보낼 답"></textarea><p class="sub" id="msg" role="status"></p></div>
+</main>
+<script>
+const ITEMS = __ITEMS__;
+const LS = "paircheck-stage2";
+const OPTS = [["same", "같은 인물", ""], ["diff", "다른 인물", "no"], ["unsure", "모르겠음", "hm"]];
+let ans = {};
+try { ans = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { ans = {}; }
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+function sync() {
+  try { localStorage.setItem(LS, JSON.stringify(ans)); } catch (e) {}
+  const n = ITEMS.filter(i => ans[i.id]).length;
+  $("prog").textContent = `${n}/${ITEMS.length}`;
+  $("sum").textContent = n === ITEMS.length ? "모두 골랐습니다." : `${ITEMS.length - n}쌍 남음`;
+  $("out").value = JSON.stringify({v: 1, page: "비교 쌍 확인", ans});
+  ITEMS.forEach(i => { const s = document.getElementById(i.id); s.classList.toggle("done", !!ans[i.id]);
+    s.querySelectorAll("button").forEach(b => { const on = ans[i.id] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); });
+}
+ITEMS.forEach(it => {
+  const s = el("section", "pair"); s.id = it.id; s.append(el("div", "pid", it.id));
+  const g = el("div", "imgs");
+  [["앞 컷", it.prev], ["검사할 컷", it.cur]].forEach(([cap, src]) => { const f = el("figure"); f.append(el("figcaption", "", cap)); const im = el("img"); im.src = src; im.alt = `${it.id} ${cap}, 빨간 테두리가 대상 인물`; f.append(im); g.append(f); });
+  s.append(g);
+  const b = el("div", "btns");
+  OPTS.forEach(([v, name, cls]) => { const x = el("button", cls, name); x.type = "button"; x.dataset.v = v; x.onclick = () => { ans[it.id] = v; sync(); }; b.append(x); });
+  s.append(b); $("list").append(s);
+});
+$("copy").onclick = () => { sync(); const t = $("out"); const manual = () => { t.focus(); t.select(); $("msg").textContent = "자동 복사가 막혔습니다. 선택된 글을 직접 복사해 주세요."; };
+  try { navigator.clipboard.writeText(t.value).then(() => { $("msg").textContent = "복사했습니다. Claude 대화창에 붙여 넣으세요."; }, manual); } catch (e) { manual(); } };
+sync();
+</script>
+</body></html>

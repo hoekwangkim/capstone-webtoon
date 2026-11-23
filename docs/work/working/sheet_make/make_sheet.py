@@ -2,7 +2,7 @@
 # 쓰는 법: python make_sheet.py <시트 JSON> [--write] [--preview <png 경로>]
 #   --preview: 모음 그림만 그 경로에 저장한다(Drive에는 쓰지 않음). 시트를 만드는 중 눈으로 확인할 때 쓴다.
 #   --write 없이 돌리면 겹침 검사와 색 측정만 하고 결과를 출력한다.
-#   --write를 주면 Drive 「캡디_웹툰 테스트/sheet/<작품>/」에 모음 그림(<인물ID>_sheet.png)을, 그 아래 낱장/에 낱장을 쓰고,
+#   --write를 주면 Drive 「캡디_웹툰 테스트/sheet/<작품>/」에 모음 그림(<이름>_<인물ID>_sheet.png)을, 그 아래 낱장/에 낱장을 쓰고,
 #   같은 작품의 시트 JSON(이 폴더의 sheet_<작품>_*.json)을 모두 모아 작품 표 <작품>_캐릭터시트.xlsx를 다시 만든다.
 #   (2026-11-24 담당자 지시: 시트 파일은 모두 Drive 최상위 sheet 폴더에 둔다.)
 # 그림 좌표: 오린 그림은 detect jsonl(인물 탐지 결과)의 조각 y0 + 상자로 회차 그림 y를 구한다.
@@ -184,6 +184,11 @@ def compose(spec, imgs):
     return sheet
 
 
+def stem(spec):
+    # 파일 이름 앞부분: 사람이 Drive에서 바로 알아보게 인물 이름을 붙인다(2026-11-24 담당자 요청). 예: 봉지은_BJE
+    return f"{spec['이름']}_{spec['인물ID']}"
+
+
 def rel(spec, name):
     return f"sheet/{spec['작품']}/{name}"
 
@@ -192,10 +197,10 @@ def save(spec, imgs, sheet):
     out = os.path.join(OUT, spec["작품"])
     os.makedirs(out, exist_ok=True)
     pid = spec["인물ID"]
-    sheet.save(os.path.join(out, f"{pid}_sheet.png"))
+    sheet.save(os.path.join(out, f"{stem(spec)}_sheet.png"))
     os.makedirs(os.path.join(out, "낱장"), exist_ok=True)  # 폴더 첫 화면에는 모음 그림과 표만 보이게 낱장은 하위 폴더에 둔다
     for g in spec["그림"]:
-        picture(spec, g, imgs)[0].save(os.path.join(out, "낱장", f"{pid}_{g['파일']}.jpg"), quality=92)
+        picture(spec, g, imgs)[0].save(os.path.join(out, "낱장", f"{stem(spec)}_{g['파일']}.jpg"), quality=92)
     print("저장:", out)
 
 
@@ -214,11 +219,11 @@ def book(work):
         src = lambda it: f"출처 {folder(spec, it)} {it['회차']}화 {it['그림']}. "  # noqa: E731
         wb["인물"].append([work, pid, spec["이름"], P["역할"], P["첫 등장 회차"], P["주로 쓰는 손"], 1, P["이 버전이 맞는 첫 회차"],
                           P["한 줄 설명"], spec.get("만든 사람", "Claude 초안"), "", "", P["메모"]])
-        wb["그림"].append([work, pid, "모음 그림", "필수", "예", rel(spec, f"{pid}_sheet.png"), "", "", "", "",
+        wb["그림"].append([work, pid, "모음 그림", "필수", "예", rel(spec, f"{stem(spec)}_sheet.png"), "", "", "", "",
                           "얼굴 낱장과 색 견본(옷 색 제외)을 make_sheet.py로 모음. 전신은 넣지 않음(결정 14)"])
         for g in spec["그림"]:
             _, y0, y1 = picture(spec, g, imgs)
-            wb["그림"].append([work, pid, g["종류"], g["필수"], "아니오", rel(spec, f"낱장/{pid}_{g['파일']}.jpg"), g["회차"], y0, y1,
+            wb["그림"].append([work, pid, g["종류"], g["필수"], "아니오", rel(spec, f"낱장/{stem(spec)}_{g['파일']}.jpg"), g["회차"], y0, y1,
                               g.get("의상 세트", ""), src(g) + g.get("메모", "")])
         for c in spec["색"]:
             y0, y1, _ = imgs[(folder(spec, c), c["회차"], c["그림"])]

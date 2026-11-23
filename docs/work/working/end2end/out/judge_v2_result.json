@@ -1,0 +1,1 @@
+{"source": "Colab 셀 6 출력 그대로 (2026-11-23, 마지막 실행. 728쌍은 세 번에 나눠 돌았음: 180 + 260 + 288)", "RESULT": {"env": {"gpu": "Tesla T4", "dtype": "torch.float16", "torch": "2.14.1+cu130", "transformers": "5.22.2", "load_sec": 375.1}, "ver": "v2", "max_new": 220, "pairs": 728, "answered": 728, "errors": 0, "mean_sec": 15.19}}

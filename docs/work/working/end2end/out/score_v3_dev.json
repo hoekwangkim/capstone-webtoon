@@ -29,8 +29,13 @@
   "recall": 0.333,
   "yes_answers": 283,
   "dup": 0,
+  "wrong": 280,
   "precision": 0.011,
   "f1": 0.021,
+  "found_part_ok": [
+   5,
+   31
+  ],
   "found_by_target_person": 2
  },
  "main_with_line3": {
@@ -44,8 +49,14 @@
   "recall": 0.4,
   "yes_answers": 283,
   "dup": 1,
+  "wrong": 278,
   "precision": 0.014,
   "f1": 0.027,
+  "found_part_ok": [
+   3,
+   5,
+   31
+  ],
   "found_by_target_person": 2
  },
  "ignore_same_person_wo_line3": {
@@ -58,8 +69,13 @@
   "recall": 0.333,
   "yes_answers": 283,
   "dup": 0,
+  "wrong": 280,
   "precision": 0.011,
   "f1": 0.021,
+  "found_part_ok": [
+   5,
+   31
+  ],
   "found_by_target_person": 2
  },
  "any_kind_wo_line3": {
@@ -74,8 +90,13 @@
   "recall": 0.556,
   "yes_answers": 283,
   "dup": 0,
+  "wrong": 278,
   "precision": 0.018,
   "f1": 0.034,
+  "found_part_ok": [
+   5,
+   31
+  ],
   "found_by_target_person": 4
  },
  "same_object_lr_wo_line3": {
@@ -88,9 +109,110 @@
   "recall": 0.333,
   "yes_answers": 283,
   "dup": 0,
+  "wrong": 280,
   "precision": 0.011,
   "f1": 0.021,
+  "found_part_ok": [
+   5,
+   31
+  ],
   "found_by_target_person": 2
+ },
+ "breakdown_wo_line3": {
+  "by_code": {
+   "색속성": {
+    "lines": 2,
+    "found": [
+     5
+    ],
+    "recall": 0.5,
+    "yes_answers": 236,
+    "dup": 0,
+    "wrong": 235,
+    "precision": 0.004,
+    "f1": 0.008,
+    "found_part_ok": [
+     5
+    ],
+    "found_by_target_person": 1
+   },
+   "생성소멸": {
+    "lines": 0,
+    "found": [],
+    "recall": 0,
+    "yes_answers": 0,
+    "dup": 0,
+    "wrong": 0,
+    "precision": 0,
+    "f1": 0,
+    "found_part_ok": [],
+    "found_by_target_person": 0
+   },
+   "좌우": {
+    "lines": 7,
+    "found": [
+     31,
+     35
+    ],
+    "recall": 0.286,
+    "yes_answers": 44,
+    "dup": 0,
+    "wrong": 42,
+    "precision": 0.045,
+    "f1": 0.078,
+    "found_part_ok": [
+     31
+    ],
+    "found_by_target_person": 1
+   }
+  },
+  "by_work": {
+   "복학왕": {
+    "lines": 2,
+    "found": [
+     5
+    ],
+    "recall": 0.5,
+    "yes_answers": 88,
+    "dup": 0,
+    "wrong": 87,
+    "precision": 0.011,
+    "f1": 0.022,
+    "found_part_ok": [
+     5
+    ],
+    "found_by_target_person": 1
+   },
+   "사신소년_1부": {
+    "lines": 1,
+    "found": [],
+    "recall": 0.0,
+    "yes_answers": 41,
+    "dup": 0,
+    "wrong": 41,
+    "precision": 0.0,
+    "f1": 0,
+    "found_part_ok": [],
+    "found_by_target_person": 0
+   },
+   "사신소년_2부": {
+    "lines": 6,
+    "found": [
+     31,
+     35
+    ],
+    "recall": 0.333,
+    "yes_answers": 154,
+    "dup": 0,
+    "wrong": 152,
+    "precision": 0.013,
+    "f1": 0.025,
+    "found_part_ok": [
+     31
+    ],
+    "found_by_target_person": 1
+   }
+  }
  },
  "positive_kinds": {
   "색속성": 236,

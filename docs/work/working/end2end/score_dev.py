@@ -5,6 +5,8 @@
 # 질문 v1부터 "같은인물: 아니오"인 답은 "없음"으로 본다(짝이 틀렸다고 model이 답한 것). 이 규칙을 빼고 센 값도 함께 낸다.
 # 정답 줄: 개발용 회차, 오류코드 좌우·생성소멸·색속성, 뺀 줄(18·33) 제외. 3번 줄은 보류(오류인지 확인 중)라 넣은 값과 뺀 값을 함께 낸다.
 # 덧붙여 셈: 종류를 안 따진 recall, 오류 인물 등장(사람 확인 human_answer_pair_check.json)으로 맞혔는지.
+# 단계 4(2026-11-24): 찾은 줄 가운데 부위도 맞은 줄(그 줄에 맞은 답 중 하나라도 「부위」가 정답지 부위와 같으면), 틀린 「있음」 답 수,
+#   오류코드별(그 종류라고 답한 「있음」만 셈)·작품별 점수를 낸다.
 # 질문 v2는 좌우를 직접 묻지 않는다. 그림마다 쥔 물건·몸 앞/뒤·손이 머리보다 화면 왼쪽/오른쪽인지 받아 인물 자신의 손을 규칙으로 정하고, 두 컷의 손이 다르면 좌우 있음으로 센다(own_hand, kinds).
 import json
 import os
@@ -71,7 +73,8 @@ def answer_lines(xlsx, summary):
         shift = summary[tag].get("repeat_y_shift") or 0
         if shift and y0 >= shift:
             y0, y1 = y0 - shift, y1 - shift
-        out.append({"line": line, "episode": f"{key[0]}/ep{key[1]:03d}", "code": r[4], "y": [y0, y1], "who": r[5], "what": r[8]})
+        out.append({"line": line, "episode": f"{key[0]}/ep{key[1]:03d}", "code": r[4], "y": [y0, y1], "who": r[5],
+                    "part": r[6], "what": r[8]})
     return out
 
 
@@ -83,11 +86,13 @@ def target_keys():
     return {(p["episode"], p["query"]["piece"], p["query"]["i"]) for p in s if p["id"] in yes}
 
 
-def score(rows, lines, use_same=True, need_kind=True, tkeys=None, same_obj=False):
-    pos, found, dup, by_target = [], {}, 0, 0
+def score(rows, lines, use_same=True, need_kind=True, tkeys=None, same_obj=False, only_kind=None):
+    pos, found, dup, by_target, part_ok = [], {}, 0, 0, set()
     for r in rows:
         a = r["parsed"]
         ks = kinds(a, same_obj)
+        if only_kind:
+            ks = ks & {only_kind}
         if not ks:
             continue
         if use_same and a.get("같은인물") == "아니오":
@@ -97,6 +102,8 @@ def score(rows, lines, use_same=True, need_kind=True, tkeys=None, same_obj=False
         hit = [L for L in lines if L["episode"] == r["episode"] and q["y0"] < L["y"][1] and q["y1"] > L["y"][0]
                and (not need_kind or L["code"] in ks)]
         for L in hit[:1]:
+            if a.get("부위") == L["part"]:
+                part_ok.add(L["line"])
             if L["line"] in found:
                 dup += 1
             else:
@@ -108,7 +115,17 @@ def score(rows, lines, use_same=True, need_kind=True, tkeys=None, same_obj=False
     prec = len(found) / n_pos if n_pos else 0
     f1 = 2 * rec * prec / (rec + prec) if rec + prec else 0
     return {"lines": len(lines), "found": sorted(found), "recall": round(rec, 3), "yes_answers": len(pos), "dup": dup,
-            "precision": round(prec, 3), "f1": round(f1, 3), "found_by_target_person": by_target}
+            "wrong": len(pos) - len(found) - dup, "precision": round(prec, 3), "f1": round(f1, 3),
+            "found_part_ok": sorted(part_ok), "found_by_target_person": by_target}
+
+
+def breakdown(rows, lines, tkeys):
+    """오류코드별(그 종류의 「있음」만)·작품별(그 작품의 답과 줄만) 점수. 줄이 없는 칸은 빼지 않고 lines 0으로 낸다."""
+    by_code = {c: score(rows, [L for L in lines if L["code"] == c], tkeys=tkeys, only_kind=c) for c in sorted(CODES)}
+    works = sorted({r["episode"].split("/")[0] for r in rows})
+    by_work = {w: score([r for r in rows if r["episode"].split("/")[0] == w],
+                        [L for L in lines if L["episode"].split("/")[0] == w], tkeys=tkeys) for w in works}
+    return {"by_code": by_code, "by_work": by_work}
 
 
 def main(xlsx, out_path, save=None):
@@ -136,6 +153,7 @@ def main(xlsx, out_path, save=None):
         "ignore_same_person_wo_line3": score(rows, lines_wo3, use_same=False, tkeys=tk),
         "any_kind_wo_line3": score(rows, lines_wo3, need_kind=False, tkeys=tk),
         "same_object_lr_wo_line3": score(rows, lines_wo3, tkeys=tk, same_obj=True),
+        "breakdown_wo_line3": breakdown(rows, lines_wo3, tk),
         "positive_kinds": dict(Counter(k for r in rows if (r["parsed"] or {}).get("같은인물") != "아니오"
                                        for k in kinds(r["parsed"]))),
         "per_episode_yes": dict(Counter(r["episode"] for r in rows if kinds(r["parsed"])

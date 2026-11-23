@@ -81,12 +81,11 @@ def main(spec_path, write):
         med = np.median(im[y0:y1, x0:x1].reshape(-1, 3), axis=0).astype(int)
         c["HEX"] = "#%02X%02X%02X" % tuple(med)
         print(f"색 {c['부위']}: {c['HEX']} ({c.get('색 이름', '')})")
-    sheets = {"": compose(spec, imgs, True), "_nobody": compose(spec, imgs, False)}
-    for k, sh in sheets.items():
-        w, h = sh.size
-        print(f"모음 그림{k or ''} {w}x{h}px → 약 {round(w / 32) * round(h / 32)} tokens (32x32px당 1)")
+    sheet = compose(spec, imgs)
+    w, h = sheet.size
+    print(f"모음 그림 {w}x{h}px → 약 {round(w / 32) * round(h / 32)} tokens (32x32px당 1)")
     if write:
-        save(spec, imgs, sheets)
+        save(spec, imgs, sheet)
 
 
 def picture(g, imgs):
@@ -108,24 +107,18 @@ def label(g):
     return g["종류"] + (" · " + g["메모"].split(".")[0] if g["종류"] == "표정" and g.get("메모") else "")
 
 
-def compose(spec, imgs, with_body):
-    # 결정 13: 모음 그림에는 회차가 바뀌어도 그대로인 것만 넣는다. 옷 색(의상 세트가 있는 색)은 넣지 않는다.
-    # with_body=False는 「아직 정하지 않은 것」 6(전신을 둘지)을 비교하려고 전신을 뺀 판이다.
+def compose(spec, imgs):
+    # 기본 배치(ADR_정답지_형식 결정 14, 이경호 시범 시트로 정함): 위에 메인 색 견본, 아래에 얼굴을 한 줄 3개씩.
+    # 결정 13: 회차가 바뀌어도 그대로인 것만 넣는다. 옷 색(의상 세트가 있는 색)과 전신(옷이 보임)은 넣지 않는다.
     font = ImageFont.truetype(FONT, 22)
     small = ImageFont.truetype(FONT, 18)
-    full = [g for g in spec["그림"] if g["종류"].startswith("전신")][0]
     faces = [g for g in spec["그림"] if not g["종류"].startswith("전신")]
-    H, FW, CW, CH = 800, 380, 250, 300
-    left = FW + 30 if with_body else 20
-    W = left + 3 * CW
-    H = H if with_body else 110 + 2 * (CH + 10)
+    CW, CH = 250, 300
+    x0 = 20
+    W = x0 + 3 * CW
+    H = 110 + -(-len(faces) // 3) * (CH + 10)
     sheet = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(sheet)
-    if with_body:
-        body = fit(Image.open(imgs[(full["회차"], full["그림"])][2]).convert("RGB"), FW, H - 40)
-        sheet.paste(body, ((FW - body.width) // 2, 10))
-        d.text((10, H - 30), "전신 · 체형 참고 (옷은 회차 시트 기준)", fill="black", font=small)
-    x0 = left
     main_colors = [c for c in spec["색"] if c.get("모음 그림") and not c.get("의상 세트")]
     for i, c in enumerate(main_colors):
         x = x0 + i * 120
@@ -140,13 +133,12 @@ def compose(spec, imgs, with_body):
     return sheet
 
 
-def save(spec, imgs, sheets):
+def save(spec, imgs, sheet):
     out = os.path.join(DATA, spec["저장_폴더"], "sheet")
     os.makedirs(out, exist_ok=True)
     pid = spec["인물ID"]
     sheet_name = f"{pid}_sheet.png"
-    for k, sh in sheets.items():
-        sh.save(os.path.join(out, f"{pid}_sheet{k}.png"))
+    sheet.save(os.path.join(out, sheet_name))
     rel = lambda name: f"{spec['저장_폴더']}/sheet/{name}"  # noqa: E731
     for g in spec["그림"]:
         name = f"{pid}_{g['파일']}.jpg"
@@ -158,8 +150,8 @@ def save(spec, imgs, sheets):
     P = spec["인물"]
     wb["인물"].append([spec["작품"], pid, spec["이름"], P["역할"], P["첫 등장 회차"], P["주로 쓰는 손"], 1, P["이 버전이 맞는 첫 회차"],
                       P["한 줄 설명"], "Claude 초안", "", "", P["메모"]])
-    wb["그림"].append([spec["작품"], pid, "모음 그림", "필수", "예", rel(sheet_name), "", "", "", spec["그림"][0].get("의상 세트", ""),
-                      "아래 낱장과 색 견본(옷 색 제외)을 make_sheet.py로 모음. 전신을 뺀 비교판은 " + rel(f"{pid}_sheet_nobody.png")])
+    wb["그림"].append([spec["작품"], pid, "모음 그림", "필수", "예", rel(sheet_name), "", "", "", "",
+                      "얼굴 낱장과 색 견본(옷 색 제외)을 make_sheet.py로 모음. 전신은 넣지 않음(결정 14)"])
     for g in spec["그림"]:
         _, y0, y1 = picture(g, imgs)
         wb["그림"].append([spec["작품"], pid, g["종류"], g["필수"], "아니오", g["경로"], g["회차"], y0, y1, g.get("의상 세트", ""),

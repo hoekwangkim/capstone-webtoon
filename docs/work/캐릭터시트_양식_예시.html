@@ -156,7 +156,7 @@ td:first-child{font-weight:700;white-space:nowrap}
               <rect x="85" y="121" width="11" height="7" rx="1.5" fill="var(--prop)" class="ln" transform="rotate(-24 90 124)"/>
               <circle cx="27" cy="132" r="6" fill="var(--skin)" class="ln"/><circle cx="93" cy="132" r="6" fill="var(--skin)" class="ln"/>
             </svg>
-            <div class="cap">전신 정면 · 필수 · 8화 컷에서 오림</div>
+            <div class="cap">전신 정면 · 권장 · 8화 컷에서 오림 · 사람용 (모음 그림에 안 넣음)</div>
           </div>
           <div class="stack">
             <div>
@@ -166,7 +166,7 @@ td:first-child{font-weight:700;white-space:nowrap}
             <div class="ph">얼굴 옆<br><span>필수 · 1개 이상</span></div>
             <div class="ph">표정<br><span>권장 · 얼굴 합쳐 3~5개</span></div>
           </div>
-          <div class="muted" style="grid-column:1/-1;font-size:12.5px;line-height:1.5">이 그림들과 오른쪽 색 견본(옷 색은 빼고)을 <b>한 장에 모은 것</b>이 model에 넣는 그림입니다(<code>ADR_정답지_형식.md</code> 결정 12·13). 전신을 둘지는 미정(F)입니다.</div>
+          <div class="muted" style="grid-column:1/-1;font-size:12.5px;line-height:1.5">얼굴 그림들과 오른쪽 색 견본(옷 색은 빼고)을 <b>한 장에 모은 것</b>이 model에 넣는 그림입니다. 위에 색 견본, 아래에 얼굴 3개씩. 전신은 넣지 않습니다(<code>ADR_정답지_형식.md</code> 결정 12·13·14).</div>
         </div>
 
         <div class="fields">
@@ -360,10 +360,11 @@ td:first-child{font-weight:700;white-space:nowrap}
           <tr><td>대상 인물</td><td>주연·조연만. 엑스트라는 범위 밖</td><td>ADR_정답지_형식 결정 5·7</td></tr>
           <tr><td>누가 만드나</td><td>작품을 모은 사람이 만들고 다른 팀원이 검수</td><td>ADR_정답지_형식 결정 7</td></tr>
           <tr><td>원본 형식</td><td>사람용 표가 원본, JSON은 스크립트로 만듦</td><td>ADR_정답지_형식 결정 8</td></tr>
-          <tr><td>model에 주는 방식</td><td>인물 1명씩, 글 + 모음 그림 1장 (전신·얼굴·색 견본을 한 장에)</td><td>ADR_단계별_방법 결정 6, ADR_정답지_형식 결정 12</td></tr>
-          <tr><td>그림 구성</td><td>전신 1, 얼굴 3~5 (정면 1, 옆 1 이상, 나머지 표정), 메인 색 3개 안팎. 지인 시트를 따름</td><td>ADR_정답지_형식 결정 12</td></tr>
+          <tr><td>model에 주는 방식</td><td>인물 1명씩, 글 + 모음 그림 1장 (얼굴·색 견본을 한 장에)</td><td>ADR_단계별_방법 결정 6, ADR_정답지_형식 결정 12</td></tr>
+          <tr><td>그림 구성</td><td>얼굴 3~5 (정면 1, 옆 1 이상, 나머지 표정), 메인 색 3개 안팎. 지인 시트를 따르되 전신은 사람용 낱장으로만 둠</td><td>ADR_정답지_형식 결정 12·14</td></tr>
           <tr><td>셀 수 있는 것</td><td>일단 채워 둠</td><td>ADR_정답지_형식 결정 12</td></tr>
           <tr><td>작품 시트 + 회차 시트</td><td>이 양식(작품 시트)에는 회차가 바뀌어도 그대로인 것만 model에 넣음. 옷·든 물건·다친 곳은 프로그램이 만드는 회차 시트가 맡음. 모음 그림 색 견본에서 옷 색을 뺌</td><td>ADR_정답지_형식 결정 13</td></tr>
+          <tr><td>모음 그림 기본 배치</td><td>이경호 시범 시트 배치: 위에 색 견본, 아래에 얼굴만 오린 그림 3개씩. 전신 없음. 모든 인물에 같은 배치(make_sheet.py)</td><td>ADR_정답지_형식 결정 14</td></tr>
           <tr><td>오류코드</td><td>좌우 / 생성소멸 / 색속성 (개수는 생성소멸에 합침)</td><td>ADR_정답지_형식 결정 11</td></tr>
         </tbody>
       </table>
@@ -377,8 +378,7 @@ td:first-child{font-weight:700;white-space:nowrap}
     </div>
     <div class="decide">
       <div class="card"><b>E. 회차 시트를 어떻게 만드나</b><span>제안: 그 회차에서 같은 인물로 묶인 그림 중 가장 많이 나온 옷을 그 회차의 옷으로 적습니다. 오류 컷은 소수라 걸러질 것으로 봅니다(추론). 회차 중간에 옷을 갈아입는 경우는 재 보지 않았습니다.</span></div>
-      <div class="card"><b>F. 모음 그림에 전신을 둘지</b><span>전신에는 옷이 보입니다. 회차 시트의 옷과 다르면 model이 헷갈릴 수 있습니다(추론). 빼거나, "체형 참고용"이라고 글로 적는 안이 있습니다.</span></div>
-    </div>
+          </div>
   </section>
 
   <p class="foot">그림과 인물은 설명을 위해 새로 만든 가상 예시이며 실제 웹툰 원고가 아닙니다. 근거: <code>docs/work/orders/20261118.md</code>(시트 회차별 갱신, 양식 미정, 지인 답변), <code>docs/tech/ADR_정답지_형식.md</code>, <code>docs/tech/ADR_단계별_방법.md</code>, <code>docs/work/plans/task_미정_캐릭터시트_plan.md</code>(팀이 참고한 그림 시트 구성, 글 시트·그림 시트 비교), <code>docs/work/working/task_미정_캐릭터시트_동작확인.md</code>(옷이 다르면 다른 인물로 답함), <code>docs/tech/지난_실험_함정.md</code> 3번.</p>

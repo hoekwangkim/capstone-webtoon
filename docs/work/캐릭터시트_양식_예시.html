@@ -166,7 +166,7 @@ td:first-child{font-weight:700;white-space:nowrap}
             <div class="ph">얼굴 옆<br><span>필수 · 1개 이상</span></div>
             <div class="ph">표정<br><span>권장 · 얼굴 합쳐 3~5개</span></div>
           </div>
-          <div class="muted" style="grid-column:1/-1;font-size:12.5px;line-height:1.5">이 그림들과 오른쪽 색 견본을 <b>한 장에 모은 것</b>이 model에 넣는 그림입니다(<code>ADR_정답지_형식.md</code> 결정 12).</div>
+          <div class="muted" style="grid-column:1/-1;font-size:12.5px;line-height:1.5">이 그림들과 오른쪽 색 견본(옷 색은 빼고)을 <b>한 장에 모은 것</b>이 model에 넣는 그림입니다(<code>ADR_정답지_형식.md</code> 결정 12·13). 전신을 둘지는 미정(F)입니다.</div>
         </div>
 
         <div class="fields">
@@ -181,7 +181,7 @@ td:first-child{font-weight:700;white-space:nowrap}
               <div class="sw"><i style="background:var(--pants)"></i><span>하의 · 남색 (세트 1)<br><code>#3B4A6B</code></span></div>
               <div class="sw"><i style="background:var(--prop)"></i><span>소품:시계 · 노랑<br><code>#F2B53D</code></span></div>
             </div>
-            <p class="muted" style="font-size:12.5px">원본 컷에서 스포이트로 찍은 값입니다. 밤 장면, 회상 장면처럼 색 보정이 들어간 컷은 견본으로 쓰지 않습니다.</p>
+            <p class="muted" style="font-size:12.5px">원본 컷에서 스포이트로 찍은 값입니다. 밤 장면, 회상 장면처럼 색 보정이 들어간 컷은 견본으로 쓰지 않습니다. 상의·하의처럼 옷 색은 사람용이고, model에는 회차 시트의 옷 색이 들어갑니다(결정 13).</p>
           </section>
 
           <section class="field">
@@ -221,7 +221,7 @@ td:first-child{font-weight:700;white-space:nowrap}
           </section>
 
           <section class="field wide">
-            <h3>의상 세트 <span class="tag">오탐 방지</span></h3>
+            <h3>의상 세트 <span class="tag">사람용 · 옷은 회차 시트가 맡음</span></h3>
             <div class="outfits">
               <div class="outfit"><b>세트 1 · 셔츠</b><span>1~5화, 8화. 하늘색 셔츠(단추 3), 남색 바지</span></div>
               <div class="outfit"><b>세트 2 · 후드</b><span>6~7화. 회색 후드(단추 없음), 검정 바지</span></div>
@@ -289,7 +289,7 @@ td:first-child{font-weight:700;white-space:nowrap}
           <tr><td>셀 수 있는 것</td><td>생성소멸</td><td>셔츠 단추가 2개 (개수 오류는 생성소멸로 채점)</td></tr>
           <tr><td>늘 지니는 소품</td><td>생성소멸</td><td>시계가 사라짐</td></tr>
           <tr><td>바뀌지 않는 특징</td><td>색속성</td><td>앞머리가 없어짐</td></tr>
-          <tr><td>의상 세트</td><td>(오탐 방지)</td><td>후드로 갈아입은 장면을 오류로 잡지 않음</td></tr>
+          <tr><td>의상 세트</td><td>(사람용)</td><td>옷은 회차 시트로 판정. 갈아입은 회차를 오류로 잡지 않게 하는 것도 회차 시트의 몫</td></tr>
           <tr><td>변경 이력</td><td>(오탐 방지)</td><td>4화부터 생긴 흉터를 오류로 잡지 않음</td></tr>
         </tbody>
       </table>
@@ -363,6 +363,7 @@ td:first-child{font-weight:700;white-space:nowrap}
           <tr><td>model에 주는 방식</td><td>인물 1명씩, 글 + 모음 그림 1장 (전신·얼굴·색 견본을 한 장에)</td><td>ADR_단계별_방법 결정 6, ADR_정답지_형식 결정 12</td></tr>
           <tr><td>그림 구성</td><td>전신 1, 얼굴 3~5 (정면 1, 옆 1 이상, 나머지 표정), 메인 색 3개 안팎. 지인 시트를 따름</td><td>ADR_정답지_형식 결정 12</td></tr>
           <tr><td>셀 수 있는 것</td><td>일단 채워 둠</td><td>ADR_정답지_형식 결정 12</td></tr>
+          <tr><td>작품 시트 + 회차 시트</td><td>이 양식(작품 시트)에는 회차가 바뀌어도 그대로인 것만 model에 넣음. 옷·든 물건·다친 곳은 프로그램이 만드는 회차 시트가 맡음. 모음 그림 색 견본에서 옷 색을 뺌</td><td>ADR_정답지_형식 결정 13</td></tr>
           <tr><td>오류코드</td><td>좌우 / 생성소멸 / 색속성 (개수는 생성소멸에 합침)</td><td>ADR_정답지_형식 결정 11</td></tr>
         </tbody>
       </table>
@@ -375,7 +376,8 @@ td:first-child{font-weight:700;white-space:nowrap}
       <h2>아직 정하지 않은 것</h2>
     </div>
     <div class="decide">
-      <div class="card"><b>D. 작품 시트 + 회차 시트</b><span>이 양식은 사람이 미리 만드는 작품 시트입니다. 회차마다 프로그램이 만드는 회차 시트를 함께 쓸지는 담당자 제안 단계입니다.</span></div>
+      <div class="card"><b>E. 회차 시트를 어떻게 만드나</b><span>제안: 그 회차에서 같은 인물로 묶인 그림 중 가장 많이 나온 옷을 그 회차의 옷으로 적습니다. 오류 컷은 소수라 걸러질 것으로 봅니다(추론). 회차 중간에 옷을 갈아입는 경우는 재 보지 않았습니다.</span></div>
+      <div class="card"><b>F. 모음 그림에 전신을 둘지</b><span>전신에는 옷이 보입니다. 회차 시트의 옷과 다르면 model이 헷갈릴 수 있습니다(추론). 빼거나, "체형 참고용"이라고 글로 적는 안이 있습니다.</span></div>
     </div>
   </section>
 

@@ -1,0 +1,385 @@
+<title>캐릭터 시트 양식</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 위에 채운 시트 한 장(설정화 문서처럼), 아래에 항목별 설명·model 입력용 텍스트·정할 것 */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#16181D; --muted:#5A6170; --line:#D6DBE3;
+  --sheet:#2F5FD0; --sheet-soft:#E7EDFB; --mark:#D92D38; --mark-soft:#FCE8E9; --ok:#1F8A4C; --ok-soft:#E3F4EA;
+  --code-bg:#F6F7F9;
+  --panel:#FFFFFF; --pl:#16181D; --skin:#F6D8C3; --hair:#2A2B33; --shirt:#8DB2EC; --pants:#3B4A6B; --prop:#F2B53D; --scar:#C0504D;
+  --display:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111318; --surface:#1A1D24; --ink:#ECEEF2; --muted:#9BA3B2; --line:#2D323C;
+  --sheet:#86A6FF; --sheet-soft:#1D2744; --mark:#FF5C64; --mark-soft:#3A1C20; --ok:#4CC27E; --ok-soft:#173023;
+  --code-bg:#14161B; --panel:#E8EBF0; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111318; --surface:#1A1D24; --ink:#ECEEF2; --muted:#9BA3B2; --line:#2D323C;
+  --sheet:#86A6FF; --sheet-soft:#1D2744; --mark:#FF5C64; --mark-soft:#3A1C20; --ok:#4CC27E; --ok-soft:#173023;
+  --code-bg:#14161B; --panel:#E8EBF0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:44px 72px;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,50px);line-height:1.1}
+h2{font-size:28px;line-height:1.2}
+h3{font-size:19px;line-height:1.3}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.sec{display:grid;gap:20px}
+.sec-head{display:grid;gap:8px;max-width:46em}
+code{font-family:var(--mono);font-size:13px}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+.ln{stroke:var(--pl);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.art{display:block;width:100%;height:auto;background:var(--panel);border:1.5px solid var(--pl);border-radius:2px}
+.cap{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 시트 */
+.sheet{background:var(--surface);border:2px solid var(--sheet);border-radius:14px;overflow:hidden}
+.sheet-bar{background:var(--sheet);color:#fff;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;padding:12px 20px}
+.sheet-bar h2{font-size:26px;color:#fff}
+.sheet-bar span{font-family:var(--mono);font-size:12px;opacity:.9}
+.sheet-body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:20px}
+.views{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-content:start}
+.views .stack{display:grid;gap:10px;align-content:start}
+.ph{border:1.5px dashed var(--muted);border-radius:4px;padding:12px 10px;font-size:13px;font-weight:700;text-align:center;line-height:1.4}
+.ph span{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start;min-width:0}
+.field{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;align-content:start;min-width:0}
+.field.wide{grid-column:1/-1}
+.field h3{display:flex;align-items:center;gap:8px;font-size:17px}
+.tag{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.04em;border-radius:999px;padding:1px 8px;color:var(--sheet);background:var(--sheet-soft);white-space:nowrap}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.sw i{width:22px;height:22px;border-radius:4px;border:1px solid var(--pl);flex:none}
+.sw code{font-size:11.5px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.lr{display:grid;gap:6px;font-size:14px}
+.lr div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.lr b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--sheet);padding-top:2px}
+.outfits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.outfit{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13.5px;display:grid;gap:4px}
+.outfit b{font-size:14px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.log li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+.log .ep{font-family:var(--mono);font-size:12px;color:var(--sheet)}
+
+/* 좌우 기준 */
+.lr-rule{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.lr-rule p{font-size:14.5px}
+.lr-rule .big{font-size:17px;font-weight:700;margin-bottom:6px}
+
+/* 매핑 표 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);background:var(--code-bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-content:start;font-size:14px}
+.decide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.decide .card b{font-size:15px}
+.decide .card .rec{color:var(--ok);font-weight:700}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:860px){
+  .sheet-body{grid-template-columns:minmax(0,1fr)}
+  .views{max-width:420px}
+  .two,.decide{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .fields,.outfits{grid-template-columns:minmax(0,1fr)}
+  .lr-rule{grid-template-columns:minmax(0,1fr)}
+  .lr div{grid-template-columns:minmax(0,1fr);gap:0}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 머리·몸통 (0 0 120 140) -->
+    <symbol id="fig" viewBox="0 0 120 140">
+      <path d="M33 63 Q30 20 60 18 Q90 20 87 63 L88 80 Q80 66 78 52 L42 52 Q40 66 32 80Z" fill="var(--hair)" class="ln"/>
+      <path d="M32 140 L37 99 Q60 86 83 99 L88 140Z" fill="var(--shirt)" class="ln"/>
+      <rect x="54" y="72" width="12" height="18" fill="var(--skin)" class="ln"/>
+      <circle cx="60" cy="55" r="22" fill="var(--skin)" class="ln"/>
+      <!-- 가르마: 인물 기준 왼쪽(화면 오른쪽) -->
+      <path d="M37 52 Q37 28 60 28 Q83 28 83 52 Q80 44 70 40 L68 30 Q64 40 52 42 Q42 44 37 52Z" fill="var(--hair)" class="ln"/>
+      <circle cx="52" cy="58" r="2.4" fill="var(--pl)"/>
+      <circle cx="68" cy="58" r="2.4" fill="var(--pl)"/>
+      <path d="M55 67 Q60 70 65 67" fill="none" class="ln"/>
+      <!-- 흉터: 인물 기준 왼뺨(화면 오른쪽) -->
+      <path d="M72 62 L77 68 M73 67 L76 63" stroke="var(--scar)" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- 단추 3개 -->
+      <circle cx="60" cy="105" r="2.4" fill="var(--pl)"/><circle cx="60" cy="117" r="2.4" fill="var(--pl)"/><circle cx="60" cy="129" r="2.4" fill="var(--pl)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+
+  <header class="sec-head">
+    <span class="eyebrow">팀 결정 전 양식 안 · 2026-11-16 · 11-23 고침</span>
+    <h1>캐릭터 시트 양식</h1>
+    <p class="muted">인물마다 한 장씩 만들어 회차마다 갱신하는 기준 문서입니다. model 입력은 "캐릭터 시트 + 기준 컷 + 검사 컷"이라 이 시트가 그대로 model에 들어갑니다. <b>그림은 작가들이 실제로 그리는 형태</b>(전신, 얼굴 각도·표정, 메인 색)를 따르고, <b>글은 잡으려는 오류 3가지(좌우, 생성소멸, 색속성)</b>에 필요한 것을 보충합니다. 아래는 가상의 인물로 채운 예시입니다. 실제로 채우는 원본은 표 <code>docs/work/캐릭터시트_양식.xlsx</code>입니다.</p>
+    <p class="muted" style="font-size:13px">이 페이지는 설명용입니다. 규칙이 ADR(<code>docs/tech/ADR_정답지_형식.md</code>, <code>ADR_단계별_방법.md</code>)과 다르면 ADR을 믿으세요.</p>
+  </header>
+
+  <!-- 채운 시트 -->
+  <section class="sec" aria-label="채운 시트 예시">
+    <article class="sheet">
+      <div class="sheet-bar">
+        <h2>인물 A · 한도윤</h2>
+        <span>작품 example · 1화 첫 등장 · 시트 v3 (8화 기준)</span>
+      </div>
+      <div class="sheet-body">
+
+        <div class="views">
+          <div>
+            <svg class="art" viewBox="0 0 120 230" role="img" aria-label="정면 전신">
+              <rect x="40" y="136" width="18" height="74" fill="var(--pants)" class="ln"/>
+              <rect x="62" y="136" width="18" height="74" fill="var(--pants)" class="ln"/>
+              <path d="M36 212 h24 v8 h-26z M60 212 h24 l2 8 h-26z" fill="var(--pl)"/>
+              <use href="#fig" x="0" y="0" width="120" height="140"/>
+              <path d="M39 104 L28 128" stroke="var(--shirt)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M81 104 L92 128" stroke="var(--shirt)" stroke-width="9" stroke-linecap="round"/>
+              <rect x="85" y="121" width="11" height="7" rx="1.5" fill="var(--prop)" class="ln" transform="rotate(-24 90 124)"/>
+              <circle cx="27" cy="132" r="6" fill="var(--skin)" class="ln"/><circle cx="93" cy="132" r="6" fill="var(--skin)" class="ln"/>
+            </svg>
+            <div class="cap">전신 정면 · 권장 · 8화 컷에서 오림 · 사람용 (모음 그림에 안 넣음)</div>
+          </div>
+          <div class="stack">
+            <div>
+              <svg class="art" viewBox="32 26 56 56" role="img" aria-label="얼굴 정면"><use href="#fig" x="0" y="0" width="120" height="140"/></svg>
+              <div class="cap">얼굴 정면 · 필수 · 가르마, 흉터</div>
+            </div>
+            <div class="ph">얼굴 옆<br><span>필수 · 1개 이상</span></div>
+            <div class="ph">표정<br><span>권장 · 얼굴 합쳐 3~5개</span></div>
+          </div>
+          <div class="muted" style="grid-column:1/-1;font-size:12.5px;line-height:1.5">얼굴 그림들과 오른쪽 색 견본(옷 색은 빼고)을 <b>한 장에 모은 것</b>이 model에 넣는 그림입니다. 위에 색 견본, 아래에 얼굴 3개씩. 전신은 넣지 않습니다(<code>ADR_정답지_형식.md</code> 결정 12·13·14).</div>
+        </div>
+
+        <div class="fields">
+
+          <section class="field wide">
+            <h3>색 견본 <span class="tag">색속성</span></h3>
+            <div class="swatches">
+              <div class="sw"><i style="background:var(--hair)"></i><span>머리 · 검정<br><code>#2A2B33</code></span></div>
+              <div class="sw"><i style="background:var(--pl)"></i><span>눈 · 검정<br><code>#16181D</code></span></div>
+              <div class="sw"><i style="background:var(--skin)"></i><span>피부 · 밝은 살색<br><code>#F6D8C3</code></span></div>
+              <div class="sw"><i style="background:var(--shirt)"></i><span>상의 · 하늘색 (세트 1)<br><code>#8DB2EC</code></span></div>
+              <div class="sw"><i style="background:var(--pants)"></i><span>하의 · 남색 (세트 1)<br><code>#3B4A6B</code></span></div>
+              <div class="sw"><i style="background:var(--prop)"></i><span>소품:시계 · 노랑<br><code>#F2B53D</code></span></div>
+            </div>
+            <p class="muted" style="font-size:12.5px">원본 컷에서 스포이트로 찍은 값입니다. 밤 장면, 회상 장면처럼 색 보정이 들어간 컷은 견본으로 쓰지 않습니다. 상의·하의처럼 옷 색은 사람용이고, model에는 회차 시트의 옷 색이 들어갑니다(결정 13).</p>
+          </section>
+
+          <section class="field">
+            <h3>좌우가 다른 특징 <span class="tag">좌우</span></h3>
+            <div class="lr">
+              <div><b>가르마</b><span>인물 기준 <u>왼쪽</u> · 정면 그림에서 화면 오른쪽</span></div>
+              <div><b>손목시계</b><span>인물 기준 <u>왼손</u> · 화면 오른쪽</span></div>
+              <div><b>흉터</b><span>인물 기준 <u>왼뺨</u> · 화면 오른쪽 (4화부터)</span></div>
+              <div><b>주로 쓰는 손</b><span><u>오른손</u> (검·펜·휴대전화를 쥐는 손)</span></div>
+            </div>
+          </section>
+
+          <section class="field">
+            <h3>셀 수 있는 것 <span class="tag">생성소멸</span></h3>
+            <dl class="kv">
+              <dt>셔츠 단추</dt><dd>3개 (세트 1)</dd>
+              <dt>귀걸이</dt><dd>없음</dd>
+              <dt>반지</dt><dd>없음</dd>
+            </dl>
+          </section>
+
+          <section class="field">
+            <h3>늘 지니는 소품 <span class="tag">생성소멸</span></h3>
+            <dl class="kv">
+              <dt>손목시계</dt><dd>모든 장면. 잘 때만 뺌</dd>
+            </dl>
+            <p class="muted" style="font-size:12.5px">장면에서 잠깐 드는 물건(컵, 가방)은 시트가 아니라 그 장면의 직전 컷과 비교합니다.</p>
+          </section>
+
+          <section class="field">
+            <h3>바뀌지 않는 특징 <span class="tag">색속성</span></h3>
+            <dl class="kv">
+              <dt>머리</dt><dd>짧은 머리, 앞머리 있음</dd>
+              <dt>눈</dt><dd>쌍꺼풀 없음</dd>
+              <dt>키</dt><dd>B보다 머리 반 개 큼</dd>
+            </dl>
+          </section>
+
+          <section class="field wide">
+            <h3>의상 세트 <span class="tag">사람용 · 옷은 회차 시트가 맡음</span></h3>
+            <div class="outfits">
+              <div class="outfit"><b>세트 1 · 셔츠</b><span>1~5화, 8화. 하늘색 셔츠(단추 3), 남색 바지</span></div>
+              <div class="outfit"><b>세트 2 · 후드</b><span>6~7화. 회색 후드(단추 없음), 검정 바지</span></div>
+            </div>
+            <p class="muted" style="font-size:12.5px">옷을 갈아입는 건 오류가 아닙니다. 세트를 나눠 두지 않으면 정상 장면을 오류로 잡습니다. 동작 확인에서 VLM이 "옷이 다르면 다른 인물"로 답한 일도 있었습니다.</p>
+          </section>
+
+          <section class="field wide">
+            <h3>변경 이력 <span class="tag">사람용 · model 입력 아님</span></h3>
+            <ul class="log">
+              <li><span class="ep">v1 1화</span><span>시트 처음 만듦</span></li>
+              <li><span class="ep">v2 4화</span><span>왼뺨 흉터 추가. 4화 컷 12~18에 연속으로 나와서 오류가 아니라 변화로 봄</span></li>
+              <li><span class="ep">v3 6화</span><span>의상 세트 2(후드) 추가</span></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 그림과 글 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">왜 그림과 글로 나누나</span>
+      <h2>그림은 작가 방식, 글은 오류용</h2>
+    </div>
+    <div class="two">
+      <div class="card"><b>그림: 작가들이 실제로 그리는 것</b><span>지인 1명에게 시트 예시 5개를 보여 주자, 전신·얼굴 각도·표정·색 견본이 있는 형태가 가장 가깝다고 했습니다. 실제로 쓰는 시트도 전신 1장, 여러 각도의 얼굴과 표정 몇 개, 메인 색 3개 안팎이었습니다. 응답자가 1명이라 일반화하지 않습니다(<code>docs/work/orders/20261118.md</code>).</span></div>
+      <div class="card"><b>글: 작가 시트에 없지만 오류를 잡는 데 필요한 것</b><span>받은 시트에는 좌우가 다른 특징, 주로 쓰는 손, 늘 지니는 소품, 단추 수 같은 글이 없었습니다. 좌우 오류 53줄 중 약 35줄이 검·칼을 잡은 손이라(<code>ADR_단계별_방법.md</code> 결정 7), 이 항목은 우리가 보충합니다.</span></div>
+    </div>
+  </section>
+
+  <!-- 좌우 기준 -->
+  <section class="sec">
+    <div class="lr-rule">
+      <svg class="art" viewBox="0 0 220 150" role="img" aria-label="정면을 볼 때 화면 오른쪽이 인물의 왼쪽">
+        <use href="#fig" x="50" y="6" width="120" height="140"/>
+        <text x="8" y="20" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--pl)">화면 왼쪽</text>
+        <text x="8" y="34" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--pl)">= 인물 오른쪽</text>
+        <text x="212" y="20" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--pl)">화면 오른쪽</text>
+        <text x="212" y="34" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--pl)">= 인물 왼쪽</text>
+      </svg>
+      <div>
+        <p class="big">좌우는 "인물 기준"으로 적습니다 (정함)</p>
+        <p class="muted">인물이 화면을 보고 있으면 화면 오른쪽이 인물의 왼쪽입니다. 뒤돌아 있으면 반대가 됩니다. 화면 기준으로 적으면 인물이 돌아설 때마다 시트가 틀려지므로, 시트에는 인물 기준으로 적고 컷마다 인물이 어느 쪽을 보는지를 따로 봅니다(<code>ADR_정답지_형식.md</code> 결정 3). 헷갈리지 않게 "전신 정면 그림에서 화면 어느 쪽인지"도 함께 적습니다(<code>ADR_단계별_방법.md</code> 결정 6). 9월 실험에서 방향이 다른 귀를 같은 귀로 비교한 답이 나왔던 것과 같은 문제입니다(<code>지난_실험_함정.md</code> 3번).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 항목 ↔ 오류 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">왜 이 항목인가</span>
+      <h2>항목마다 잡는 오류</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>항목</th><th>잡는 오류</th><th>예시 (이 시트로 잡히는 것)</th></tr></thead>
+        <tbody>
+          <tr><td>전신·얼굴 그림</td><td>(인물 찾기)</td><td>컷 속 인물이 시트의 누구인지 알아봄</td></tr>
+          <tr><td>색 견본</td><td>색속성</td><td>한 컷만 머리가 갈색</td></tr>
+          <tr><td>좌우가 다른 특징</td><td>좌우</td><td>흉터가 오른뺨에 그려짐, 시계가 오른손에 있음</td></tr>
+          <tr><td>주로 쓰는 손</td><td>좌우</td><td>오른손잡이가 한 컷만 왼손으로 검을 쥠 (판정은 같은 장면 앞 컷을 우선)</td></tr>
+          <tr><td>셀 수 있는 것</td><td>생성소멸</td><td>셔츠 단추가 2개 (개수 오류는 생성소멸로 채점)</td></tr>
+          <tr><td>늘 지니는 소품</td><td>생성소멸</td><td>시계가 사라짐</td></tr>
+          <tr><td>바뀌지 않는 특징</td><td>색속성</td><td>앞머리가 없어짐</td></tr>
+          <tr><td>의상 세트</td><td>(사람용)</td><td>옷은 회차 시트로 판정. 갈아입은 회차를 오류로 잡지 않게 하는 것도 회차 시트의 몫</td></tr>
+          <tr><td>변경 이력</td><td>(오탐 방지)</td><td>4화부터 생긴 흉터를 오류로 잡지 않음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- model 입력용 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">model 입력용</span>
+      <h2>같은 시트를 글로 쓰면</h2>
+      <p class="muted">model에는 인물 1명씩, 이 글과 모음 그림 1장을 넣습니다(<code>ADR_단계별_방법.md</code> 결정 6, <code>ADR_정답지_형식.md</code> 결정 12). 원본은 사람이 채우는 표(<code>캐릭터시트_양식.xlsx</code>)이고, 이 JSON은 스크립트로 만듭니다(<code>ADR_정답지_형식.md</code> 결정 8). 변경 이력은 넣지 않습니다.</p>
+    </div>
+    <div class="two">
+<pre>{
+  "id": "A",
+  "name": "한도윤",
+  "work_id": "example",
+  "version": 3,
+  "valid_from_ep": 8,
+  "summary": "20대 남성, 짧은 검은 머리",
+  "colors": [
+    {"part": "머리", "name": "검정", "hex": "#2A2B33"},
+    {"part": "눈", "name": "검정", "hex": "#16181D"},
+    {"part": "피부", "name": "밝은 살색", "hex": "#F6D8C3"},
+    {"part": "소품:시계", "name": "노랑", "hex": "#F2B53D"}
+  ],
+  "fixed": ["짧은 머리", "앞머리 있음"],
+  "main_hand": "right",
+  "sided": [
+    {"part": "머리", "what": "가르마",
+     "side": "left", "screen_side": "right"},
+    {"part": "소품:시계", "what": "손목시계를 찬 손",
+     "side": "left", "screen_side": "right"},
+    {"part": "얼굴", "what": "뺨 흉터", "since_ep": 4,
+     "side": "left", "screen_side": "right"}
+  ],</pre>
+<pre>  "always_carries": ["소품:시계"],
+  "outfits": [
+    {"set": 1, "eps": [1,2,3,4,5,8],
+     "desc": "하늘색 셔츠(단추 3), 남색 바지",
+     "colors": [
+       {"part": "상의", "name": "하늘색", "hex": "#8DB2EC"},
+       {"part": "하의", "name": "남색", "hex": "#3B4A6B"}],
+     "counts": [{"part": "상의", "what": "셔츠 단추", "n": 3}]},
+    {"set": 2, "eps": [6,7],
+     "desc": "회색 후드(단추 없음), 검정 바지",
+     "counts": [{"part": "상의", "what": "셔츠 단추", "n": 0}]}
+  ],
+  "sheet_image": "example/sheet/A_sheet.png",
+  "side_rule": "character"
+}</pre>
+    </div>
+  </section>
+
+  <!-- 정할 것 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">이미 정한 것</span>
+      <h2>정해진 것</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>항목</th><th>정한 것</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>좌우 기준</td><td>인물 기준. 정면 그림에서 화면 쪽도 함께 적음</td><td>ADR_정답지_형식 결정 3, ADR_단계별_방법 결정 6</td></tr>
+          <tr><td>색 적는 법</td><td>색 이름 + HEX 둘 다</td><td>ADR_정답지_형식 결정 6</td></tr>
+          <tr><td>대상 인물</td><td>주연·조연만. 엑스트라는 범위 밖</td><td>ADR_정답지_형식 결정 5·7</td></tr>
+          <tr><td>누가 만드나</td><td>작품을 모은 사람이 만들고 다른 팀원이 검수</td><td>ADR_정답지_형식 결정 7</td></tr>
+          <tr><td>원본 형식</td><td>사람용 표가 원본, JSON은 스크립트로 만듦</td><td>ADR_정답지_형식 결정 8</td></tr>
+          <tr><td>model에 주는 방식</td><td>인물 1명씩, 글 + 모음 그림 1장 (얼굴·색 견본을 한 장에)</td><td>ADR_단계별_방법 결정 6, ADR_정답지_형식 결정 12</td></tr>
+          <tr><td>그림 구성</td><td>얼굴 3~5 (정면 1, 옆 1 이상, 나머지 표정), 메인 색 3개 안팎. 지인 시트를 따르되 전신은 사람용 낱장으로만 둠</td><td>ADR_정답지_형식 결정 12·14</td></tr>
+          <tr><td>셀 수 있는 것</td><td>일단 채워 둠</td><td>ADR_정답지_형식 결정 12</td></tr>
+          <tr><td>작품 시트 + 회차 시트</td><td>이 양식(작품 시트)에는 회차가 바뀌어도 그대로인 것만 model에 넣음. 옷·든 물건·다친 곳은 프로그램이 만드는 회차 시트가 맡음. 모음 그림 색 견본에서 옷 색을 뺌</td><td>ADR_정답지_형식 결정 13</td></tr>
+          <tr><td>모음 그림 기본 배치</td><td>이경호 시범 시트 배치: 위에 색 견본, 아래에 얼굴만 오린 그림 3개씩. 전신 없음. 모든 인물에 같은 배치(make_sheet.py)</td><td>ADR_정답지_형식 결정 14</td></tr>
+          <tr><td>오류코드</td><td>좌우 / 생성소멸 / 색속성 (개수는 생성소멸에 합침)</td><td>ADR_정답지_형식 결정 11</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">팀에서 정할 것</span>
+      <h2>아직 정하지 않은 것</h2>
+    </div>
+    <div class="decide">
+      <div class="card"><b>E. 회차 시트를 어떻게 만드나</b><span>제안: 그 회차에서 같은 인물로 묶인 그림 중 가장 많이 나온 옷을 그 회차의 옷으로 적습니다. 오류 컷은 소수라 걸러질 것으로 봅니다(추론). 회차 중간에 옷을 갈아입는 경우는 재 보지 않았습니다.</span></div>
+          </div>
+  </section>
+
+  <p class="foot">그림과 인물은 설명을 위해 새로 만든 가상 예시이며 실제 웹툰 원고가 아닙니다. 근거: <code>docs/work/orders/20261118.md</code>(시트 회차별 갱신, 양식 미정, 지인 답변), <code>docs/tech/ADR_정답지_형식.md</code>, <code>docs/tech/ADR_단계별_방법.md</code>, <code>docs/work/plans/task_미정_캐릭터시트_plan.md</code>(팀이 참고한 그림 시트 구성, 글 시트·그림 시트 비교), <code>docs/work/working/task_미정_캐릭터시트_동작확인.md</code>(옷이 다르면 다른 인물로 답함), <code>docs/tech/지난_실험_함정.md</code> 3번.</p>
+</main>

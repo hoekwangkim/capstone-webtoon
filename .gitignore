@@ -3,3 +3,4 @@
 # 실제 원고 그림을 base64로 담는 생성 확인 페이지(레포에 그림을 넣지 않음). 템플릿 pair_check_page.html은 추적함
 docs/work/working/end2end/check_page.html
 docs/work/working/end2end/fp_check_page.html
+docs/work/working/testset/check_44_page.html

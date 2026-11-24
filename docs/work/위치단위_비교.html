@@ -261,7 +261,7 @@ td:first-child{font-weight:700;white-space:nowrap}
         <ul class="pros">
           <li class="p">가장 정확하게 짚음</li>
           <li class="m">사람이 오류마다 상자를 그려야 함</li>
-          <li class="m">AI Hub 095에는 인물 좌표가 없음 → 시험셋 전부 직접 그려야 함</li>
+          <li class="m">AI Hub 095에는 인물 좌표가 없음 → 사람이 미리 정답지를 만드는 작품은 상자를 직접 그려야 함</li>
           <li class="m">상자가 얼마나 겹쳐야 맞는지(IoU 기준)까지 정해야 함</li>
         </ul>
       </article>
@@ -281,13 +281,14 @@ td:first-child{font-weight:700;white-space:nowrap}
         <tbody>
           <tr><td>합성 오류 정답지</td><td>스크립트 자동</td><td class="rec">스크립트 자동 (넣은 인물·부위를 앎)</td><td>스크립트 자동 (mask에서 상자가 나옴)</td></tr>
           <tr><td>실제 오류 정답지</td><td>사람, 오류당 몇 초</td><td class="rec">사람, 오류당 몇 초 (Claude 보조 가능)</td><td>사람이 상자를 그림</td></tr>
-          <tr><td>AI Hub 시험셋</td><td>사람 2명</td><td class="rec">사람 2명, 적는 칸만 늘어남</td><td>사람 2명이 전부 그림. 좌표 원본 없음</td></tr>
+          <tr><td>AI Hub 시험셋</td><td>사람 2명이 model 출력을 확인</td><td class="rec">사람 2명이 확인, 볼 칸만 늘어남</td><td>사람 2명이 상자 위치까지 확인. 미리 정답지를 만드는 작품은 상자를 직접 그림 (좌표 원본 없음)</td></tr>
           <tr><td>채점</td><td>컷 번호 + 코드 일치</td><td class="rec">컷 + 인물 + 코드 일치, 부위는 따로</td><td>코드 일치 + IoU 기준</td></tr>
           <tr><td>model 출력</td><td>쉬움</td><td class="rec">글로 답하면 됨. 지금 prompt 형식과 맞음</td><td>좌표를 출력해야 함 (Qwen-VL은 가능하나 학습 난이도 오름)</td></tr>
         </tbody>
       </table>
     </div>
     <p class="muted" style="font-size:13.5px">B안을 써도 합성 오류 정답지에는 bbox 칸을 같이 채워 둡니다. 비용이 들지 않고, 나중에 C안으로 넓힐 때 다시 만들 필요가 없습니다. 채점에는 쓰지 않습니다.</p>
+    <p class="muted" style="font-size:13.5px">AI Hub 095에는 오류 위치가 적혀 있지 않아, model이 짚은 것을 사람이 확인하는 것이 기본입니다. 작품 몇 개를 사람이 미리 전부 보고 정답지를 만들지는 아직 정하지 않았습니다 (docs/work/orders/20261118.md 「팀에서 정할 것」).</p>
   </section>
 
   <!-- 채점 예시 -->

@@ -89,5 +89,613 @@
   "first_appearances": 9,
   "ccip_threshold": 0.1462,
   "sec": 53
+ },
+ "복학왕_ep058": {
+  "size": [
+   1080,
+   168788
+  ],
+  "margin": 0,
+  "pieces_all": 158,
+  "pieces_used": 79,
+  "repeat_from_piece": 79,
+  "repeat_y_shift": 84394,
+  "appearances": 61,
+  "pairs": 47,
+  "first_appearances": 14,
+  "ccip_threshold": 0.1013,
+  "sec": 445
+ },
+ "복학왕_ep084": {
+  "size": [
+   1080,
+   179912
+  ],
+  "margin": 0,
+  "pieces_all": 167,
+  "pieces_used": 167,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 207,
+  "pairs": 184,
+  "first_appearances": 23,
+  "ccip_threshold": 0.1013,
+  "sec": 1251
+ },
+ "복학왕_ep088": {
+  "size": [
+   1080,
+   198521
+  ],
+  "margin": 0,
+  "pieces_all": 201,
+  "pieces_used": 98,
+  "repeat_from_piece": 98,
+  "repeat_y_shift": 98042,
+  "appearances": 76,
+  "pairs": 57,
+  "first_appearances": 19,
+  "ccip_threshold": 0.1013,
+  "sec": 586
+ },
+ "복학왕_ep091": {
+  "size": [
+   1080,
+   189707
+  ],
+  "margin": 0,
+  "pieces_all": 184,
+  "pieces_used": 92,
+  "repeat_from_piece": 92,
+  "repeat_y_shift": 94976,
+  "appearances": 77,
+  "pairs": 58,
+  "first_appearances": 19,
+  "ccip_threshold": 0.1013,
+  "sec": 551
+ },
+ "복학왕_ep097": {
+  "size": [
+   1080,
+   143530
+  ],
+  "margin": 0,
+  "pieces_all": 127,
+  "pieces_used": 64,
+  "repeat_from_piece": 64,
+  "repeat_y_shift": 72605,
+  "appearances": 79,
+  "pairs": 57,
+  "first_appearances": 22,
+  "ccip_threshold": 0.1013,
+  "sec": 467
+ },
+ "복학왕_ep106": {
+  "size": [
+   1080,
+   168006
+  ],
+  "margin": 0,
+  "pieces_all": 138,
+  "pieces_used": 69,
+  "repeat_from_piece": 69,
+  "repeat_y_shift": 84003,
+  "appearances": 129,
+  "pairs": 100,
+  "first_appearances": 29,
+  "ccip_threshold": 0.1013,
+  "sec": 626
+ },
+ "복학왕_ep111": {
+  "size": [
+   1080,
+   151762
+  ],
+  "margin": 0,
+  "pieces_all": 148,
+  "pieces_used": 74,
+  "repeat_from_piece": 74,
+  "repeat_y_shift": 75881,
+  "appearances": 64,
+  "pairs": 50,
+  "first_appearances": 14,
+  "ccip_threshold": 0.1013,
+  "sec": 257
+ },
+ "복학왕_ep114": {
+  "size": [
+   1080,
+   163164
+  ],
+  "margin": 0,
+  "pieces_all": 164,
+  "pieces_used": 82,
+  "repeat_from_piece": 82,
+  "repeat_y_shift": 81582,
+  "appearances": 75,
+  "pairs": 59,
+  "first_appearances": 16,
+  "ccip_threshold": 0.1013,
+  "sec": 529
+ },
+ "복학왕_ep120": {
+  "size": [
+   1080,
+   165680
+  ],
+  "margin": 0,
+  "pieces_all": 154,
+  "pieces_used": 154,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 166,
+  "pairs": 147,
+  "first_appearances": 19,
+  "ccip_threshold": 0.1013,
+  "sec": 1073
+ },
+ "복학왕_ep121": {
+  "size": [
+   1080,
+   182586
+  ],
+  "margin": 0,
+  "pieces_all": 165,
+  "pieces_used": 82,
+  "repeat_from_piece": 82,
+  "repeat_y_shift": 91292,
+  "appearances": 87,
+  "pairs": 63,
+  "first_appearances": 24,
+  "ccip_threshold": 0.1013,
+  "sec": 559
+ },
+ "복학왕_ep133": {
+  "size": [
+   1080,
+   174586
+  ],
+  "margin": 0,
+  "pieces_all": 172,
+  "pieces_used": 86,
+  "repeat_from_piece": 86,
+  "repeat_y_shift": 87293,
+  "appearances": 67,
+  "pairs": 52,
+  "first_appearances": 15,
+  "ccip_threshold": 0.1013,
+  "sec": 533
+ },
+ "복학왕_ep134": {
+  "size": [
+   1080,
+   212750
+  ],
+  "margin": 0,
+  "pieces_all": 204,
+  "pieces_used": 101,
+  "repeat_from_piece": 101,
+  "repeat_y_shift": 105543,
+  "appearances": 31,
+  "pairs": 22,
+  "first_appearances": 9,
+  "ccip_threshold": 0.1013,
+  "sec": 366
+ },
+ "복학왕_ep136": {
+  "size": [
+   1080,
+   193518
+  ],
+  "margin": 0,
+  "pieces_all": 184,
+  "pieces_used": 92,
+  "repeat_from_piece": 92,
+  "repeat_y_shift": 96759,
+  "appearances": 72,
+  "pairs": 50,
+  "first_appearances": 22,
+  "ccip_threshold": 0.1013,
+  "sec": 84
+ },
+ "복학왕_ep166": {
+  "size": [
+   1179,
+   144629
+  ],
+  "margin": 0,
+  "pieces_all": 125,
+  "pieces_used": 125,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 86,
+  "pairs": 71,
+  "first_appearances": 15,
+  "ccip_threshold": 0.1013,
+  "sec": 144
+ },
+ "복학왕_ep235": {
+  "size": [
+   1179,
+   195514
+  ],
+  "margin": 0,
+  "pieces_all": 136,
+  "pieces_used": 136,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 147,
+  "pairs": 108,
+  "first_appearances": 39,
+  "ccip_threshold": 0.1013,
+  "sec": 160
+ },
+ "복학왕_ep256": {
+  "size": [
+   1179,
+   133463
+  ],
+  "margin": 0,
+  "pieces_all": 85,
+  "pieces_used": 85,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 111,
+  "pairs": 91,
+  "first_appearances": 20,
+  "ccip_threshold": 0.1013,
+  "sec": 68
+ },
+ "복학왕_ep263": {
+  "size": [
+   1179,
+   156096
+  ],
+  "margin": 0,
+  "pieces_all": 102,
+  "pieces_used": 102,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 121,
+  "pairs": 98,
+  "first_appearances": 23,
+  "ccip_threshold": 0.1013,
+  "sec": 59
+ },
+ "사신소년_1부_ep079": {
+  "size": [
+   828,
+   155906
+  ],
+  "margin": 0,
+  "pieces_all": 97,
+  "pieces_used": 97,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 109,
+  "pairs": 94,
+  "first_appearances": 15,
+  "ccip_threshold": 0.1462,
+  "sec": 50
+ },
+ "사신소년_1부_ep080": {
+  "size": [
+   828,
+   142258
+  ],
+  "margin": 0,
+  "pieces_all": 96,
+  "pieces_used": 96,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 85,
+  "pairs": 79,
+  "first_appearances": 6,
+  "ccip_threshold": 0.1462,
+  "sec": 46
+ },
+ "사신소년_1부_ep093": {
+  "size": [
+   828,
+   169384
+  ],
+  "margin": 0,
+  "pieces_all": 103,
+  "pieces_used": 103,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 79,
+  "pairs": 71,
+  "first_appearances": 8,
+  "ccip_threshold": 0.1462,
+  "sec": 47
+ },
+ "사신소년_2부_ep040": {
+  "size": [
+   828,
+   253136
+  ],
+  "margin": 0,
+  "pieces_all": 138,
+  "pieces_used": 138,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 162,
+  "pairs": 146,
+  "first_appearances": 16,
+  "ccip_threshold": 0.1462,
+  "sec": 73
+ },
+ "사신소년_2부_ep042": {
+  "size": [
+   828,
+   210672
+  ],
+  "margin": 0,
+  "pieces_all": 114,
+  "pieces_used": 114,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 140,
+  "pairs": 125,
+  "first_appearances": 15,
+  "ccip_threshold": 0.1462,
+  "sec": 78
+ },
+ "사신소년_2부_ep046": {
+  "size": [
+   828,
+   195362
+  ],
+  "margin": 0,
+  "pieces_all": 127,
+  "pieces_used": 127,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 135,
+  "pairs": 119,
+  "first_appearances": 16,
+  "ccip_threshold": 0.1462,
+  "sec": 71
+ },
+ "사신소년_2부_ep049": {
+  "size": [
+   828,
+   227116
+  ],
+  "margin": 0,
+  "pieces_all": 139,
+  "pieces_used": 139,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 129,
+  "pairs": 114,
+  "first_appearances": 15,
+  "ccip_threshold": 0.1462,
+  "sec": 100
+ },
+ "사신소년_2부_ep050": {
+  "size": [
+   828,
+   249472
+  ],
+  "margin": 0,
+  "pieces_all": 138,
+  "pieces_used": 138,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 158,
+  "pairs": 136,
+  "first_appearances": 22,
+  "ccip_threshold": 0.1462,
+  "sec": 94
+ },
+ "사신소년_2부_ep053": {
+  "size": [
+   828,
+   214414
+  ],
+  "margin": 0,
+  "pieces_all": 115,
+  "pieces_used": 115,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 105,
+  "pairs": 94,
+  "first_appearances": 11,
+  "ccip_threshold": 0.1462,
+  "sec": 97
+ },
+ "사신소년_2부_ep054": {
+  "size": [
+   828,
+   210724
+  ],
+  "margin": 0,
+  "pieces_all": 113,
+  "pieces_used": 113,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 144,
+  "pairs": 136,
+  "first_appearances": 8,
+  "ccip_threshold": 0.1462,
+  "sec": 92
+ },
+ "사신소년_2부_ep056": {
+  "size": [
+   828,
+   223452
+  ],
+  "margin": 0,
+  "pieces_all": 126,
+  "pieces_used": 126,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 119,
+  "pairs": 105,
+  "first_appearances": 14,
+  "ccip_threshold": 0.1462,
+  "sec": 77
+ },
+ "사신소년_2부_ep058": {
+  "size": [
+   828,
+   235836
+  ],
+  "margin": 0,
+  "pieces_all": 144,
+  "pieces_used": 144,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 132,
+  "pairs": 115,
+  "first_appearances": 17,
+  "ccip_threshold": 0.1462,
+  "sec": 87
+ },
+ "사신소년_2부_ep060": {
+  "size": [
+   828,
+   220418
+  ],
+  "margin": 0,
+  "pieces_all": 129,
+  "pieces_used": 129,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 157,
+  "pairs": 142,
+  "first_appearances": 15,
+  "ccip_threshold": 0.1462,
+  "sec": 89
+ },
+ "사신소년_2부_ep064": {
+  "size": [
+   828,
+   233776
+  ],
+  "margin": 0,
+  "pieces_all": 129,
+  "pieces_used": 129,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 98,
+  "pairs": 90,
+  "first_appearances": 8,
+  "ccip_threshold": 0.1462,
+  "sec": 65
+ },
+ "사신소년_2부_ep074": {
+  "size": [
+   828,
+   205222
+  ],
+  "margin": 0,
+  "pieces_all": 127,
+  "pieces_used": 127,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 124,
+  "pairs": 106,
+  "first_appearances": 18,
+  "ccip_threshold": 0.1462,
+  "sec": 78
+ },
+ "사신소년_2부_ep075": {
+  "size": [
+   828,
+   225428
+  ],
+  "margin": 0,
+  "pieces_all": 112,
+  "pieces_used": 112,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 135,
+  "pairs": 113,
+  "first_appearances": 22,
+  "ccip_threshold": 0.1462,
+  "sec": 78
+ },
+ "사신소년_2부_ep080": {
+  "size": [
+   828,
+   237370
+  ],
+  "margin": 0,
+  "pieces_all": 124,
+  "pieces_used": 124,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 107,
+  "pairs": 90,
+  "first_appearances": 17,
+  "ccip_threshold": 0.1462,
+  "sec": 73
+ },
+ "사신소년_2부_ep088": {
+  "size": [
+   828,
+   220800
+  ],
+  "margin": 0,
+  "pieces_all": 125,
+  "pieces_used": 125,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 189,
+  "pairs": 155,
+  "first_appearances": 34,
+  "ccip_threshold": 0.1462,
+  "sec": 150
+ },
+ "사신소년_2부_ep116": {
+  "size": [
+   828,
+   306442
+  ],
+  "margin": 0,
+  "pieces_all": 164,
+  "pieces_used": 164,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 95,
+  "pairs": 84,
+  "first_appearances": 11,
+  "ccip_threshold": 0.1462,
+  "sec": 142
+ },
+ "사신소년_2부_ep117": {
+  "size": [
+   828,
+   272564
+  ],
+  "margin": 0,
+  "pieces_all": 148,
+  "pieces_used": 148,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 90,
+  "pairs": 72,
+  "first_appearances": 18,
+  "ccip_threshold": 0.1462,
+  "sec": 81
+ },
+ "사신소년_2부_ep128": {
+  "size": [
+   828,
+   272450
+  ],
+  "margin": 0,
+  "pieces_all": 136,
+  "pieces_used": 136,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 120,
+  "pairs": 106,
+  "first_appearances": 14,
+  "ccip_threshold": 0.1462,
+  "sec": 83
  }
 }

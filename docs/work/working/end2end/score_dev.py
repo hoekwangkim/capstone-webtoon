@@ -1,5 +1,6 @@
 # end-to-end 기준선: 판정 답(out_judge_<판>.jsonl)을 정답지와 맞대어 채점한다. 단계 3은 개발용 회차만 넣는다.
-# 쓰는 법: python score_dev.py <오류사례_목록.xlsx> <out_judge_*.jsonl> [결과 json]
+# 쓰는 법: python score_dev.py <오류사례_목록.xlsx> <out_judge_*.jsonl> [결과 json] [dev|report]
+#   dev(기본) = 개발용 6회차, report = report_episodes.json의 보고용 회차(단계 5).
 # 규칙(계획서 「조건」): "있음" 답의 검사 조각 y 범위가 정답 줄 「오류 위치 y」와 겹치고 종류가 같으면 그 줄을 찾음.
 #   한 줄에 맞은 답이 여럿이면 하나만 맞음, 나머지는 중복. precision = 맞음 / ("있음" 답 - 중복).
 # 질문 v1부터 "같은인물: 아니오"인 답은 "없음"으로 본다(짝이 틀렸다고 model이 답한 것). 이 규칙을 빼고 센 값도 함께 낸다.
@@ -57,7 +58,14 @@ def kinds(a, same_obj=False):
     return out
 
 
-def answer_lines(xlsx, summary):
+def episode_set(which):
+    if which == "dev":
+        return DEV
+    eps = json.load(open(os.path.join(HERE, "report_episodes.json"), encoding="utf-8"))["episodes"]
+    return {(e.split("/")[0], int(e.split("/ep")[1])) for e in eps}
+
+
+def answer_lines(xlsx, summary, eps=DEV):
     ws = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)["목록"]
     out = []
     for line, r in enumerate(ws.iter_rows(min_row=2, values_only=True), 2):
@@ -66,7 +74,7 @@ def answer_lines(xlsx, summary):
             key = (r[0], int(r[1]))
         except (TypeError, ValueError):
             continue
-        if key not in DEV or r[4] not in CODES or line in DROP or r[11] is None:
+        if key not in eps or r[4] not in CODES or line in DROP or r[11] is None:
             continue
         tag = f"{key[0]}_ep{key[1]:03d}"
         y0, y1 = int(r[11]), int(r[12])
@@ -128,19 +136,23 @@ def breakdown(rows, lines, tkeys):
     return {"by_code": by_code, "by_work": by_work}
 
 
-def main(xlsx, out_path, save=None):
+def main(xlsx, out_path, save=None, which="dev"):
     summary = json.load(open(os.path.join(HERE, "pairs_summary.json"), encoding="utf-8"))
-    lines_all = answer_lines(xlsx, summary)
+    eps = episode_set(which)
+    lines_all = answer_lines(xlsx, summary, eps)
     lines_wo3 = [L for L in lines_all if L["line"] not in PENDING]
     rows = {}
     for l in open(out_path, encoding="utf-8"):
         if l.strip():
             r = json.loads(l)
             rows[r["key"]] = r   # 같은 쌍을 두 번 돌렸으면 마지막 답
-    rows = list(rows.values())
+    rows = [r for r in rows.values() if (r["episode"].split("/")[0], int(r["episode"].split("/ep")[1])) in eps]
+    missing = {f"{w}/ep{n:03d}" for w, n in eps} - {r["episode"] for r in rows}
+    if missing:
+        print("답이 하나도 없는 회차:", sorted(missing), file=sys.stderr)
     for r in rows:
         r["parsed"] = parse(r.get("answer"))
-    tk = target_keys()
+    tk = target_keys() if which == "dev" else None   # 오류 인물 사람 확인은 개발용만 있음
     res = {
         "answers": len(rows),
         "errors": sum("error" in r for r in rows),

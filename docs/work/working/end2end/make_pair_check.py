@@ -34,7 +34,9 @@ def render(bgr, side):
 def write_page(out, items, title, lskey):
     page = open(os.path.join(HERE, "pair_check_page.html"), encoding="utf-8").read()
     page = page.replace("__TITLE__", title).replace("__LSKEY__", lskey)
-    open(out, "w", encoding="utf-8").write(page.replace("__ITEMS__", json.dumps(items, ensure_ascii=False)))
+    # <script> 안에 넣으므로 모델 답 글에 "</script>"가 있어도 script가 끝나지 않게 "</"를 바꾼다(JSON 값은 그대로).
+    data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    open(out, "w", encoding="utf-8").write(page.replace("__ITEMS__", data))
 
 
 def main(n, out):

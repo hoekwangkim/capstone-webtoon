@@ -1,0 +1,1 @@
+{"source": "Colab 셀 6 출력 그대로 (2026-11-23, 한 번에 728쌍, 19:41~21:50)", "RESULT": {"env": {"gpu": "Tesla T4", "dtype": "torch.float16", "torch": "2.14.1+cu130", "transformers": "5.22.2", "load_sec": 370.7}, "ver": "v3", "max_new": 160, "pairs": 728, "answered": 728, "errors": 0, "mean_sec": 9.42}}

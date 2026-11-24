@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "page": "비교 쌍 확인",
+ "ans": {
+  "p01": "diff",
+  "p02": "same",
+  "p03": "same",
+  "p04": "same",
+  "p05": "same",
+  "p06": "unsure",
+  "p07": "unsure",
+  "p08": "diff",
+  "p09": "same",
+  "p10": "diff",
+  "p11": "same",
+  "p12": "same",
+  "p13": "diff",
+  "p14": "diff",
+  "p15": "same",
+  "p16": "same",
+  "p17": "diff",
+  "p18": "diff",
+  "p19": "same",
+  "p20": "same"
+ }
+}

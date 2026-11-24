@@ -1,0 +1,1 @@
+{"source": "Colab 셀 6 출력 그대로 (2026-11-22)", "RESULT": {"env": {"gpu": "Tesla T4", "dtype": "torch.float16", "torch": "2.14.1+cu130", "transformers": "5.22.2", "load_sec": 308.8}, "ver": "v1", "pairs": 728, "answered": 728, "errors": 0, "mean_sec": 9.27}, "total_min": 114.5}

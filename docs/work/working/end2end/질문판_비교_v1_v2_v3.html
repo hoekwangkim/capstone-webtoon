@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>판정 질문 v1·v2·v3 비교</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--muted:#66645e;--line:#dddbd4;--card:#fff;--v1:#2f6fb3;--v2:#b0632a;--v3:#3d8a5a;--hl:#fff3c4;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--fg:#ecebe6;--muted:#a3a19a;--line:#3a3935;--card:#22211f;--v1:#6fa6e0;--v2:#e0955c;--v3:#6fc08d;--hl:#4a3f12;--bad:#f08b83}}
+:root[data-theme="dark"]{--bg:#171716;--fg:#ecebe6;--muted:#a3a19a;--line:#3a3935;--card:#22211f;--v1:#6fa6e0;--v2:#e0955c;--v3:#6fc08d;--hl:#4a3f12;--bad:#f08b83}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.5rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+.sub{color:var(--muted);font-size:.9rem;margin:0}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font-weight:600}
+th.v1{color:var(--v1)}th.v2{color:var(--v2)}th.v3{color:var(--v3)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.best{font-weight:700}
+.chg{background:var(--hl)}
+.tag{font-size:.78rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:1rem}
+.card.v1 h3{color:var(--v1)}.card.v2 h3{color:var(--v2)}.card.v3 h3{color:var(--v3)}
+.card ul{margin:6px 0 0;padding-left:18px}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:4px 0 2px;background:var(--line)}
+.bar span{display:block;height:100%}
+.k-lr{background:#7a5fc2}.k-col{background:#d08a2e}.k-gen{background:#3f9a9a}.k-etc{background:#999}
+.legend span{display:inline-block;margin-right:12px;font-size:.82rem}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:2px;vertical-align:middle}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.82rem;line-height:1.55}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.note{border-left:3px solid var(--muted);padding:4px 12px;color:var(--muted);font-size:.88rem}
+.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>판정 질문 v1 · v2 · v3 비교</h1>
+<p class="sub">end-to-end 기준선 단계 3 · 개발용 6회차, 비교 쌍 728개 · 2026-11-22 ~ 23</p>
+<p class="sub">출처: <code>end2end/prompts/judge_v{1,2,3}.txt</code>, <code>end2end/out/score_v{1,2,3}_dev.json</code>, <code>judge_v{1,2,3}_result.json</code>, <code>task_미정_end2end기준선_stage3.md</code>. 숫자는 이 파일들과 다르면 파일을 믿으세요.</p>
+
+<h2>한눈에</h2>
+<div class="cards">
+  <div class="card v1"><h3>v1 · 그냥 묻기</h3>
+    세 오류를 한 번에 묻고, 오류가 아닌 것은 짧게만 적었습니다.
+    <ul><li>F1 <b>0.032</b>, 세 판 중 가장 높음</li><li>「있음」 59%. 대부분 좌우(348)</li><li>맞은 좌우 줄 중에는 근거가 정답과 반대인 것이 있음</li></ul></div>
+  <div class="card v2"><h3>v2 · 좌우를 쪼개 묻기</h3>
+    좌우를 직접 묻지 않았습니다. 그림마다 쥔 물건·몸 앞/뒤·손위치를 받아, 규칙으로 인물 자신의 손을 계산했습니다.
+    <ul><li>F1 0.009, 정답 줄 1개(5번)만 찾음</li><li>손위치 답이 「왼쪽」으로 쏠려(361 대 19) 규칙이 작동하지 않음</li></ul></div>
+  <div class="card v3"><h3>v3 · v1 형식으로 돌아가 오탐 막기</h3>
+    v1 형식으로 돌아갔습니다. v2 표본에서 본 오답 원인(테두리 밖, 조명, 물건 집기)을 막는 문장을 넣고, 좌우를 좁혔습니다.
+    <ul><li>F1 0.021</li><li>좌우 「있음」은 줄었지만(44), 색속성은 늘어남(236)</li><li>맞은 3줄 중 2줄은 근거가 정답과 다름</li></ul></div>
+</div>
+
+<h2>점수</h2>
+<div class="wrap"><table>
+<tr><th></th><th class="v1">v1</th><th class="v2">v2</th><th class="v3">v3</th></tr>
+<tr><td>찾은 정답 줄 (9줄 중)</td><td>7 (4, 5, 26, 31, 34, 35, 36)</td><td>1 (5)</td><td>3 (5, 31, 35)</td></tr>
+<tr><td>recall</td><td class="num best">0.778</td><td class="num">0.111</td><td class="num">0.333</td></tr>
+<tr><td>precision</td><td class="num best">0.017</td><td class="num">0.005</td><td class="num">0.011</td></tr>
+<tr><td>F1</td><td class="num best">0.032</td><td class="num">0.009</td><td class="num">0.021</td></tr>
+<tr><td>무작위 기대값 recall / precision</td><td class="num">0.455 / 0.010</td><td class="num">0.079 / 0.003</td><td class="num">0.129 / 0.004</td></tr>
+<tr><td>무작위 대비 recall · precision</td><td class="num">1.7배 · 1.7배</td><td class="num">1.4배 · 1.7배</td><td class="num best">2.6배 · 2.8배</td></tr>
+<tr><td>3번 줄 넣은 recall (10줄)</td><td class="num">0.8</td><td class="num">0.2</td><td class="num">0.4</td></tr>
+<tr><td>종류를 안 따진 recall</td><td class="num">0.778</td><td class="num">0.556</td><td class="num">0.556</td></tr>
+<tr><td>「있음」 답 / 중복</td><td class="num">426 / 2</td><td class="num">211 / 0</td><td class="num">283 / 0</td></tr>
+<tr><td>같은인물 「아니오」</td><td class="num">144</td><td class="num">182</td><td class="num">131</td></tr>
+<tr><td>JSON으로 안 읽힌 답</td><td class="num">3</td><td class="num">3</td><td class="num">1</td></tr>
+<tr><td>답 최대 tokens / 평균 길이 / 상한에 걸린 답</td><td class="num">120 / 78.4 / 4</td><td class="num">220 / 145.1 / 1</td><td class="num">160 / 77.5 / 1</td></tr>
+<tr><td>쌍당 시간 (T4)</td><td class="num">9.27초</td><td class="num">15.19초</td><td class="num">9.42초</td></tr>
+</table></div>
+<p class="note">정답 줄: 개발용 회차에서 좌우·생성소멸·색속성인 줄. 18·33번은 뺐고, 확인 중인 3번 줄도 뺀 9줄 기준입니다. 한 줄이 recall 0.111이라 판끼리의 차이는 크게 흔들릴 수 있습니다(추론). 무작위 기대값은 같은 판의 답을 쌍 사이에서 500번 섞어 채점한 평균입니다. 「무작위 대비」는 이 기대값으로 나눈 값입니다.</p>
+
+<h2>「있음」 답의 종류 <span class="tag">(같은인물 「아니오」 뺌)</span></h2>
+<div class="legend"><span><i class="k-lr"></i>좌우</span><span><i class="k-col"></i>색속성</span><span><i class="k-gen"></i>생성소멸</span><span><i class="k-etc"></i>목록에 없는 종류</span></div>
+<p style="margin:10px 0 0"><b style="color:var(--v1)">v1</b> 426 = 좌우 348 · 색속성 78</p>
+<div class="bar"><span class="k-lr" style="width:47.8%"></span><span class="k-col" style="width:10.7%"></span></div>
+<p style="margin:10px 0 0"><b style="color:var(--v2)">v2</b> 226 = 색속성 130 · 생성소멸 69 · 좌우 27 (좌우는 규칙으로 계산)</p>
+<div class="bar"><span class="k-col" style="width:17.9%"></span><span class="k-gen" style="width:9.5%"></span><span class="k-lr" style="width:3.7%"></span></div>
+<p style="margin:10px 0 0"><b style="color:var(--v3)">v3</b> 283 = 색속성 236 · 좌우 44 · 「소품」 3</p>
+<div class="bar"><span class="k-col" style="width:32.4%"></span><span class="k-lr" style="width:6.0%"></span><span class="k-etc" style="width:0.4%"></span></div>
+<p class="note">막대 전체 길이는 쌍 728개입니다. v2는 한 답이 좌우와 다른 종류를 함께 가질 수 있어 종류의 합(226)이 「있음」 답 수(211)보다 큽니다.</p>
+
+<h2>질문에서 바꾼 것</h2>
+<p class="sub">노란 칸은 앞 판에서 바뀐 곳입니다.</p>
+<div class="wrap"><table>
+<tr><th style="width:17%">항목</th><th class="v1">v1</th><th class="v2">v2</th><th class="v3">v3</th></tr>
+<tr><td>오류가 드물다는 안내</td><td>없음</td><td class="chg">「대부분의 쌍에는 작화 오류가 없습니다. 기준에 맞을 때만 오류로」</td><td>v2와 같음</td></tr>
+<tr><td>테두리 밖 인물</td><td>언급 없음</td><td>언급 없음</td><td class="chg">「테두리 밖의 다른 인물은 보지 마세요」</td></tr>
+<tr><td>같은인물</td><td>같은 인물인지 보라</td><td>같음</td><td class="chg">얼굴·머리 모양·옷이 달라 확실하지 않으면 「아니오」</td></tr>
+<tr><td>「있음」 조건</td><td>외형·소품에 그림 실수가 있는지</td><td class="chg">두 그림 모두에서 분명히 보이는 같은 부분이 달라졌을 때만</td><td>v2와 같음</td></tr>
+<tr><td>오류가 아닌 것</td><td>자세, 표정, 보는 각도, 가려짐, 그림 크기, 검사 컷에서 안 보이는 부분</td><td class="chg">더함: 향한 방향, 빛과 그림자, 흐림, 앞모습·뒷모습이라 다른 글자가 보이는 것, 작아서 안 보이는 세부</td><td class="chg">더함: 조명 때문에 달라 보이는 색, 물건을 집거나 내려놓는 등 장면 속 행동으로 생긴 차이, 다른 동작을 하느라 다른 손을 쓰는 것</td></tr>
+<tr><td>좌우 묻는 법</td><td>직접: 「인물 자신의 왼쪽과 오른쪽이 바뀜」 (예: 쥔 손, 흉터·가르마 위치)</td><td class="chg">묻지 않음. 그림마다 쥔 물건·몸(앞/뒤)·손위치(머리보다 그림 왼쪽/오른쪽)를 받고, <code>score_dev.py</code>의 규칙으로 인물 자신의 손을 정함</td><td class="chg">다시 직접 묻되 좁힘: 「두 그림 모두에서 같은 물건을 한 손에 쥐고 있는데 쥔 손이 바뀜. 인물 몸 기준으로」</td></tr>
+<tr><td>생성소멸 예시</td><td>장신구가 없어짐</td><td>같음</td><td class="chg">「늘 지니던」 물건이나 몸의 특징, 예시에 얼굴의 점을 더함</td></tr>
+<tr><td>색속성</td><td colspan="3">세 판 모두 같음: 같은 물건의 색, 글자·무늬, 모양, 착용 위치가 바뀜</td></tr>
+<tr><td>답 JSON 칸</td><td>같은인물, 차이, 종류, 부위, 소품, 근거</td><td class="chg">더함: 앞컷·검사컷 각각 쥔물건, 몸, 손위치 (6칸). 종류에서 좌우를 뺌</td><td class="chg">v1과 같음</td></tr>
+<tr><td>답 최대 tokens</td><td>120</td><td class="chg">220 (답이 길어서)</td><td class="chg">160</td></tr>
+</table></div>
+
+<h2>판마다 본 틀린 답의 원인</h2>
+<div class="wrap"><table>
+<tr><th style="width:22%">원인</th><th class="v1">v1</th><th class="v2">v2</th><th class="v3">v3</th></tr>
+<tr><td>「있음」을 너무 많이 말함</td><td class="bad">59%, 좌우 348개</td><td>29%로 줄었지만 정답도 못 찾음</td><td>39%, 색속성으로 옮겨 감</td></tr>
+<tr><td>손을 못 읽음</td><td>맞은 좌우 줄에 근거 방향이 반대인 답</td><td class="bad">손위치 왼쪽 361 / 오른쪽 19. 30번 줄의 손위치를 잘못 봄</td><td class="bad">같은 근거 「검을 쥔 손이 왼손에서 오른손으로」가 44개 중 16개. 31번 줄은 방향이 반대, 35번 줄(정답은 무릎)은 손 이야기로 맞음</td></tr>
+<tr><td>짝이 다른 인물</td><td>—</td><td>32번 줄, 생성소멸 오답</td><td>34번 줄, 색속성 오답에도 같은인물 「예」</td></tr>
+<tr><td>테두리 밖 인물을 판정</td><td>—</td><td>복학왕 49화 오답</td><td>문장을 넣은 뒤로 표본에서는 못 봄</td></tr>
+<tr><td>빛·보이는 면을 색 바뀜으로 봄</td><td>—</td><td>흰 코트가 조명으로 회색</td><td>흰 가면 정면과 후드 뒷모습을 「얼굴 흰색 → 검은색」으로 봄</td></tr>
+<tr><td>물건을 들고 내려놓은 것</td><td>—</td><td>「있음」 211개 중 117개는 한 컷에만 쥔 물건이 있음</td><td>한 컷에만 검이 있는데 좌우로 답함</td></tr>
+</table></div>
+<p class="note">v2 표본은 정답 줄 2개와 오답 6개, v3 표본은 정답 줄 1개와 오답 5개를 그림으로 봤습니다. v1은 오답 8개를 봤고, 거기서 본 유형을 v2의 「오류가 아닌 것」에 넣었습니다. 「—」는 그 판에서 따로 세거나 기록하지 않았다는 뜻입니다.</p>
+
+<h2>무엇을 알았나</h2>
+<ul>
+  <li><b>세 판 모두 무작위 기대값에 가깝습니다.</b> 질문 문장으로 오답을 하나 막으면 다른 종류로 옮겨 갔습니다. v3에서는 좌우가 줄어든 만큼 색속성이 늘었습니다.</li>
+  <li><b>질문으로 못 고치는 원인이 남았습니다(추론).</b>
+    <ul><li>짝이 다른 인물입니다.</li><li>좌우 정상 장면 7개 중 3개가 오류보다 뒤에 있어, 앞 등장만 보는 짝 후보에 들지 않습니다.</li><li>model이 인물 자신의 손을 읽지 못합니다.</li></ul>
+    캐릭터 시트 입력이 필요하다는 근거로 남겼습니다.</li>
+  <li><b>단계 5에 쓸 판은 아직 정하지 않았습니다.</b> 제안은 F1이 가장 높은 v1이고, 무작위 대비 비율이 가장 큰 v3가 대안입니다.</li>
+</ul>
+
+<h2>질문 전문</h2>
+<details><summary style="color:var(--v1)">v1 (judge_v1.txt)</summary>
+<pre>Picture 1은 앞 컷, Picture 2는 검사할 컷입니다. 두 그림에서 빨간 테두리 안의 인물이 대상입니다. 빨간 테두리는 표시일 뿐 그림의 일부가 아닙니다.
+1) 먼저 두 빨간 테두리 안의 인물이 같은 인물인지 보세요.
+2) 같은 인물이면, 앞 컷과 비교해 검사할 컷에서 이 인물의 외형이나 소품에 그림 실수(작화 오류)가 있는지 보세요. 자세, 표정, 보는 각도, 가려짐, 그림 크기처럼 장면에 따라 자연스럽게 달라진 것은 오류가 아닙니다. 검사할 컷에서 안 보이는 부분은 오류가 아닙니다.
+오류 종류:
+- 좌우: 인물 자신의 왼쪽과 오른쪽이 바뀜 (예: 오른손에 쥐던 물건을 왼손에 쥠, 흉터나 가르마 위치가 반대)
+- 생성소멸: 있던 물건이나 특징이 사라지거나 없던 것이 생김 (예: 하고 있던 장신구가 없어짐)
+- 색속성: 같은 물건의 색, 글자·무늬, 모양, 착용 위치가 바뀜 (예: 옷 색이나 옷에 쓰인 글자가 바뀜)
+다음 JSON 한 줄로만 답하세요. 근거는 짧은 한 문장으로 씁니다.
+{"같은인물": "예 또는 아니오", "차이": "있음 또는 없음", "종류": "좌우, 생성소멸, 색속성, 없음 중 하나", "부위": "머리, 얼굴, 상의, 하의, 손·팔, 신발, 소품, 없음 중 하나", "소품": "소품 이름, 소품이 아니면 없음", "근거": "짧은 한 문장"}</pre></details>
+<details><summary style="color:var(--v2)">v2 (judge_v2.txt)</summary>
+<pre>Picture 1은 앞 컷, Picture 2는 검사할 컷입니다. 두 그림에서 빨간 테두리 안의 인물이 대상입니다. 빨간 테두리는 표시일 뿐 그림의 일부가 아닙니다.
+대부분의 쌍에는 작화 오류가 없습니다. 아래 기준에 맞을 때만 오류로 답하세요.
+1) 같은인물: 두 빨간 테두리 안의 인물이 같은 인물인지 보세요.
+2) 각 그림에서 이 인물이 한 손에 쥔 물건(검, 휴대전화 등)을 적으세요. 쥔 물건이 없거나 쥔 손이 안 보이면 "없음"입니다.
+- 몸: 이 인물의 얼굴이나 가슴(몸 앞쪽)이 더 보이면 "앞", 등이 더 보이면 "뒤"입니다.
+- 손위치: 물건을 쥔 손이 그림에서 이 인물의 머리보다 왼쪽에 있으면 "왼쪽", 오른쪽에 있으면 "오른쪽"입니다. 그림의 왼쪽·오른쪽을 묻는 것이고, 인물 자신의 왼손·오른손을 묻는 것이 아닙니다. 쥔 물건이 없으면 "없음"입니다.
+3) 차이: 같은 인물이면, 앞 컷과 비교해 검사할 컷에서 이 인물의 외형이나 소품이 다르게 그려졌는지 보세요. 두 그림 모두에서 분명히 보이는 같은 부분이 달라졌을 때만 "있음"입니다.
+오류가 아닌 것: 자세, 표정, 얼굴이나 몸이 향한 방향, 보는 각도, 가려짐, 그림 크기, 빛과 그림자, 흐림. 앞모습과 뒷모습처럼 보이는 면이 달라 다른 글자나 무늬가 보이는 것. 한쪽 그림에서 안 보이는 부분. 인물이 작게 그려져 세부가 안 보이는 것.
+오류 종류:
+- 생성소멸: 있던 물건이나 특징이 사라지거나 없던 것이 생김 (예: 하고 있던 장신구가 없어짐)
+- 색속성: 같은 물건의 색, 글자·무늬, 모양, 착용 위치가 바뀜 (예: 옷 색이나 옷에 쓰인 글자가 바뀜)
+왼손과 오른손이 바뀌었는지는 3)에서 답하지 않습니다. 2)의 답으로 따로 셉니다.
+다음 JSON 한 줄로만 답하세요. 근거는 짧은 한 문장으로 씁니다.
+{"같은인물": "예 또는 아니오", "앞컷_쥔물건": "물건 이름 또는 없음", "앞컷_몸": "앞 또는 뒤", "앞컷_손위치": "왼쪽, 오른쪽, 없음 중 하나", "검사컷_쥔물건": "물건 이름 또는 없음", "검사컷_몸": "앞 또는 뒤", "검사컷_손위치": "왼쪽, 오른쪽, 없음 중 하나", "차이": "있음 또는 없음", "종류": "생성소멸, 색속성, 없음 중 하나", "부위": "머리, 얼굴, 상의, 하의, 손·팔, 신발, 소품, 없음 중 하나", "소품": "소품 이름, 소품이 아니면 없음", "근거": "짧은 한 문장"}</pre>
+<p class="note">v2 좌우 규칙 (<code>score_dev.py</code> OWN): (몸 앞, 손위치 왼쪽) → 오른손, (앞, 오른쪽) → 왼손, (뒤, 왼쪽) → 왼손, (뒤, 오른쪽) → 오른손. 두 컷 모두 쥔 물건이 있고 계산한 손이 다르면 좌우 「있음」입니다.</p></details>
+<details><summary style="color:var(--v3)">v3 (judge_v3.txt)</summary>
+<pre>Picture 1은 앞 컷, Picture 2는 검사할 컷입니다. 두 그림에서 빨간 테두리 안의 인물이 대상입니다. 빨간 테두리는 표시일 뿐 그림의 일부가 아닙니다. 테두리 밖의 다른 인물은 보지 마세요.
+대부분의 쌍에는 작화 오류가 없습니다. 아래 기준에 맞을 때만 오류로 답하세요.
+1) 같은인물: 두 빨간 테두리 안의 인물이 같은 인물인지 보세요. 얼굴, 머리 모양, 옷이 달라 확실하지 않으면 "아니오"입니다.
+2) 차이: 같은 인물이면, 앞 컷과 비교해 검사할 컷에서 이 인물의 외형이나 소품이 다르게 그려졌는지 보세요. 두 그림 모두에서 분명히 보이는 같은 부분이 달라졌을 때만 "있음"입니다.
+오류가 아닌 것: 자세, 표정, 얼굴이나 몸이 향한 방향, 보는 각도, 가려짐, 그림 크기, 빛과 그림자, 조명 때문에 달라 보이는 색, 흐림. 앞모습과 뒷모습처럼 보이는 면이 달라 다른 글자나 무늬가 보이는 것. 한쪽 그림에서 안 보이는 부분. 인물이 작게 그려져 세부가 안 보이는 것. 물건을 집거나 내려놓는 것처럼 장면 속 행동으로 생긴 차이. 다른 동작을 하느라 다른 손을 쓰는 것.
+오류 종류:
+- 좌우: 두 그림 모두에서 같은 물건을 한 손에 쥐고 있는데, 쥔 손이 인물 자신의 오른손과 왼손으로 바뀜 (예: 오른손에 쥐던 검을 왼손에 쥠). 손이 그림의 왼쪽에 있는지 오른쪽에 있는지가 아니라 인물 몸 기준으로 보세요.
+- 생성소멸: 늘 지니던 물건이나 몸의 특징이 사라지거나 없던 것이 생김 (예: 하고 있던 장신구나 얼굴의 점이 없어짐)
+- 색속성: 같은 물건의 색, 글자·무늬, 모양, 착용 위치가 바뀜 (예: 옷 색이나 옷에 쓰인 글자가 바뀜)
+다음 JSON 한 줄로만 답하세요. 근거는 짧은 한 문장으로 씁니다.
+{"같은인물": "예 또는 아니오", "차이": "있음 또는 없음", "종류": "좌우, 생성소멸, 색속성, 없음 중 하나", "부위": "머리, 얼굴, 상의, 하의, 손·팔, 신발, 소품, 없음 중 하나", "소품": "소품 이름, 소품이 아니면 없음", "근거": "짧은 한 문장"}</pre></details>
+
+<h2>세 판에서 같은 조건</h2>
+<p>모델과 환경:</p>
+<ul>
+  <li>model: Qwen3-VL-8B-Instruct, 4bit nf4 + double quant, float16.</li>
+  <li>환경: Colab T4, torch 2.14.1+cu130, transformers 5.22.2.</li>
+</ul>
+<p>입력과 답:</p>
+<ul>
+  <li>비교 쌍은 단계 2에서 만든 같은 728쌍입니다. 짝은 앞 조각 등장 가운데 CCIP 거리가 가장 작은 하나입니다.</li>
+  <li>그림은 앞 컷 조각과 검사 컷 조각입니다. 대상 인물에 빨간 테두리를 둘렀고, 그림당 80만 화소가 상한입니다.</li>
+  <li>답은 greedy입니다. 판마다 한 번씩 돌렸습니다.</li>
+</ul>
+<p>채점: 「있음」 답의 조각 y가 정답 줄 y와 겹치고 종류가 같으면 그 줄을 찾은 것으로 셉니다. 같은인물 「아니오」인 답은 「없음」으로 셉니다.</p>
+</main>
+</body>
+</html>

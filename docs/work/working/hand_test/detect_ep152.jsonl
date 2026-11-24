@@ -1,0 +1,128 @@
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 1, "y0": 320, "y1": 1618, "w": 690, "persons": [{"i": 0, "box": [416, 253, 491, 487], "score": 0.822, "crop": "p001_0.jpg"}, {"i": 1, "box": [469, 429, 616, 622], "score": 0.794, "crop": "p001_1.jpg"}, {"i": 2, "box": [0, 379, 112, 572], "score": 0.793, "crop": "p001_2.jpg"}, {"i": 3, "box": [363, 608, 544, 887], "score": 0.793, "crop": "p001_3.jpg"}, {"i": 4, "box": [0, 991, 135, 1221], "score": 0.782, "crop": "p001_4.jpg"}, {"i": 5, "box": [112, 368, 274, 528], "score": 0.781, "crop": "p001_5.jpg"}, {"i": 6, "box": [538, 850, 690, 1066], "score": 0.77, "crop": "p001_6.jpg"}, {"i": 7, "box": [120, 540, 323, 797], "score": 0.68, "crop": "p001_7.jpg"}], "sec": 1.63}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 2, "y0": 1756, "y1": 3070, "w": 690, "persons": [{"i": 0, "box": [93, 464, 556, 1218], "score": 0.816, "crop": "p002_0.jpg"}], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 3, "y0": 3287, "y1": 4422, "w": 690, "persons": [{"i": 0, "box": [14, 272, 673, 923], "score": 0.733, "crop": "p003_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 4, "y0": 4614, "y1": 5479, "w": 690, "persons": [{"i": 0, "box": [0, 348, 622, 861], "score": 0.886, "crop": "p004_0.jpg"}], "sec": 0.33}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 5, "y0": 5766, "y1": 6968, "w": 690, "persons": [], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 6, "y0": 7432, "y1": 10499, "w": 690, "persons": [{"i": 0, "box": [51, 271, 637, 1671], "score": 0.832, "crop": "p006_0.jpg"}, {"i": 1, "box": [33, 1942, 627, 3066], "score": 0.533, "crop": "p006_1.jpg"}], "sec": 0.48}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 7, "y0": 10572, "y1": 11040, "w": 690, "persons": [], "sec": 0.36}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 8, "y0": 11295, "y1": 12318, "w": 690, "persons": [], "sec": 0.32}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 9, "y0": 12694, "y1": 14800, "w": 690, "persons": [{"i": 0, "box": [9, 459, 557, 1571], "score": 0.77, "crop": "p009_0.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 10, "y0": 15077, "y1": 16592, "w": 690, "persons": [], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 11, "y0": 16807, "y1": 17910, "w": 690, "persons": [{"i": 0, "box": [322, 325, 663, 819], "score": 0.845, "crop": "p011_0.jpg"}, {"i": 1, "box": [0, 319, 341, 824], "score": 0.375, "crop": "p011_1.jpg"}], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 12, "y0": 18244, "y1": 19946, "w": 690, "persons": [{"i": 0, "box": [7, 500, 664, 1687], "score": 0.74, "crop": "p012_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 13, "y0": 20132, "y1": 21857, "w": 690, "persons": [{"i": 0, "box": [57, 461, 617, 1328], "score": 0.308, "crop": "p013_0.jpg"}], "sec": 0.24}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 14, "y0": 22095, "y1": 23924, "w": 690, "persons": [{"i": 0, "box": [0, 512, 690, 1594], "score": 0.871, "crop": "p014_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 15, "y0": 24404, "y1": 25537, "w": 690, "persons": [{"i": 0, "box": [0, 3, 690, 1132], "score": 0.962, "crop": "p015_0.jpg"}], "sec": 0.22}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 16, "y0": 26006, "y1": 27355, "w": 690, "persons": [{"i": 0, "box": [84, 214, 615, 1074], "score": 0.519, "crop": "p016_0.jpg"}], "sec": 0.23}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 17, "y0": 27544, "y1": 28960, "w": 690, "persons": [], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 18, "y0": 29272, "y1": 30882, "w": 690, "persons": [{"i": 0, "box": [0, 1051, 406, 1610], "score": 0.869, "crop": "p018_0.jpg"}, {"i": 1, "box": [312, 339, 505, 661], "score": 0.819, "crop": "p018_1.jpg"}, {"i": 2, "box": [171, 761, 493, 1167], "score": 0.686, "crop": "p018_2.jpg"}, {"i": 3, "box": [511, 469, 690, 689], "score": 0.566, "crop": "p018_3.jpg"}, {"i": 4, "box": [159, 549, 316, 765], "score": 0.505, "crop": "p018_4.jpg"}, {"i": 5, "box": [378, 636, 684, 1030], "score": 0.381, "crop": "p018_5.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 19, "y0": 31499, "y1": 32328, "w": 690, "persons": [], "sec": 0.29}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 20, "y0": 33063, "y1": 34205, "w": 690, "persons": [], "sec": 0.22}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 21, "y0": 34417, "y1": 35696, "w": 690, "persons": [{"i": 0, "box": [0, 694, 353, 1081], "score": 0.536, "crop": "p021_0.jpg"}], "sec": 0.29}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 22, "y0": 35939, "y1": 37645, "w": 690, "persons": [{"i": 0, "box": [0, 540, 680, 1704], "score": 0.753, "crop": "p022_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 23, "y0": 37910, "y1": 39528, "w": 690, "persons": [{"i": 0, "box": [0, 278, 689, 1271], "score": 0.849, "crop": "p023_0.jpg"}], "sec": 0.32}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 24, "y0": 39836, "y1": 43208, "w": 690, "persons": [{"i": 0, "box": [21, 1678, 556, 2916], "score": 0.714, "crop": "p024_0.jpg"}, {"i": 1, "box": [8, 586, 684, 1983], "score": 0.37, "crop": "p024_1.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 25, "y0": 43489, "y1": 44360, "w": 690, "persons": [{"i": 0, "box": [0, 344, 690, 870], "score": 0.567, "crop": "p025_0.jpg"}], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 26, "y0": 44440, "y1": 44958, "w": 690, "persons": [{"i": 0, "box": [427, 159, 689, 516], "score": 0.501, "crop": "p026_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 27, "y0": 45243, "y1": 46104, "w": 690, "persons": [{"i": 0, "box": [0, 359, 690, 860], "score": 0.773, "crop": "p027_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 28, "y0": 46175, "y1": 48077, "w": 690, "persons": [{"i": 0, "box": [574, 1231, 690, 1578], "score": 0.719, "crop": "p028_0.jpg"}, {"i": 1, "box": [525, 1619, 678, 1902], "score": 0.521, "crop": "p028_1.jpg"}, {"i": 2, "box": [0, 263, 218, 522], "score": 0.398, "crop": "p028_2.jpg"}, {"i": 3, "box": [1, 0, 135, 199], "score": 0.322, "crop": "p028_3.jpg"}], "sec": 0.32}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 29, "y0": 48331, "y1": 49645, "w": 690, "persons": [{"i": 0, "box": [22, 476, 440, 943], "score": 0.776, "crop": "p029_0.jpg"}, {"i": 1, "box": [411, 586, 688, 926], "score": 0.576, "crop": "p029_1.jpg"}], "sec": 0.29}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 30, "y0": 50060, "y1": 52435, "w": 690, "persons": [{"i": 0, "box": [148, 1100, 688, 1955], "score": 0.704, "crop": "p030_0.jpg"}, {"i": 1, "box": [0, 1092, 227, 1611], "score": 0.405, "crop": "p030_1.jpg"}, {"i": 2, "box": [499, 942, 655, 1196], "score": 0.4, "crop": "p030_2.jpg"}], "sec": 0.34}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 31, "y0": 52707, "y1": 54469, "w": 690, "persons": [{"i": 0, "box": [0, 447, 685, 1426], "score": 0.866, "crop": "p031_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 32, "y0": 54782, "y1": 55600, "w": 690, "persons": [], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 33, "y0": 55911, "y1": 57447, "w": 690, "persons": [{"i": 0, "box": [1, 0, 688, 1529], "score": 0.328, "crop": "p033_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 34, "y0": 58040, "y1": 60736, "w": 690, "persons": [], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 35, "y0": 61217, "y1": 62836, "w": 690, "persons": [{"i": 0, "box": [38, 464, 494, 1221], "score": 0.777, "crop": "p035_0.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 36, "y0": 63106, "y1": 64727, "w": 690, "persons": [{"i": 0, "box": [0, 423, 689, 1621], "score": 0.844, "crop": "p036_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 37, "y0": 64927, "y1": 66384, "w": 690, "persons": [], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 38, "y0": 67311, "y1": 68643, "w": 690, "persons": [], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 39, "y0": 68856, "y1": 70909, "w": 690, "persons": [{"i": 0, "box": [36, 928, 422, 1393], "score": 0.701, "crop": "p039_0.jpg"}, {"i": 1, "box": [288, 632, 645, 1380], "score": 0.554, "crop": "p039_1.jpg"}], "sec": 0.33}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 40, "y0": 71037, "y1": 72643, "w": 690, "persons": [], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 41, "y0": 73400, "y1": 73551, "w": 690, "persons": [], "sec": 0.22}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 42, "y0": 73736, "y1": 74615, "w": 690, "persons": [{"i": 0, "box": [0, 0, 688, 878], "score": 0.934, "crop": "p042_0.jpg"}], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 43, "y0": 75129, "y1": 76982, "w": 690, "persons": [{"i": 0, "box": [61, 671, 688, 1853], "score": 0.855, "crop": "p043_0.jpg"}], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 44, "y0": 77024, "y1": 78687, "w": 690, "persons": [{"i": 0, "box": [48, 63, 681, 1647], "score": 0.568, "crop": "p044_0.jpg"}], "sec": 0.37}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 45, "y0": 78964, "y1": 79720, "w": 690, "persons": [{"i": 0, "box": [1, 185, 680, 641], "score": 0.629, "crop": "p045_0.jpg"}], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 46, "y0": 80025, "y1": 81745, "w": 690, "persons": [{"i": 0, "box": [49, 440, 391, 863], "score": 0.486, "crop": "p046_0.jpg"}], "sec": 0.29}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 47, "y0": 82033, "y1": 83126, "w": 690, "persons": [{"i": 0, "box": [1, 50, 689, 1085], "score": 0.617, "crop": "p047_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 48, "y0": 83420, "y1": 84839, "w": 690, "persons": [], "sec": 0.33}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 49, "y0": 85232, "y1": 86256, "w": 690, "persons": [{"i": 0, "box": [0, 360, 377, 795], "score": 0.348, "crop": "p049_0.jpg"}], "sec": 0.32}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 50, "y0": 86482, "y1": 87558, "w": 690, "persons": [{"i": 0, "box": [17, 603, 403, 1069], "score": 0.578, "crop": "p050_0.jpg"}], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 51, "y0": 87984, "y1": 88136, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 52, "y0": 88176, "y1": 89664, "w": 690, "persons": [{"i": 0, "box": [1, 827, 688, 1482], "score": 0.423, "crop": "p052_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 53, "y0": 90096, "y1": 91520, "w": 690, "persons": [{"i": 0, "box": [202, 388, 690, 996], "score": 0.698, "crop": "p053_0.jpg"}], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 54, "y0": 92168, "y1": 93616, "w": 690, "persons": [], "sec": 0.42}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 55, "y0": 94293, "y1": 95009, "w": 690, "persons": [{"i": 0, "box": [15, 36, 393, 604], "score": 0.682, "crop": "p055_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 56, "y0": 95219, "y1": 95311, "w": 690, "persons": [], "sec": 0.33}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 57, "y0": 95382, "y1": 96551, "w": 690, "persons": [{"i": 0, "box": [2, 49, 682, 1156], "score": 0.678, "crop": "p057_0.jpg"}], "sec": 0.34}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 58, "y0": 96954, "y1": 98944, "w": 690, "persons": [{"i": 0, "box": [0, 47, 431, 1183], "score": 0.613, "crop": "p058_0.jpg"}, {"i": 1, "box": [2, 1243, 689, 1990], "score": 0.334, "crop": "p058_1.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 59, "y0": 99312, "y1": 99472, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 60, "y0": 99504, "y1": 100072, "w": 690, "persons": [{"i": 0, "box": [0, 0, 674, 567], "score": 0.633, "crop": "p060_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 61, "y0": 100725, "y1": 103304, "w": 690, "persons": [], "sec": 0.23}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 62, "y0": 103504, "y1": 104775, "w": 690, "persons": [{"i": 0, "box": [311, 505, 624, 866], "score": 0.572, "crop": "p062_0.jpg"}, {"i": 1, "box": [245, 721, 444, 941], "score": 0.398, "crop": "p062_1.jpg"}], "sec": 0.23}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 63, "y0": 105144, "y1": 106864, "w": 690, "persons": [], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 64, "y0": 107192, "y1": 108147, "w": 690, "persons": [{"i": 0, "box": [172, 168, 470, 553], "score": 0.814, "crop": "p064_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 65, "y0": 108185, "y1": 108270, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 66, "y0": 108827, "y1": 109969, "w": 690, "persons": [{"i": 0, "box": [0, 13, 689, 1045], "score": 0.892, "crop": "p066_0.jpg"}], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 67, "y0": 110657, "y1": 111311, "w": 690, "persons": [], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 68, "y0": 111432, "y1": 112130, "w": 690, "persons": [], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 69, "y0": 112264, "y1": 112939, "w": 690, "persons": [{"i": 0, "box": [0, 236, 363, 674], "score": 0.723, "crop": "p069_0.jpg"}, {"i": 1, "box": [241, 1, 689, 627], "score": 0.521, "crop": "p069_1.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 70, "y0": 113096, "y1": 115708, "w": 690, "persons": [{"i": 0, "box": [405, 857, 690, 1701], "score": 0.868, "crop": "p070_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 71, "y0": 115999, "y1": 117495, "w": 690, "persons": [{"i": 0, "box": [0, 337, 690, 1489], "score": 0.872, "crop": "p071_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 72, "y0": 117949, "y1": 118030, "w": 690, "persons": [], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 73, "y0": 118074, "y1": 119007, "w": 690, "persons": [{"i": 0, "box": [0, 2, 689, 932], "score": 0.947, "crop": "p073_0.jpg"}], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 74, "y0": 119575, "y1": 121392, "w": 690, "persons": [], "sec": 0.36}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 75, "y0": 121681, "y1": 122518, "w": 690, "persons": [{"i": 0, "box": [442, 470, 623, 751], "score": 0.804, "crop": "p075_0.jpg"}, {"i": 1, "box": [0, 464, 432, 837], "score": 0.754, "crop": "p075_1.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 76, "y0": 122601, "y1": 123253, "w": 690, "persons": [{"i": 0, "box": [0, 104, 358, 648], "score": 0.833, "crop": "p076_0.jpg"}, {"i": 1, "box": [440, 285, 612, 553], "score": 0.8, "crop": "p076_1.jpg"}], "sec": 0.36}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 77, "y0": 123797, "y1": 124879, "w": 690, "persons": [{"i": 0, "box": [0, 0, 690, 1081], "score": 0.927, "crop": "p077_0.jpg"}], "sec": 0.22}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 78, "y0": 125152, "y1": 127596, "w": 690, "persons": [{"i": 0, "box": [106, 191, 223, 291], "score": 0.585, "crop": "p078_0.jpg"}, {"i": 1, "box": [201, 490, 325, 642], "score": 0.555, "crop": "p078_1.jpg"}, {"i": 2, "box": [0, 1079, 690, 2444], "score": 0.447, "crop": "p078_2.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 79, "y0": 128011, "y1": 129215, "w": 690, "persons": [{"i": 0, "box": [59, 123, 651, 1201], "score": 0.841, "crop": "p079_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 80, "y0": 129501, "y1": 130578, "w": 690, "persons": [{"i": 0, "box": [24, 291, 675, 843], "score": 0.853, "crop": "p080_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 81, "y0": 130875, "y1": 132391, "w": 690, "persons": [{"i": 0, "box": [16, 450, 689, 1513], "score": 0.869, "crop": "p081_0.jpg"}], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 82, "y0": 132836, "y1": 135314, "w": 690, "persons": [{"i": 0, "box": [229, 1425, 460, 1985], "score": 0.735, "crop": "p082_0.jpg"}], "sec": 0.24}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 83, "y0": 135698, "y1": 137201, "w": 690, "persons": [{"i": 0, "box": [20, 388, 687, 1503], "score": 0.869, "crop": "p083_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 84, "y0": 137534, "y1": 139303, "w": 690, "persons": [{"i": 0, "box": [0, 387, 680, 1339], "score": 0.916, "crop": "p084_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 85, "y0": 139545, "y1": 142924, "w": 690, "persons": [], "sec": 0.32}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 86, "y0": 143033, "y1": 143420, "w": 690, "persons": [], "sec": 0.33}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 87, "y0": 143752, "y1": 145167, "w": 690, "persons": [{"i": 0, "box": [464, 813, 620, 946], "score": 0.66, "crop": "p087_0.jpg"}, {"i": 1, "box": [413, 1098, 536, 1246], "score": 0.562, "crop": "p087_1.jpg"}, {"i": 2, "box": [548, 706, 667, 808], "score": 0.525, "crop": "p087_2.jpg"}, {"i": 3, "box": [528, 1238, 627, 1361], "score": 0.381, "crop": "p087_3.jpg"}, {"i": 4, "box": [38, 999, 177, 1162], "score": 0.358, "crop": "p087_4.jpg"}, {"i": 5, "box": [383, 956, 554, 1114], "score": 0.344, "crop": "p087_5.jpg"}], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 88, "y0": 145473, "y1": 147168, "w": 690, "persons": [{"i": 0, "box": [286, 531, 647, 1016], "score": 0.779, "crop": "p088_0.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 89, "y0": 147416, "y1": 148779, "w": 690, "persons": [{"i": 0, "box": [33, 522, 624, 1358], "score": 0.852, "crop": "p089_0.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 90, "y0": 149041, "y1": 150757, "w": 690, "persons": [{"i": 0, "box": [0, 373, 690, 1716], "score": 0.887, "crop": "p090_0.jpg"}], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 91, "y0": 151001, "y1": 153457, "w": 690, "persons": [{"i": 0, "box": [0, 384, 689, 1907], "score": 0.817, "crop": "p091_0.jpg"}], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 92, "y0": 153711, "y1": 155159, "w": 690, "persons": [{"i": 0, "box": [2, 72, 688, 1435], "score": 0.433, "crop": "p092_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 93, "y0": 155264, "y1": 156416, "w": 690, "persons": [{"i": 0, "box": [0, 5, 690, 1151], "score": 0.947, "crop": "p093_0.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 94, "y0": 156927, "y1": 158215, "w": 690, "persons": [{"i": 0, "box": [2, 8, 689, 1286], "score": 0.903, "crop": "p094_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 95, "y0": 158551, "y1": 160789, "w": 690, "persons": [{"i": 0, "box": [36, 722, 690, 1735], "score": 0.605, "crop": "p095_0.jpg"}], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 96, "y0": 161070, "y1": 163399, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 97, "y0": 163756, "y1": 165124, "w": 690, "persons": [{"i": 0, "box": [0, 242, 690, 1367], "score": 0.943, "crop": "p097_0.jpg"}], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 98, "y0": 165297, "y1": 169661, "w": 690, "persons": [], "sec": 0.33}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 99, "y0": 170095, "y1": 172077, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 100, "y0": 172464, "y1": 173532, "w": 690, "persons": [{"i": 0, "box": [0, 438, 688, 1066], "score": 0.863, "crop": "p100_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 101, "y0": 173844, "y1": 175401, "w": 690, "persons": [{"i": 0, "box": [35, 336, 675, 1236], "score": 0.602, "crop": "p101_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 102, "y0": 176007, "y1": 177470, "w": 690, "persons": [{"i": 0, "box": [0, 626, 269, 1379], "score": 0.598, "crop": "p102_0.jpg"}, {"i": 1, "box": [191, 588, 690, 1456], "score": 0.588, "crop": "p102_1.jpg"}, {"i": 2, "box": [192, 220, 541, 726], "score": 0.584, "crop": "p102_2.jpg"}, {"i": 3, "box": [0, 128, 278, 560], "score": 0.492, "crop": "p102_3.jpg"}, {"i": 4, "box": [441, 8, 690, 1458], "score": 0.315, "crop": "p102_4.jpg"}], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 103, "y0": 177780, "y1": 179377, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 104, "y0": 179687, "y1": 181666, "w": 690, "persons": [], "sec": 0.37}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 105, "y0": 181930, "y1": 183780, "w": 690, "persons": [{"i": 0, "box": [0, 220, 651, 1403], "score": 0.734, "crop": "p105_0.jpg"}], "sec": 0.32}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 106, "y0": 184258, "y1": 186099, "w": 690, "persons": [], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 107, "y0": 186515, "y1": 188069, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 108, "y0": 188421, "y1": 188758, "w": 690, "persons": [], "sec": 0.35}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 109, "y0": 188797, "y1": 190590, "w": 690, "persons": [{"i": 0, "box": [7, 143, 689, 1412], "score": 0.801, "crop": "p109_0.jpg"}], "sec": 0.29}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 110, "y0": 190946, "y1": 192670, "w": 690, "persons": [{"i": 0, "box": [32, 486, 690, 1357], "score": 0.835, "crop": "p110_0.jpg"}], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 111, "y0": 193015, "y1": 194222, "w": 690, "persons": [{"i": 0, "box": [185, 454, 446, 870], "score": 0.778, "crop": "p111_0.jpg"}, {"i": 1, "box": [0, 446, 210, 881], "score": 0.753, "crop": "p111_1.jpg"}, {"i": 2, "box": [442, 313, 690, 860], "score": 0.681, "crop": "p111_2.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 112, "y0": 194587, "y1": 196487, "w": 690, "persons": [{"i": 0, "box": [1, 363, 688, 1571], "score": 0.65, "crop": "p112_0.jpg"}], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 113, "y0": 197040, "y1": 197132, "w": 690, "persons": [], "sec": 0.24}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 114, "y0": 197180, "y1": 198700, "w": 690, "persons": [{"i": 0, "box": [9, 6, 687, 1519], "score": 0.655, "crop": "p114_0.jpg"}], "sec": 0.23}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 115, "y0": 198742, "y1": 198834, "w": 690, "persons": [], "sec": 0.24}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 116, "y0": 198887, "y1": 198978, "w": 690, "persons": [], "sec": 0.31}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 117, "y0": 199316, "y1": 202547, "w": 690, "persons": [{"i": 0, "box": [0, 330, 690, 1774], "score": 0.42, "crop": "p117_0.jpg"}, {"i": 1, "box": [50, 1911, 606, 2599], "score": 0.377, "crop": "p117_1.jpg"}], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 118, "y0": 202870, "y1": 205227, "w": 690, "persons": [], "sec": 0.28}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 119, "y0": 205546, "y1": 206086, "w": 690, "persons": [{"i": 0, "box": [0, 0, 405, 486], "score": 0.546, "crop": "p119_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 120, "y0": 206193, "y1": 208950, "w": 690, "persons": [{"i": 0, "box": [0, 2165, 279, 2757], "score": 0.548, "crop": "p120_0.jpg"}], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 121, "y0": 209334, "y1": 211757, "w": 690, "persons": [], "sec": 0.3}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 122, "y0": 212009, "y1": 217680, "w": 690, "persons": [], "sec": 0.25}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 123, "y0": 218116, "y1": 218236, "w": 690, "persons": [], "sec": 0.26}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 124, "y0": 218306, "y1": 218425, "w": 690, "persons": [], "sec": 0.23}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 125, "y0": 218482, "y1": 220863, "w": 690, "persons": [], "sec": 0.23}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 126, "y0": 220929, "y1": 221034, "w": 690, "persons": [], "sec": 0.27}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 127, "y0": 221096, "y1": 221200, "w": 690, "persons": [], "sec": 0.29}
+{"episode": "_no_error/사신소년_2부/ep152", "piece": 128, "y0": 221466, "y1": 221797, "w": 690, "persons": [], "sec": 0.29}

@@ -1,0 +1,246 @@
+{
+ "note": "실제 오류 고정 시험셋(ADR_데이터_분할 결정 6). 이 파일에 있는 작품·회차·줄은 학습, 합성 오류 제작, 질문 다듬기에 쓰지 않는다. 고친 뒤에는 바꾸지 않는다.",
+ "fixed_at": "2026-11-24",
+ "source_xlsx": "오류사례_목록_44교시추가2.xlsx",
+ "human_check": "human_44_check.json (사람 1명, 2026-11-24)",
+ "work": "44교시 생존 수업",
+ "episodes": [
+  "44교시 생존 수업/ep001",
+  "44교시 생존 수업/ep002",
+  "44교시 생존 수업/ep005",
+  "44교시 생존 수업/ep007",
+  "44교시 생존 수업/ep008",
+  "44교시 생존 수업/ep009",
+  "44교시 생존 수업/ep010",
+  "44교시 생존 수업/ep013",
+  "44교시 생존 수업/ep018",
+  "44교시 생존 수업/ep020",
+  "44교시 생존 수업/ep032",
+  "44교시 생존 수업/ep033",
+  "44교시 생존 수업/ep034"
+ ],
+ "lines": [
+  {
+   "row": 81,
+   "episode": "44교시 생존 수업/ep001",
+   "code": "좌우",
+   "code_in_xlsx": "좌우",
+   "person": "김도윤 엄마",
+   "part": "손·팔",
+   "prop": null,
+   "what": "사진 속 손: 왼손이어야 하는 위치 → 오른손 형태로 묘사",
+   "y": [
+    127768,
+    128820
+   ],
+   "error_cut": "44교시 생존 수업/ep001/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep001/normal_cut.png"
+  },
+  {
+   "row": 83,
+   "episode": "44교시 생존 수업/ep002",
+   "code": "생성소멸",
+   "code_in_xlsx": "생성소멸",
+   "person": "미확인",
+   "part": "소품",
+   "prop": "가방",
+   "what": "가방: 있음 → 없음",
+   "y": [
+    75564,
+    76752
+   ],
+   "error_cut": "44교시 생존 수업/ep002/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep002/normal_cut.png"
+  },
+  {
+   "row": 84,
+   "episode": "44교시 생존 수업/ep005",
+   "code": "생성소멸",
+   "code_in_xlsx": "생성소멸",
+   "person": "최서정",
+   "part": "상의",
+   "prop": null,
+   "what": "증명사진의 줄무늬: 있음 → 없음",
+   "y": [
+    112152,
+    112456
+   ],
+   "error_cut": "44교시 생존 수업/ep005/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep005/normal_cut.png"
+  },
+  {
+   "row": 85,
+   "episode": "44교시 생존 수업/ep007",
+   "code": "생성소멸",
+   "code_in_xlsx": "생성소멸",
+   "person": "엑스트라 학생",
+   "part": "상의",
+   "prop": null,
+   "what": "주머니: 있음 → 없음",
+   "y": [
+    107156,
+    109212
+   ],
+   "error_cut": "44교시 생존 수업/ep007/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep007/normal_cut.png"
+  },
+  {
+   "row": 86,
+   "episode": "44교시 생존 수업/ep008",
+   "code": "좌우",
+   "code_in_xlsx": "좌우",
+   "person": "이소한",
+   "part": "손·팔",
+   "prop": null,
+   "what": "내민 손: 오른손 → 왼손",
+   "y": [
+    31148,
+    32212
+   ],
+   "error_cut": "44교시 생존 수업/ep008/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep008/normal_cut.png"
+  },
+  {
+   "row": 87,
+   "episode": "44교시 생존 수업/ep009",
+   "code": "좌우",
+   "code_in_xlsx": "좌우",
+   "person": "데칼코마니 괴물",
+   "part": "손·팔",
+   "prop": null,
+   "what": "내려치는 손: 왼손 → 오른손",
+   "y": [
+    54520,
+    55472
+   ],
+   "error_cut": "44교시 생존 수업/ep009/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep009/normal_cut.png"
+  },
+  {
+   "row": 88,
+   "episode": "44교시 생존 수업/ep010",
+   "code": "좌우",
+   "code_in_xlsx": "좌우",
+   "person": "최서정",
+   "part": "손·팔",
+   "prop": null,
+   "what": "내뻗는 손: 왼손 → 오른손",
+   "y": [
+    16035,
+    18378
+   ],
+   "error_cut": "44교시 생존 수업/ep010/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep010/normal_cut.png"
+  },
+  {
+   "row": 89,
+   "episode": "44교시 생존 수업/ep013",
+   "code": "좌우",
+   "code_in_xlsx": "좌우",
+   "person": "남정우",
+   "part": "손·팔",
+   "prop": null,
+   "what": "손: 왼손 → 오른손",
+   "y": [
+    107960,
+    108496
+   ],
+   "error_cut": "44교시 생존 수업/ep013/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep013/normal_cut.png"
+  },
+  {
+   "row": 91,
+   "episode": "44교시 생존 수업/ep018",
+   "code": "좌우",
+   "code_in_xlsx": "좌우",
+   "person": "전석오",
+   "part": "손·팔",
+   "prop": null,
+   "what": "최원균의 멱살을 잡는 손: 왼손 → 오른손",
+   "y": [
+    75816,
+    76633
+   ],
+   "error_cut": "44교시 생존 수업/ep018/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep018/normal_cut.png"
+  },
+  {
+   "row": 92,
+   "episode": "44교시 생존 수업/ep020",
+   "code": "생성소멸",
+   "code_in_xlsx": "생성소멸",
+   "person": "소품",
+   "part": "소품",
+   "prop": "스토퍼",
+   "what": "스토퍼: 없음 → 있음",
+   "y": [
+    15641,
+    17235
+   ],
+   "error_cut": "44교시 생존 수업/ep020/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep020/normal_cut.png"
+  },
+  {
+   "row": 93,
+   "episode": "44교시 생존 수업/ep032",
+   "code": "생성소멸",
+   "code_in_xlsx": "색속성",
+   "person": "보건실 괴물",
+   "part": "얼굴",
+   "prop": null,
+   "what": "마스크에 가려 끊겨 보이던 핏자국: 끊김 → 이어짐",
+   "y": [
+    108528,
+    109720
+   ],
+   "error_cut": "44교시 생존 수업/ep032/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep032/normal_cut.png"
+  },
+  {
+   "row": 94,
+   "episode": "44교시 생존 수업/ep033",
+   "code": "생성소멸",
+   "code_in_xlsx": "생성소멸",
+   "person": "보건실 괴물",
+   "part": "상의",
+   "prop": null,
+   "what": "옷의 핏자국: 있음 → 없음",
+   "y": [
+    43776,
+    44472
+   ],
+   "error_cut": "44교시 생존 수업/ep033/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep033/normal_cut.png"
+  },
+  {
+   "row": 95,
+   "episode": "44교시 생존 수업/ep034",
+   "code": "생성소멸",
+   "code_in_xlsx": "생성소멸",
+   "person": "석현 엄마",
+   "part": "상의",
+   "prop": null,
+   "what": "단추: 있음 → 없음",
+   "y": [
+    112380,
+    113272
+   ],
+   "error_cut": "44교시 생존 수업/ep034/error_cut.png",
+   "normal_cut": "44교시 생존 수업/ep034/normal_cut.png"
+  }
+ ],
+ "excluded": [
+  {
+   "row": 82,
+   "reason": "사람 확인: 오류 아님(정상 컷·y도 아님)"
+  },
+  {
+   "row": 90,
+   "reason": "사람 확인: 84번 줄(5화)과 같은 그림. 한 사례로 셈"
+  }
+ ],
+ "pending": [
+  "판정만 채점에 넣을 차이 없음 쌍(수와 뽑는 법)은 결과를 보기 전에 정해 이 파일에 더한다",
+  "pipeline 전체 채점에 쓸 CCIP 기준값: 44교시는 잰 적이 없다. 시험 회차로 재면 오염이므로 정하는 법을 먼저 정한다"
+ ]
+}

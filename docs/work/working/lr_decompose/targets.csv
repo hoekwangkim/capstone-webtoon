@@ -1,0 +1,39 @@
+row,work,ep,split,use,why,person,desc,action,normal_side,error_side,normal_panel,error_panel,n_panels,e_panels,n_file,e_file,n_size,e_size,normal_src,error_src,memo_error_panel,e_pick,checked
+6,복학왕,58,dev,yes,,봉지은,갈색 단발머리 여성,그림 그리는 손,L,R,1,1,1,1,r006_n.png,r006_e.png,1080x1200,1080x996,복학왕/ep058/normal_cut.png,복학왕/ep058/error_cut.png,1,오류 위치 y 높이,1명
+7,복학왕,84,dev,yes,,채유기,갈색 짧은 머리·팔 문신 남성,돌 쥔 손,R,L,1,1,1,1,r007_n.png,r007_e.png,1080x828,1080x1920,복학왕/ep084/normal_cut.png,복학왕/ep084/error_cut.png,1,오류 위치 y 높이,1명
+8,복학왕,88,dev,yes,,문영래,검은 바가지머리·안경 남성,필기하는 손,R,L,1,1,2,1,r008_n.png,r008_e.png,1080x907,1080x929,복학왕/ep088/normal_cut.png,복학왕/ep088/error_cut.png,1,오류 위치 y 높이,1명
+16,복학왕,120,test,yes,,우기명,검은 바가지머리 남성,답안지 마킹하는 손,L,R,1,1,1,1,r016_n.png,r016_e.png,1080x1031,1080x524,복학왕/ep120/normal_cut.png,복학왕/ep120/error_cut.png,1,오류 위치 y 높이,1명
+17,복학왕,121,test,yes,,우기명,검은 바가지머리 남성,답안지 마킹하는 손,L,R,1,1,1,1,r017_n.png,r017_e.png,1080x1031,1080x1385,복학왕/ep121/normal_cut.png,복학왕/ep121/error_cut.png,1,메모,1명
+18,복학왕,133,test,yes,,박혜진,갈색 단발머리 여성,때리는 손,R,R,1,1,2,1,r018_n.png,r018_e.png,1080x1198,1080x1535,복학왕/ep133/normal_cut.png,복학왕/ep133/error_cut.png,1,오류 위치 y 높이,1명 + 재확인
+19,복학왕,134,test,yes,,태준,검은 짧은 머리 남성,물린 손,L,R,1,1-2,1,2,r019_n.png,r019_e.png,1080x633,1080x1561,복학왕/ep134/normal_cut.png,복학왕/ep134/error_cut.png,1,오류 위치 y 높이 (메모와 다름),오류 컷 다시 확인 필요
+22,복학왕,166,test,yes,,우기명,검은 바가지머리 남성,필기하는 손,L,R,1,1,1,1,r022_n.png,r022_e.png,1080x997,1080x998,복학왕/ep166/normal_cut.png,복학왕/ep166/error_cut.png,1,오류 위치 y 높이,1명
+26,사신소년_1부,45,dev,yes,,천진오,회색 뾰족머리 남성,펀치하는 팔,L,R,1,1,1,1,r026_n.png,r026_e.png,828x1726,828x1966,사신소년_1부/ep045/normal_cut.png,사신소년_1부/ep045/error_cut.png,1,오류 위치 y 높이,1명 + 재확인
+29,사신소년_1부,93,test,yes,,데스애더,짙은 갈색 짧은 머리·수염 남성,검을 잡은 손,R,L,1,2,1,2,r029_n.png,r029_e.png,828x2065,828x1377,사신소년_1부/ep093/normal_cut.png,사신소년_1부/ep093/error_cut.png,1,오류 위치 y 높이 (메모와 다름),오류 컷 다시 확인 필요 + 재확인
+30,사신소년_2부,34,dev,yes,,칠점사,검은 긴 머리를 묶은 남성,검을 잡은 손,R,L,1,1,2,2,r030_n.png,r030_e.png,828x1712,828x1121,사신소년_2부/ep034/normal_cut.png,사신소년_2부/ep034/error_cut.png,1,오류 위치 y 높이,1명
+31,사신소년_2부,34,dev,yes,,반시,보라색 단발머리 여성,검을 잡은 손,R,L,2,2,2,2,r031_n.png,r031_e.png,828x1553,828x2211,사신소년_2부/ep034/normal_cut.png,사신소년_2부/ep034/error_cut.png,2,오류 위치 y 높이,1명
+32,사신소년_2부,35,dev,yes,,이경호,검은 짧은 머리·마스크 남성,검을 잡은 손,R,L,1,1,1,4,r032_n.png,r032_e.png,828x824,828x3622,사신소년_2부/ep035/normal_cut.png,사신소년_2부/ep035/error_cut.png,1,메모,1명 + 재확인
+33,사신소년_2부,35,dev,no,사람 재확인: r033_e unknown,이경호,검은 짧은 머리·마스크 남성,검을 잡은 손,R,L,1,2,1,4,r033_n.png,r033_e.png,828x824,828x2084,사신소년_2부/ep035/normal_cut.png,사신소년_2부/ep035/error_cut.png,2,오류 위치 y 높이,1명 + 재확인
+34,사신소년_2부,35,dev,yes,,이경호,검은 짧은 머리·마스크 남성,검을 잡은 손,R,L,1,3,1,4,r034_n.png,r034_e.png,828x824,828x1260,사신소년_2부/ep035/normal_cut.png,사신소년_2부/ep035/error_cut.png,3,오류 위치 y 높이,1명
+36,사신소년_2부,36,dev,yes,,블랙맘바,검은 짧은 머리 남성,칼을 잡은 손,R,L,1,1,1,1,r036_n.png,r036_e.png,460x660,370x510,사신소년_2부/ep036/normal_cut.png,사신소년_2부/ep036/error_cut.png,1,오류 위치 y 높이,1명
+38,사신소년_2부,40,dev,no,조각 번호가 둘 이상이거나 없음,반시,보라색 단발머리 여성,칼을 잡은 손,R,L,"2,3",2,3,2,,r038_e.png,,828x838,사신소년_2부/ep040/normal_cut.png,사신소년_2부/ep040/error_cut.png,2,오류 위치 y 높이,
+41,사신소년_2부,46,dev,yes,,이신,갈색 긴 머리 남성,가면을 든 손,L,R,2,2,2,2,r041_n.png,r041_e.png,828x1147,828x2559,사신소년_2부/ep046/normal_cut.png,사신소년_2부/ep046/error_cut.png,2,오류 위치 y 높이,1명 + 재확인
+42,사신소년_2부,49,dev,yes,,버미즈,빨간 머리 남성,검을 잡은 손,L,R,1,1,2,2,r042_n.png,r042_e.png,828x1993,828x1971,사신소년_2부/ep049/normal_cut.png,사신소년_2부/ep049/error_cut.png,1,오류 위치 y 높이,1명 + 재확인
+45,사신소년_2부,50,test,yes,,이신,갈색 긴 머리 남성,검을 잡은 손,L,R,2,3,2,3,r045_n.png,r045_e.png,828x1606,828x230,사신소년_2부/ep050/normal_cut.png,사신소년_2부/ep050/error_cut.png,3,오류 위치 y 높이,1명
+47,사신소년_2부,53,test,yes,,데스애더,짙은 붉은 짧은 머리·얼굴 흉터 남성,검을 잡은 손,L,R,1,2,2,4,r047_n.png,r047_e.png,828x3760,828x1698,사신소년_2부/ep053/normal_cut.png,사신소년_2부/ep053/error_cut.png,2,오류 위치 y 높이,1명 + 재확인
+48,사신소년_2부,53,test,yes,,이원용,회갈색 빗어 넘긴 머리·턱수염 남성,검을 잡은 손,L,R,1,2,2,4,r048_n.png,r048_e.png,828x3760,828x1698,사신소년_2부/ep053/normal_cut.png,사신소년_2부/ep053/error_cut.png,2,오류 위치 y 높이,1명 + 재확인
+49,사신소년_2부,53,test,yes,,이원용,회갈색 빗어 넘긴 머리·턱수염 남성,검을 잡은 손,R,L,2,3,2,4,r049_n.png,r049_e.png,828x1343,828x1614,사신소년_2부/ep053/normal_cut.png,사신소년_2부/ep053/error_cut.png,3,오류 위치 y 높이,1명
+52,사신소년_2부,54,test,yes,,이경호,갈색 머리 남성,검을 잡은 손,R,L,1,1,5,5,r052_n.png,r052_e.png,828x200,828x1606,사신소년_2부/ep054/normal_cut.png,사신소년_2부/ep054/error_cut.png,1,오류 위치 y 높이,1명
+53,사신소년_2부,54,test,yes,,이원용,회갈색 빗어 넘긴 머리·턱수염 남성,칼자루에 올린 손,L,R,2,2,5,5,r053_n.png,r053_e.png,828x1589,828x1430,사신소년_2부/ep054/normal_cut.png,사신소년_2부/ep054/error_cut.png,2,오류 위치 y 높이,1명
+57,사신소년_2부,54,test,yes,,이경호,갈색 짧은 머리 남성,공격 중 칼을 잡은 손,L,R,5,5,5,5,r057_n.png,r057_e.png,828x680,828x470,사신소년_2부/ep054/normal_cut.png,사신소년_2부/ep054/error_cut.png,5,오류 위치 y 높이,1명
+59,사신소년_2부,58,test,no,조각 번호가 둘 이상이거나 없음,이경호,갈색 머리 남성,검을 잡은 손,L,R,1,"1,2",2,3,r059_n.png,,828x1566,,사신소년_2부/ep058/normal_cut.png,사신소년_2부/ep058/error_cut.png,,,
+60,사신소년_2부,58,test,no,조각 번호가 둘 이상이거나 없음,이경호,갈색 머리 남성,검을 잡은 손,L,R,1,"1,2",2,3,r060_n.png,,828x1566,,사신소년_2부/ep058/normal_cut.png,사신소년_2부/ep058/error_cut.png,,,
+62,사신소년_2부,60,test,yes,,하정원,검은 짧은 머리 남성,검을 잡은 손,R,L,1,1,2,2,r062_n.png,r062_e.png,828x1059,828x1589,사신소년_2부/ep060/normal_cut.png,사신소년_2부/ep060/error_cut.png,1,오류 위치 y 높이,1명
+64,사신소년_2부,64,test,yes,,데스애더,빨간 짧은 머리·얼굴 흉터 남성,검을 잡은 손,R,L,1,1,3,3,r064_n.png,r064_e.png,828x1614,828x1527,사신소년_2부/ep064/normal_cut.png,사신소년_2부/ep064/error_cut.png,1,오류 위치 y 높이,1명 + 재확인
+65,사신소년_2부,64,test,no,사람 재확인: r065_n unknown,데스애더,빨간 짧은 머리·얼굴 흉터 남성,검을 잡은 손,R,L,2,2,3,3,r065_n.png,r065_e.png,828x1248,828x965,사신소년_2부/ep064/normal_cut.png,사신소년_2부/ep064/error_cut.png,2,오류 위치 y 높이,1명 + 재확인
+66,사신소년_2부,64,test,yes,,카이만,검은 빗어 넘긴 머리·선글라스 남성,검을 잡은 손,R,L,3,3,3,3,r066_n.png,r066_e.png,828x1491,828x1913,사신소년_2부/ep064/normal_cut.png,사신소년_2부/ep064/error_cut.png,3,오류 위치 y 높이,1명
+69,사신소년_2부,74,test,yes,,백예린,검은 긴 묶은 머리 여성,휴대전화를 잡은 손,R,L,3,3,3,3,r069_n.png,r069_e.png,828x2097,828x966,사신소년_2부/ep074/normal_cut.png,사신소년_2부/ep074/error_cut.png,3,오류 위치 y 높이,1명
+70,사신소년_2부,75,test,yes,,백예린,검은 긴 묶은 머리 여성,칼자루를 잡은 손,L,R,1,1,1,1,r070_n.png,r070_e.png,828x778,828x1367,사신소년_2부/ep075/normal_cut.png,사신소년_2부/ep075/error_cut.png,1,오류 위치 y 높이,1명 + 재확인
+75,사신소년_2부,116,test,yes,,이경호,갈색 머리 남성,검을 잡은 손,R,L,1,1,2,3,r075_n.png,r075_e.png,828x1389,828x1054,사신소년_2부/ep116/normal_cut.png,사신소년_2부/ep116/error_cut.png,1,오류 위치 y 높이,1명 + 재확인
+76,사신소년_2부,116,test,yes,,이경호,갈색 머리 남성,검을 잡은 손,R,L,1,2,2,3,r076_n.png,r076_e.png,828x1389,828x2232,사신소년_2부/ep116/normal_cut.png,사신소년_2부/ep116/error_cut.png,2,오류 위치 y 높이,1명 + 재확인
+78,사신소년_2부,117,test,yes,,오르가누스,검은 긴 머리·수염 남성,큰 검을 잡은 손,R,L,1,1,1,1,r078_n.png,r078_e.png,828x1856,828x2069,사신소년_2부/ep117/normal_cut.png,사신소년_2부/ep117/error_cut.png,1,메모,1명 + 재확인
+79,사신소년_2부,128,test,yes,,우초롱,하늘색·흰색 묶은 머리 여성,검을 잡은 손,L,R,1,1,2,2,r079_n.png,r079_e.png,828x1765,828x2283,사신소년_2부/ep128/normal_cut.png,사신소년_2부/ep128/error_cut.png,1,오류 위치 y 높이,1명

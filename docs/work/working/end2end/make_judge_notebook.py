@@ -1,6 +1,8 @@
 # end-to-end 기준선 단계 3: 비교 쌍 판정을 Colab에서 돌리는 노트북을 만들고, 노트북이 읽을 파일을 Drive 동기화 폴더에 복사한다.
 # 쓰는 법: python make_judge_notebook.py <질문 판, 예 v1> [답 최대 tokens, 기본 120] [단계, 3(기본) 또는 5]
 # 단계 5: report_episodes.json의 보고용 회차 쌍만 판정하고, 답을 out_judge_<판>_report.jsonl에 쓴다(개발용 답 파일과 섞지 않음).
+# 단계 t44: 실제 오류 시험셋(ADR_데이터_분할 결정 6) 44교시 13회차 쌍만 판정하고, 답을 out_judge_<판>_t44.jsonl에 쓴다.
+#   회차 목록은 ../testset/real_44_testset.json의 episodes를 t44_episodes.json으로 Drive에 복사해 읽는다.
 # v2는 그림마다 쥔 물건·몸 방향·손 위치를 함께 답해 답이 길어서 220으로 돌렸다.
 # Drive 폴더: 내 드라이브/capstone_colab/end2end/ (노트북, pairs_*.jsonl, prompts/judge_<판>.txt)
 # 노트북 동작: episode.png에서 앞 등장·검사 등장 조각을 잘라 빨간 테두리를 그리고(그림당 80만 화소 상한, 단계 1),
@@ -29,9 +31,9 @@ def cell(kind, src):
 
 def main(ver, max_new=120, stage="3"):
     max_new = int(max_new)
-    report = str(stage) == "5"
-    suffix = "_report" if report else ""
-    what = "보고용" if report else "개발용"
+    stage = str(stage)
+    epfile, suffix, what = {"5": ("report_episodes.json", "_report", "보고용"),
+                            "t44": ("t44_episodes.json", "_t44", "실제 오류 시험셋(44교시)")}.get(stage, (None, "", "개발용"))
     md = f"""# end-to-end 기준선 단계 {stage}: {what} 비교 쌍 판정 (질문 {ver})
 
 - **런타임 → 런타임 유형 변경 → T4 GPU** 를 고른 뒤 위에서부터 실행합니다.
@@ -48,7 +50,8 @@ VER = '{ver}'
 MAX_NEW = {max_new}
 PROMPT = open(f'{{WORK}}/prompts/judge_{{VER}}.txt', encoding='utf-8').read().strip()
 OUT = f'{{WORK}}/out_judge_{{VER}}{suffix}.jsonl'
-EPS = set(json.load(open(f'{{WORK}}/report_episodes.json', encoding='utf-8'))['episodes']) if {report} else None
+EPFILE = {epfile!r}
+EPS = set(json.load(open(f'{{WORK}}/{{EPFILE}}', encoding='utf-8'))['episodes']) if EPFILE else None
 PAIRS = []
 for p in sorted(glob.glob(f'{{WORK}}/pairs_*.jsonl')):
     PAIRS += [r for r in map(json.loads, open(p, encoding='utf-8')) if r['prev'] and (EPS is None or r['episode'] in EPS)]
@@ -151,6 +154,9 @@ print('RESULT', json.dumps({'env': ENV, 'ver': VER, 'max_new': MAX_NEW, 'pairs':
     shutil.copy(os.path.join(HERE, name), dd)
     shutil.copy(os.path.join(HERE, "prompts", f"judge_{ver}.txt"), os.path.join(dd, "prompts"))
     shutil.copy(os.path.join(HERE, "report_episodes.json"), dd)
+    t44 = json.load(open(os.path.join(HERE, "..", "testset", "real_44_testset.json"), encoding="utf-8"))
+    json.dump({"note": "make_judge_notebook.py가 real_44_testset.json에서 복사함", "episodes": t44["episodes"]},
+              open(os.path.join(dd, "t44_episodes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for p in glob.glob(os.path.join(HERE, "pairs_*.jsonl")):
         shutil.copy(p, dd)
     print(dd, sorted(os.listdir(dd)))

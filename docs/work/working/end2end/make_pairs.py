@@ -25,7 +25,9 @@ from imgutils.metrics import ccip_batch_differences, ccip_extract_feature  # noq
 
 TH = json.load(open(os.path.join(HERE, "..", "ccip_eval", "thresholds.json"), encoding="utf-8"))
 WORK_TH = {"복학왕": TH["복학왕"]["tA"], "사신소년_2부": TH["사신소년_2부"]["tA"],
-           "사신소년_1부": TH["사신소년_2부"]["tA"]}   # 1부는 기준값을 잰 적이 없어 2부 값을 쓴다(같은 작가)
+           "사신소년_1부": TH["사신소년_2부"]["tA"],   # 1부는 기준값을 잰 적이 없어 2부 값을 쓴다(같은 작가)
+           # 실제 오류 시험셋(ADR_데이터_분할 결정 6). 시험 회차로 기준값을 재면 오염이므로, 잰 두 작품 중 더 엄격한 복학왕 값을 쓴다(2026-11-24 담당자 결정)
+           "44교시 생존 수업": TH["복학왕"]["tA"]}
 TH_FACTOR = 0.75
 
 

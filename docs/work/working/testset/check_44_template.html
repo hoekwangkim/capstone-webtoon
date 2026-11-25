@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>44교시 실제 오류 시험셋 확인</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; margin: 0; background: #f4f4f2; color: #1d1d1b; }
+  header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid #ddd; padding: 10px 20px; display: flex; gap: 16px; align-items: center; }
+  header h1 { font-size: 17px; margin: 0; }
+  #progress { font-size: 14px; color: #555; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid #888; border-radius: 6px; background: #fff; cursor: pointer; }
+  button.primary { background: #1d1d1b; color: #fff; border-color: #1d1d1b; }
+  main { max-width: 1700px; margin: 0 auto; padding: 16px 20px 80px; }
+  .guide { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; margin: 18px 0; padding: 14px 16px; }
+  .card.done { border-left: 6px solid #2e7d32; }
+  .card h2 { font-size: 16px; margin: 0 0 4px; }
+  .what { font-size: 15px; margin: 4px 0; }
+  .what b { background: #fff3c4; padding: 0 4px; }
+  .memo { font-size: 12px; color: #666; white-space: pre-wrap; margin: 4px 0 10px; }
+  .imgs { display: flex; gap: 12px; align-items: flex-start; overflow-x: auto; }
+  figure { margin: 0; flex: 0 0 auto; max-width: 520px; }
+  figure img { display: block; max-width: 520px; max-height: 900px; object-fit: contain; border: 1px solid #ccc; background: #fafafa; cursor: zoom-in; }
+  figcaption { font-size: 12px; color: #555; margin-bottom: 4px; }
+  .q { margin-top: 10px; font-size: 14px; }
+  .q > div:first-child { font-weight: 600; margin-bottom: 4px; }
+  .q label { margin-right: 14px; white-space: nowrap; }
+  textarea { width: 100%; min-height: 48px; font: inherit; font-size: 14px; box-sizing: border-box; }
+  #zoom { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 9; overflow: auto; cursor: zoom-out; }
+  #zoom img { display: block; margin: 20px auto; max-width: 95vw; }
+</style>
+</head>
+<body>
+<header>
+  <h1>44교시 실제 오류 시험셋 확인</h1>
+  <span id="progress"></span>
+  <button class="primary" id="dl">답 내려받기 (JSON)</button>
+</header>
+<main>
+  <div class="guide">
+    정답지의 44교시 줄을 하나씩 봅니다. 이 줄들은 학습에 쓰지 않는 <b>실제 오류 시험셋</b>이 됩니다(ADR_데이터_분할 결정 6).<br>
+    줄마다 정상 컷 · 오류 컷 · 회차 그림(빨간 선 사이가 정답지의 오류 위치 y)을 보고 ①~④에 답합니다. 그림을 누르면 크게 보입니다.<br>
+    답은 이 브라우저에 자동 저장됩니다. 다 끝나면 위의 「답 내려받기」를 눌러 JSON 파일을 Claude에게 주세요.
+  </div>
+  <div id="list"></div>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "check44-testset";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+const QS = [
+  ["real", "① 실제 작화 오류인가 (연출·설정·다른 장면 때문이면 아님)", ["오류 맞음", "오류 아님", "모르겠음"]],
+  ["code", "② 오류코드가 맞나", null],
+  ["normal", "③ 정상 컷이 비교 기준으로 맞나 (같은 인물·같은 대상이 정상으로 보이는 컷)", ["맞음", "아님", "모르겠음"]],
+  ["ypos", "④ 회차 그림의 빨간 선 사이가 오류 컷과 같은 자리인가", ["맞음", "아님", "모르겠음"]],
+];
+function el(tag, attrs, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(saved)); progress(); }
+function isDone(it) {
+  const a = saved[it.id] || {};
+  return QS.every(([k]) => a[k]) && (!it.extra || a[it.extra[0]]);
+}
+function progress() {
+  const n = DATA.items.filter(isDone).length;
+  document.getElementById("progress").textContent = `${n} / ${DATA.items.length} 줄 완료`;
+  for (const it of DATA.items) document.getElementById(it.id).classList.toggle("done", isDone(it));
+}
+function radios(it, key, title, opts) {
+  const box = el("div", {class: "q"});
+  box.append(el("div", null, title));
+  const a = saved[it.id] = saved[it.id] || {};
+  for (const o of opts) {
+    const lab = el("label");
+    const r = el("input", {type: "radio", name: it.id + key, value: o});
+    if (a[key] === o) r.checked = true;
+    r.addEventListener("change", () => { a[key] = o; save(); });
+    lab.append(r, " " + o);
+    box.append(lab);
+  }
+  return box;
+}
+const list = document.getElementById("list");
+for (const it of DATA.items) {
+  const c = el("section", {class: "card", id: it.id});
+  c.append(el("h2", null, it.head));
+  const w = el("div", {class: "what"});
+  w.append("정답지: ", el("b", null, it.code), " · " + it.what);
+  c.append(w, el("div", {class: "memo"}, "정답지 메모: " + it.memo));
+  const imgs = el("div", {class: "imgs"});
+  for (const [cap, uri] of it.imgs) {
+    const f = el("figure");
+    const img = el("img", {src: uri, alt: cap, loading: "lazy"});
+    img.addEventListener("click", () => { const z = document.getElementById("zoom"); z.firstElementChild.src = uri; z.style.display = "block"; });
+    f.append(el("figcaption", null, cap), img);
+    imgs.append(f);
+  }
+  c.append(imgs);
+  for (const [k, title, opts] of QS) {
+    c.append(radios(it, k, title, opts || ["맞음 (" + it.code + ")", ...DATA.codes.filter(x => x !== it.code).map(x => "→ " + x)]));
+  }
+  if (it.extra) c.append(radios(it, it.extra[0], it.extra[1], ["같은 그림 (중복)", "다른 그림", "모르겠음"]));
+  const q = el("div", {class: "q"});
+  q.append(el("div", null, "메모 (틀린 점, 고칠 y, 근거 등)"));
+  const ta = el("textarea");
+  ta.value = (saved[it.id] || {}).note || "";
+  ta.addEventListener("input", () => { (saved[it.id] = saved[it.id] || {}).note = ta.value; save(); });
+  q.append(ta);
+  c.append(q);
+  list.append(c);
+}
+document.getElementById("zoom").addEventListener("click", e => { e.currentTarget.style.display = "none"; });
+document.getElementById("dl").addEventListener("click", () => {
+  const out = {source: DATA.source, checked_at: new Date().toISOString(),
+    answers: DATA.items.map(it => ({id: it.id, row: it.row, ep: it.ep, file: it.file, code: it.code, y: it.y, ...(saved[it.id] || {})}))};
+  const a = el("a", {href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/json"})), download: "human_44_check.json"});
+  document.body.append(a); a.click(); a.remove();
+});
+progress();
+</script>
+</body>
+</html>

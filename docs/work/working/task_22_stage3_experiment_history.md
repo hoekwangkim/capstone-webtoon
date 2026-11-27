@@ -227,3 +227,16 @@ Train 70쌍으로 캐릭터 시트를 포함해 학습한 epoch 20 모델의 val
 Threshold 적용 후 새로 놓친 종류 정답은 err_ffef96ee3f1b8606_r37, err_d78271741521fb5e_r45, err_2f85f995b82ca562_r62_63입니다.
 
 [실행 보고서](/Users/a/capstone-webtoon/docs/work/working/task_22_stage3_sheet70_threshold.md)
+
+
+## 시트 학습 모델 · 좌우 threshold 단독 조정 판정 — 2026-11-28 (새 학습·추론 없음)
+
+**좌우 threshold 하나만 조절해서는 좌우 recall 8/10과 생성소멸 recall 1/2를 모두 유지하면서 fp_c24를 제거할 수 없습니다.** fp_c24의 margin 5.374999264가 raw에서 맞힌 좌우 8건의 최소 margin 1.499999672(r62_63)보다 커서 `m_FP < threshold ≤ m_min` 구간이 없습니다. fp_c24를 제거하면 좌우 recall 상한은 4/10입니다. 생성소멸 threshold는 1.69로 고정했습니다.
+
+| 조건 | 좌우 threshold | fp_c24 | 같은 인물 정상 오탐 | 좌우 recall | 생성소멸 recall | 구조 정답 |
+|---|---:|---|---:|---:|---:|---:|
+| ① raw | 없음 | 오탐 | 1/3 | 8/10 | 1/2 | 10/16 |
+| ② 기존 | 4.44 | 오탐 | 1/3 | 5/10 | 1/2 | 8/16 |
+| ③ fp_c24 제거 · 좌우 최대 보존 | nextafter(m_FP) = 5.374999264255821 | 제거 | 0/3 | 4/10 | 1/2 | 8/16 |
+
+③에서 반드시 놓치는 좌우 정답은 r62_63(1.50)·r45(2.37)·r37(2.87)·r46(5.374999204)입니다. r46과 fp_c24의 차이는 6×10⁻⁸로 사실상 동점입니다. 순서가 뒤집혀도 상한은 5/10이어서 결론은 같습니다. 저장 출력을 로컬에서 재채점했고, ①②는 기존 result.json과 완전히 일치했습니다. 개발 validation 16쌍의 판단입니다. [상세 보고서](/Users/a/capstone-webtoon/docs/work/working/task_22_stage3_sheet70_lr_threshold_check.md)

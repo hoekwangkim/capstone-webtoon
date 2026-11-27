@@ -1,0 +1,15 @@
+{
+  "launch_attempts": [
+    {
+      "cell": 13,
+      "execution_count": 12,
+      "outcome": "FileNotFoundError for newly synchronized launch_balanced.py before experiment start",
+      "training_updates": 0
+    },
+    {
+      "cell": 13,
+      "execution_count": 13,
+      "outcome": "remote tests passed, experiment started after Drive sync"
+    }
+  ]
+}

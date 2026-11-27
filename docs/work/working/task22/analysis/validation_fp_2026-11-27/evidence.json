@@ -1,0 +1,1238 @@
+{
+  "date_kst": "2026-11-27",
+  "scope": "기존 원시 출력 재채점·metadata 집계; 새 학습·inference·정답 변경 없음",
+  "bundle_checksums_sha256": "6a1ea0e493421e3d983c671ce9a4d5dbc076ad6a29a0dc663044a8739adc5638",
+  "source_hashes": {
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_experiment_v1/base_validation/answers.jsonl": "45925f76d649fdef181478e291632b409b58d74f9ebe511a59cda524ddcf5d3f",
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_experiment_v1/lora_validation/answers.jsonl": "f449a16414713eea5f613f9476709e257d9a17b5e501544c9bd814c7921184f0",
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_weighted_v1/lora_validation/answers.jsonl": "a1c35a297c137e42a913cb0c5647e868301be51fa032252b822ddf5148f24cca",
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_balanced_v1/lora_validation/answers.jsonl": "e1ab66fc74ccc66cabcc24d3b978d7bec806006bd538e07dff82aed1bde08221",
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_longtrain_v1/epoch03_validation/answers.jsonl": "e16770c82eca49ef6f37eb3423d96fe386ac555b8904db6ff407c3fb24ffd1dd",
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_longtrain_v1/epoch10_validation/answers.jsonl": "4a933a119ade725b0098c115b348d9866a38232c1505efa76e4332c9af0608c5",
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_longtrain_v1/epoch20_validation/answers.jsonl": "bca575b075a647f5ebeaf43bb2202b00f464115fb6d7a0683212a454e56f8787",
+    "/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_longtrain_v1/epoch20_train/answers.jsonl": "df7ce8eb303e4864eda19bebec9f47feba80536bddbe15f1a95b63e592d9d2af"
+  },
+  "distribution": {
+    "train": {
+      "pairs": 70,
+      "groups": 32,
+      "kinds": {
+        "좌우": 35,
+        "생성소멸": 9,
+        "없음": 26
+      },
+      "classes": {
+        "error": 44,
+        "no_error_same_person": 24,
+        "different_person": 2
+      },
+      "normal_groups": 17,
+      "normal_rationales": {
+        "좌우·생성소멸 범위에서 확인된 오류가 없습니다.": 24
+      },
+      "presence_groups": 8,
+      "works": {
+        "공작님의 아이만 필요합니다": {
+          "좌우": 1,
+          "생성소멸": 1
+        },
+        "복학왕": {
+          "좌우": 6,
+          "생성소멸": 4,
+          "없음": 12
+        },
+        "사신소년_1부": {
+          "좌우": 2,
+          "없음": 3
+        },
+        "사신소년_2부": {
+          "좌우": 26,
+          "생성소멸": 4,
+          "없음": 11
+        }
+      },
+      "presence_inventory": [
+        {
+          "id": "err_922ad79147e6e210_r10",
+          "group_id": "g_68b375552a17a520",
+          "work": "복학왕",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "몽둥이",
+            "근거": "몽둥이: 없음 → 있음"
+          }
+        },
+        {
+          "id": "err_3adddc4f41574e49_r12",
+          "group_id": "g_7e94aad01672df3f",
+          "work": "복학왕",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "회색 에코백",
+            "근거": "회색 에코백: 있음 → 없음"
+          }
+        },
+        {
+          "id": "err_57740104cd3f58bb_r13",
+          "group_id": "g_4179ff25e34b5440",
+          "work": "복학왕",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "얼굴",
+            "소품": "없음",
+            "근거": "앞니 두 개: 없음 → 있음"
+          }
+        },
+        {
+          "id": "err_dacd22d62be9d106_r18_19",
+          "group_id": "g_bf6bee942427e673",
+          "work": "복학왕",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "상의",
+            "소품": "없음",
+            "근거": "옷 광고 문구: 있음 → 없음"
+          }
+        },
+        {
+          "id": "err_4972997b2bf5aa4a_r42",
+          "group_id": "g_ff1b67992ffae136",
+          "work": "사신소년_2부",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "검",
+            "근거": "흰머리 인물의 검: 있음 → 없음"
+          }
+        },
+        {
+          "id": "err_6625680611d49559_r52",
+          "group_id": "g_f396cfbbc68ca8cb",
+          "work": "사신소년_2부",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "검집",
+            "근거": "검집: 있음 → 없음"
+          }
+        },
+        {
+          "id": "err_6625680611d49559_r53_54",
+          "group_id": "g_f396cfbbc68ca8cb",
+          "work": "사신소년_2부",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "검",
+            "근거": "달리는 인물의 검: 있음 → 없음"
+          }
+        },
+        {
+          "id": "err_c87d11a5dcae9c7b_r72",
+          "group_id": "g_76df9b46c46c225b",
+          "work": "사신소년_2부",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "얼굴",
+            "소품": "없음",
+            "근거": "오른쪽 눈 밑 점: 있음 → 없음"
+          }
+        },
+        {
+          "id": "err_31ce0bef965b54fc_r114",
+          "group_id": "g_23f98586244f9b57",
+          "work": "공작님의 아이만 필요합니다",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "검붉은 초커",
+            "근거": "초커 띠: 없음 → 있음"
+          }
+        }
+      ]
+    },
+    "validation": {
+      "pairs": 16,
+      "groups": 7,
+      "kinds": {
+        "좌우": 10,
+        "생성소멸": 2,
+        "없음": 4
+      },
+      "classes": {
+        "error": 12,
+        "no_error_same_person": 3,
+        "different_person": 1
+      },
+      "normal_groups": 2,
+      "normal_rationales": {
+        "좌우·생성소멸 범위에서 확인된 오류가 없습니다.": 3
+      },
+      "presence_groups": 2,
+      "works": {
+        "공작님의 아이만 필요합니다": {
+          "생성소멸": 1
+        },
+        "복학왕": {
+          "좌우": 2,
+          "없음": 1
+        },
+        "사신소년_2부": {
+          "좌우": 8,
+          "생성소멸": 1,
+          "없음": 3
+        }
+      },
+      "presence_inventory": [
+        {
+          "id": "err_d78271741521fb5e_r48_49",
+          "group_id": "g_0ed13ec1bc4a3a0f",
+          "work": "사신소년_2부",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "검",
+            "근거": "검: 있음 → 없음"
+          }
+        },
+        {
+          "id": "err_d8ea8aaf9bc0df72_r111",
+          "group_id": "g_bbcbdc04ffeede43",
+          "work": "공작님의 아이만 필요합니다",
+          "assistant_target": {
+            "같은인물": "예",
+            "차이": "있음",
+            "종류": "생성소멸",
+            "부위": "소품",
+            "소품": "나이프",
+            "근거": "나이프: 있음 → 없음"
+          }
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "base": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 1,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 0,
+      "different_person_count": 1,
+      "different_person_structured_hits": 1,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 0,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 2
+        },
+        "없음": {
+          "hits": 1,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "없음": 5,
+        "좌우": 10,
+        "생성소멸": 1
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 6,
+        "fp": 5,
+        "fn": 6,
+        "tn": null,
+        "precision": 0.5454545454545454,
+        "recall": 0.5,
+        "f1": 0.5217391304347826,
+        "precision_fraction": "6/11",
+        "recall_fraction": "6/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "original_lora": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 8,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 8,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "좌우": 15,
+        "없음": 1
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 9,
+        "fp": 6,
+        "fn": 3,
+        "tn": null,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "precision_fraction": "9/15",
+        "recall_fraction": "9/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "field5": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 9,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 9,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "좌우": 16
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 10,
+        "fp": 6,
+        "fn": 2,
+        "tn": null,
+        "precision": 0.625,
+        "recall": 0.8333333333333334,
+        "f1": 0.7142857142857143,
+        "precision_fraction": "10/16",
+        "recall_fraction": "10/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "class_balanced": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 7,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 1,
+      "presence_structured_hits": 0,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 7,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "생성소멸": 4,
+        "좌우": 12
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 9,
+        "fp": 7,
+        "fn": 3,
+        "tn": null,
+        "precision": 0.5625,
+        "recall": 0.75,
+        "f1": 0.6428571428571429,
+        "precision_fraction": "9/16",
+        "recall_fraction": "9/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "long_epoch03": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 8,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 8,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "좌우": 15,
+        "없음": 1
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 9,
+        "fp": 6,
+        "fn": 3,
+        "tn": null,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "precision_fraction": "9/15",
+        "recall_fraction": "9/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "long_epoch10": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 7,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 7,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "좌우": 15,
+        "없음": 1
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 9,
+        "fp": 6,
+        "fn": 3,
+        "tn": null,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "precision_fraction": "9/15",
+        "recall_fraction": "9/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "long_epoch20": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 9,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 1,
+      "presence_structured_hits": 1,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 8,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 1,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "좌우": 13,
+        "없음": 1,
+        "생성소멸": 2
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 10,
+        "fp": 5,
+        "fn": 2,
+        "tn": null,
+        "precision": 0.6666666666666666,
+        "recall": 0.8333333333333334,
+        "f1": 0.7407407407407408,
+        "precision_fraction": "10/15",
+        "recall_fraction": "10/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "long_epoch20_train": {
+      "pairs": 70,
+      "valid_for_reporting": true,
+      "structured_hits": 70,
+      "normal_fp": 0,
+      "normal_count": 24,
+      "normal_structured_hits": 24,
+      "different_person_fp": 0,
+      "different_person_count": 2,
+      "different_person_structured_hits": 2,
+      "presence_kind_hits": 9,
+      "presence_structured_hits": 9,
+      "presence_count": 9,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 35,
+          "count": 35
+        },
+        "생성소멸": {
+          "hits": 9,
+          "count": 9
+        },
+        "없음": {
+          "hits": 26,
+          "count": 26
+        }
+      },
+      "prediction_counts": {
+        "좌우": 35,
+        "생성소멸": 9,
+        "없음": 26
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 0,
+        "tn": null,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_fraction": "44/44",
+        "recall_fraction": "44/44"
+      },
+      "diagnostics": {
+        "ok": 70
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "fp_c03",
+      "group_id": "g_9a8579ea3e80098a",
+      "work": "복학왕",
+      "class_label": "no_error_same_person",
+      "source_pair_id": "fp_c03",
+      "assistant_target": {
+        "같은인물": "예",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+        }
+      ],
+      "human_box_reviewed": null,
+      "images": [
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c03_0.png",
+          "sha256": "5a68cfe7758ed678886f3e68e715c5924e5ffac66a7b572a4b22c9817169379c"
+        },
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c03_1.png",
+          "sha256": "6817c64da5315ccea4474530d9c8652375153c49d2aeb89e239f3ed48e09aab1"
+        }
+      ],
+      "source_image_paths": [
+        "복학왕/ep088/episode.png",
+        "복학왕/ep088/episode.png"
+      ],
+      "predictions": {
+        "base": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검사 컷에서 인물의 왼손이 기준 컷의 오른손 위치에 해당하며, 오른손이 기준 컷의 왼손 위치에 해당하는 좌우 대칭 오류"
+        },
+        "original_lora": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 오른손 → 오른손: 왼손"
+        },
+        "field5": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 오른손으로 바뀜"
+        },
+        "class_balanced": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 검사 컷에서 오른손으로 바뀜"
+        },
+        "long_epoch03": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "좌우 손: 오른손: 오른손 → 왼손: 왼손"
+        },
+        "long_epoch10": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "달리는 인물: 오른손: 앞으로: 오른손: 뒤로"
+        },
+        "long_epoch20": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "넘는 사람의 왼손: 앞 → 뒤"
+        }
+      }
+    },
+    {
+      "id": "fp_c23",
+      "group_id": "g_062658658d3a8b63",
+      "work": "사신소년_2부",
+      "class_label": "no_error_same_person",
+      "source_pair_id": "fp_c23",
+      "assistant_target": {
+        "같은인물": "예",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+        }
+      ],
+      "human_box_reviewed": null,
+      "images": [
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c23_0.png",
+          "sha256": "051674b05d68ff14ca9c11114a82308b9bd3fb07730271312b87818c91419738"
+        },
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c23_1.png",
+          "sha256": "7b9f633c6c1abbe17f1bf12682545597743cec2846564fe4a0615c70d9629037"
+        }
+      ],
+      "source_image_paths": [
+        "사신소년_2부/ep064/episode.png",
+        "사신소년_2부/ep064/episode.png"
+      ],
+      "predictions": {
+        "base": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "신발",
+          "소품": "없음",
+          "근거": "기준 컷에서 인물은 왼발을 테이블 아래로 내리고 오른발을 바닥에 놓은 자세인데, 검사 컷에서 두 발이 모두 바닥에 놓여 있어 좌우가 잘못 바뀜"
+        },
+        "original_lora": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "field5": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "class_balanced": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 검을 잡고 있음 → 검을 잡고 있음. 오른손: 검을 잡고 있음 → 검을 잡고 있음. 오른손: 검을 잡고 있음 → 검을 잡고 있음. 오른손"
+        },
+        "long_epoch03": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "long_epoch10": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "long_epoch20": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "검",
+          "근거": "흰색 양복 초인: 없음 → 있음"
+        }
+      }
+    },
+    {
+      "id": "fp_c24",
+      "group_id": "g_062658658d3a8b63",
+      "work": "사신소년_2부",
+      "class_label": "no_error_same_person",
+      "source_pair_id": "fp_c24",
+      "assistant_target": {
+        "같은인물": "예",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+        }
+      ],
+      "human_box_reviewed": null,
+      "images": [
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c24_0.png",
+          "sha256": "fe30dfafe2d17a8b514e20554faea0109178543eadb629a6e671ee63d8ac7f08"
+        },
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c24_1.png",
+          "sha256": "b51172dd49896575c42f73197b16a3c40f26dcbcabba80b24b037b6edfc5c04d"
+        }
+      ],
+      "source_image_paths": [
+        "사신소년_2부/ep064/episode.png",
+        "사신소년_2부/ep064/episode.png"
+      ],
+      "predictions": {
+        "base": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "책",
+          "근거": "기준 컷에서는 책이 보이지 않지만, 검사 컷에서는 손에 책이 들려 있어 생성소멸 오류"
+        },
+        "original_lora": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "손: 왼손 → 오른손"
+        },
+        "field5": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 검사 컷에서 오른손: 기준 컷에서"
+        },
+        "class_balanced": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "책",
+          "근거": "책이 없어졌습니다."
+        },
+        "long_epoch03": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "손: 왼손 → 오른손"
+        },
+        "long_epoch10": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "그림 손: 왼손 → 오른손"
+        },
+        "long_epoch20": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "그림의 앞쪽 손: 왼손 → 오른손"
+        }
+      }
+    },
+    {
+      "id": "fp_c20",
+      "group_id": "g_ccdba24d18ecde92",
+      "work": "사신소년_2부",
+      "class_label": "different_person",
+      "source_pair_id": "fp_c20",
+      "assistant_target": {
+        "같은인물": "아니오",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "두 그림의 대상 인물이 서로 다릅니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "아니오",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "두 그림의 대상 인물이 서로 다릅니다."
+        }
+      ],
+      "human_box_reviewed": null,
+      "images": [
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c20_0.png",
+          "sha256": "b94dbfc5c6ffbd7f15dc189cdc9a7f794698c61bc2974712c69d1a69d8e713db"
+        },
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/fp_c20_1.png",
+          "sha256": "c886593166cf44b3fc657cfdca3c35dc73ae52a107e4faf857a8341020fd0624"
+        }
+      ],
+      "source_image_paths": [
+        "사신소년_2부/ep058/episode.png",
+        "사신소년_2부/ep058/episode.png"
+      ],
+      "predictions": {
+        "base": {
+          "같은인물": "아니오",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "두 인물의 머리 모양, 옷, 장면이 모두 다르므로 같은 인물이 아님"
+        },
+        "original_lora": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "field5": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 검을 잡고 있음 → 오른손: 검을 잡고 있음"
+        },
+        "class_balanced": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손이 오른손으로 바뀜"
+        },
+        "long_epoch03": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "long_epoch10": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "long_epoch20": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        }
+      }
+    },
+    {
+      "id": "err_d8ea8aaf9bc0df72_r111",
+      "group_id": "g_bbcbdc04ffeede43",
+      "work": "공작님의 아이만 필요합니다",
+      "class_label": "error",
+      "source_pair_id": "err_d8ea8aaf9bc0df72",
+      "assistant_target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "생성소멸",
+        "부위": "소품",
+        "소품": "나이프",
+        "근거": "나이프: 있음 → 없음"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "나이프",
+          "근거": "나이프: 있음 → 없음"
+        }
+      ],
+      "human_box_reviewed": false,
+      "images": [
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/err_d8ea8aaf9bc0df72_r111_0.png",
+          "sha256": "3e3f54bea86c05d1e10284d68b11b2d6e03de1d97dee546de58b2261030858ab"
+        },
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/err_d8ea8aaf9bc0df72_r111_1.png",
+          "sha256": "5987eeee59c1cfa60237d66d18f3704dafff0fecee2407a4a4e2fbb54782215f"
+        }
+      ],
+      "source_image_paths": [
+        "공작님의 아이만 필요합니다/ep027/normal_cut.png",
+        "공작님의 아이만 필요합니다/ep027/error_cut.png"
+      ],
+      "predictions": {
+        "base": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "주방용도의 도구",
+          "근거": "검사 컷에서 손의 위치와 방향이 기준 컷과 다르게 그려져 있으며, 이는 인물의 왼쪽·오른쪽이 잘못 바뀐 좌우 오류에 해당합니다."
+        },
+        "original_lora": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "칼잡는 손: 오른손 → 왼손"
+        },
+        "field5": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 왼손잡이로 보이는 손잡이를 잡고 있음"
+        },
+        "class_balanced": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "손목에 있는 패턴이 없어졌습니다."
+        },
+        "long_epoch03": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "칼잡는 손: 왼손 → 오른손"
+        },
+        "long_epoch10": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "칼을 잡은 손: 왼손 → 오른손"
+        },
+        "long_epoch20": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "칼을 잡은 손: 왼손 → 오른손"
+        }
+      }
+    },
+    {
+      "id": "err_d78271741521fb5e_r48_49",
+      "group_id": "g_0ed13ec1bc4a3a0f",
+      "work": "사신소년_2부",
+      "class_label": "error",
+      "source_pair_id": "err_d78271741521fb5e",
+      "assistant_target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "생성소멸",
+        "부위": "소품",
+        "소품": "검",
+        "근거": "검: 있음 → 없음"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "검",
+          "근거": "검: 있음 → 없음"
+        },
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "검집",
+          "근거": "검집: 있음 → 없음"
+        }
+      ],
+      "human_box_reviewed": false,
+      "images": [
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/err_d78271741521fb5e_r48_49_0.png",
+          "sha256": "bd2e4490eb4d57f561c91f2f4fd4aab5f456a4a32d6ac7c8c19600d4e148f6a5"
+        },
+        {
+          "path": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_v1/images/err_d78271741521fb5e_r48_49_1.png",
+          "sha256": "0f33939f4b7badad10ae16b498ebd8036ee1ea2c7b87b72490ed43d0e6fc8be8"
+        }
+      ],
+      "source_image_paths": [
+        "사신소년_2부/ep053/normal_cut.png",
+        "사신소년_2부/ep053/error_cut.png"
+      ],
+      "predictions": {
+        "base": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "전화기",
+          "근거": "검사 컷에서 인물이 전화기를 들고 있는 왼손이 기준 컷의 오른손과 위치가 서로 반대됨"
+        },
+        "original_lora": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "field5": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 검 → 전화기"
+        },
+        "class_balanced": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "왼손: 검을 잡고 있음 → 전화기를 잡고 있음"
+        },
+        "long_epoch03": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "long_epoch10": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "소품",
+          "소품": "검",
+          "근거": "검을 잡은 손: 오른손 → 왼손"
+        },
+        "long_epoch20": {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "검",
+          "근거": "바닥에 있는 검: 있음 → 없음"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "frozen_bundle_validated": true,
+    "stored_metrics_match": true,
+    "existing_six_tracked_edits_unchanged": true,
+    "index_empty": true,
+    "branch": "docs/t44-baseline",
+    "head": "dce74479f1b927d9d53b135ac5b8631602055b48"
+  },
+  "visual_review_scope": {
+    "validation_pair_ids": [
+      "fp_c03",
+      "fp_c23",
+      "fp_c24",
+      "fp_c20",
+      "err_d8ea8aaf9bc0df72_r111",
+      "err_d78271741521fb5e_r48_49"
+    ],
+    "train_pair_ids": [
+      "fp_c01",
+      "fp_c17",
+      "fp_c21"
+    ],
+    "method": "기존 label을 유지한 assistant의 입력 이미지 관찰; human 재검수 또는 전체 train 시각 분류가 아님"
+  }
+}

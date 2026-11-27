@@ -1,0 +1,7 @@
+import json, os, shutil, subprocess, sys
+smoke_result = json.loads((smoke_output / 'smoke.json').read_text())
+assert smoke_result['valid_schema'], '개발용 format 검사부터 통과해야 합니다.'
+assert smoke_result['repeat_pairs'] == smoke_result['repeat_exact_matches'] == 3
+freeze(output)
+subprocess.run([sys.executable, str(output / 'run_baseline.py'), '--data', str(data), '--inputs', str(output / 'inputs.jsonl'), '--prompt', str(output / 'judge_v4.txt'), '--output', str(output), '--expected-gpu', 'H100'], env={**os.environ, 'HF_HUB_OFFLINE': '1'}, check=True)
+print(json.loads((output / 'score.json').read_text())['diagnostics'])

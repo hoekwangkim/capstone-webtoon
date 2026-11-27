@@ -1,0 +1,517 @@
+{
+  "scope": [
+    "좌우",
+    "생성소멸"
+  ],
+  "main_pairs": 52,
+  "gold_counts": {
+    "좌우": 6,
+    "생성소멸": 7,
+    "없음": 39
+  },
+  "diagnostics": {
+    "ok": 62,
+    "invalid_json": 1
+  },
+  "valid_for_reporting": false,
+  "binary": {
+    "tp": 3,
+    "fp": 18,
+    "fn": 10,
+    "tn": 20,
+    "precision": 0.14285714285714285,
+    "recall": 0.23076923076923078,
+    "f1": 0.17647058823529413,
+    "precision_fraction": "3/21",
+    "recall_fraction": "3/13"
+  },
+  "typed_micro": {
+    "tp": 3,
+    "fp": 18,
+    "fn": 10,
+    "tn": null,
+    "precision": 0.14285714285714285,
+    "recall": 0.23076923076923078,
+    "f1": 0.17647058823529413,
+    "precision_fraction": "3/21",
+    "recall_fraction": "3/13"
+  },
+  "by_code": {
+    "좌우": {
+      "tp": 1,
+      "fp": 17,
+      "fn": 5,
+      "tn": null,
+      "precision": 0.05555555555555555,
+      "recall": 0.16666666666666666,
+      "f1": 0.08333333333333333,
+      "precision_fraction": "1/18",
+      "recall_fraction": "1/6"
+    },
+    "생성소멸": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 5,
+      "tn": null,
+      "precision": 0.6666666666666666,
+      "recall": 0.2857142857142857,
+      "f1": 0.4,
+      "precision_fraction": "2/3",
+      "recall_fraction": "2/7"
+    }
+  },
+  "macro_f1": 0.24166666666666667,
+  "part_correct": 2,
+  "parting": {
+    "pairs": 11,
+    "typed_hits": 6
+  },
+  "details": [
+    {
+      "key": "error|81",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|83",
+      "gold": "생성소멸",
+      "prediction": "생성소멸",
+      "status": "ok",
+      "part_correct": true
+    },
+    {
+      "key": "error|84",
+      "gold": "생성소멸",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|85",
+      "gold": "생성소멸",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|86",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|87",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|88",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|89",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|91",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": true
+    },
+    {
+      "key": "error|92",
+      "gold": "생성소멸",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|93",
+      "gold": "생성소멸",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|94",
+      "gold": "생성소멸",
+      "prediction": "생성소멸",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "error|95",
+      "gold": "생성소멸",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n01",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n02",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n04",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n05",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n06",
+      "gold": "없음",
+      "prediction": "생성소멸",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n09",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n12",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n14",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n15",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n17",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n19",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n20",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n21",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n22",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n24",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n27",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n28",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n31",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n32",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n33",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n34",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n35",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n37",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n38",
+      "gold": "없음",
+      "prediction": null,
+      "status": "invalid_json",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n39",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n40",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n41",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n42",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n44",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n45",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n46",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n49",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n50",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n51",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n52",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n54",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n55",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n56",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "nodiff|n58",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n03",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n10",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n11",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n16",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n18",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n23",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n25",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n36",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n43",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n47",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "part_correct": false
+    },
+    {
+      "key": "parting|n53",
+      "gold": "좌우",
+      "prediction": "없음",
+      "status": "ok",
+      "part_correct": false
+    }
+  ],
+  "permutation_reference": {
+    "repeats": 500,
+    "seed": 20261126,
+    "mean_typed_f1": 0.14741176470588235
+  }
+}

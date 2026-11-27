@@ -1,0 +1,49 @@
+{
+  "verified": true,
+  "training_updates": 0,
+  "new_generations": 56,
+  "stages": {
+    "validation_epoch1": {
+      "count": 16,
+      "score_matches": true
+    },
+    "validation_epoch2": {
+      "count": 16,
+      "score_matches": true
+    },
+    "train_probe_epoch3": {
+      "count": 12,
+      "score_matches": true
+    },
+    "same_reference_base": {
+      "count": 6,
+      "score_matches": true
+    },
+    "same_reference_epoch3": {
+      "count": 6,
+      "score_matches": true
+    }
+  },
+  "field_loss_reconstruction": {
+    "base": {
+      "reconstructed_mean_nll": 1.0280362342205118,
+      "original_training_evaluation_nll": 1.0280362207548959,
+      "difference": 1.3465615955610133e-08
+    },
+    "epoch1": {
+      "reconstructed_mean_nll": 0.2644631366278722,
+      "original_training_evaluation_nll": 0.26446313169030916,
+      "difference": 4.937563025109171e-09
+    },
+    "epoch2": {
+      "reconstructed_mean_nll": 0.19080853835987693,
+      "original_training_evaluation_nll": 0.19080853473572504,
+      "difference": 3.624151895254002e-09
+    },
+    "epoch3": {
+      "reconstructed_mean_nll": 0.1852103350463183,
+      "original_training_evaluation_nll": 0.18521033622501862,
+      "difference": -1.1787003317831335e-09
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹툰 추가 학습 후보 48쌍 검수</title>
+<style>
+:root{color-scheme:light;--ink:#17252e;--muted:#52626d;--accent:#165d68;--line:#d4dfe2}*{box-sizing:border-box}body{margin:0;background:#eef2f3;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:24px}header,.card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}h1{font-size:27px;margin:0 0 8px}h2{font-size:21px;margin:0 0 10px}p{margin:8px 0}.muted,small{color:var(--muted)}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}button,input,select,textarea{font:inherit;border:1px solid #9eb1b8;border-radius:7px;background:white;color:var(--ink);padding:9px 12px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}.primary{background:var(--accent);color:white;border-color:var(--accent)}label{display:block;margin:10px 0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}select{max-width:100%}textarea{width:100%;min-height:95px;display:block}.pill{display:inline-block;background:#e5f0f2;color:#165d68;border-radius:25px;padding:4px 12px;font-weight:650}.notice{background:#fff5df;border-left:4px solid #ae770a;padding:12px 16px;margin:14px 0}.error{color:#a12525}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0}figcaption{font-weight:650;margin-bottom:8px}.imageWrap{position:relative;display:block;width:100%;background:#f0f0f0;cursor:zoom-in}.imageWrap img{width:100%;height:auto;display:block}.imageWrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.noBoxes svg{display:none}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid label{padding:8px;background:#f7f9fa;border-radius:7px}.formgrid select{display:block;width:100%;margin-top:7px}details{margin-top:15px}summary{cursor:pointer;font-weight:600}.detailsBody{padding:12px;background:#f7f9fa;overflow-wrap:anywhere}#decision{background:#e5f0f2;padding:12px;border-radius:8px}progress{width:230px;accent-color:var(--accent)}.sticky{position:sticky;top:0;background:#fff;padding:12px 16px;border:1px solid var(--line);border-radius:10px;z-index:5;margin-bottom:16px}dialog{max-width:96vw;max-height:95vh;border:1px solid var(--line);border-radius:12px;padding:15px}dialog::backdrop{background:#0b172bb3}.zoomScroll{max-height:80vh;max-width:90vw;overflow:auto}#zoomWrap{width:max-content;cursor:default}#zoomWrap img{width:auto;max-width:none}#zoomWrap svg{width:100%;height:100%}.hidden{display:none!important}#importFile{max-width:250px}a{color:var(--accent)}@media(max-width:760px){main{padding:12px}.grid,.formgrid{grid-template-columns:1fr}header,.card{padding:16px}h1{font-size:23px}.sticky{position:static}button,select{max-width:100%}}
+</style></head><body><main>
+<header><h1>추가 학습 후보 48쌍 검수</h1><p>Hard negative 24쌍 · 실제 생성소멸 의심 3쌍 · 생성소멸 합성용 원본 21쌍입니다.</p>
+<div class="notice"><strong>모두 검수 전 후보입니다.</strong> 합성용 원본에는 아직 오류를 만들지 않았습니다. 원본이 정상인지와 제안한 합성이 가능한지를 따로 확인합니다. 검수 답변은 학습 데이터에 자동 반영되지 않습니다.</div>
+<details><summary>검수 기준과 사용 방법</summary><div class="detailsBody"><p>① 두 이미지의 빨간 box가 의도한 인물을 가리키는지 → ② 같은 인물인지 → ③ 좌우·생성소멸을 모두 확인합니다. 먼저 이미지를 보고 판단한 뒤 필요하면 아래 선정 이유를 펼쳐 보십시오.</p><p><b>좌우:</b> 같은 동작이나 유지돼야 하는 특징이 인물 기준 좌/우 사이에서 잘못 바뀐 경우입니다. 화면 좌우, 시점·자세 변화, 다른 동작에서 다른 손을 쓰는 것은 그 자체로 오류가 아닙니다.</p><p><b>생성소멸:</b> 보여야 하는 물체·특징이 이유 없이 생기거나 없어지거나 개수가 바뀐 경우입니다. 가림·화면 밖·정상 음주·집기/놓기·장착으로 설명되면 오류로 확정하지 않습니다. 색이나 무늬 내용만 달라지는 것은 범위 밖입니다.</p><p>잘 안 보이거나 두 컷으로 맥락을 판단할 수 없으면 <b>판단 불가</b>를 고릅니다. 기존 정상 30쌍의 재검수 화면이 아닙니다. 같은 회차의 여러 후보는 같은 group이며, 합성은 기존 팀 기준에 따라 회차당 최종 1개를 고르는 대안 후보로 봅니다.</p><p>답은 이 브라우저에 임시 저장됩니다. <b>JSON 내려받기</b>로 별도 보관하고, 다음에 <b>JSON 불러오기</b>로 이어갈 수 있습니다. 외부 서버로 자동 전송하지 않습니다.</p></div></details>
+<label>검수자 <input id="reviewer" placeholder="이름을 입력하십시오" autocomplete="off"></label>
+<div class="bar"><button class="primary" id="export">검수 JSON 내려받기</button><label>검수 JSON 불러오기 <input id="importFile" type="file" accept=".json,application/json"></label><a href="candidate_list.csv" download>후보 목록 CSV</a></div>
+<p id="saveStatus" class="muted" role="status">브라우저 임시 저장을 준비합니다.</p><p id="qaNote" class="notice hidden">검증용 모드입니다. 실제 검수 답변 저장 공간과 분리됩니다.</p>
+</header>
+<nav class="sticky bar" aria-label="후보 탐색"><button id="prev">이전</button><select id="picker" aria-label="검수할 후보"></select><button id="next">다음</button><button id="nextPending">다음 미완료</button><label>유형 <select id="filter"><option value="all">전체</option><option value="hard_negative">Hard negative</option><option value="real_error_suspect">실제 오류 의심</option><option value="synthesis_source">합성용 원본</option></select></label><span id="progressText"></span><progress id="progress" max="48" value="0"></progress></nav>
+<section class="card"><span id="type" class="pill"></span><h2 id="title"></h2><p id="target"></p><p id="sourceWarning" class="notice"></p><label><input id="showBoxes" type="checkbox" checked> 빨간 target box 표시</label>
+<div class="grid" id="images"><figure><figcaption>Reference · 앞 장면</figcaption><div id="wrap0" class="imageWrap" tabindex="0" role="button" aria-label="Reference 확대"><img id="image0" alt="Reference 원본 crop"><svg id="svg0" aria-hidden="true"><rect id="box0" fill="none" stroke="#ed1e36" stroke-width="4" vector-effect="non-scaling-stroke"></rect></svg></div></figure><figure><figcaption>Query · 뒤 장면</figcaption><div id="wrap1" class="imageWrap" tabindex="0" role="button" aria-label="Query 확대"><img id="image1" alt="Query 원본 crop"><svg id="svg1" aria-hidden="true"><rect id="box1" fill="none" stroke="#ed1e36" stroke-width="4" vector-effect="non-scaling-stroke"></rect></svg></div></figure></div>
+<p class="muted">그림을 누르면 원래 크기로 확대합니다. 빨간 box는 제안 위치이며, 잘못된 경우 아래에서 수정 필요로 표시합니다.</p>
+<details id="rationale"><summary>선정 이유·확인할 부분·합성 제안 보기</summary><div class="detailsBody"><p id="note"></p><p id="edit"></p><p id="siblings"></p><details><summary>출처와 이전 모델 답 보기</summary><p id="origin"></p><pre id="oldAnswer" style="white-space:pre-wrap"></pre></details></div></details>
+</section>
+<section class="card"><h2>이 원본 pair의 판정</h2><div class="formgrid">
+<label>① 양쪽 target box가 적절합니까?<select id="boxes"><option value="">선택하십시오</option><option value="valid">대상과 필요한 부위가 포함됩니다</option><option value="invalid">잘못됐거나 필요한 부위가 빠졌습니다</option><option value="uncertain">판단 불가</option></select></label>
+<label>② 같은 인물입니까?<select id="identity"><option value="">선택하십시오</option><option value="same">같은 인물입니다</option><option value="different">다른 인물입니다</option><option value="uncertain">판단 불가</option></select></label>
+<label>③ 대상 인물에 좌우 오류가 있습니까?<select id="lr"><option value="">선택하십시오</option><option value="absent">없습니다</option><option value="present">있습니다</option><option value="uncertain">판단 불가</option><option value="not_applicable">다른 인물이라 비교 불가</option></select></label>
+<label>④ 대상 인물에 생성소멸 오류가 있습니까?<select id="presence"><option value="">선택하십시오</option><option value="absent">없습니다</option><option value="present">있습니다</option><option value="uncertain">판단 불가</option><option value="not_applicable">다른 인물이라 비교 불가</option></select></label>
+</div>
+<label>⑤ 판정 근거·보류 이유 <textarea id="notes" placeholder="정상이면 동작·시점·가림 등 이유를, 오류면 인물·부위·소품·변화를, 판단 불가이면 부족한 정보를 적으십시오."></textarea></label>
+<div id="synthesisSection"><h2>합성용 원본으로 쓸 수 있습니까?</h2><p>위 원본 pair가 정상이라는 판단과 별개 질문입니다. 아직 합성된 이미지의 품질을 검수하는 단계가 아닙니다.</p><label><select id="feasible"><option value="">선택하십시오</option><option value="yes">제안한 부위가 양쪽에서 보여 합성 원본으로 적절합니다</option><option value="revise">편집 대상·box·컷을 바꿔야 합니다</option><option value="no">가림·맥락·원본 오류 등으로 부적절합니다</option><option value="uncertain">판단 불가</option></select></label></div>
+<label><input type="checkbox" id="fullScope"> 특정 주장 하나만 보지 않고 target의 좌우·생성소멸 범위를 모두 확인했습니다.</label><p id="decision" role="status"></p>
+</section>
+<p class="muted">48개 모두 검수 대기 후보입니다. 실제 오류 의심은 검수 뒤 label·box를 확정하고, 합성용 원본은 편집본 제작·추가 검수를 거쳐야 학습에 사용할 수 있습니다.</p>
+</main>
+<dialog id="zoom"><div class="bar"><button id="closeZoom">확대 닫기</button><span>원본 크기 · 가로/세로로 이동할 수 있습니다.</span></div><div class="zoomScroll"><div class="imageWrap" id="zoomWrap"><img id="zoomImage" alt="확대 원본"><svg id="zoomSvg" aria-hidden="true"><rect id="zoomBox" fill="none" stroke="#ed1e36" stroke-width="4" vector-effect="non-scaling-stroke"></rect></svg></div></div></dialog>
+<script>
+'use strict';
+const DATA=/*PAYLOAD*/null;
+const TYPES={hard_negative:'Hard negative 후보',real_error_suspect:'실제 생성소멸 의심 · 미확정',synthesis_source:'생성소멸 합성용 원본 · 미편집'};
+const FIELDS=['boxes','identity','lr','presence','notes','feasible'];
+const $=id=>document.getElementById(id);
+const QA=new URLSearchParams(location.search).has('qa');
+const KEY=DATA.batch_id+':'+DATA.manifest_sha256+(QA?':qa':'');
+let state={reviewer:'',answers:{}},index=0;
+function complete(a,item){return Boolean(a&&['boxes','identity','lr','presence'].every(k=>a[k])&&a.notes?.trim()&&a.fullScope&&(item.candidate_type!=='synthesis_source'||a.feasible));}
+function decision(a,item){
+ if(!complete(a,item))return '미완료 · 판정과 근거를 입력하십시오.';
+ if(a.boxes!=='valid')return '보류 · target box 수정 또는 확인이 필요합니다.';
+ if(a.identity==='uncertain')return '보류 · 인물 연결을 확인할 수 없습니다.';
+ if(a.identity==='different')return a.lr==='not_applicable'&&a.presence==='not_applicable'?'다른 인물 후보로 분리 · 이번 정상/생성소멸 학습 후보에서 제외합니다.':'보류 · identity와 오류 응답이 일치하지 않습니다.';
+ if(['lr','presence'].some(k=>['uncertain','not_applicable'].includes(a[k])))return '보류 · 오류 범위가 확정되지 않았습니다.';
+ if(a.lr==='present'&&a.presence==='present')return '복합 오류 후보 · 추가 annotation이 필요합니다.';
+ if(a.lr==='present')return '좌우 오류 후보로 분리 · hard negative로 쓰지 않습니다.';
+ if(a.presence==='present')return '실제 생성소멸 후보 · 부위·물체·box 확정 뒤 반영 검토합니다.';
+ if(item.candidate_type==='synthesis_source')return a.feasible==='yes'?'합성 원본 승인 후보 · 편집본은 아직 없으며 학습 준비 완료가 아닙니다.':'합성 원본 보류 · 수정 또는 다른 원본이 필요합니다.';
+ return '정상 label 승인 후보 · source 대조 후 반영 검토합니다.';
+}
+function validatedImport(value){
+ if(!value||value.batch_id!==DATA.batch_id||value.manifest_sha256!==DATA.manifest_sha256)throw Error('다른 후보 묶음의 JSON입니다.');
+ if(typeof value.reviewer!=='string'||!value.answers||Array.isArray(value.answers)||typeof value.answers!=='object')throw Error('검수 JSON 형식이 다릅니다.');
+ const allowed={boxes:['','valid','invalid','uncertain'],identity:['','same','different','uncertain'],lr:['','absent','present','uncertain','not_applicable'],presence:['','absent','present','uncertain','not_applicable'],feasible:['','yes','revise','no','uncertain']};
+ const ids=new Set(DATA.items.map(x=>x.id));const answers={};
+ for(const [id,a] of Object.entries(value.answers)){
+  if(!ids.has(id)||!a||typeof a!=='object')throw Error('알 수 없는 후보 ID 또는 응답입니다.');
+  for(const [field,options] of Object.entries(allowed))if(!options.includes(a[field]??''))throw Error('알 수 없는 판정 값입니다.');
+  if(typeof a.notes!=='string'||typeof a.fullScope!=='boolean')throw Error('근거 또는 확인 응답이 없습니다.');
+  answers[id]=Object.fromEntries([...FIELDS,'fullScope','updated_at'].map(k=>[k,a[k]??'']));
+ }
+ return {reviewer:value.reviewer,answers};
+}
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state=validatedImport(saved);$('saveStatus').textContent='답변은 이 브라우저에 임시 저장됩니다. JSON도 내려받아 보관하십시오.';}catch(e){$('saveStatus').textContent='기존 임시 저장을 읽지 못했습니다. JSON 백업을 불러오거나 새로 검수하십시오.';}
+function exportData(){return {schema_version:1,batch_id:DATA.batch_id,manifest_sha256:DATA.manifest_sha256,reviewer:state.reviewer,exported_at:new Date().toISOString(),qa_mode:QA,total:DATA.items.length,complete_count:DATA.items.filter(x=>complete(state.answers[x.id],x)).length,answers:state.answers,ready_for_training:false};}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(exportData()));$('saveStatus').textContent='임시 저장됐습니다. 최종 제출용 JSON을 별도로 내려받으십시오.';}catch(e){$('saveStatus').textContent='임시 저장 실패 · 지금 JSON을 내려받아 보관하십시오.';$('saveStatus').classList.add('error');}}
+function visible(){return DATA.items.map((x,i)=>({x,i})).filter(({x})=>$('filter').value==='all'||x.candidate_type===$('filter').value).map(({i})=>i);}
+function update(){const n=DATA.items.filter(x=>complete(state.answers[x.id],x)).length;$('progressText').textContent=n+' / '+DATA.items.length+' 응답 완료';$('progress').value=n;$('decision').textContent=decision(state.answers[DATA.items[index].id],DATA.items[index]);}
+function save(){const a={...Object.fromEntries(FIELDS.map(k=>[k,$(k).value])),fullScope:$('fullScope').checked,updated_at:new Date().toISOString()};state.reviewer=$('reviewer').value.trim();if(FIELDS.some(k=>a[k])||a.fullScope)state.answers[DATA.items[index].id]=a;persist();update();}
+function drawBox(svg,rect,im,side){svg.setAttribute('viewBox','0 0 '+im.size.join(' '));const [x0,y0,x1,y1]=side.box;for(const [k,v] of Object.entries({x:x0,y:y0,width:x1-x0,height:y1-y0}))rect.setAttribute(k,v);}
+function show(){const item=DATA.items[index],a=state.answers[item.id]||{};$('picker').value=index;$('type').textContent=TYPES[item.candidate_type];$('title').textContent=item.id+' · '+item.episode;$('target').textContent='확인 대상: '+item.target_description;$('sourceWarning').textContent=item.candidate_type==='synthesis_source'?'아래 두 장은 원본입니다. 아직 생성소멸 편집본이 없습니다.':'원본에서 고른 검수 후보입니다. 오류·정상 어느 쪽도 미리 확정하지 않았습니다.';
+ for(let k=0;k<2;k++){$('image'+k).src=item.images[k].path;drawBox($('svg'+k),$('box'+k),item.images[k],item.sides[k]);}
+ for(const k of FIELDS)$(k).value=a[k]||'';$('fullScope').checked=Boolean(a.fullScope);$('synthesisSection').classList.toggle('hidden',item.candidate_type!=='synthesis_source');$('note').textContent=item.selection_note;$('edit').textContent=item.proposed_edit?'합성 제안: '+item.proposed_edit.prop+' · '+item.proposed_edit.direction+' · 원본 적합성 검수 후 결정합니다.':'';
+ $('siblings').textContent='같은 회차의 다른 후보: '+(item.same_episode_candidates.join(', ')||'없음')+'. 같은 split/group으로 유지하며 독립 회차 수로 중복 집계하지 않습니다.';
+ $('origin').textContent='출처: '+item.source_key+' / '+item.group_id+' / '+item.box_provenance+' / 원고 y 범위: '+item.sides.map(s=>s.y0+'–'+s.y1).join(' → ');
+ $('oldAnswer').textContent=item.previous_model_answer?JSON.stringify(item.previous_model_answer,null,2):'이 pair에 대한 기존 모델 답은 없습니다.';$('rationale').open=false;
+ const ids=visible(),pos=ids.indexOf(index);$('prev').disabled=pos<=0;$('next').disabled=pos>=ids.length-1;update();}
+function rebuild(){const ids=visible();$('picker').replaceChildren();for(const i of ids){const x=DATA.items[i],o=document.createElement('option');o.value=i;o.textContent=x.id+' · '+x.episode;$('picker').append(o);}if(!ids.includes(index))index=ids[0];show();}
+for(const k of [...FIELDS,'fullScope','reviewer'])$(k).addEventListener(k==='notes'||k==='reviewer'?'input':'change',save);
+$('prev').onclick=()=>{save();const ids=visible();index=ids[ids.indexOf(index)-1];show();};$('next').onclick=()=>{save();const ids=visible();index=ids[ids.indexOf(index)+1];show();};$('picker').onchange=()=>{save();index=Number($('picker').value);show();};$('filter').onchange=()=>{save();rebuild();};
+$('nextPending').onclick=()=>{save();const ids=visible(),pos=ids.indexOf(index),ordered=[...ids.slice(pos+1),...ids.slice(0,pos+1)];const next=ordered.find(i=>!complete(state.answers[DATA.items[i].id],DATA.items[i]));if(next===undefined){alert('선택한 유형의 응답이 모두 완료됐습니다.');return;}index=next;show();};
+$('showBoxes').onchange=()=>{$('images').classList.toggle('noBoxes',!$('showBoxes').checked);$('zoomWrap').classList.toggle('noBoxes',!$('showBoxes').checked);};
+function zoom(k){const item=DATA.items[index];$('zoomImage').src=item.images[k].path;drawBox($('zoomSvg'),$('zoomBox'),item.images[k],item.sides[k]);$('zoomWrap').classList.toggle('noBoxes',!$('showBoxes').checked);$('zoom').showModal();}
+for(let k=0;k<2;k++){$('wrap'+k).onclick=()=>zoom(k);$('wrap'+k).onkeydown=e=>{if(e.key==='Enter')zoom(k);};}$('closeZoom').onclick=()=>$('zoom').close();
+$('export').onclick=()=>{save();if(!state.reviewer){alert('검수자 이름을 입력하십시오.');return;}const blob=new Blob([JSON.stringify(exportData(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=DATA.batch_id+(QA?'_qa':'')+'_review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('importFile').onchange=async()=>{const file=$('importFile').files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(Boolean(parsed.qa_mode)!==QA)throw Error('검증용 답변과 실제 검수 답변을 섞을 수 없습니다.');const imported=validatedImport(parsed);if(Object.keys(state.answers).length&&!confirm('현재 이 페이지의 임시 답변을 불러온 JSON으로 바꾸시겠습니까?'))return;state=imported;$('reviewer').value=state.reviewer;persist();show();}catch(e){alert('불러오기 실패: '+e.message);}finally{$('importFile').value='';}};
+$('reviewer').value=state.reviewer;$('qaNote').classList.toggle('hidden',!QA);rebuild();
+</script></body></html>

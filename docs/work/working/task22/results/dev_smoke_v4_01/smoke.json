@@ -1,0 +1,6 @@
+{
+  "valid_schema": true,
+  "repeat_pairs": 3,
+  "repeat_exact_matches": 3,
+  "note": "정답 label 없는 개발용 형식 검사입니다. 성능 평가가 아닙니다."
+}

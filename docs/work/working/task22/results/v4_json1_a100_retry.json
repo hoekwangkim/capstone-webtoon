@@ -1,0 +1,11 @@
+{
+  "checked_at_kst": "2026-11-26T20:42:31.132371+09:00",
+  "requested_gpu": "A100",
+  "observed_gpu": "T4",
+  "notebook_url": "https://colab.research.google.com/drive/1g40LQ89uGJaCS-Jp7E5U34EApisTjJBZ",
+  "model_generation_executed": false,
+  "baseline_finalized": false,
+  "disconnect_delete_confirmed": true,
+  "gpu_setting_after_disconnect": "A100 high RAM",
+  "active_sessions_after_cleanup": 0
+}

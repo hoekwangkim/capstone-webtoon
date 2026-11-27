@@ -1,0 +1,14 @@
+{"at": "2026-11-26T20:56:02.228760+09:00", "browser": "Aside", "requested_gpu": "A100", "state": "allocation_pending_no_active_session", "action": "reload_then_retry", "model_generation_executed": false}
+{"at": "2026-11-26T21:02:03.808472+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": "L4", "state": "fallback_terminated", "model_generation_executed": false}
+{"at": "2026-11-26T21:12:58.718407+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": "T4", "state": "fallback_terminated", "next_request_high_ram": false, "model_generation_executed": false}
+{"at": "2026-11-26T21:16:52.893593+09:00", "browser": "Aside", "requested_gpu": "A100", "high_ram": false, "state": "gpu_backend_unavailable", "model_generation_executed": false}
+{"at": "2026-11-26T21:22:27.349687+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": "T4", "high_ram": false, "state": "fallback_terminated_and_retried", "model_generation_executed": false}
+{"at": "2026-11-26T21:27:12.235964+09:00", "browser": "Aside", "requested_gpu": "A100", "high_ram": false, "state": "gpu_backend_unavailable_retried", "model_generation_executed": false}
+{"at": "2026-11-26T21:32:53.910192+09:00", "browser": "Aside", "requested_gpu": "A100", "high_ram": false, "state": "gpu_backend_unavailable_retried", "model_generation_executed": false}
+{"at": "2026-11-26T21:39:35.566179+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": "T4", "high_ram": false, "state": "fallback_terminated_and_retried", "model_generation_executed": false}
+{"at": "2026-11-26T21:42:45.919329+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": null, "high_ram": false, "state": "gpu_backend_unavailable_retried", "model_generation_executed": false}
+{"at": "2026-11-26T21:47:53.762811+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": null, "high_ram": false, "state": "gpu_backend_unavailable_retried", "model_generation_executed": false}
+{"at": "2026-11-26T21:53:14.079467+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": "T4", "high_ram": false, "state": "fallback_terminated_and_retried", "model_generation_executed": false}
+{"at": "2026-11-26T21:58:14.024867+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": null, "high_ram": false, "state": "gpu_backend_unavailable_retried", "model_generation_executed": false}
+{"at": "2026-11-26T22:03:25.512783+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": null, "high_ram": false, "state": "gpu_backend_unavailable_retried", "model_generation_executed": false}
+{"at": "2026-11-26T22:08:42.793390+09:00", "browser": "Aside", "requested_gpu": "A100", "observed_gpu": "T4", "high_ram": false, "state": "fallback_terminated_and_retried", "model_generation_executed": false}

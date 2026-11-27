@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "generation_records": 36,
+  "independent_scores": 3,
+  "train_only": 12,
+  "input_images_each": 3,
+  "optimizer_updates": 60,
+  "exposures_each": 20,
+  "loss_mask_audits": 12,
+  "goal_reached": true,
+  "selected_structured_hits": 12,
+  "base_sample_unchanged": true,
+  "adapter_changed": true,
+  "dataset_and_existing_changes_preserved": true,
+  "validation_test_generations": 0,
+  "adapter_file_sha256": {
+    "adapter_update030": "4b41a66a10e1a8cb739092ea9108fdba93dccdf4f7c70dd1f6a2231202ab881c",
+    "adapter_update060": "25281a3412935620150f617d974fc71bd415341fbce9dab5c1c3030171638722"
+  },
+  "saved_adapter_tensor_hashes_reproduced": 2,
+  "selected_json_eos_valid": 12
+}

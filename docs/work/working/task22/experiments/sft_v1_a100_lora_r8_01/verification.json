@@ -1,0 +1,87 @@
+{
+  "verified": true,
+  "checks": [
+    "dataset_and_code_hashes",
+    "16_unique_outputs_each",
+    "same_images",
+    "JSON_EOS",
+    "independent_rescore",
+    "54_updates_210_microbatches",
+    "3_epochs",
+    "nonzero_gradient",
+    "adapter_changed",
+    "frozen_base_sample",
+    "decoder_only_LoRA",
+    "all_86_loss_masks",
+    "minimum_validation_NLL_checkpoint",
+    "saved_adapter_tensor_digest"
+  ],
+  "selected_checkpoint": {
+    "epoch": 3,
+    "updates": 54,
+    "train_token_nll": 0.1905455612575495,
+    "validation_token_nll": 0.18521033622501862,
+    "adapter": "adapter_epoch3",
+    "adapter_sha256": "74584896838af45fb90b86319b4ca47dd648028afd6c09fb8dcd30d1ce9683d8"
+  },
+  "scores": {
+    "base_validation": {
+      "typed_micro": {
+        "tp": 6,
+        "fp": 5,
+        "fn": 6,
+        "tn": null,
+        "precision": 0.5454545454545454,
+        "recall": 0.5,
+        "f1": 0.5217391304347826,
+        "precision_fraction": "6/11",
+        "recall_fraction": "6/12"
+      },
+      "binary": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 4,
+        "tn": 1,
+        "precision": 0.7272727272727273,
+        "recall": 0.6666666666666666,
+        "f1": 0.6956521739130435,
+        "precision_fraction": "8/11",
+        "recall_fraction": "8/12"
+      },
+      "structured_target_hits": 1,
+      "identity_hits": 12,
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "lora_validation": {
+      "typed_micro": {
+        "tp": 9,
+        "fp": 6,
+        "fn": 3,
+        "tn": null,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "precision_fraction": "9/15",
+        "recall_fraction": "9/12"
+      },
+      "binary": {
+        "tp": 11,
+        "fp": 4,
+        "fn": 1,
+        "tn": 0,
+        "precision": 0.7333333333333333,
+        "recall": 0.9166666666666666,
+        "f1": 0.8148148148148148,
+        "precision_fraction": "11/15",
+        "recall_fraction": "11/12"
+      },
+      "structured_target_hits": 8,
+      "identity_hits": 15,
+      "diagnostics": {
+        "ok": 16
+      }
+    }
+  }
+}

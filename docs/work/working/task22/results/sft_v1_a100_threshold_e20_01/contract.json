@@ -1,0 +1,40 @@
+{
+  "created_at_kst": "2026-11-27T05:20:49.997889+09:00",
+  "policy": {
+    "score": "sum_logp_present_minus_sum_logp_absent",
+    "candidate_format": "canonical_json_prefix_through_closed_difference_value",
+    "identity_source": "greedy_prediction_not_gold",
+    "normalization": "none; full_vocabulary_log_softmax_before_schema_constraint",
+    "candidate_values": [
+      "있음",
+      "없음"
+    ],
+    "common_prefix_excluded": true,
+    "retain_rule": "existing_error_and_margin_greater_than_or_equal_to_threshold",
+    "original_no_error_unchanged": true,
+    "calibrated_probability": false,
+    "thresholds": "all_distinct_existing_error_score_breakpoints",
+    "selection": "min_normal_fp_then_different_fp_then_max_structure_then_lower_threshold",
+    "constraints": "normal_fp_decreases; LR_kind/presence_kind/presence_structure_counts_not_lower_than_baseline",
+    "selection_split": "development_validation_only; no_final_adoption"
+  },
+  "source_sha256": {
+    "run_threshold.py": "49a580dcb5b6bd21cccac1d9ea66c681551c576ca2d292698e150c3414a08d9c",
+    "threshold_diagnostic.py": "8c6501acfc826c22143deafaa5d4a493f3ae5a3ff11606b1b0906fa70d6f0eb2",
+    "test_threshold_diagnostic.py": "7ae0181be302c5853e65a35509e626947ef3f96115e811fa2d4e7beb44ea4218",
+    "lora_experiment_core.py": "0ea9591d19e22594bef8b63fb4fb71fbb2475109a71c5a0b72cbc155bd546f32",
+    "run_lora_experiment.py": "f93bf8685fa0205d93761edd0b91778e619a38f46c1213c077ccd3b448647d90",
+    "longtrain_metrics.py": "bc16249af8c676d2175baf458b3fcd2ceda225ea1df43678faac24055889a2bf",
+    "output_protocol.py": "5604282d86d74f1318d37b06702a7b465fd768eaa2ff90979fbb49d662e46337",
+    "evaluate.py": "bcb019d1497df91f820b6dd87bb27b0fbb381bea4f07dbf57d9738b6273fd03c",
+    "judge_v4.txt": "bb74a87943f0ed41603c33fb8adc583b0d79bd8a5b6f1b4ec1aa329812062803",
+    "answer_schema.json": "d7ea69688fca216dbfa5e929a7f8fab3ad2f699652d2be5896401989ec6d38bd"
+  },
+  "prior_run_sha256": "74707ef21942383fb638288d5b1dd59498b53f90153faf94e039acced204a786",
+  "dataset_checksums_sha256": "6a1ea0e493421e3d983c671ce9a4d5dbc076ad6a29a0dc663044a8739adc5638",
+  "adapter_file_sha256": "4b91088bd0c0e80581ec9a1cf17e26b8502c4ab9bea32069dd967ef9158321b5",
+  "adapter_tensor_sha256": "86ea0bd6784cd33694ee661aaa85885c9ae2229962c74fc7f88a9389ffdf772b",
+  "prior_input_audit_sha256": "fa09a5a990333d08c5e5aff5d9692a754e27410270b5e2116232cebf2bfdb894",
+  "plan_at_registration_sha256": "d3bcff3b3353b27a848b638398f5cb8b912edf0b9d38b63130388a62e41b39fa",
+  "adr_at_registration_sha256": "b07b0558c5fcf0a15fcfe5ce4157159b76d5b6abd31387f4ef1a63ef61b68b81"
+}

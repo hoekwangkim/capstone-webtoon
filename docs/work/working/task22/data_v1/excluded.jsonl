@@ -1,0 +1,31 @@
+{"source": "human_train_check", "rows": [21], "reason": "human_corrected_out_of_scope", "paths": ["복학왕/ep235/error_cut.png", "복학왕/ep235/normal_cut.png"]}
+{"source": "human_train_check", "rows": [22], "reason": "human_corrected_out_of_scope", "paths": ["복학왕/ep256/error_cut.png", "복학왕/ep256/normal_cut.png"]}
+{"rows": [3], "reason": "outside_focus_or_no_label", "paths": ["복학왕/ep049/error_cut.png", "복학왕/ep042/normal_cut.png"]}
+{"rows": [7], "reason": "outside_focus_or_no_label", "paths": ["복학왕/ep091/error_cut.png", "복학왕/ep089/normal_cut.png"]}
+{"rows": [8], "reason": "outside_focus_or_no_label", "paths": ["복학왕/ep091/error_cut.png", "복학왕/ep089/normal_cut.png"]}
+{"rows": [9], "reason": "outside_focus_or_no_label", "paths": ["복학왕/ep091/error_cut.png", "복학왕/ep089/normal_cut.png"]}
+{"rows": [11], "reason": "outside_focus_or_no_label", "paths": ["복학왕/ep106/error_cut.png", "복학왕/ep105/normal_cut.png"]}
+{"rows": [26], "reason": "outside_focus_or_no_label", "paths": [""]}
+{"rows": [69], "reason": "outside_focus_or_no_label", "paths": ["사신소년_2부/ep080/error_cut.png", "사신소년_2부/ep079/normal_cut.png"]}
+{"rows": [70], "reason": "outside_focus_or_no_label", "paths": ["사신소년_2부/ep080/error_cut.png", "사신소년_2부/ep079/normal_cut.png"]}
+{"rows": [75], "reason": "outside_focus_or_no_label", "paths": ["사신소년_2부/ep116/error_cut.png", "사신소년_2부/ep116/normal_cut.png"]}
+{"rows": [81], "reason": "held_out", "paths": ["44교시 생존 수업/ep001/error_cut.png", "44교시 생존 수업/ep001/normal_cut.png"]}
+{"rows": [82], "reason": "held_out", "paths": ["44교시 생존 수업/ep001/error_cut_2.png", "44교시 생존 수업/ep001/normal_cut_2.png"]}
+{"rows": [83], "reason": "held_out", "paths": ["44교시 생존 수업/ep002/error_cut.png", "44교시 생존 수업/ep002/normal_cut.png"]}
+{"rows": [84], "reason": "held_out", "paths": ["44교시 생존 수업/ep005/error_cut.png", "44교시 생존 수업/ep005/normal_cut.png"]}
+{"rows": [85], "reason": "held_out", "paths": ["44교시 생존 수업/ep007/error_cut.png", "44교시 생존 수업/ep007/normal_cut.png"]}
+{"rows": [86], "reason": "held_out", "paths": ["44교시 생존 수업/ep008/error_cut.png", "44교시 생존 수업/ep008/normal_cut.png"]}
+{"rows": [87], "reason": "held_out", "paths": ["44교시 생존 수업/ep009/error_cut.png", "44교시 생존 수업/ep009/normal_cut.png"]}
+{"rows": [88], "reason": "held_out", "paths": ["44교시 생존 수업/ep010/error_cut.png", "44교시 생존 수업/ep010/normal_cut.png"]}
+{"rows": [89], "reason": "held_out", "paths": ["44교시 생존 수업/ep013/error_cut.png", "44교시 생존 수업/ep013/normal_cut.png"]}
+{"rows": [90], "reason": "held_out", "paths": ["44교시 생존 수업/ep013/error_cut_2.png", "44교시 생존 수업/ep013/normal_cut_2.png"]}
+{"rows": [91], "reason": "held_out", "paths": ["44교시 생존 수업/ep018/error_cut.png", "44교시 생존 수업/ep018/normal_cut.png"]}
+{"rows": [92], "reason": "held_out", "paths": ["44교시 생존 수업/ep020/error_cut.png", "44교시 생존 수업/ep020/normal_cut.png"]}
+{"rows": [93], "reason": "held_out", "paths": ["44교시 생존 수업/ep032/error_cut.png", "44교시 생존 수업/ep032/normal_cut.png"]}
+{"rows": [94], "reason": "held_out", "paths": ["44교시 생존 수업/ep033/error_cut.png", "44교시 생존 수업/ep033/normal_cut.png"]}
+{"rows": [95], "reason": "held_out", "paths": ["44교시 생존 수업/ep034/error_cut.png", "44교시 생존 수업/ep034/normal_cut.png"]}
+{"rows": [96], "reason": "held_out", "paths": ["히어로킬러/ep108/error_cut.png", "히어로킬러/ep108/normal_cut.png"]}
+{"rows": [97], "reason": "held_out", "paths": ["히어로킬러/ep056/error_cut.png", "히어로킬러/ep056/normal_cut.png", "히어로킬러/ep056/normal_cut_2.png"]}
+{"rows": [106], "reason": "outside_focus_or_no_label", "paths": ["공작님의 아이만 필요합니다/ep009/error_cut_2.png", "공작님의 아이만 필요합니다/ep009/normal_cut_2.png"]}
+{"rows": [112], "reason": "outside_focus_or_no_label", "paths": ["공작님의 아이만 필요합니다/ep027/error_cut_2.png", "공작님의 아이만 필요합니다/ep027/normal_cut.png"]}
+{"rows": [115], "reason": "outside_focus_or_no_label", "paths": ["공작님의 아이만 필요합니다/ep029/error_cut.png"]}

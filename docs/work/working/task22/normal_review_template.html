@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정상 후보 30쌍 재검수</title>
+<style>
+body{font:16px/1.65 system-ui,sans-serif;background:#f4f5f7;color:#17202a;max-width:1150px;margin:30px auto;padding:0 20px}h1{font-size:28px}section,header{background:white;padding:24px;border-radius:12px;margin-bottom:18px}button,input,select,textarea{font:inherit;padding:9px;border:1px solid #bbc3ce;border-radius:6px}button{cursor:pointer;background:white}button.primary{background:#1748a6;color:white}label{display:block;margin:12px 0}select{max-width:100%}.images{display:grid;grid-template-columns:1fr 1fr;gap:20px}.images img{width:100%;height:auto;cursor:zoom-in}figure{margin:0}figcaption{font-weight:600}textarea{display:block;box-sizing:border-box;width:100%;min-height:80px}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}small{color:#4b5563}#status{font-weight:600}dialog{max-width:95vw;max-height:95vh;padding:12px}dialog img{max-width:none}dialog div{overflow:auto;max-height:82vh;max-width:90vw}@media(max-width:650px){.images{grid-template-columns:1fr}body{padding:0 10px}}
+</style>
+<header><h1>정상 후보 30쌍 재검수</h1>
+<p>빨간 테두리 안의 인물 pair를 비교합니다. 기존 모델 답과 기존 검수 결과는 표시하지 않습니다. <strong>정상 후보일 뿐, 아직 정상으로 확정된 자료가 아닙니다.</strong></p>
+<details open><summary>판정 기준</summary><p><b>좌우:</b> 같은 행동이나 유지돼야 하는 특징이 인물 자신의 왼쪽·오른쪽 사이에서 잘못 바뀌었는지 확인합니다.<br><b>생성소멸:</b> 보여야 하는 동일 부위의 물건·무늬·신체 특징이 생기거나 사라지거나 개수가 달라졌는지 확인합니다.</p><p>자세·시점·가려짐·조명·정상 행동으로 설명되는 변화, 색이나 무늬의 내용만 달라진 경우는 이 범위의 오류가 아닙니다. 단, 특정 차이 하나를 기각하는 데 그치지 않고 <b>대상 인물 전체의 두 종류를 모두 확인</b>합니다. 장면 맥락이나 세부가 부족하면 판단 불가로 표시합니다. 그림을 클릭하면 원래 해상도로 확대할 수 있습니다.</p></details>
+<label>검수자 이름 <input id="reviewer" autocomplete="name" placeholder="이름을 입력하십시오"></label>
+<div class="bar"><button id="prev">이전</button><select id="picker" aria-label="pair 선택"></select><button id="next">다음</button><span id="status"></span><button class="primary" id="download">검수 JSON 다운로드</button></div><small id="saveState">답변은 이 브라우저에 임시 저장됩니다. 완료 후 JSON을 다운로드하십시오.</small></header>
+<section><h2 id="title"></h2><div class="images"><figure><figcaption>Picture 1 · 기준</figcaption><img id="left" alt="기준 컷"></figure><figure><figcaption>Picture 2 · 검사</figcaption><img id="right" alt="검사 컷"></figure></div></section>
+<section><label>① 빨간 테두리가 검수할 인물을 충분히 포함합니까?<select id="boxes"><option value="">선택하십시오</option><option value="valid">양쪽 모두 적절합니다</option><option value="invalid">잘못 지정됐거나 필요한 부위가 빠졌습니다</option><option value="uncertain">판단할 수 없습니다</option></select></label>
+<label>② 같은 인물입니까?<select id="identity"><option value="">선택하십시오</option><option value="same">같은 인물입니다</option><option value="different">다른 인물입니다</option><option value="uncertain">판단할 수 없습니다</option></select></label>
+<label>③ 대상 인물 전체에 좌우 오류가 있습니까?<select id="left_right"><option value="">선택하십시오</option><option value="absent">없습니다</option><option value="present">있습니다</option><option value="uncertain">판단할 수 없습니다</option><option value="not_applicable">서로 다른 인물이어서 비교하지 않습니다</option></select></label>
+<label>④ 대상 인물 전체에 생성소멸 오류가 있습니까?<select id="presence"><option value="">선택하십시오</option><option value="absent">없습니다</option><option value="present">있습니다</option><option value="uncertain">판단할 수 없습니다</option><option value="not_applicable">서로 다른 인물이어서 비교하지 않습니다</option></select></label>
+<label>근거·확인하지 못한 부분<textarea id="notes" placeholder="오류가 있으면 인물·부위·변화를 적고, 판단 불가이면 이유를 적으십시오."></textarea></label>
+<label><input type="checkbox" id="full_scope"> 특정 모델 주장만 보지 않고 대상 인물 전체를 좌우·생성소멸 기준으로 확인했습니다.</label><p id="decision"></p></section>
+<dialog id="zoom"><button id="closeZoom">닫기</button><div><img id="zoomImage" alt="확대된 컷"></div></dialog>
+<script>
+const DATA=/*PAYLOAD*/null;
+const KEY='task22-normal-full-scope-'+DATA.source_sha256;
+const ids=['boxes','identity','left_right','presence','notes'];
+const el=id=>document.getElementById(id);
+let state={reviewer:'',answers:{}};let index=0;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved.answers==='object')state=saved;}catch(e){el('saveState').textContent='자동 저장을 사용할 수 없습니다. JSON을 다운로드해 보관하십시오.';}
+const complete=a=>Boolean(a&&a.boxes&&a.identity&&a.left_right&&a.presence&&a.full_scope);
+function statusOf(a){if(!complete(a))return '미완료';if(a.boxes!=='valid')return '대상 box 재검수';if(a.identity==='same'&&a.left_right==='absent'&&a.presence==='absent')return '정상 label 후보 · JSON 제출 후 source 대조 필요';if(a.identity==='different'&&a.left_right==='not_applicable'&&a.presence==='not_applicable')return '다른 인물 negative 후보';if(a.identity==='same'&&['present'].includes(a.left_right)||a.identity==='same'&&a.presence==='present')return '오류 후보 · 부위와 근거 추가 검수 필요';return '판단 불가 또는 응답 불일치 · 학습 제외';}
+function updateStatus(){el('status').textContent=Object.values(state.answers).filter(complete).length+'/'+DATA.items.length+' 응답 완료';el('decision').textContent=statusOf(state.answers[DATA.items[index].id]);}
+function save(){const item=DATA.items[index];state.reviewer=el('reviewer').value.trim();state.answers[item.id]={...Object.fromEntries(ids.map(id=>[id,el(id).value])),full_scope:el('full_scope').checked,updated_at:new Date().toISOString()};try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){el('saveState').textContent='자동 저장 실패: JSON을 다운로드하십시오.';}updateStatus();}
+function show(){const item=DATA.items[index],a=state.answers[item.id]||{};el('picker').value=index;el('title').textContent=item.id+' · '+item.episode;el('left').src=item.images[0];el('right').src=item.images[1];for(const id of ids)el(id).value=a[id]||'';el('full_scope').checked=Boolean(a.full_scope);el('prev').disabled=index===0;el('next').disabled=index===DATA.items.length-1;updateStatus();}
+DATA.items.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' / '+DATA.items.length+' · '+x.id;el('picker').append(o);});
+el('reviewer').value=state.reviewer||'';for(const id of [...ids,'full_scope','reviewer'])el(id).addEventListener('change',save);
+el('notes').addEventListener('input',save);el('prev').onclick=()=>{save();index--;show();};el('next').onclick=()=>{save();index++;show();};el('picker').onchange=()=>{save();index=Number(el('picker').value);show();};
+for(const id of ['left','right'])el(id).onclick=()=>{el('zoomImage').src=el(id).src;el('zoom').showModal();};el('closeZoom').onclick=()=>el('zoom').close();
+el('download').onclick=()=>{save();if(!state.reviewer){alert('검수자 이름을 입력하십시오.');return;}const result={schema_version:1,scope:['좌우','생성소멸'],source_sha256:DATA.source_sha256,reviewer:state.reviewer,exported_at:new Date().toISOString(),complete_count:Object.values(state.answers).filter(complete).length,total:DATA.items.length,answers:state.answers};const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='normal_full_scope_review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};show();
+</script></html>

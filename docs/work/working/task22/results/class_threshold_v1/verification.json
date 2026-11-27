@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "pairs": 16,
+  "conditions": 4,
+  "decisions_checked": 64,
+  "independent_threshold_routing": true,
+  "manual_confusion_and_structure_counts": true,
+  "same_raw_scores": true,
+  "previous_exact_equals_rounded_predictions": true,
+  "gold_not_used_in_routing": true,
+  "prior_archive_files_unchanged": 76,
+  "preexisting_tracked_files_unchanged": 6,
+  "branch_head_index_unchanged": true,
+  "source_hashes_match": true,
+  "unit_tests_passed": 5,
+  "new_model_execution": false
+}

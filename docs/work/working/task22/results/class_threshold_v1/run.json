@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "finished_at_kst": "2026-11-27T05:58:09.827986+09:00",
+  "mode": "saved_output_postprocessing_no_model_execution",
+  "policy": {
+    "version": "class_threshold_v1",
+    "thresholds": {
+      "좌우": 4.44,
+      "생성소멸": 1.69
+    },
+    "routing": "original_greedy_predicted_kind_not_gold",
+    "score": "existing_difference_field_log_likelihood_margin",
+    "retain_rule": "margin >= threshold",
+    "original_no_error_unchanged": true,
+    "scope": "development_validation_postprocessing",
+    "final_adoption": false
+  },
+  "prior_run": "sft_v1_a100_threshold_e20_01",
+  "prior_manifest_sha256": "9e8366fe7ca1e42943d43551f87d845b83a7c20661733b0e335add005bc37e20",
+  "adapter_tensor_sha256": "86ea0bd6784cd33694ee661aaa85885c9ae2229962c74fc7f88a9389ffdf772b",
+  "source_inference_gpu": "NVIDIA A100-SXM4-80GB",
+  "current_gpu_execution": false,
+  "source_sha256": {
+    "test_class_threshold.py": "00c7dd54d92ad94055680f583e570b8e827858adc5750ee687a620dcde5b03cf",
+    "class_threshold_policy.json": "27f25db50ea9f1817f3329a695f92cb515f50dd44017a748c0795b55dd9ee633",
+    "threshold_diagnostic.py": "8c6501acfc826c22143deafaa5d4a493f3ae5a3ff11606b1b0906fa70d6f0eb2",
+    "apply_class_threshold.py": "b7fac942b1513af48ea4971b3053cebf443ecd031b82a5dd9091e7f3ac238236",
+    "lora_experiment_core.py": "0ea9591d19e22594bef8b63fb4fb71fbb2475109a71c5a0b72cbc155bd546f32",
+    "evaluate.py": "bcb019d1497df91f820b6dd87bb27b0fbb381bea4f07dbf57d9738b6273fd03c",
+    "longtrain_metrics.py": "bc16249af8c676d2175baf458b3fcd2ceda225ea1df43678faac24055889a2bf"
+  },
+  "new_generation_count": 0,
+  "likelihood_forward_count": 0,
+  "optimizer_updates": 0,
+  "train_generation_count": 0,
+  "test_generation_count": 0,
+  "validation_pairs": 16,
+  "final_adoption": false
+}

@@ -1,0 +1,12 @@
+/Users/a/capstone-webtoon에서 웹툰 작화 오류 판정 LoRA 작업을 이어받아 주세요.
+
+먼저 AGENTS.md, CLAUDE.md, docs/work/working/task_22_claude_handoff_2026-11-28.md를 읽고 git status --short를 확인해 주세요. 인수인계 확인 후 별도 승인을 기다리지 말고 아래 margin 분석까지 진행해 주세요.
+
+목표는 시트 포함 epoch 20 모델에서 생성소멸 threshold를 1.69로 고정하고 좌우 threshold 하나만 조절할 때, validation 16쌍의 raw 좌우 recall 8/10과 생성소멸 recall 1/2을 모두 유지하면서 정상 오탐 fp_c24를 없앨 수 있는지 판정하는 것입니다.
+
+1. /Users/a/Documents/Codex/2026-11-26/lo/outputs 아래의 sheet_train70_v1/sheet/validation/answers.jsonl, sft_sheet_v1/base/examples.metadata.jsonl, sheet70_threshold_v1/{likelihoods.jsonl,decisions.json,result.json}을 pair ID로 연결하세요. fp_c24와 실제 좌우 오류 10건을 표로 정리하세요. 각 행에 ID, 정답 종류, raw 예측 종류, 저장된 margin, 4.44에서의 판정을 적으세요. 점수가 없는 행은 미산출로 표시하고, raw에서 이미 놓친 사례도 표에 남겨 주세요.
+2. 경고는 margin ≥ threshold일 때 유지됩니다. fp_c24의 margin을 m_FP, raw에서 좌우 종류를 맞힌 8건 중 최소 margin을 m_min이라고 할 때 m_FP < threshold ≤ m_min을 만족하는 구간이 있는지 원시 정밀도로 확인하세요. 반올림은 표시할 때만 하세요.
+3. 가능하면 해당 구간의 대표값 하나로 16건을 재채점하세요. 불가능하면 fp_c24를 제거할 때 달성 가능한 최대 좌우 recall과 반드시 잃는 pair ID·margin을 제시하세요. fp_c24와 점수가 같은 경고도 함께 보류되는지 확인하세요. raw, 기존 4.44/1.69, fp_c24를 제거하면서 좌우 recall을 가장 많이 보존하는 조건의 정상 오탐·좌우 recall·생성소멸 recall·구조 정답을 한 표로 비교하세요.
+4. 결론과 근거 표를 한국어 분석 보고서로 저장하고 docs/work/working/task_22_stage3_experiment_history.md 및 outputs/lora_experiment_history_2026-11-27.md에 반영해 주세요. 결과는 이 개발 validation에서의 단일 threshold 가능성으로 해석하세요.
+
+이번 분석은 저장된 출력의 로컬 재채점으로 완료해 주세요. 원시 결과·모델 설정·기존 작업 파일을 보존하고 GPU 연결은 유지해 주세요. 이후 GPU 작업을 요청하면 Aside에서 A100/H100을 사용하고, 미배정 시 10분 뒤 재시도해 주세요.

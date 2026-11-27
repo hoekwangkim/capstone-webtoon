@@ -1,0 +1,17 @@
+{
+  "confirmed_negative_pairs.jsonl": "ba88f217ab9fdc3e1ec54995360f306e9a0ba4e498b5fedcde832b8745febb62",
+  "deferred_sheet_rows.jsonl": "3f72516c6addca6e340d28baa8090048b6646cd8f2a25a011dbd65ee9efbdbb1",
+  "excluded.jsonl": "c8763e81bef65ed78621235552dcabe98557f9c9fec556021833b07277b681f3",
+  "normal_review_queue.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normal_scope_confirmation.json": "f3fbab18fd26e4696a565ea55ee244dfc7991f6f9e72afddda0549cf28b76b12",
+  "pair_inventory.jsonl": "6f6ec4df1bafb2ff5bb330031b266a8abf8384ca289612532e03aa8f1fe93397",
+  "source_snapshot.json": "2cefeeb984c5b751e94f9414e2dbad7ea0b865303e1ae42c5331ac0453ad3a4c",
+  "split_groups.json": "e1166c3ca03695754a9b3d1b7949d82575e342c8ab883407576598aece2c4f12",
+  "summary.json": "aa9be85860b4514e5f069a170b7a6302058a3974cface594193b6e61f8630145",
+  "train.labeled.jsonl": "83c58d2acd789ee84b0c9a338dd65a0ae10b74fa7ae938b038648042164d6420",
+  "train.provisional.jsonl": "f7a4b481d431eb3027d601f3e9af2cd20a5cf8c686061c44ffd4115ded03fa1a",
+  "train.ready.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validation.labeled.jsonl": "e860d72f5f45b525103098884cccb3b6ca800f22dbd876fb422cb21360b8d7ba",
+  "validation.provisional.jsonl": "af87f933c826b4803d0fe68122f3d7d974400aaaf06504a99865211eb41d66e0",
+  "validation.ready.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

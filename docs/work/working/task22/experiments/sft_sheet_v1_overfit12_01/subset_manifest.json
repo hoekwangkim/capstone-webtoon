@@ -1,0 +1,494 @@
+{
+  "version": "sheet_overfit12_v1",
+  "ids": [
+    "err_1bc8df81615aec41_r35",
+    "err_24a77f36a9cea2e5_r34",
+    "err_3442f64b7ff9a32e_r25",
+    "err_437bc670bc4375b8_r14",
+    "err_3adddc4f41574e49_r12",
+    "err_57740104cd3f58bb_r13",
+    "err_6625680611d49559_r52",
+    "err_dacd22d62be9d106_r18_19",
+    "fp_c19",
+    "fp_c02",
+    "fp_c04",
+    "fp_c07"
+  ],
+  "rows": [
+    {
+      "id": "err_1bc8df81615aec41_r35",
+      "input_sha256": "6434eea7c6354f6d5dc567f80ff5acbe45f4d780c56b2c2e7f9d913b6943de3d",
+      "image_sha256": [
+        "b3bf7f0bed073f08b7bd34949692fdcc50b84bfbfb7d5a71769fa1925f8d2768",
+        "aafa83e8da9fb54ef378abcd2e0c3c6d283a9a0c4832532f3bc000400a4a57f0",
+        "f0544b0b83d1d0e164393954e795d26f476754b74ca6b82e076170ad502f25df"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "좌우",
+        "부위": "손·팔",
+        "소품": "없음",
+        "근거": "창을 잡은 손 배치: 기준 좌우 배치 → 반대 좌우 배치"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "창을 잡은 손 배치: 기준 좌우 배치 → 반대 좌우 배치"
+        }
+      ],
+      "group_id": "g_2f7054bc3b6f5d2f",
+      "work": "사신소년_2부",
+      "images": [
+        "base/images/err_1bc8df81615aec41_r35_0.png",
+        "base/images/err_1bc8df81615aec41_r35_1.png",
+        "sheets/CJS.png"
+      ]
+    },
+    {
+      "id": "err_24a77f36a9cea2e5_r34",
+      "input_sha256": "cc26d66e13afd33963b31916e9483baf292a1b4bf692cf1cd18b6d3ab43f5f60",
+      "image_sha256": [
+        "ed6e5055bda67d6178952e133bb01325852309fe45ec13c71aa4de427df741dd",
+        "17153d56d455bc5ec5c447ff7dacc54d7161d0ccaddf71c892848d096c550712",
+        "8e12ff107504aec8962d42f7f97503c76822b03723ba7c9efc896adf73c751cf"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "좌우",
+        "부위": "손·팔",
+        "소품": "없음",
+        "근거": "칼을 잡은 손: 오른손 → 왼손"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "칼을 잡은 손: 오른손 → 왼손"
+        }
+      ],
+      "group_id": "g_4069fcd0d0de595a",
+      "work": "사신소년_2부",
+      "images": [
+        "base/images/err_24a77f36a9cea2e5_r34_0.png",
+        "base/images/err_24a77f36a9cea2e5_r34_1.png",
+        "sheets/BM.png"
+      ]
+    },
+    {
+      "id": "err_3442f64b7ff9a32e_r25",
+      "input_sha256": "e05939e4a6dc87d0f9ff70df2f82e52e85d1fa8a939bd407a3fd77c0521b612e",
+      "image_sha256": [
+        "edcb260e27c48e87a489457658a21d1f40c763e8cb9d04c088d6713e17edf449",
+        "169e6be2e2f53f6262c1ed8d41dc54a4150bb3369432f5694a743683ceac117b",
+        "2a3cf65dfdfa003a0466a5cd2cd3d8e45c9fcf24c74440169426319e18941575"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "좌우",
+        "부위": "소품",
+        "소품": "칼",
+        "근거": "칼날 방향: 인물 기준 오른쪽 위 → 왼쪽 위"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "소품",
+          "소품": "칼",
+          "근거": "칼날 방향: 인물 기준 오른쪽 위 → 왼쪽 위"
+        }
+      ],
+      "group_id": "g_1f4501079eecac11",
+      "work": "사신소년_1부",
+      "images": [
+        "base/images/err_3442f64b7ff9a32e_r25_0.png",
+        "base/images/err_3442f64b7ff9a32e_r25_1.png",
+        "sheets/LKH.png"
+      ]
+    },
+    {
+      "id": "err_437bc670bc4375b8_r14",
+      "input_sha256": "fbecace7f6113783b802e07cdd28354d6f5a18cc8ab3a9cf678b2738f685218d",
+      "image_sha256": [
+        "6ab8d0bdc34c9e034000f329e4294e752c4aab1fabec4988492081123ed3b8be",
+        "1e26dd4e061617a03a9e1b6349628aad4e65943b30318755bd57a3d2125fdefd",
+        "8ce5e7afa7e9001fc8c685ea1faefc05af17ce8ea02f1e3a624e3958efb52d68"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "좌우",
+        "부위": "손·팔",
+        "소품": "없음",
+        "근거": "답안지 마킹하는 손: 왼손 → 오른손"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "좌우",
+          "부위": "손·팔",
+          "소품": "없음",
+          "근거": "답안지 마킹하는 손: 왼손 → 오른손"
+        }
+      ],
+      "group_id": "g_e6e1f580e73aa8e8",
+      "work": "복학왕",
+      "images": [
+        "base/images/err_437bc670bc4375b8_r14_0.png",
+        "base/images/err_437bc670bc4375b8_r14_1.png",
+        "sheets/WGM.png"
+      ]
+    },
+    {
+      "id": "err_3adddc4f41574e49_r12",
+      "input_sha256": "b4dc3d71c39d2028978887a48c18eaf0f4a9ae305299a6b3854a86ab50c4b4a4",
+      "image_sha256": [
+        "6fbd10492191ba616d9f0c7cad597be2b8011eb4c9fa02fe79a34367ffa20f92",
+        "f4ba572213c1e5e63ab8941d6b0f77d4e24b4e35fb2583229da42599607e0c5b",
+        "ca8c573363f70326672a2fb49248a84c638f1321a422eda4b78d438103d9de24"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "생성소멸",
+        "부위": "소품",
+        "소품": "회색 에코백",
+        "근거": "회색 에코백: 있음 → 없음"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "회색 에코백",
+          "근거": "회색 에코백: 있음 → 없음"
+        }
+      ],
+      "group_id": "g_7e94aad01672df3f",
+      "work": "복학왕",
+      "images": [
+        "base/images/err_3adddc4f41574e49_r12_0.png",
+        "base/images/err_3adddc4f41574e49_r12_1.png",
+        "sheets/BJE.png"
+      ]
+    },
+    {
+      "id": "err_57740104cd3f58bb_r13",
+      "input_sha256": "f5cc6f2c217423e0d6c25bb0734dbadc7a2abaa9e5c0c192b835efcc12cb9ba6",
+      "image_sha256": [
+        "2e3a40d7acd3a426c10eb416436ce4a01b367eaf1b11955d05efecbc9462fc04",
+        "e8a40ec5c65a9f7fc2d9a0d9d5ff49c674904d6533223fb6baf04ac25a891e9e",
+        "8ce5e7afa7e9001fc8c685ea1faefc05af17ce8ea02f1e3a624e3958efb52d68"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "생성소멸",
+        "부위": "얼굴",
+        "소품": "없음",
+        "근거": "앞니 두 개: 없음 → 있음"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "얼굴",
+          "소품": "없음",
+          "근거": "앞니 두 개: 없음 → 있음"
+        }
+      ],
+      "group_id": "g_4179ff25e34b5440",
+      "work": "복학왕",
+      "images": [
+        "base/images/err_57740104cd3f58bb_r13_0.png",
+        "base/images/err_57740104cd3f58bb_r13_1.png",
+        "sheets/WGM.png"
+      ]
+    },
+    {
+      "id": "err_6625680611d49559_r52",
+      "input_sha256": "ab2560cb138b8449e710238c02e62a029c6b9188ca808f2e42527d060517a4a8",
+      "image_sha256": [
+        "6c0c61829437c3ddd47d8cca7b54cd707d32939a79c16808404c3124f2bb5ba3",
+        "15f1731dee6a829d9556395b4723141e1c1f76172983a95ccfe3b1969da7f414",
+        "08009097e5a2d8d8b4fdce425ab20c1f9210beed5513a347b8ad0cdeec7b2b0e"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "생성소멸",
+        "부위": "소품",
+        "소품": "검집",
+        "근거": "검집: 있음 → 없음"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "소품",
+          "소품": "검집",
+          "근거": "검집: 있음 → 없음"
+        }
+      ],
+      "group_id": "g_f396cfbbc68ca8cb",
+      "work": "사신소년_2부",
+      "images": [
+        "base/images/err_6625680611d49559_r52_0.png",
+        "base/images/err_6625680611d49559_r52_1.png",
+        "sheets/LWY.png"
+      ]
+    },
+    {
+      "id": "err_dacd22d62be9d106_r18_19",
+      "input_sha256": "5232a0bb923caebb180a1b48bb01d0d64315e856d341bb42aef029ac04889cc3",
+      "image_sha256": [
+        "d3f921287ec80a72922704e4d94d6a6b7c5fee58d9df628b6f381888721189fc",
+        "d72b70ad394586ac75b2da41108bdcbfbdbfb167a9b2a7729558cf70e5adb64b",
+        "8cc5e93788dfa71388f5dd2e5e6fe92c7feb25f05e9e8ffb0fa180e359c31843"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "있음",
+        "종류": "생성소멸",
+        "부위": "상의",
+        "소품": "없음",
+        "근거": "옷 광고 문구: 있음 → 없음"
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "있음",
+          "종류": "생성소멸",
+          "부위": "상의",
+          "소품": "없음",
+          "근거": "옷 광고 문구: 있음 → 없음"
+        }
+      ],
+      "group_id": "g_bf6bee942427e673",
+      "work": "복학왕",
+      "images": [
+        "base/images/err_dacd22d62be9d106_r18_19_0.png",
+        "base/images/err_dacd22d62be9d106_r18_19_1.png",
+        "sheets/JGT.png"
+      ]
+    },
+    {
+      "id": "fp_c19",
+      "input_sha256": "39013349fd9065efa03a10272ae5942590efe3764cc9fdfb0e63ab27b8eb34b8",
+      "image_sha256": [
+        "04d38ef7fb82f32a36ca7050e481748d0bcf9d7455e591ac98e678bfe685f5df",
+        "0b7fe1ef3f6cd59ab591826cf54acf7fe1bcef2bd037f8830aa02bc2b120eaa9",
+        "48422e7652a35380d6a859d52c4356a8f1196f6af06cf915ac23465bfa8fa4e2"
+      ],
+      "target": {
+        "같은인물": "아니오",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "두 그림의 대상 인물이 서로 다릅니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "아니오",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "두 그림의 대상 인물이 서로 다릅니다."
+        }
+      ],
+      "group_id": "g_ff1b67992ffae136",
+      "work": "사신소년_2부",
+      "images": [
+        "base/images/fp_c19_0.png",
+        "base/images/fp_c19_1.png",
+        "sheets/LS.png"
+      ]
+    },
+    {
+      "id": "fp_c02",
+      "input_sha256": "a4939bb1c747b69811e352a35baa2552f14e53789cdafdcf16dfeefe549ad9c8",
+      "image_sha256": [
+        "f3871f90554ced135afb4a8e69b99528b5125001b7cf035701a16d3319729bf0",
+        "c0ee4a833df342b70ea2e0327e6768425cfaf050d9cbb5844f263b4bd8d208ab",
+        "ca8c573363f70326672a2fb49248a84c638f1321a422eda4b78d438103d9de24"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+        }
+      ],
+      "group_id": "g_d39e25b98788f3b4",
+      "work": "복학왕",
+      "images": [
+        "base/images/fp_c02_0.png",
+        "base/images/fp_c02_1.png",
+        "sheets/BJE.png"
+      ]
+    },
+    {
+      "id": "fp_c04",
+      "input_sha256": "34014695e3084e2f6eceb8bf8b82a07d5c8a5f029c8a5ed16331f9b2195791f1",
+      "image_sha256": [
+        "8c394c99c21f7b58e3904f4192f78b9350559e0634405478f19de74c0dee3232",
+        "6d7b9629bd29b16ccb29c4d5527a93e86c4564fffbf9339bfefa58570da60d3d",
+        "d32d182a1b506de59c24c3b1b79ddc3ed2dc70fbd6938df4b5aa03f56524669f"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+        }
+      ],
+      "group_id": "g_5b6618e1eb0e6d89",
+      "work": "복학왕",
+      "images": [
+        "base/images/fp_c04_0.png",
+        "base/images/fp_c04_1.png",
+        "sheets/MYR.png"
+      ]
+    },
+    {
+      "id": "fp_c07",
+      "input_sha256": "37d3f259ea39333c5b58ac80de8a4bc869efdc1dd784a2eb06ff1deeee550e3a",
+      "image_sha256": [
+        "4082bf5088e48e4ca1825ad23c8688b6268ba3ff3d85803b2f94a462ba65f552",
+        "e191b3a4400ad9fc47777e865b8068cccd601d239426cad55caa228911567a08",
+        "8ce5e7afa7e9001fc8c685ea1faefc05af17ce8ea02f1e3a624e3958efb52d68"
+      ],
+      "target": {
+        "같은인물": "예",
+        "차이": "없음",
+        "종류": "없음",
+        "부위": "없음",
+        "소품": "없음",
+        "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+      },
+      "acceptable_targets": [
+        {
+          "같은인물": "예",
+          "차이": "없음",
+          "종류": "없음",
+          "부위": "없음",
+          "소품": "없음",
+          "근거": "좌우·생성소멸 범위에서 확인된 오류가 없습니다."
+        }
+      ],
+      "group_id": "g_345f5d76655bc78a",
+      "work": "복학왕",
+      "images": [
+        "base/images/fp_c07_0.png",
+        "base/images/fp_c07_1.png",
+        "sheets/WGM.png"
+      ]
+    }
+  ],
+  "dataset_checksums_sha256": "511a2dd687a515740015543f1956e46fe47eaec29280387c4c77650dd0086ab9",
+  "dataset_zip_sha256": "fd464c8b8867ed5a08e53c9c5bad0a86e1edc393ed5f343126300fe3a2c03772",
+  "source_sha256": {
+    "answer_schema.json": "d7ea69688fca216dbfa5e929a7f8fab3ad2f699652d2be5896401989ec6d38bd",
+    "class_balanced_loss.py": "e5b47927ff68466deca199f96511f3cf199df4237ac1205593ded4924cfdfdbe",
+    "decision_weighted_loss.py": "c7960691dbcee59885cdb0f0c5f11a332c28913152199b66f27c7180f9176312",
+    "diagnose_lora_bias.py": "15ff4118f37991b2d898ca6310d7b4186ea9ca84acf9688f1ea3701bf3fe9c8e",
+    "evaluate.py": "bcb019d1497df91f820b6dd87bb27b0fbb381bea4f07dbf57d9738b6273fd03c",
+    "judge_v4.txt": "bb74a87943f0ed41603c33fb8adc583b0d79bd8a5b6f1b4ec1aa329812062803",
+    "lora_experiment_core.py": "0ea9591d19e22594bef8b63fb4fb71fbb2475109a71c5a0b72cbc155bd546f32",
+    "output_protocol.py": "5604282d86d74f1318d37b06702a7b465fd768eaa2ff90979fbb49d662e46337",
+    "overfit_subset.py": "2a7afe2e0c6a14cd32ae1da5ff69f8ae7730c2fa46e42127b76db78fd2e3c9ff",
+    "run_lora_experiment.py": "f93bf8685fa0205d93761edd0b91778e619a38f46c1213c077ccd3b448647d90",
+    "run_lora_weighted.py": "7f270716a73fbb0d44c2049e8be9b85d382d209ff95c9eb5d80fab111e113b00",
+    "run_sheet_overfit12.py": "5589af0e6b5abddf6c792ba0fba0d3a4b1f829b984cc89fe1b3ff8700abfb436",
+    "sheet_overfit_subset.py": "f07414efe382a57adf463f2177e262d309fd1799eff1be7f4af986a718d82509",
+    "sheet_sft_core.py": "bf355e4f85b33f980300f8e849b6e9a76e62780501a59436bfa6e967013e838a",
+    "test_decision_weighted_loss.py": "36ff26e84f6bfb780e48c31204f0efadbf77d5302d87df805e42072e8a494c95",
+    "test_overfit_subset.py": "30b842d95affce6e999612ed024dee08d7d54c78a2d73658130005334bc6019c",
+    "test_sheet_overfit.py": "c612cc7d526000a52261b4273207c09f29aba3bd6d989cb04d495fc7a38ce294",
+    "test_sheet_sft_core.py": "bbfc43efdc43fed86f570db2b06e7b50b59f302857b9985569a6c979c9111cf5"
+  },
+  "config": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "seed": 20261127,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "quantization": null,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "weight_decay": 0.0,
+    "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)",
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "learning_rate": 0.0001,
+    "warmup_updates": 3,
+    "schedule": "update1=lr/3, update2=2*lr/3, update3 onward=lr",
+    "max_updates": 180,
+    "evaluation_interval": 30,
+    "max_grad_norm": 1.0,
+    "decision_weight": 5.0,
+    "decision_fields": [
+      "같은인물",
+      "부위",
+      "소품",
+      "종류",
+      "차이"
+    ],
+    "class_balance": "subset N/(3*n_class), all weights=1",
+    "loss": "decision_weighted_assistant_tokens_normalized_per_example",
+    "generation": "greedy_schema_constrained",
+    "max_new_tokens": 1024,
+    "selection": "first_12_of_12_else_most_structured_hits_then_min_train_nll_then_earliest",
+    "scope": "sheet_train_subset_memorization_only",
+    "validation_generation_count": 0
+  },
+  "training_split": "train_only",
+  "identity_counts": {
+    "same_person_error": 8,
+    "same_person_normal": 3,
+    "different_person": 1
+  },
+  "gpu_on_completion": "keep_connected",
+  "max_generations": 84,
+  "notes": "fresh base plus new LoRA; same12 evaluated at0 and every30updates to180; stop first12/12; validation/test0"
+}

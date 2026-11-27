@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "같은인물": {
+          "type": "string",
+          "enum": [
+            "아니오"
+          ]
+        },
+        "차이": {
+          "type": "string",
+          "enum": [
+            "없음"
+          ]
+        },
+        "종류": {
+          "type": "string",
+          "enum": [
+            "없음"
+          ]
+        },
+        "부위": {
+          "type": "string",
+          "enum": [
+            "없음"
+          ]
+        },
+        "소품": {
+          "type": "string",
+          "enum": [
+            "없음"
+          ]
+        },
+        "근거": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "같은인물",
+        "차이",
+        "종류",
+        "부위",
+        "소품",
+        "근거"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "같은인물": {
+          "type": "string",
+          "enum": [
+            "예"
+          ]
+        },
+        "차이": {
+          "type": "string",
+          "enum": [
+            "없음"
+          ]
+        },
+        "종류": {
+          "type": "string",
+          "enum": [
+            "없음"
+          ]
+        },
+        "부위": {
+          "type": "string",
+          "enum": [
+            "머리",
+            "얼굴",
+            "상의",
+            "하의",
+            "손·팔",
+            "신발",
+            "소품",
+            "없음"
+          ]
+        },
+        "소품": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "근거": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "같은인물",
+        "차이",
+        "종류",
+        "부위",
+        "소품",
+        "근거"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "같은인물": {
+          "type": "string",
+          "enum": [
+            "예"
+          ]
+        },
+        "차이": {
+          "type": "string",
+          "enum": [
+            "있음"
+          ]
+        },
+        "종류": {
+          "type": "string",
+          "enum": [
+            "좌우",
+            "생성소멸"
+          ]
+        },
+        "부위": {
+          "type": "string",
+          "enum": [
+            "머리",
+            "얼굴",
+            "상의",
+            "하의",
+            "손·팔",
+            "신발",
+            "소품",
+            "없음"
+          ]
+        },
+        "소품": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "근거": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "같은인물",
+        "차이",
+        "종류",
+        "부위",
+        "소품",
+        "근거"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

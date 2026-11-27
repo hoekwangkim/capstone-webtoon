@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "started_at": "2026-11-26T16:59:43.689925+00:00",
+  "autocast": "cuda_bfloat16",
+  "training_updates": 0,
+  "generation_calls": 0,
+  "script_sha256": "55b428581ec613c5b632fb9bf8c86997ec00e73fae37725214758e6aa69393a8",
+  "helper_sha256": "15ff4118f37991b2d898ca6310d7b4186ea9ca84acf9688f1ea3701bf3fe9c8e",
+  "finished_at": "2026-11-26T17:00:15.150064+00:00",
+  "comparison": [
+    {
+      "model": "base",
+      "mean_nll": 1.0280362342205118,
+      "original_nll": 1.0280362207548959
+    },
+    {
+      "model": "epoch1",
+      "mean_nll": 0.2644631366278722,
+      "original_nll": 0.26446313169030916
+    },
+    {
+      "model": "epoch2",
+      "mean_nll": 0.19080853835987693,
+      "original_nll": 0.19080853473572504
+    },
+    {
+      "model": "epoch3",
+      "mean_nll": 0.1852103350463183,
+      "original_nll": 0.18521033622501862
+    }
+  ]
+}

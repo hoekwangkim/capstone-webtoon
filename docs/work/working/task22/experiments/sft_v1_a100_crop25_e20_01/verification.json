@@ -1,0 +1,116 @@
+{
+  "status": "verified",
+  "answers_rescored": 32,
+  "source_render_reproduction": 32,
+  "original_answer_reproduction": 16,
+  "crop_unit_tests": 6,
+  "fixed_adapter_verified": true,
+  "frozen_base_sample_verified": true,
+  "trainable_parameters": 0,
+  "optimizer_updates": 0,
+  "prompt_identical": true,
+  "input_images_verified": 64,
+  "existing_sft_preserved": true,
+  "existing_tracked_files_preserved": 6,
+  "branch_head_index_preserved": true,
+  "test_generation_count": 0,
+  "metrics": {
+    "original": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 9,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 1,
+      "presence_structured_hits": 1,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 8,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 1,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "좌우": 13,
+        "없음": 1,
+        "생성소멸": 2
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 10,
+        "fp": 5,
+        "fn": 2,
+        "tn": null,
+        "precision": 0.6666666666666666,
+        "recall": 0.8333333333333334,
+        "f1": 0.7407407407407408,
+        "precision_fraction": "10/15",
+        "recall_fraction": "10/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    },
+    "crop": {
+      "pairs": 16,
+      "valid_for_reporting": true,
+      "structured_hits": 8,
+      "normal_fp": 3,
+      "normal_count": 3,
+      "normal_structured_hits": 0,
+      "different_person_fp": 1,
+      "different_person_count": 1,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 1,
+      "presence_structured_hits": 1,
+      "presence_count": 2,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 7,
+          "count": 10
+        },
+        "생성소멸": {
+          "hits": 1,
+          "count": 2
+        },
+        "없음": {
+          "hits": 0,
+          "count": 4
+        }
+      },
+      "prediction_counts": {
+        "좌우": 13,
+        "생성소멸": 2,
+        "없음": 1
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 10,
+        "fp": 5,
+        "fn": 2,
+        "tn": null,
+        "precision": 0.6666666666666666,
+        "recall": 0.8333333333333334,
+        "f1": 0.7407407407407408,
+        "precision_fraction": "10/15",
+        "recall_fraction": "10/12"
+      },
+      "diagnostics": {
+        "ok": 16
+      }
+    }
+  },
+  "manifest_sha256": "78257800bf7c370238b7d190657f6a754dc3db6c36be2213a9b7c3d388d6a422"
+}

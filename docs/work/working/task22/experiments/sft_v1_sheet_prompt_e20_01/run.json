@@ -1,0 +1,304 @@
+{
+  "created_at": "2026-11-27T16:12:04.098836+00:00",
+  "status": "complete",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "peft": "0.22.0",
+    "accelerate": "1.15.0",
+    "pillow": "11.3.0",
+    "lm-format-enforcer": "0.11.3",
+    "jsonschema": "4.26.0"
+  },
+  "fixed_model_config": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "dtype": "bfloat16",
+    "quantization": null,
+    "seed": 20261127,
+    "epochs": 20,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_updates": 3,
+    "max_grad_norm": 1.0,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)",
+    "max_new_tokens": 1024,
+    "generation": "greedy_schema_constrained",
+    "loss": "assistant_only_decision_weighted",
+    "decision_weight": 5.0,
+    "decision_fields": [
+      "같은인물",
+      "부위",
+      "소품",
+      "종류",
+      "차이"
+    ],
+    "weight_normalization": "sum_token_weights_per_example",
+    "checkpoint_selection": "fixed_final_epoch20",
+    "truncation": false,
+    "attn_implementation": "sdpa",
+    "generation_epochs": [
+      3,
+      10,
+      20
+    ],
+    "class_balance": false,
+    "schedule": "cosine_with_3_warmup_updates_over_360_updates",
+    "early_stopping": false,
+    "test_generation_count": 0
+  },
+  "policy": {
+    "version": "sheet_context_v1",
+    "model": "frozen_epoch20",
+    "sheet_position": 3,
+    "source_images_unchanged": true,
+    "sheet_scope": "human_reviewed_face_sheet; validation_and_reserved_test_assets_removed",
+    "uncovered": "preserve_original_prediction; report_separately",
+    "thresholds": {
+      "좌우": 4.44,
+      "생성소멸": 1.69
+    },
+    "new_likelihood_for_changed_inputs": true,
+    "threshold_tuning": false,
+    "second_pass_verifier": false,
+    "training": false
+  },
+  "contract_sha256": "59e3b7ddb22c5229f201420b535f8dd92bd0b90d4a3bd3c9ad045464e6b74a7b",
+  "covered_ids": [
+    "err_5ea67ac1ac7b8507_r6",
+    "err_ffef96ee3f1b8606_r37",
+    "err_d78271741521fb5e_r45",
+    "err_d78271741521fb5e_r46",
+    "err_d78271741521fb5e_r47",
+    "err_d78271741521fb5e_r48_49",
+    "err_59f9245c9dbc51ab_r57_58",
+    "err_2f85f995b82ca562_r62_63",
+    "fp_c03"
+  ],
+  "covered_count": 9,
+  "uncovered_count": 7,
+  "new_generation_count": 18,
+  "likelihood_forward_count": 36,
+  "optimizer_updates": 0,
+  "train_generation_count": 0,
+  "test_generation_count": 0,
+  "final_adoption": false,
+  "trainable_parameters": 0,
+  "adapter_initial_sha256": "86ea0bd6784cd33694ee661aaa85885c9ae2229962c74fc7f88a9389ffdf772b",
+  "base_initial_sample_sha256": "904b3665710789ff890b8099eecaafb686651716687d09e60ecedd4486c77dfe",
+  "experiment": "sheet_prompt_v1",
+  "metrics": {
+    "control_raw": {
+      "pairs": 9,
+      "valid_for_reporting": true,
+      "structured_hits": 3,
+      "normal_fp": 1,
+      "normal_count": 1,
+      "normal_structured_hits": 0,
+      "different_person_fp": 0,
+      "different_person_count": 0,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 1,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 3,
+          "count": 7
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 1
+        },
+        "없음": {
+          "hits": 0,
+          "count": 1
+        }
+      },
+      "prediction_counts": {
+        "없음": 3,
+        "좌우": 6
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 4,
+        "tn": null,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "precision_fraction": "4/6",
+        "recall_fraction": "4/8"
+      },
+      "diagnostics": {
+        "ok": 9
+      },
+      "lr_kind_hits": 4,
+      "lr_count": 7,
+      "binary_recall_fraction": "5/8"
+    },
+    "control_threshold": {
+      "pairs": 9,
+      "valid_for_reporting": true,
+      "structured_hits": 1,
+      "normal_fp": 0,
+      "normal_count": 1,
+      "normal_structured_hits": 1,
+      "different_person_fp": 0,
+      "different_person_count": 0,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 1,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 0,
+          "count": 7
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 1
+        },
+        "없음": {
+          "hits": 1,
+          "count": 1
+        }
+      },
+      "prediction_counts": {
+        "없음": 9
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_fraction": "0/0",
+        "recall_fraction": "0/8"
+      },
+      "diagnostics": {
+        "ok": 9
+      },
+      "lr_kind_hits": 0,
+      "lr_count": 7,
+      "binary_recall_fraction": "0/8"
+    },
+    "role_only_raw": {
+      "pairs": 9,
+      "valid_for_reporting": true,
+      "structured_hits": 4,
+      "normal_fp": 1,
+      "normal_count": 1,
+      "normal_structured_hits": 0,
+      "different_person_fp": 0,
+      "different_person_count": 0,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 1,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 4,
+          "count": 7
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 1
+        },
+        "없음": {
+          "hits": 0,
+          "count": 1
+        }
+      },
+      "prediction_counts": {
+        "없음": 2,
+        "좌우": 7
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 3,
+        "tn": null,
+        "precision": 0.7142857142857143,
+        "recall": 0.625,
+        "f1": 0.6666666666666666,
+        "precision_fraction": "5/7",
+        "recall_fraction": "5/8"
+      },
+      "diagnostics": {
+        "ok": 9
+      },
+      "lr_kind_hits": 5,
+      "lr_count": 7,
+      "binary_recall_fraction": "6/8"
+    },
+    "role_only_threshold": {
+      "pairs": 9,
+      "valid_for_reporting": true,
+      "structured_hits": 1,
+      "normal_fp": 0,
+      "normal_count": 1,
+      "normal_structured_hits": 1,
+      "different_person_fp": 0,
+      "different_person_count": 0,
+      "different_person_structured_hits": 0,
+      "presence_kind_hits": 0,
+      "presence_structured_hits": 0,
+      "presence_count": 1,
+      "by_kind_structured": {
+        "좌우": {
+          "hits": 0,
+          "count": 7
+        },
+        "생성소멸": {
+          "hits": 0,
+          "count": 1
+        },
+        "없음": {
+          "hits": 1,
+          "count": 1
+        }
+      },
+      "prediction_counts": {
+        "없음": 9
+      },
+      "invalid_count": 0,
+      "typed_micro": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_fraction": "0/0",
+        "recall_fraction": "0/8"
+      },
+      "diagnostics": {
+        "ok": 9
+      },
+      "lr_kind_hits": 0,
+      "lr_count": 7,
+      "binary_recall_fraction": "0/8"
+    }
+  },
+  "notes": {
+    "control": "\n추가 참고: Picture 3은 Picture 1의 대상 인물을 위한 character sheet입니다. 얼굴과 고정된 외형을 참고해 인물을 비교하세요. 이 시트는 검사 컷의 정답이 아니며, 현재 의상·소품의 존재·행동·어느 손을 쓰는지가 항상 같아야 한다는 뜻이 아닙니다. 오류 판정은 Picture 1과 Picture 2의 장면을 위 기준에 따라 비교하세요.",
+    "role_only": "\n추가 참고: Picture 3은 Picture 1의 대상 인물을 확인하기 위한 외형 참고 시트입니다. 같은인물 판단에만 참고하세요. 차이·종류·부위·소품은 Picture 1과 Picture 2의 빨간 테두리 안을 기존 기준으로 비교해 판단하세요."
+  },
+  "previous_A_control_reproduced": true,
+  "adapter_final_sha256": "86ea0bd6784cd33694ee661aaa85885c9ae2229962c74fc7f88a9389ffdf772b",
+  "base_final_sample_sha256": "904b3665710789ff890b8099eecaafb686651716687d09e60ecedd4486c77dfe",
+  "finished_at": "2026-11-27T16:15:54.794246+00:00"
+}

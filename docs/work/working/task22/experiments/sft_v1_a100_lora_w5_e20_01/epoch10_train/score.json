@@ -1,0 +1,623 @@
+{
+  "pairs": 70,
+  "gold_counts": {
+    "좌우": 35,
+    "생성소멸": 9,
+    "없음": 26
+  },
+  "diagnostics": {
+    "ok": 70
+  },
+  "valid_for_reporting": true,
+  "binary": {
+    "tp": 44,
+    "fp": 5,
+    "fn": 0,
+    "tn": 21,
+    "precision": 0.8979591836734694,
+    "recall": 1.0,
+    "f1": 0.9462365591397849,
+    "precision_fraction": "44/49",
+    "recall_fraction": "44/44"
+  },
+  "typed_micro": {
+    "tp": 39,
+    "fp": 10,
+    "fn": 5,
+    "tn": null,
+    "precision": 0.7959183673469388,
+    "recall": 0.8863636363636364,
+    "f1": 0.8387096774193548,
+    "precision_fraction": "39/49",
+    "recall_fraction": "39/44"
+  },
+  "by_code": {
+    "좌우": {
+      "tp": 35,
+      "fp": 10,
+      "fn": 0,
+      "tn": null,
+      "precision": 0.7777777777777778,
+      "recall": 1.0,
+      "f1": 0.8750000000000001,
+      "precision_fraction": "35/45",
+      "recall_fraction": "35/35"
+    },
+    "생성소멸": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 5,
+      "tn": null,
+      "precision": 1.0,
+      "recall": 0.4444444444444444,
+      "f1": 0.6153846153846153,
+      "precision_fraction": "4/4",
+      "recall_fraction": "4/9"
+    }
+  },
+  "macro_f1": 0.7451923076923077,
+  "structured_target_hits": 59,
+  "identity_hits": 70,
+  "details": [
+    {
+      "key": "err_64ef2a17eec4a936_r4",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_922ad79147e6e210_r10",
+      "gold": "생성소멸",
+      "prediction": "생성소멸",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_3adddc4f41574e49_r12",
+      "gold": "생성소멸",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "err_57740104cd3f58bb_r13",
+      "gold": "생성소멸",
+      "prediction": "생성소멸",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_437bc670bc4375b8_r14",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_87df59bb2ab7d6f8_r15",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_eb5fc837d3ae3d68_r16",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_a144b23eb9a6cf25_r17",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_dacd22d62be9d106_r18_19",
+      "gold": "생성소멸",
+      "prediction": "생성소멸",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_bb4147c92307690c_r20",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_3442f64b7ff9a32e_r25",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_6b28a5a43fdc09b0_r27",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_56ab3b7c903a9a7b_r28",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_56ab3b7c903a9a7b_r29",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_70bae0ba845c01a9_r30_31_32",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_70bae0ba845c01a9_r33",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_24a77f36a9cea2e5_r34",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_1bc8df81615aec41_r35",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_1bc8df81615aec41_r36",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_abf9b438669b20f6_r38",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_abf9b438669b20f6_r39",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_118f48be1401fe98_r40",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_118f48be1401fe98_r41",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_4972997b2bf5aa4a_r42",
+      "gold": "생성소멸",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "err_6625680611d49559_r50",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_6625680611d49559_r51",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_6625680611d49559_r52",
+      "gold": "생성소멸",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "err_6625680611d49559_r53_54",
+      "gold": "생성소멸",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "err_6625680611d49559_r55",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_bfc78829580b2acb_r56",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_92846e30a78d4fde_r60",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_92846e30a78d4fde_r61",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "err_ff36b12a8e43969c_r65",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_ff36b12a8e43969c_r66",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_ff36b12a8e43969c_r67",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_d6b57683fec98850_r68",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_c87d11a5dcae9c7b_r71",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_c87d11a5dcae9c7b_r72",
+      "gold": "생성소멸",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "err_f9e2052504a9013f_r73_74",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_d75966ee681869dc_r76",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_bf123a068e30d18e_r77",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_bf123a068e30d18e_r78",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_9378aaa606117284_r113",
+      "gold": "좌우",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "err_31ce0bef965b54fc_r114",
+      "gold": "생성소멸",
+      "prediction": "생성소멸",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c01",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c02",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c04",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c05",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c06",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c07",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c08",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c09",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c10",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c11",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c12",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c13",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c14",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c15",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c16",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c17",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c18",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c19",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c21",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c22",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c25",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c26",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c27",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c28",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c29",
+      "gold": "없음",
+      "prediction": "없음",
+      "status": "ok",
+      "structured_target_correct": true,
+      "identity_correct": true
+    },
+    {
+      "key": "fp_c30",
+      "gold": "없음",
+      "prediction": "좌우",
+      "status": "ok",
+      "structured_target_correct": false,
+      "identity_correct": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "original_reproduced": 16,
+  "verification_pairs": 12,
+  "new_generation": 28,
+  "original_image_tensor_and_grid_match": 12,
+  "prompt_has_only_original_images_and_model_claim": true,
+  "gold_not_in_prompts": true,
+  "gate_recomputed_independently": true,
+  "non_lr_preserved": 4,
+  "three_conditions_rescored": true,
+  "adapter_frozen": true,
+  "base_sample_frozen": true,
+  "prior_artifacts_and_git_preserved": true,
+  "unit_tests": 8,
+  "meets_primary_goal": false
+}

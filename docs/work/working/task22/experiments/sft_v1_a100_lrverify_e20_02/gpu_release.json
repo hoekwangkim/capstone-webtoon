@@ -1,0 +1,11 @@
+{
+  "status": "released",
+  "verified_at": "2026-11-27 18:50:13 KST",
+  "browser": "Aside",
+  "interaction": "native UI fallback after Aside CDP timeout",
+  "action": "런타임 연결 해제 및 삭제 → 예",
+  "verification": "런타임 → 세션 관리 → 활성 세션 없음",
+  "runtime_header": "다시 연결 A100 고용량 RAM",
+  "active_sessions": 0,
+  "artifacts_verified_before_release": true
+}

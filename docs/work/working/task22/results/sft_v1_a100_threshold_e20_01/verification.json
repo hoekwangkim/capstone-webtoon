@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "original_answers_exact": 16,
+  "original_metrics_exact": true,
+  "likelihood_pairs": 16,
+  "likelihood_forwards": 32,
+  "same_length_suffix_tokens": 3,
+  "score_recomputed": true,
+  "prompt_pixel_grid_audit": 16,
+  "threshold_states": 16,
+  "independent_postprocessing_and_metrics": true,
+  "all_suppressed_outputs_schema_valid": true,
+  "no_new_error_predictions": true,
+  "adapter_frozen": true,
+  "base_sample_frozen": true,
+  "prior_data_artifacts_unchanged": true,
+  "preexisting_dirty_files_preserved": 6,
+  "branch_head_index_preserved": true,
+  "selected_candidate": "threshold_01",
+  "not_independent_final_test": true
+}

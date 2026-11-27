@@ -1,0 +1,21 @@
+{
+  "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "source": "HF cache refs/main and sole snapshot after smoke test",
+  "HF_HUB_OFFLINE": "1",
+  "cached_files": {
+    "generation_config.json": "e116347d7ef42621c7a5957f82c015c38d939c1f",
+    "chat_template.json": "1081bacf1af7c7c6de4a585ce02cd0fd34e382da",
+    "tokenizer.json": "c6cc1014128b19d1fc46b1d30a23e3b1d35db421",
+    "preprocessor_config.json": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+    "merges.txt": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+    "config.json": "0e2df614c5fe1ad2b6b540c8625bebf2d7ec43ca",
+    "video_preprocessor_config.json": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe",
+    "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569",
+    "model.safetensors.index.json": "5857ec62530eb589b1876034dd5386f1d98131a6",
+    "model-00001-of-00004.safetensors": "f43fe9499002ea3e53be00514099a55c71fe5ee7bd0a5a4675a00e58093a31fd",
+    "model-00003-of-00004.safetensors": "d9de8e6c9115c9e90a41c1ce5429868ec3ca0792890a7279de04d1935a463d79",
+    "model-00002-of-00004.safetensors": "2f0baa7e043ad74fe914338ec39145dca2c3c4497a6c239de5a148f8f8b1fbc0",
+    "tokenizer_config.json": "d3d3763207692c78780f4bf42d4dadf49a5c8012",
+    "model-00004-of-00004.safetensors": "8599198904e418c5e31a51dc2f3ead0a4cf9f4cedd3b0d0dc686a85ab6a71bfc"
+  }
+}

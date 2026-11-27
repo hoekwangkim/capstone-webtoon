@@ -187,7 +187,13 @@ pair 정의(아래 「pair 정의」 참고): 오류 pair = 독립 기준컷 ↔
   - train·validation 사이 group·렌더링 이미지 중복 0
   - 렌더링 최대 799,733 pixel(기존 상한 800,000)
   - 결과 파일: `sft_synth_v1_structure_check.json`
-- **token 검사는 하지 못했습니다.** 이 Mac의 transformers 5.17은 Qwen3-VL image processor를 쓰려면 torchvision이 필요한데, torchvision이 설치돼 있지 않습니다. 학습 전에 Colab에서 `verify_sft_inputs.py --bundle sft_synth_v1`을 실행해야 합니다(확인 필요). 기존 검사의 sequence 길이는 1308–2430 token이었고, 신규 이미지도 같은 렌더링 상한을 따릅니다. 따라서 길이 범위도 비슷할 것으로 봅니다(추론).
+- **token 검사 통과(2026-11-28, Colab A100 런타임, 학습 없음):**
+  - 환경: transformers 5.22.2 · torch 2.14.1 · torchvision 0.29.1, `Qwen2VLImageProcessor`
+  - 268 record(train 252·validation 16), 이미지 536장을 `verify_sft_inputs.py`로 검사. 정답이 prompt 뒤에 붙는지, 이미지 placeholder token과 patch 수가 맞는지, 정답 token이 유실되지 않는지 모두 통과했습니다.
+  - sequence 길이 1028–2437 token(신규 182건도 같은 범위), 정답 최대 105 token, 잘림 없음
+  - 기존 86건의 sequence·image token 수가 이전 검사와 86/86 같았습니다.
+  - 결과: Drive `capstone_colab/task22_lora_sft_v1/runs/sft_synth_v1_token_check/`, 사본 `outputs/sft_synth_v1_token_check/`
+  - 로컬 Mac은 torchvision이 없어 Colab에서 실행했습니다. 첫 실행은 `build_training_manifest.py`의 `HERE.parents[3]` 경로 가정 때문에 import 단계에서 실패했고, 압축 해제 경로를 깊게 바꿔 재실행했습니다.
 
 **구성 결정**
 - 기존 validation 16건을 그대로 둔 이유: 지금까지의 실험과 비교할 수 있게 하기 위해서입니다.

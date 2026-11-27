@@ -1,0 +1,1600 @@
+{
+ "version": 1,
+ "created_on": "2026-11-28",
+ "provenance": {
+  "boxes": "assistant_visual_localization (서브에이전트 4개가 격자 표시 이미지를 보고 지정)",
+  "human_box_reviewed": false,
+  "coordinate_space": "기준컷 crop·검사 컷 원본 크기 기준 0..1000 xyxy",
+  "grid_sheets": "scratchpad(재생성 가능: 기준컷=원본보관 episode crop, 검사 컷=normal_cut)",
+  "query_box_rule": "대상 인물 영역이며 픽셀 diff 변경 영역을 포함",
+  "normal_pair": "같은 사례의 오류 pair와 같은 box 사용"
+ },
+ "prop_short_names": {
+  "S005": "십자형 가슴 장식 세트",
+  "S012": "청록색 펜던트 목걸이"
+ },
+ "prop_short_names_note": "schema 소품 24자 제한 때문에 assistant가 축약. 팀원 확인 필요(원문은 manifest target.소품)",
+ "cases": {
+  "S003": {
+   "query": [
+    0,
+    390,
+    900,
+    960
+   ],
+   "ref": [
+    230,
+    360,
+    1000,
+    950
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S005": {
+   "query": [
+    0,
+    320,
+    1000,
+    1000
+   ],
+   "ref": [
+    140,
+    570,
+    560,
+    990
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷에서 십자 장식 중앙부는 손에 가려 일부만 보임(체인·구슬 장식은 보임)"
+  },
+  "S008": {
+   "query": [
+    0,
+    150,
+    1000,
+    855
+   ],
+   "ref": [
+    0,
+    285,
+    1000,
+    1000
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S009": {
+   "query": [
+    80,
+    365,
+    1000,
+    765
+   ],
+   "ref": [
+    400,
+    685,
+    900,
+    1000
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S010": {
+   "query": [
+    0,
+    30,
+    1000,
+    850
+   ],
+   "ref": [
+    170,
+    210,
+    866,
+    826
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S012": {
+   "query": [
+    90,
+    250,
+    1000,
+    790
+   ],
+   "ref": [
+    70,
+    265,
+    890,
+    720
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S018": {
+   "query": [
+    55,
+    210,
+    700,
+    885
+   ],
+   "ref": [
+    210,
+    105,
+    960,
+    935
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S019": {
+   "query": [
+    0,
+    355,
+    910,
+    1000
+   ],
+   "ref": [
+    210,
+    105,
+    960,
+    935
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S020": {
+   "query": [
+    0,
+    405,
+    930,
+    880
+   ],
+   "ref": [
+    300,
+    260,
+    1000,
+    1000
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S026": {
+   "query": [
+    0,
+    0,
+    1000,
+    470
+   ],
+   "ref": [
+    0,
+    310,
+    900,
+    732
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S033": {
+   "query": [
+    0,
+    15,
+    1000,
+    1000
+   ],
+   "ref": [
+    325,
+    520,
+    530,
+    800
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S034": {
+   "query": [
+    470,
+    245,
+    1000,
+    1000
+   ],
+   "ref": [
+    440,
+    335,
+    1000,
+    830
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S035": {
+   "query": [
+    25,
+    155,
+    925,
+    706
+   ],
+   "ref": [
+    480,
+    340,
+    920,
+    870
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S037": {
+   "query": [
+    455,
+    350,
+    890,
+    945
+   ],
+   "ref": [
+    455,
+    315,
+    865,
+    602
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S038": {
+   "query": [
+    35,
+    215,
+    815,
+    1000
+   ],
+   "ref": [
+    0,
+    280,
+    1000,
+    1000
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S039": {
+   "query": [
+    0,
+    330,
+    1000,
+    1000
+   ],
+   "ref": [
+    0,
+    0,
+    1000,
+    1000
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S040": {
+   "query": [
+    0,
+    190,
+    1000,
+    800
+   ],
+   "ref": [
+    465,
+    100,
+    845,
+    540
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S041": {
+   "query": [
+    85,
+    420,
+    1000,
+    1000
+   ],
+   "ref": [
+    0,
+    270,
+    1000,
+    722
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷은 얼굴 없이 몸통·손(홀·보주)만 보임, 의상으로 동일 인물 판단"
+  },
+  "S043": {
+   "query": [
+    250,
+    225,
+    920,
+    757
+   ],
+   "ref": [
+    345,
+    365,
+    1000,
+    750
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S045": {
+   "query": [
+    100,
+    220,
+    890,
+    740
+   ],
+   "ref": [
+    465,
+    290,
+    890,
+    660
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S049": {
+   "query": [
+    0,
+    140,
+    1000,
+    575
+   ],
+   "ref": [
+    500,
+    600,
+    970,
+    978
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷에 같은 인물이 두 컷 있음, 브로치가 보이는 아래 큰 컷 선택"
+  },
+  "S050": {
+   "query": [
+    0,
+    335,
+    1000,
+    895
+   ],
+   "ref": [
+    320,
+    335,
+    915,
+    765
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S055": {
+   "query": [
+    600,
+    300,
+    1000,
+    760
+   ],
+   "ref": [
+    0,
+    470,
+    1000,
+    1000
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷에 같은 인물이 두 컷 있음, 아래 큰 컷 선택"
+  },
+  "S056": {
+   "query": [
+    90,
+    295,
+    925,
+    750
+   ],
+   "ref": [
+    0,
+    150,
+    820,
+    560
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S057": {
+   "query": [
+    460,
+    375,
+    890,
+    757
+   ],
+   "ref": [
+    120,
+    275,
+    505,
+    712
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S058": {
+   "query": [
+    20,
+    65,
+    998,
+    713
+   ],
+   "ref": [
+    120,
+    150,
+    1000,
+    730
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S059": {
+   "query": [
+    25,
+    335,
+    960,
+    743
+   ],
+   "ref": [
+    225,
+    425,
+    885,
+    838
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S060": {
+   "query": [
+    160,
+    175,
+    840,
+    475
+   ],
+   "ref": [
+    70,
+    290,
+    770,
+    713
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S061": {
+   "query": [
+    0,
+    370,
+    1000,
+    812
+   ],
+   "ref": [
+    0,
+    460,
+    845,
+    860
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷에서 숄은 어깨 아래쪽 일부만 보임"
+  },
+  "S063": {
+   "query": [
+    0,
+    395,
+    1000,
+    892
+   ],
+   "ref": [
+    60,
+    215,
+    1000,
+    740
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷에 얼굴 없음, 의상(금무늬 조끼·갈색 벨트)과 검은 긴 머리로 같은 인물로 판단"
+  },
+  "S064": {
+   "query": [
+    0,
+    280,
+    1000,
+    885
+   ],
+   "ref": [
+    0,
+    255,
+    1000,
+    885
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S065": {
+   "query": [
+    0,
+    455,
+    885,
+    937
+   ],
+   "ref": [
+    60,
+    310,
+    440,
+    590
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S067": {
+   "query": [
+    0,
+    105,
+    880,
+    675
+   ],
+   "ref": [
+    180,
+    440,
+    830,
+    767
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S068": {
+   "query": [
+    185,
+    190,
+    810,
+    582
+   ],
+   "ref": [
+    230,
+    400,
+    900,
+    767
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S069": {
+   "query": [
+    0,
+    130,
+    1000,
+    1000
+   ],
+   "ref": [
+    180,
+    310,
+    530,
+    600
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S071": {
+   "query": [
+    0,
+    150,
+    1000,
+    1000
+   ],
+   "ref": [
+    200,
+    350,
+    900,
+    755
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S072": {
+   "query": [
+    30,
+    450,
+    470,
+    745
+   ],
+   "ref": [
+    210,
+    445,
+    780,
+    878
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S073": {
+   "query": [
+    380,
+    225,
+    1000,
+    662
+   ],
+   "ref": [
+    90,
+    375,
+    690,
+    808
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S074": {
+   "query": [
+    0,
+    170,
+    1000,
+    790
+   ],
+   "ref": [
+    110,
+    235,
+    590,
+    765
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": false,
+   "note": "기준컷에서는 인물 기준 오른쪽 귀걸이만 보이고 왼쪽 귀는 머리카락에 가려짐"
+  },
+  "S077": {
+   "query": [
+    0,
+    175,
+    1000,
+    1000
+   ],
+   "ref": [
+    60,
+    250,
+    500,
+    547
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S078": {
+   "query": [
+    320,
+    150,
+    935,
+    600
+   ],
+   "ref": [
+    420,
+    220,
+    910,
+    490
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S079": {
+   "query": [
+    100,
+    255,
+    900,
+    483
+   ],
+   "ref": [
+    250,
+    385,
+    895,
+    755
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S081": {
+   "query": [
+    0,
+    280,
+    1000,
+    862
+   ],
+   "ref": [
+    100,
+    255,
+    1000,
+    870
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S082": {
+   "query": [
+    180,
+    160,
+    760,
+    935
+   ],
+   "ref": [
+    340,
+    200,
+    870,
+    870
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷 하단 경계에 하트 문양 윗부분만 살짝 보임"
+  },
+  "S083": {
+   "query": [
+    410,
+    145,
+    1000,
+    862
+   ],
+   "ref": [
+    150,
+    215,
+    760,
+    865
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S084": {
+   "query": [
+    30,
+    215,
+    660,
+    905
+   ],
+   "ref": [
+    520,
+    100,
+    930,
+    722
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S085": {
+   "query": [
+    100,
+    340,
+    610,
+    886
+   ],
+   "ref": [
+    390,
+    165,
+    800,
+    840
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": false,
+   "note": "기준컷에서 곰 문양 위치(하단 앞판)가 어둡고 잘려 문양이 보이지 않음"
+  },
+  "S086": {
+   "query": [
+    55,
+    185,
+    875,
+    872
+   ],
+   "ref": [
+    40,
+    185,
+    1000,
+    960
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S087": {
+   "query": [
+    140,
+    190,
+    975,
+    884
+   ],
+   "ref": [
+    280,
+    185,
+    845,
+    856
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S088": {
+   "query": [
+    355,
+    240,
+    675,
+    887
+   ],
+   "ref": [
+    80,
+    155,
+    480,
+    755
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S089": {
+   "query": [
+    575,
+    155,
+    915,
+    874
+   ],
+   "ref": [
+    485,
+    140,
+    900,
+    840
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S090": {
+   "query": [
+    415,
+    165,
+    910,
+    840
+   ],
+   "ref": [
+    170,
+    180,
+    870,
+    878
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S091": {
+   "query": [
+    315,
+    185,
+    1000,
+    889
+   ],
+   "ref": [
+    400,
+    300,
+    785,
+    894
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S092": {
+   "query": [
+    449,
+    165,
+    910,
+    857
+   ],
+   "ref": [
+    0,
+    150,
+    525,
+    861
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S093": {
+   "query": [
+    220,
+    240,
+    675,
+    853
+   ],
+   "ref": [
+    50,
+    210,
+    600,
+    896
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S094": {
+   "query": [
+    85,
+    180,
+    605,
+    840
+   ],
+   "ref": [
+    700,
+    560,
+    860,
+    818
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷에 같은 인물이 두 번(가운데 원경, 오른쪽 아래 삽입컷) 나옴, 더 큰 삽입컷 쪽을 박스"
+  },
+  "S095": {
+   "query": [
+    445,
+    205,
+    930,
+    861
+   ],
+   "ref": [
+    580,
+    240,
+    931,
+    840
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S096": {
+   "query": [
+    0,
+    240,
+    625,
+    879
+   ],
+   "ref": [
+    330,
+    150,
+    1000,
+    863
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S097": {
+   "query": [
+    235,
+    280,
+    695,
+    800
+   ],
+   "ref": [
+    120,
+    170,
+    945,
+    847
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S098": {
+   "query": [
+    85,
+    180,
+    810,
+    880
+   ],
+   "ref": [
+    455,
+    398,
+    1000,
+    921
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S099": {
+   "query": [
+    115,
+    140,
+    392,
+    565
+   ],
+   "ref": [
+    0,
+    165,
+    640,
+    897
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷은 얼굴 하반부·망토만 보이는 클로즈업"
+  },
+  "S100": {
+   "query": [
+    480,
+    20,
+    1000,
+    1000
+   ],
+   "ref": [
+    315,
+    515,
+    705,
+    765
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S101": {
+   "query": [
+    375,
+    185,
+    1000,
+    905
+   ],
+   "ref": [
+    195,
+    170,
+    1000,
+    900
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S102": {
+   "query": [
+    120,
+    0,
+    1000,
+    950
+   ],
+   "ref": [
+    0,
+    240,
+    175,
+    585
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷에서 인물이 왼쪽 가장자리에 잘려 잠금장치는 일부만 보임"
+  },
+  "S103": {
+   "query": [
+    100,
+    160,
+    525,
+    900
+   ],
+   "ref": [
+    165,
+    85,
+    965,
+    896
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S104": {
+   "query": [
+    295,
+    230,
+    690,
+    860
+   ],
+   "ref": [
+    470,
+    285,
+    860,
+    565
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S105": {
+   "query": [
+    400,
+    235,
+    1000,
+    876
+   ],
+   "ref": [
+    190,
+    110,
+    485,
+    800
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S106": {
+   "query": [
+    75,
+    250,
+    555,
+    870
+   ],
+   "ref": [
+    50,
+    135,
+    305,
+    612
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S107": {
+   "query": [
+    115,
+    105,
+    585,
+    780
+   ],
+   "ref": [
+    210,
+    435,
+    1000,
+    932
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S108": {
+   "query": [
+    560,
+    170,
+    840,
+    865
+   ],
+   "ref": [
+    825,
+    320,
+    1000,
+    880
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S109": {
+   "query": [
+    480,
+    40,
+    820,
+    775
+   ],
+   "ref": [
+    115,
+    165,
+    392,
+    800
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": false,
+   "note": "기준컷은 왼쪽 인셋의 얼굴·가슴 클로즈업이라 소매가 안 보임"
+  },
+  "S110": {
+   "query": [
+    0,
+    160,
+    690,
+    875
+   ],
+   "ref": [
+    0,
+    50,
+    1000,
+    870
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S111": {
+   "query": [
+    110,
+    115,
+    865,
+    620
+   ],
+   "ref": [
+    420,
+    90,
+    1000,
+    820
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S112": {
+   "query": [
+    105,
+    120,
+    720,
+    870
+   ],
+   "ref": [
+    0,
+    140,
+    493,
+    895
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S113": {
+   "query": [
+    115,
+    135,
+    710,
+    860
+   ],
+   "ref": [
+    140,
+    200,
+    540,
+    860
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S114": {
+   "query": [
+    40,
+    255,
+    1000,
+    800
+   ],
+   "ref": [
+    395,
+    205,
+    600,
+    905
+   ],
+   "ref_identity": "uncertain",
+   "attribute_visible_in_ref": false,
+   "note": "질의컷은 인조팔 클로즈업뿐이라 대조 불가. 기준컷에 붉은 원형 부품 달린 팔이 안 보이고, 오른쪽 장면 앞쪽 검은 실루엣을 추정으로 잡음"
+  },
+  "S115": {
+   "query": [
+    240,
+    250,
+    680,
+    855
+   ],
+   "ref": [
+    30,
+    345,
+    330,
+    720
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S116": {
+   "query": [
+    325,
+    0,
+    850,
+    1000
+   ],
+   "ref": [
+    0,
+    310,
+    370,
+    1000
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S117": {
+   "query": [
+    110,
+    150,
+    1000,
+    935
+   ],
+   "ref": [
+    35,
+    205,
+    485,
+    800
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S118": {
+   "query": [
+    10,
+    0,
+    1000,
+    980
+   ],
+   "ref": [
+    85,
+    175,
+    650,
+    825
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S119": {
+   "query": [
+    180,
+    180,
+    625,
+    915
+   ],
+   "ref": [
+    300,
+    150,
+    770,
+    950
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S120": {
+   "query": [
+    350,
+    285,
+    725,
+    880
+   ],
+   "ref": [
+    550,
+    215,
+    1000,
+    815
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S121": {
+   "query": [
+    35,
+    180,
+    530,
+    895
+   ],
+   "ref": [
+    775,
+    230,
+    1000,
+    905
+   ],
+   "ref_identity": "uncertain",
+   "attribute_visible_in_ref": true,
+   "note": "기준컷 오른쪽 인물은 옷깃 붉은 단추열은 같지만 긴 머리로 얼굴이 가려져 질의컷(짧은 머리)과 동일인 확신 어려움"
+  },
+  "S122": {
+   "query": [
+    250,
+    125,
+    710,
+    895
+   ],
+   "ref": [
+    0,
+    115,
+    350,
+    745
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S123": {
+   "query": [
+    500,
+    210,
+    1000,
+    875
+   ],
+   "ref": [
+    370,
+    160,
+    635,
+    915
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S124": {
+   "query": [
+    525,
+    200,
+    1000,
+    840
+   ],
+   "ref": [
+    125,
+    285,
+    925,
+    885
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S125": {
+   "query": [
+    500,
+    215,
+    1000,
+    940
+   ],
+   "ref": [
+    225,
+    150,
+    530,
+    805
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S126": {
+   "query": [
+    570,
+    130,
+    1000,
+    875
+   ],
+   "ref": [
+    610,
+    220,
+    965,
+    900
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S127": {
+   "query": [
+    125,
+    155,
+    730,
+    900
+   ],
+   "ref": [
+    0,
+    210,
+    270,
+    855
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S128": {
+   "query": [
+    0,
+    620,
+    995,
+    900
+   ],
+   "ref": [
+    35,
+    0,
+    525,
+    940
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": "두 컷 모두 하반신·신발 위주로만 보임"
+  },
+  "S129": {
+   "query": [
+    430,
+    265,
+    800,
+    905
+   ],
+   "ref": [
+    75,
+    510,
+    285,
+    890
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S130": {
+   "query": [
+    0,
+    145,
+    1000,
+    855
+   ],
+   "ref": [
+    500,
+    265,
+    1000,
+    895
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  },
+  "S131": {
+   "query": [
+    110,
+    100,
+    910,
+    1000
+   ],
+   "ref": [
+    425,
+    250,
+    1000,
+    920
+   ],
+   "ref_identity": "clear",
+   "attribute_visible_in_ref": true,
+   "note": ""
+  }
+ }
+}

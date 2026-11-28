@@ -19,7 +19,7 @@ def make_messages(messages,has_sheet):
     result[0]['content'][-1]['text']+=ROLE_NOTE
     return result
 
-def load_sheet_bundle(root,arm):
+def load_sheet_bundle(root,arm,expected_counts=(70,16)):
     from PIL import Image
     root=Path(root).resolve()
     if arm not in {'control','sheet'}:raise ValueError('control/sheet arm만 허용합니다')
@@ -27,7 +27,7 @@ def load_sheet_bundle(root,arm):
     for name,h in checks.items():
         p=(root/name).resolve()
         if not p.is_relative_to(root) or sha(p)!=h:raise ValueError('bundle checksum 또는 경로 불일치')
-    base=load_bundle(root/'base');connections={r['id']:r for r in json.loads((root/'connections.json').read_text())}
+    base=load_bundle(root/'base',expected_counts);connections={r['id']:r for r in json.loads((root/'connections.json').read_text())}
     assets={r['sheet_id']:r for r in json.loads((root/'sheet_provenance.json').read_text())}
     heldout={tuple(x) for x in json.loads((root/'protocol.json').read_text())['heldout_episodes']}
     for asset in assets.values():

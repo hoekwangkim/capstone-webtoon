@@ -18,7 +18,8 @@ def read_jsonl(path):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
 
 
-def load_bundle(root):
+def load_bundle(root, expected_counts=(70, 16)):
+    """expected_counts 기본값은 고정 SFT v1(70/16)입니다. 신규 합성 train을 더한 bundle은 실제 수를 넘깁니다."""
     root = Path(root).resolve()
     checks = json.loads((root / "checksums.json").read_text())
     for name, expected in checks.items():
@@ -45,7 +46,7 @@ def load_bundle(root):
             m = meta[r["id"]]
             if m["split"] != split or not m["sft_input_ready"]:
                 raise ValueError("split 또는 준비 상태가 다릅니다")
-            if set(m["sheet_rows"]) & {23, 24, 43}:
+            if set(m.get("sheet_rows", [])) & {23, 24, 43}:
                 raise ValueError("보류 annotation이 포함됐습니다")
             for mapping, keys in [(groups,[m["group_id"]]), (leakage,m["leakage_keys"]), (image_hashes,m["rendered_pixel_sha256"])]:
                 for key in keys:
@@ -71,7 +72,7 @@ def load_bundle(root):
                 with Image.open(path) as im:
                     images.append(im.convert("RGB"))
             result[split].append({**r, "pil_images": images, "metadata": m})
-    if ids != meta.keys() or len(result["train"]) != 70 or len(result["validation"]) != 16:
+    if ids != meta.keys() or (len(result["train"]), len(result["validation"])) != tuple(expected_counts):
         raise ValueError("고정한 SFT v1의 70/16 입력과 다릅니다")
     return result
 

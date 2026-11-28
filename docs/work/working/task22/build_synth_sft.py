@@ -79,6 +79,7 @@ def main(base, manifest, boxes, drive, out):
             reason = "기준컷 인물 동일성 불확실(assistant)"
         base_rec = {"id": r["pair_id"], "source_pair_id": r["case_id"], "split": "train", "group_id": r["group_id"],
                     "work": r["work"], "episode": r["episode"], "xlsx_row": r["xlsx_row"], "pair_kind": r["pair_kind"],
+                    "sheet_rows": [],
                     "leakage_keys": [f"episode:{r['work']}/{r['episode_dir'].split('/')[1]}", f"pixel:{r['reference_cut']['pixel_sha256']}",
                                      f"pixel:{r['check_cut']['pixel_sha256']}", f"file:{r['check_cut']['file_sha256']}"]}
         if r["group_id"] in old_groups:

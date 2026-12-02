@@ -1,0 +1,58 @@
+{
+  "experiment_id": "sft_v1_a100_crop25_e20_01",
+  "source_sha256": {
+    "input_crop.py": "d7386c318d70ef7db835daf6e99daf03493b06d7078246efdc701d9f90827758",
+    "run_input_crop.py": "48bfbd3dfc20679f50e568b157c60cfd1140aaa9d9997b507aed8a0602970f98",
+    "lora_experiment_core.py": "0ea9591d19e22594bef8b63fb4fb71fbb2475109a71c5a0b72cbc155bd546f32",
+    "longtrain_metrics.py": "bc16249af8c676d2175baf458b3fcd2ceda225ea1df43678faac24055889a2bf",
+    "run_lora_weighted.py": "7f270716a73fbb0d44c2049e8be9b85d382d209ff95c9eb5d80fab111e113b00",
+    "decision_weighted_loss.py": "c7960691dbcee59885cdb0f0c5f11a332c28913152199b66f27c7180f9176312",
+    "output_protocol.py": "5604282d86d74f1318d37b06702a7b465fd768eaa2ff90979fbb49d662e46337",
+    "evaluate.py": "bcb019d1497df91f820b6dd87bb27b0fbb381bea4f07dbf57d9738b6273fd03c",
+    "judge_v4.txt": "bb74a87943f0ed41603c33fb8adc583b0d79bd8a5b6f1b4ec1aa329812062803",
+    "answer_schema.json": "d7ea69688fca216dbfa5e929a7f8fab3ad2f699652d2be5896401989ec6d38bd",
+    "diagnose_lora_bias.py": "15ff4118f37991b2d898ca6310d7b4186ea9ca84acf9688f1ea3701bf3fe9c8e",
+    "run_lora_experiment.py": "f93bf8685fa0205d93761edd0b91778e619a38f46c1213c077ccd3b448647d90"
+  },
+  "prior_run_sha256": "74707ef21942383fb638288d5b1dd59498b53f90153faf94e039acced204a786",
+  "dataset_checksums_sha256": "6a1ea0e493421e3d983c671ce9a4d5dbc076ad6a29a0dc663044a8739adc5638",
+  "input_checksums_sha256": "58213c07e37e7fa4d8757ece3889f807d487ae3171bfc236720b9365af1eae05",
+  "adapter_file_sha256": "4b91088bd0c0e80581ec9a1cf17e26b8502c4ab9bea32069dd967ef9158321b5",
+  "adapter_tensor_sha256": "86ea0bd6784cd33694ee661aaa85885c9ae2229962c74fc7f88a9389ffdf772b",
+  "crop_policy": {
+    "margin_per_side": 0.25,
+    "max_pixels": 800000,
+    "upscale_before_processor": false,
+    "outline_rgb": [
+      255,
+      40,
+      30
+    ],
+    "outline_width_after_resize": 4,
+    "source": "original_view_before_render",
+    "box_change": false,
+    "processor_change": false
+  },
+  "comparison": "기존 epoch20 adapter 동결; original16 재현 후 crop16; optimizer update0",
+  "pre_registered_order": [
+    "original_validation",
+    "crop_validation"
+  ],
+  "pre_registered_metrics": [
+    "normal_fp/3",
+    "different_person_fp/1",
+    "presence_kind_hits/2",
+    "presence_structured_hits/2",
+    "left_right_recall/10",
+    "structured_hits/16",
+    "invalid_count/16"
+  ],
+  "local_crop_unit_tests": 6,
+  "planned_generation_count": 32,
+  "pre_inference_launch_retry": {
+    "reason": "common helper dependency missing",
+    "missing_module": "diagnose_lora_bias",
+    "prior_generation_count": 0,
+    "prior_optimizer_updates": 0
+  }
+}

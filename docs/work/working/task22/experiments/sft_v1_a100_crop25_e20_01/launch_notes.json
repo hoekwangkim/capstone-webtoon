@@ -1,0 +1,26 @@
+{
+  "attempts_before_inference": [
+    {
+      "cell": 16,
+      "execution": 16,
+      "reason": "ModuleNotFoundError diagnose_lora_bias; 의존 파일2개 보완",
+      "generation_count": 0
+    },
+    {
+      "cell": 16,
+      "execution": 17,
+      "reason": "Colab editor fill로 기존 코드 뒤에 중복 추가; SyntaxError. 새 빈 셀로 재입력",
+      "generation_count": 0
+    },
+    {
+      "cell": 17,
+      "execution": 18,
+      "reason": "Drive 목록 동기화 전에 copytree 실행; 입력 PNG 누락. checksum 목록으로 복사/복구 변경",
+      "generation_count": 0
+    }
+  ],
+  "active_cell": 18,
+  "planned_run": "sft_v1_a100_crop25_e20_01",
+  "successful_execution": 19,
+  "successful_run_status": "complete"
+}

@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-11-26T15:40:12.630242+00:00",
+  "kind": "preparation_manifest_not_sft",
+  "seed": 20261126,
+  "validation_target_fraction": 0.2,
+  "sheet_rows": 121,
+  "human_review_rows": 69,
+  "confirmed_error_rows": 67,
+  "error_pairs": {
+    "pairs": 39,
+    "works": {
+      "사신소년_2부": 20,
+      "복학왕": 13,
+      "공작님의 아이만 필요합니다": 3,
+      "사신소년_1부": 3
+    },
+    "type_sets": {
+      "좌우": 29,
+      "생성소멸": 6,
+      "생성소멸+좌우": 4
+    },
+    "single_annotation_pairs": 25
+  },
+  "verified_normal_pairs": 27,
+  "pending_normal_candidates": 0,
+  "deferred_sheet_rows": 23,
+  "excluded_sheet_rows": 31,
+  "distinct_annotations": 61,
+  "ambiguous_multi_annotation_pairs": 14,
+  "train": {
+    "pairs": 57,
+    "error_pairs": 31,
+    "same_person_normal_pairs": 24,
+    "different_person_negative_pairs": 2,
+    "works": {
+      "사신소년_2부": 27,
+      "공작님의 아이만 필요합니다": 2,
+      "사신소년_1부": 5,
+      "복학왕": 23
+    }
+  },
+  "validation": {
+    "pairs": 12,
+    "error_pairs": 8,
+    "same_person_normal_pairs": 3,
+    "different_person_negative_pairs": 1,
+    "works": {
+      "복학왕": 3,
+      "사신소년_2부": 7,
+      "사신소년_1부": 1,
+      "공작님의 아이만 필요합니다": 1
+    }
+  },
+  "ready_for_training_pairs": 0,
+  "ready_for_training": false,
+  "ready_for_validation_scoring": false,
+  "blockers": [
+    "positive_pair_target_boxes_and_final_targets_pending",
+    "sft_input_packaging_pending"
+  ],
+  "review_row_remaps": [
+    {
+      "review_row": 98,
+      "current_row": 111,
+      "image": "공작님의 아이만 필요합니다/ep027/error_cut.png"
+    },
+    {
+      "review_row": 100,
+      "current_row": 113,
+      "image": "공작님의 아이만 필요합니다/ep028/error_cut.png"
+    },
+    {
+      "review_row": 101,
+      "current_row": 114,
+      "image": "공작님의 아이만 필요합니다/ep028/error_cut_2.png"
+    }
+  ],
+  "groups": 41,
+  "leakage_check": {
+    "known_episode_and_file_and_pixel_overlap": 0,
+    "heldout_work_or_episode": 0,
+    "heldout_cut_pixel_overlap": 0,
+    "heldout_cut_images_checked": 37,
+    "limitations": [
+      "근접 이미지·재촬영·이름을 바꾼 작품은 자동 검출 보장 없음",
+      "AI Hub 원본 전체의 image hash 대조는 미실시; 96개 작품명으로 제외",
+      "추가 데이터와 target crop 생성 시 다시 검사 필요"
+    ]
+  },
+  "manifest_version": 2,
+  "parent_snapshot": "data_v1",
+  "parent_checksums_sha256": "20bcf4dffb9bd20cdbea835dc129ff6f67d234f85ce2fc61b60ff56f3970cd50",
+  "human_confirmed_negative_pairs": 30,
+  "different_person_negative_pairs": 3,
+  "rereview_required": false,
+  "label_and_box_ready_pairs": 30,
+  "total_pairs": 69,
+  "source_images_rehashed": 100,
+  "changed_split_assignments": 0,
+  "readiness_definition": "label_and_box_ready는 정답·좌표 준비 여부이며, ready_for_training은 SFT 입력까지 생성됐는지 구분합니다."
+}

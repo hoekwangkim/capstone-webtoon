@@ -1,0 +1,146 @@
+[
+  {
+    "update": 30,
+    "epoch": 10,
+    "folder": "train_update030",
+    "adapter": "adapter_update030",
+    "adapter_sha256": "5194f91476ea34dacc88b0bb4e63b022af54f1b8006456f0b7e9aa4ee0e41048",
+    "train_token_nll": 0.20653354516193098,
+    "structured_target_hits": 3,
+    "valid_for_reporting": true,
+    "identity_hits": 12,
+    "score": {
+      "pairs": 12,
+      "gold_counts": {
+        "좌우": 4,
+        "생성소멸": 4,
+        "없음": 4
+      },
+      "diagnostics": {
+        "ok": 12
+      },
+      "valid_for_reporting": true,
+      "binary": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 0,
+        "tn": 1,
+        "precision": 0.7272727272727273,
+        "recall": 1.0,
+        "f1": 0.8421052631578948,
+        "precision_fraction": "8/11",
+        "recall_fraction": "8/8"
+      },
+      "typed_micro": {
+        "tp": 5,
+        "fp": 6,
+        "fn": 3,
+        "tn": null,
+        "precision": 0.45454545454545453,
+        "recall": 0.625,
+        "f1": 0.5263157894736842,
+        "precision_fraction": "5/11",
+        "recall_fraction": "5/8"
+      },
+      "by_code": {
+        "좌우": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 1,
+          "tn": null,
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5,
+          "precision_fraction": "3/8",
+          "recall_fraction": "3/4"
+        },
+        "생성소멸": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 2,
+          "tn": null,
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285715,
+          "precision_fraction": "2/3",
+          "recall_fraction": "2/4"
+        }
+      },
+      "macro_f1": 0.5357142857142858,
+      "structured_target_hits": 3,
+      "identity_hits": 12
+    }
+  },
+  {
+    "update": 60,
+    "epoch": 20,
+    "folder": "train_update060",
+    "adapter": "adapter_update060",
+    "adapter_sha256": "d0bfb87bfa9230fac47c68ffecfa0436c134bea7201dcb9fe0c69010edfa85b3",
+    "train_token_nll": 0.01693415177020033,
+    "structured_target_hits": 12,
+    "valid_for_reporting": true,
+    "identity_hits": 12,
+    "score": {
+      "pairs": 12,
+      "gold_counts": {
+        "좌우": 4,
+        "생성소멸": 4,
+        "없음": 4
+      },
+      "diagnostics": {
+        "ok": 12
+      },
+      "valid_for_reporting": true,
+      "binary": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_fraction": "8/8",
+        "recall_fraction": "8/8"
+      },
+      "typed_micro": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "tn": null,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_fraction": "8/8",
+        "recall_fraction": "8/8"
+      },
+      "by_code": {
+        "좌우": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": null,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_fraction": "4/4",
+          "recall_fraction": "4/4"
+        },
+        "생성소멸": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": null,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "precision_fraction": "4/4",
+          "recall_fraction": "4/4"
+        }
+      },
+      "macro_f1": 1.0,
+      "structured_target_hits": 12,
+      "identity_hits": 12
+    }
+  }
+]

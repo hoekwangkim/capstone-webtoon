@@ -1,0 +1,78 @@
+{
+  "created_on": "2026-11-27",
+  "dataset_version": "sft_v1",
+  "source_pairs": 69,
+  "parent_checksums_sha256": "d26affaf4d4088305ae060bfaca1ce7915df7d1a28e804c10273735d5b59a008",
+  "assignments_sha256": "e57d2eb849f00d1e8a69a03b277fa9e8561e21f5c4cdc153598d9c2c417d03c7",
+  "source_images_rehashed": 100,
+  "all": {
+    "examples": 86,
+    "source_pairs": 67,
+    "classes": {
+      "error": 56,
+      "no_error_same_person": 27,
+      "different_person": 3
+    },
+    "types": {
+      "좌우": 45,
+      "생성소멸": 11,
+      "없음": 30
+    },
+    "groups": 39
+  },
+  "train": {
+    "examples": 70,
+    "source_pairs": 56,
+    "classes": {
+      "error": 44,
+      "no_error_same_person": 24,
+      "different_person": 2
+    },
+    "types": {
+      "좌우": 35,
+      "생성소멸": 9,
+      "없음": 26
+    },
+    "groups": 32
+  },
+  "validation": {
+    "examples": 16,
+    "source_pairs": 11,
+    "classes": {
+      "error": 12,
+      "no_error_same_person": 3,
+      "different_person": 1
+    },
+    "types": {
+      "좌우": 10,
+      "생성소멸": 2,
+      "없음": 4
+    },
+    "groups": 7
+  },
+  "held_target_count": 3,
+  "held_sheet_rows": [
+    23,
+    24,
+    43
+  ],
+  "covered_positive_annotation_rows": 64,
+  "multiple_acceptable_target_examples": 2,
+  "changed_parent_splits": 0,
+  "cross_split_source_or_rendered_duplicates": 0,
+  "rendering": {
+    "max_pixels": 800000,
+    "outline_rgb": [
+      255,
+      40,
+      30
+    ],
+    "outline_width_after_resize": 4,
+    "negative_v2_width6_metadata_superseded": true,
+    "positive_view_selection": "assistant_visual_localization"
+  },
+  "validation_is_end_to_end": false,
+  "model_training_executed": false,
+  "positive_boxes_human_reviewed": false,
+  "readiness": "SFT 입력 생성·구조 검증 완료를 뜻합니다. 새 오류 box의 사람 검수와 GPU 학습은 실행하지 않았습니다."
+}

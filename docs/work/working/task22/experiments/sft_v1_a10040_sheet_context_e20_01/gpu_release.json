@@ -1,0 +1,10 @@
+{
+  "status": "released",
+  "verified_at": "2026-11-28 00:34:49 KST",
+  "browser": "Aside",
+  "notebook": "https://colab.research.google.com/drive/1g6HmXaGZCH355lPY6xeShFJB0MvZYMxA",
+  "action": "런타임 연결 해제 및 삭제 → 예",
+  "verification": "세션 관리: 활성 세션 없음",
+  "active_sessions": 0,
+  "artifacts_verified_before_release": true
+}

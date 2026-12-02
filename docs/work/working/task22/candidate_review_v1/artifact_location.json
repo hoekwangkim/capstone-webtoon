@@ -1,0 +1,9 @@
+{
+  "artifact_root": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/hard_negative_presence_review_2026-11-27",
+  "review_url": "http://127.0.0.1:8876/index.html",
+  "images_relative_to": "artifact_root",
+  "manifest_sha256": "8fb60041b05ccbd29d159283e9aad87280750b8fc6e1c4822d69be20486247ee",
+  "source_selection": "/Users/a/Documents/Codex/2026-11-26/lo/work/negative_candidates/selection.json",
+  "source_scripts": "/Users/a/Documents/Codex/2026-11-26/lo/work/negative_candidates",
+  "status": "검수 대기; SFT 미반영"
+}

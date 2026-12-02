@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "started_at": "2026-11-26T16:52:16.098434+00:00",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "source_run": "/content/drive/MyDrive/capstone_colab/task22_lora_sft_v1/runs/sft_v1_a100_lora_r8_01",
+  "dataset_sha256": "6a1ea0e493421e3d983c671ce9a4d5dbc076ad6a29a0dc663044a8739adc5638",
+  "script_sha256": "15ff4118f37991b2d898ca6310d7b4186ea9ca84acf9688f1ea3701bf3fe9c8e",
+  "training_updates": 0,
+  "plan": {
+    "validation_checkpoints": [
+      "epoch1",
+      "epoch2"
+    ],
+    "train_probe": "epoch3, 4LR+4presence+2same-person normal+2different-person",
+    "same_reference": "base+epoch3, 6pairs, duplicated reference image",
+    "validation_field_nll": [
+      "base",
+      "epoch1",
+      "epoch2",
+      "epoch3"
+    ]
+  },
+  "finished_at": "2026-11-26T16:59:26.552007+00:00"
+}

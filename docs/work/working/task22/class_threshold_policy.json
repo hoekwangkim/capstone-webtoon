@@ -1,0 +1,10 @@
+{
+  "version": "class_threshold_v1",
+  "thresholds": {"좌우": 4.44, "생성소멸": 1.69},
+  "routing": "original_greedy_predicted_kind_not_gold",
+  "score": "existing_difference_field_log_likelihood_margin",
+  "retain_rule": "margin >= threshold",
+  "original_no_error_unchanged": true,
+  "scope": "development_validation_postprocessing",
+  "final_adoption": false
+}

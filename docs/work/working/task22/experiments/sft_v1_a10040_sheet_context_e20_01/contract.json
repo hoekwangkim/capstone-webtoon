@@ -1,0 +1,143 @@
+{
+  "policy": {
+    "version": "sheet_context_v1",
+    "model": "frozen_epoch20",
+    "sheet_position": 3,
+    "source_images_unchanged": true,
+    "sheet_scope": "human_reviewed_face_sheet; validation_and_reserved_test_assets_removed",
+    "uncovered": "preserve_original_prediction; report_separately",
+    "thresholds": {
+      "좌우": 4.44,
+      "생성소멸": 1.69
+    },
+    "new_likelihood_for_changed_inputs": true,
+    "threshold_tuning": false,
+    "second_pass_verifier": false,
+    "training": false
+  },
+  "source_sha256": {
+    "sheet_context.py": "19d7755a1936783d6da661e1e39678f4cc84ea9ae3ed1c14396f3fd812331fdc",
+    "test_sheet_context.py": "e3282bfa3398bca8044ecf8b5611baa3e6d3001dc44b1c6f7f768ec746e2ec1e",
+    "run_threshold.py": "49a580dcb5b6bd21cccac1d9ea66c681551c576ca2d292698e150c3414a08d9c",
+    "apply_class_threshold.py": "b7fac942b1513af48ea4971b3053cebf443ecd031b82a5dd9091e7f3ac238236",
+    "threshold_diagnostic.py": "8c6501acfc826c22143deafaa5d4a493f3ae5a3ff11606b1b0906fa70d6f0eb2",
+    "lora_experiment_core.py": "0ea9591d19e22594bef8b63fb4fb71fbb2475109a71c5a0b72cbc155bd546f32",
+    "longtrain_metrics.py": "bc16249af8c676d2175baf458b3fcd2ceda225ea1df43678faac24055889a2bf",
+    "run_lora_experiment.py": "f93bf8685fa0205d93761edd0b91778e619a38f46c1213c077ccd3b448647d90",
+    "output_protocol.py": "5604282d86d74f1318d37b06702a7b465fd768eaa2ff90979fbb49d662e46337",
+    "evaluate.py": "bcb019d1497df91f820b6dd87bb27b0fbb381bea4f07dbf57d9738b6273fd03c",
+    "judge_v4.txt": "bb74a87943f0ed41603c33fb8adc583b0d79bd8a5b6f1b4ec1aa329812062803",
+    "answer_schema.json": "d7ea69688fca216dbfa5e929a7f8fab3ad2f699652d2be5896401989ec6d38bd",
+    "run_sheet_context_a10040.py": "074654fdf5a2f00dfd2a092e5a34c16ed03b7fdb0bc6cb34b61421599978f339"
+  },
+  "evidence_sha256": {
+    "original_answers.jsonl": "b0c9613ba799d52b4e9abcd0a24902a07df2ca658fd9b9dabd570b9e11c17d25",
+    "original_score.json": "e7306d4aedb2803582adb0816f324fdfe195482bc7177ee574a9fd8aec1b2f6e",
+    "likelihoods.jsonl": "33abced92b9e09c6b4a667a4a8334de1e318beefa022ac94205d008363b54894",
+    "input_audit.jsonl": "04cf47dffac2162e9fcc60b72ee94bc587461eadeb6176599fdbd571dc651a6c",
+    "class_answers.jsonl": "6af9dd4725108250ba2f04a60e275e8a1d3908673dde92072a474bb5592e4873",
+    "class_score.json": "9141c7f9c0bc51544eca303360178014b062d6fe96d018ca54c9b659c895d30e"
+  },
+  "sheet_sha256": {
+    "BYR.png": "98327863ce264c722838bb65cca997e83a19cb829cf8254346f460f09596ddb6",
+    "DA.png": "31f3491e4902202d8560176a423e1a6a60d45604ca40c3c70b3d3cbc99ed1a1b",
+    "LKH.png": "12a96b9a5f7e70d93e79ce458bd65a74e6e065bec721b699927912e410c3705a",
+    "LWY.png": "07959eb0bf5ff46192913d03f61091a666948bc74a929f50b31c09e21d34b96d",
+    "MYR.png": "fcbc9f6128518f8d71576eaebcbb5849b6d554a36379f32830e9cd8af3e6650d"
+  },
+  "prior_run_sha256": "74707ef21942383fb638288d5b1dd59498b53f90153faf94e039acced204a786",
+  "dataset_checksums_sha256": "6a1ea0e493421e3d983c671ce9a4d5dbc076ad6a29a0dc663044a8739adc5638",
+  "adapter_file_sha256": "4b91088bd0c0e80581ec9a1cf17e26b8502c4ab9bea32069dd967ef9158321b5",
+  "adapter_tensor_sha256": "86ea0bd6784cd33694ee661aaa85885c9ae2229962c74fc7f88a9389ffdf772b",
+  "covered_ids": [
+    "err_5ea67ac1ac7b8507_r6",
+    "err_ffef96ee3f1b8606_r37",
+    "err_d78271741521fb5e_r45",
+    "err_d78271741521fb5e_r46",
+    "err_d78271741521fb5e_r47",
+    "err_d78271741521fb5e_r48_49",
+    "err_59f9245c9dbc51ab_r57_58",
+    "err_2f85f995b82ca562_r62_63",
+    "fp_c03"
+  ],
+  "pair_sheets": {
+    "err_5ea67ac1ac7b8507_r6": "MYR.png",
+    "err_ffef96ee3f1b8606_r37": "BYR.png",
+    "err_d78271741521fb5e_r45": "DA.png",
+    "err_d78271741521fb5e_r46": "LWY.png",
+    "err_d78271741521fb5e_r47": "LWY.png",
+    "err_d78271741521fb5e_r48_49": "LWY.png",
+    "err_59f9245c9dbc51ab_r57_58": "LKH.png",
+    "err_2f85f995b82ca562_r62_63": "DA.png",
+    "fp_c03": "MYR.png"
+  },
+  "audit_summary": {
+    "validation_total": 16,
+    "covered": 9,
+    "uncovered": 7,
+    "covered_by_gold": {
+      "좌우": 7,
+      "생성소멸": 1,
+      "없음": 1
+    },
+    "used_sheets": 5,
+    "actual_sheet_workbook_people": 15,
+    "user_review": {
+      "source": "사용자 현재 대화 확인",
+      "date": "2026-11-27 KST",
+      "quote": "사람 검수를 완료했습니다",
+      "scope": "현재 Drive의 character sheet",
+      "workbook_reviewer_blank": true,
+      "does_not_confirm_new_pair_mapping": true
+    },
+    "workbook_sha256": {
+      "sheet/복학왕/복학왕_캐릭터시트.xlsx": "905cce4de9dcc98c03fd684cf55d33f8145b8658bf6283328f3b877f9013a1ee",
+      "sheet/사신소년/사신소년_캐릭터시트.xlsx": "fddfaf2604a1c3eaead871233e7667b0395c2880700d75118323a0a493d6ce07"
+    },
+    "heldout_episodes": [
+      [
+        "공작님의 아이만 필요합니다",
+        "ep027"
+      ],
+      [
+        "복학왕",
+        "ep084"
+      ],
+      [
+        "복학왕",
+        "ep088"
+      ],
+      [
+        "사신소년_2부",
+        "ep042"
+      ],
+      [
+        "사신소년_2부",
+        "ep053"
+      ],
+      [
+        "사신소년_2부",
+        "ep058"
+      ],
+      [
+        "사신소년_2부",
+        "ep064"
+      ]
+    ],
+    "note": "별도 시트 사본에서 validation/test 회차 자산을 흰색으로 제거했습니다. 원본 시트와 SFT/label은 변경하지 않았습니다."
+  },
+  "success_criterion": "covered threshold: normal FP does not increase; LR/presence kind and presence structure do not decrease; normal FP decreases or total structure increases",
+  "new_generation_budget": 25,
+  "likelihood_forward_budget": 50,
+  "expected_gpu_family": "A100",
+  "gpu_amendment": {
+    "registered_at": "2026-11-28T00:18:56.831264+09:00",
+    "reason": "A10040 실제 연결 확인. 이전80GB 정확한 장비명 guard가 중단시킨 상태라 model generation0",
+    "authorization": "사용자의 A100/H100만 사용 지시; 40GB도 A100에 해당",
+    "same_gpu_control": "대조군16답과 likelihood를 A10040에서 새로 측정한 뒤 시트9답과 같은GPU에서 비교",
+    "cross_gpu_result_handling": "A10080 원시 답/score/threshold 재현 여부를 별도 기록하며 원래GPU와의 차이를 시트 효과로 세지 않음",
+    "thresholds_model_inputs_unchanged": true
+  },
+  "expected_gpu_name": "NVIDIA A100-SXM4-40GB",
+  "fresh_original_likelihood": true
+}

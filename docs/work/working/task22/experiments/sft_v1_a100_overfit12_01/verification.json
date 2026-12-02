@@ -1,0 +1,75 @@
+{
+  "verified": true,
+  "train_only_ids": 12,
+  "class_counts": {
+    "좌우": 4,
+    "생성소멸": 4,
+    "없음": 4
+  },
+  "same_initial_adapter_as_prior": true,
+  "same_dataset": true,
+  "same_field5_token_weights": true,
+  "validation_generation_count": 0,
+  "base_frozen_sample_verified": true,
+  "optimizer_updates": 60,
+  "total_microbatches": 240,
+  "exposures_per_example": {
+    "err_3adddc4f41574e49_r12": 20,
+    "fp_c01": 20,
+    "fp_c17": 20,
+    "fp_c19": 20,
+    "err_31ce0bef965b54fc_r114": 20,
+    "err_3442f64b7ff9a32e_r25": 20,
+    "err_118f48be1401fe98_r40": 20,
+    "err_4972997b2bf5aa4a_r42": 20,
+    "err_9378aaa606117284_r113": 20,
+    "fp_c14": 20,
+    "err_437bc670bc4375b8_r14": 20,
+    "err_57740104cd3f58bb_r13": 20
+  },
+  "selected_adapter_verified": true,
+  "goal_reached": true,
+  "selected_update": 60,
+  "structured_hits": 12,
+  "stage_scores": {
+    "base_train_probe": {
+      "structured_hits": 1,
+      "diagnostics": {
+        "ok": 12
+      },
+      "by_gold_structured": {
+        "좌우": 0,
+        "생성소멸": 0,
+        "없음": 1
+      }
+    },
+    "train_update030": {
+      "structured_hits": 3,
+      "diagnostics": {
+        "ok": 12
+      },
+      "by_gold_structured": {
+        "좌우": 1,
+        "생성소멸": 1,
+        "없음": 1
+      }
+    },
+    "train_update060": {
+      "structured_hits": 12,
+      "diagnostics": {
+        "ok": 12
+      },
+      "by_gold_structured": {
+        "좌우": 4,
+        "생성소멸": 4,
+        "없음": 4
+      }
+    }
+  },
+  "all_saved_adapter_digests_verified": [
+    30,
+    60
+  ],
+  "archived_json_files_valid": true,
+  "archive_transfer_retries": []
+}

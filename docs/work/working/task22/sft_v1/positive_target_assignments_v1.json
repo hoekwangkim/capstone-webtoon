@@ -1,0 +1,1851 @@
+{
+  "version": 1,
+  "created_on": "2026-11-27",
+  "provenance": {
+    "boxes": "assistant_visual_localization",
+    "human_box_reviewed": false,
+    "labels": "data_v2의 기존 human annotation을 그대로 연결합니다.",
+    "coordinate_space": "원본 cut 이미지 기준 0..1000 xyxy; view 밖으로 box가 나갈 수 없습니다."
+  },
+  "parent_checksums_sha256": "d26affaf4d4088305ae060bfaca1ce7915df7d1a28e804c10273735d5b59a008",
+  "pairs": [
+    {
+      "source_pair_id": "err_64ef2a17eec4a936",
+      "source_image_sha256": [
+        "c4b8b73ac69a8dd47ffdc6a488039de74bcdcc34410b4cec5b64c91f159607de",
+        "f3e8c26dac70e65e8b9afae1492d6e902b267483ee8d370d3f1d317674304c84"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            4
+          ],
+          "ref": [
+            200,
+            300,
+            900,
+            830
+          ],
+          "query": [
+            420,
+            200,
+            940,
+            610
+          ],
+          "note": "기준 인물과 검사 손 클로즈업; identity는 기존 사람 검수 근거"
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_1558ee470e0925a8",
+      "source_image_sha256": [
+        "a4f6bbb883b347e1b5710c596f5f4310d0fdc8be0d03ccff8999f1783441b5ce",
+        "f2b2c1714724e210b52d78d47b07babdda14209d0b6c37d910a2cc8ca1b16dfb"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            5
+          ],
+          "ref": [
+            200,
+            0,
+            850,
+            790
+          ],
+          "query": [
+            550,
+            190,
+            930,
+            940
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_5ea67ac1ac7b8507",
+      "source_image_sha256": [
+        "9b068ff606b483fb0ae59a5cd0f0eec0569d0c29b9a1f6b8391f68bd49f78b8f",
+        "2e4559be47317ba4851c93ad07306f0dd86197846b851b02f17ab5a6f878ee7d"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            6
+          ],
+          "ref": [
+            280,
+            140,
+            920,
+            480
+          ],
+          "query": [
+            150,
+            160,
+            820,
+            850
+          ],
+          "ref_view": [
+            0,
+            0,
+            1000,
+            590
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_922ad79147e6e210",
+      "source_image_sha256": [
+        "8b82f09e5aee8c4b0e7551336cd33ed6b7a00da127da327efa0a9c6a1013e301",
+        "312bc9462da505980816ff6b88d7caa1312a50fb33e3bdedda68177b990ff7a3"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            10
+          ],
+          "ref": [
+            330,
+            340,
+            960,
+            980
+          ],
+          "query": [
+            0,
+            70,
+            520,
+            820
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_3adddc4f41574e49",
+      "source_image_sha256": [
+        "232af4821486f84222190650d458f856470a4f649b2f15f873c161d65f178eea",
+        "dc00eb7f2f651a7be6c61ba427558d818c861f1cb10bd5b7b0d93de92dc42bfe"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            12
+          ],
+          "ref": [
+            330,
+            210,
+            880,
+            950
+          ],
+          "query": [
+            180,
+            300,
+            640,
+            970
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_57740104cd3f58bb",
+      "source_image_sha256": [
+        "321f34ce3112ccf31d1fe93dbb3e5eca34cac0a4fcf6e918be75fb2106ad942a",
+        "064b195aad7dc38ca8832eaa7a6b5288eca3507380c147a48d69a03ac9299332"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            13
+          ],
+          "ref": [
+            550,
+            180,
+            980,
+            880
+          ],
+          "query": [
+            350,
+            170,
+            995,
+            910
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_437bc670bc4375b8",
+      "source_image_sha256": [
+        "760ec0c3452b0307eb598c6412094de8a0320c04ff1e64612be3a982175af255",
+        "3de2e3b6eae6e3c6b1bb0148675e7ae79d27bb51915b865342489adbd851ddab"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            14
+          ],
+          "ref": [
+            70,
+            210,
+            995,
+            950
+          ],
+          "query": [
+            500,
+            0,
+            950,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_87df59bb2ab7d6f8",
+      "source_image_sha256": [
+        "760ec0c3452b0307eb598c6412094de8a0320c04ff1e64612be3a982175af255",
+        "4d3c5ecafeba7280b926e2b5c64341da0e700cd32117ceaf61db76c42dbe4853"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            15
+          ],
+          "ref": [
+            70,
+            210,
+            995,
+            950
+          ],
+          "query": [
+            180,
+            310,
+            790,
+            775
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_eb5fc837d3ae3d68",
+      "source_image_sha256": [
+        "5f98be9afe22197c1d984f19995515590efdd093c1e2a25f42f0a168aea30022",
+        "eea5b023aef5a6e211ab27ba1fd0272efb2a61e65acad0202da9d26434852c57"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            16
+          ],
+          "ref": [
+            40,
+            220,
+            760,
+            560
+          ],
+          "query": [
+            0,
+            330,
+            550,
+            925
+          ],
+          "ref_view": [
+            0,
+            0,
+            1000,
+            585
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_a144b23eb9a6cf25",
+      "source_image_sha256": [
+        "a53ac95c15622fc48e370238839224fb243f94ac66b7597fc55e6df5f1151172",
+        "903eb64d725de91fbb5b36f2659c8c2429df81404d016959cbc890dcbff1f26b"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            17
+          ],
+          "ref": [
+            200,
+            250,
+            560,
+            850
+          ],
+          "query": [
+            400,
+            25,
+            960,
+            390
+          ],
+          "query_view": [
+            0,
+            0,
+            1000,
+            410
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_dacd22d62be9d106",
+      "source_image_sha256": [
+        "3cbf7391f4793ac47bbd2f61177b9ec3015299d9af5e896ccad72674e103244a",
+        "f0e1b85c807fd999fd86a0008bea0a8edf2ac2de84445c580061a4ac5da6345e"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            18,
+            19
+          ],
+          "ref": [
+            200,
+            140,
+            850,
+            930
+          ],
+          "query": [
+            120,
+            730,
+            650,
+            995
+          ],
+          "query_view": [
+            0,
+            690,
+            1000,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_bb4147c92307690c",
+      "source_image_sha256": [
+        "42b7d385494341a088636ec0015ea538a5f34bba933b5bba1ea4f2c60ffff0b9",
+        "019ced4ab1880fd83cd91e160d70fdd90b0389db85d73690ebe3bffb3ddf9eaa"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            20
+          ],
+          "ref": [
+            280,
+            490,
+            760,
+            900
+          ],
+          "query": [
+            200,
+            470,
+            830,
+            990
+          ],
+          "ref_view": [
+            0,
+            340,
+            1000,
+            1000
+          ],
+          "query_view": [
+            0,
+            380,
+            1000,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_87aff8fd01c43132",
+      "source_image_sha256": [
+        "65ed2a3c3f0e1bc64457cead687c171c60ea7d284aba1db0c27e9446d03bcab4",
+        "1522fe53a1f17a3d9e9ea148fcbca8ca4b617e0e7a4f337809f95d074fc24bb2"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            23
+          ],
+          "hold": "기준 그림은 사물함 문만 있어 현재 같은인물 판정 prompt의 대상 person pair를 구성할 수 없습니다."
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_3eb87d20184038e7",
+      "source_image_sha256": [
+        "032d459d7e4292b92715a8ac88bf718053c56b8ff567d9e88848b7c3e90efe1d",
+        "c69f3bd2102ece3c9b562b0b8f5782077a171e772297bbe80eaa3722a2b2b053"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            24
+          ],
+          "ref": [
+            10,
+            350,
+            995,
+            980
+          ],
+          "query": [
+            150,
+            110,
+            995,
+            730
+          ],
+          "hold": "천진오에 해당하는 인물 및 겹친 팔의 소유자 연결이 현재 캡처만으로 확실하지 않습니다. label 재검수가 아닌 대상 localization 확인이 필요합니다."
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_3442f64b7ff9a32e",
+      "source_image_sha256": [
+        "1f267918e0994e3e421ac0b9e887c5fade4a83c7e4746dc7659019023ed229cb",
+        "1c5718af4634d75004c79753fa55c9495c14306f9ec4ab811dd4796717885a71"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            25
+          ],
+          "ref": [
+            0,
+            125,
+            690,
+            415
+          ],
+          "query": [
+            0,
+            350,
+            720,
+            950
+          ],
+          "ref_view": [
+            0,
+            100,
+            1000,
+            430
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_6b28a5a43fdc09b0",
+      "source_image_sha256": [
+        "945ba2f1bdd513619a52c3456bfb1804d3ec2d5fb8bb45b0d02f375a52dc7a67",
+        "79c4fee3d1734f3e30969033a20c0e09fd90d5d7ddf2fa583de22b8db7f678af"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            27
+          ],
+          "ref": [
+            200,
+            210,
+            850,
+            950
+          ],
+          "query": [
+            40,
+            520,
+            530,
+            995
+          ],
+          "query_view": [
+            0,
+            475,
+            1000,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_56ab3b7c903a9a7b",
+      "source_image_sha256": [
+        "f78eff835488927646c2bfc635773ffad61dc288c220824e274e695e3a98c75f",
+        "76830cd601464a7f224655f6f53544a2d8d2878293a0387e421346193776f288"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            28
+          ],
+          "ref": [
+            170,
+            125,
+            820,
+            415
+          ],
+          "query": [
+            0,
+            0,
+            1000,
+            215
+          ],
+          "ref_view": [
+            0,
+            90,
+            1000,
+            420
+          ],
+          "query_view": [
+            0,
+            0,
+            1000,
+            230
+          ]
+        },
+        {
+          "rows": [
+            29
+          ],
+          "ref": [
+            0,
+            540,
+            995,
+            950
+          ],
+          "query": [
+            0,
+            515,
+            980,
+            885
+          ],
+          "ref_view": [
+            0,
+            500,
+            1000,
+            965
+          ],
+          "query_view": [
+            0,
+            490,
+            1000,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_70bae0ba845c01a9",
+      "source_image_sha256": [
+        "adc728e8c0cf5543fe3931ee2a540c83e3774507cb5699d831e6740da798c45e",
+        "82d990286f2823f2e99e20a717e28b4aa5a6206a16f6de82431dbff46b83c0b7"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            30,
+            31,
+            32
+          ],
+          "ref": [
+            340,
+            180,
+            690,
+            520
+          ],
+          "query": [
+            300,
+            260,
+            995,
+            425
+          ],
+          "ref_view": [
+            0,
+            100,
+            1000,
+            570
+          ],
+          "query_view": [
+            0,
+            250,
+            1000,
+            450
+          ],
+          "note": "동일 내용 3행 중 첫 오류 장면을 대표 input으로 선택"
+        },
+        {
+          "rows": [
+            33
+          ],
+          "ref": [
+            340,
+            180,
+            690,
+            520
+          ],
+          "query": [
+            180,
+            900,
+            820,
+            995
+          ],
+          "ref_view": [
+            0,
+            100,
+            1000,
+            570
+          ],
+          "query_view": [
+            0,
+            890,
+            1000,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_24a77f36a9cea2e5",
+      "source_image_sha256": [
+        "396b0b7e6a1aff0243127f5695972d8199fe4dc0b901b616a9e2a657d4b8284d",
+        "26a31c3f429d4173a21b41511e67820455f36e0a6b140a40f3c5fb5e6ef60d10"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            34
+          ],
+          "ref": [
+            100,
+            80,
+            780,
+            925
+          ],
+          "query": [
+            250,
+            85,
+            875,
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_1bc8df81615aec41",
+      "source_image_sha256": [
+        "806bc2b62931e5e54af700fe843d6690add3a505b49a4de7ce767b8f8f1c440b",
+        "af68509b4e1887740930b14019c65b6cf6c6165e8d47edf4e499820cc4d002e1"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            35
+          ],
+          "ref": [
+            100,
+            20,
+            700,
+            160
+          ],
+          "query": [
+            210,
+            240,
+            995,
+            540
+          ],
+          "ref_view": [
+            0,
+            0,
+            1000,
+            280
+          ],
+          "query_view": [
+            0,
+            220,
+            1000,
+            570
+          ]
+        },
+        {
+          "rows": [
+            36
+          ],
+          "ref": [
+            0,
+            340,
+            480,
+            505
+          ],
+          "query": [
+            620,
+            780,
+            995,
+            845
+          ],
+          "ref_view": [
+            0,
+            320,
+            1000,
+            630
+          ],
+          "query_view": [
+            0,
+            680,
+            1000,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_ffef96ee3f1b8606",
+      "source_image_sha256": [
+        "5a29af660959bc626db4745f46c87f8fec256c526737178b79469cfe4495a326",
+        "e2669f0b910f5a71c5419ef6103b1727017c52e4ad38d4b6ab54002943216eb9"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            37
+          ],
+          "ref": [
+            200,
+            180,
+            840,
+            280
+          ],
+          "query": [
+            0,
+            350,
+            995,
+            990
+          ],
+          "ref_view": [
+            0,
+            150,
+            1000,
+            290
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_abf9b438669b20f6",
+      "source_image_sha256": [
+        "a579403f42a78d686935b296b282db255a3bfabbeed9d0902f4af3363f72525b",
+        "ee4214de14a20d4ff30c3d641e09570c4cc45054a2b6931fe538f6d3f2c8aba6"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            38
+          ],
+          "ref": [
+            0,
+            200,
+            995,
+            430
+          ],
+          "query": [
+            0,
+            90,
+            995,
+            300
+          ],
+          "ref_view": [
+            0,
+            180,
+            1000,
+            600
+          ],
+          "query_view": [
+            0,
+            70,
+            1000,
+            305
+          ]
+        },
+        {
+          "rows": [
+            39
+          ],
+          "ref": [
+            180,
+            800,
+            995,
+            980
+          ],
+          "query": [
+            0,
+            555,
+            995,
+            900
+          ],
+          "ref_view": [
+            0,
+            800,
+            1000,
+            985
+          ],
+          "query_view": [
+            0,
+            520,
+            1000,
+            905
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_118f48be1401fe98",
+      "source_image_sha256": [
+        "5a1ed4d1e0cf4527352e6f23c8c74c05349a95ff46c2a4e44d4d0a12bdf1c895",
+        "e05d708e8268b6d34cab0e3084672a5c452d77a00633b4647b0e18a45e49fdff"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            40
+          ],
+          "ref": [
+            300,
+            130,
+            920,
+            395
+          ],
+          "query": [
+            460,
+            180,
+            995,
+            490
+          ],
+          "ref_view": [
+            0,
+            110,
+            1000,
+            400
+          ],
+          "query_view": [
+            0,
+            110,
+            1000,
+            500
+          ]
+        },
+        {
+          "rows": [
+            41
+          ],
+          "ref": [
+            320,
+            710,
+            610,
+            775
+          ],
+          "query": [
+            100,
+            770,
+            900,
+            980
+          ],
+          "ref_view": [
+            100,
+            670,
+            980,
+            920
+          ],
+          "query_view": [
+            0,
+            770,
+            1000,
+            990
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_4972997b2bf5aa4a",
+      "source_image_sha256": [
+        "14ccaddf9ad0aa80ae1454e3631cbf03423a1adf27b3c3f2178fc39b8ae3e7bd",
+        "6405e6e0f0d341a12db8d17aaf1650d0a270f06c69c24166e9aa7278dba247ca"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            42
+          ],
+          "ref": [
+            20,
+            70,
+            660,
+            280
+          ],
+          "query": [
+            570,
+            210,
+            840,
+            380
+          ],
+          "ref_view": [
+            0,
+            40,
+            1000,
+            300
+          ],
+          "query_view": [
+            350,
+            180,
+            900,
+            400
+          ]
+        },
+        {
+          "rows": [
+            43
+          ],
+          "ref": [
+            290,
+            550,
+            950,
+            765
+          ],
+          "query": [
+            410,
+            900,
+            610,
+            995
+          ],
+          "ref_view": [
+            0,
+            490,
+            1000,
+            985
+          ],
+          "query_view": [
+            370,
+            895,
+            650,
+            1000
+          ],
+          "hold": "원본 회차의 검수 y 범위와 주변 문맥까지 확인했으나, 대상의 머리가 가려져 있고 검을 잡은 손이 매우 작습니다. 현 person-pair prompt에 충분한 입력을 구성할 수 없어 보류합니다."
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_d78271741521fb5e",
+      "source_image_sha256": [
+        "e860d9b6aa4c98c15d5a2115f133164b0c66cfc2d7cde9475780c09196b8fb2e",
+        "03c68e407e0452420a5bdb9b808e66af4c64f0534707df741845764e5113931e"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            45
+          ],
+          "ref": [
+            0,
+            50,
+            600,
+            250
+          ],
+          "query": [
+            0,
+            265,
+            520,
+            390
+          ],
+          "ref_view": [
+            0,
+            0,
+            1000,
+            270
+          ],
+          "query_view": [
+            0,
+            220,
+            1000,
+            395
+          ]
+        },
+        {
+          "rows": [
+            46
+          ],
+          "ref": [
+            480,
+            240,
+            995,
+            530
+          ],
+          "query": [
+            560,
+            265,
+            995,
+            390
+          ],
+          "ref_view": [
+            0,
+            230,
+            1000,
+            600
+          ],
+          "query_view": [
+            0,
+            220,
+            1000,
+            395
+          ]
+        },
+        {
+          "rows": [
+            47
+          ],
+          "ref": [
+            530,
+            780,
+            995,
+            905
+          ],
+          "query": [
+            80,
+            580,
+            320,
+            640
+          ],
+          "ref_view": [
+            0,
+            715,
+            1000,
+            970
+          ],
+          "query_view": [
+            0,
+            515,
+            1000,
+            680
+          ]
+        },
+        {
+          "rows": [
+            48,
+            49
+          ],
+          "ref": [
+            530,
+            780,
+            995,
+            905
+          ],
+          "query": [
+            0,
+            780,
+            995,
+            990
+          ],
+          "ref_view": [
+            0,
+            715,
+            1000,
+            970
+          ],
+          "query_view": [
+            0,
+            750,
+            1000,
+            1000
+          ],
+          "note": "동일 인물·동일 input의 검/검집 생성소멸 annotation을 한 example로 보존; 검을 canonical target으로, 검집은 acceptable target으로 기록"
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_6625680611d49559",
+      "source_image_sha256": [
+        "8c2c8eff4b40874449bcbe0da9be01c6910080a03e28c5453ecfc86af9532032",
+        "f54622a5bef22075373c8ed70fd4db3b8849e779033003175821e02d42c3300f"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            50
+          ],
+          "ref": [
+            360,
+            3,
+            620,
+            40
+          ],
+          "query": [
+            0,
+            35,
+            800,
+            165
+          ],
+          "ref_view": [
+            300,
+            0,
+            680,
+            45
+          ],
+          "query_view": [
+            0,
+            20,
+            1000,
+            195
+          ]
+        },
+        {
+          "rows": [
+            51
+          ],
+          "ref": [
+            40,
+            135,
+            950,
+            345
+          ],
+          "query": [
+            110,
+            340,
+            350,
+            415
+          ],
+          "ref_view": [
+            0,
+            120,
+            1000,
+            350
+          ],
+          "query_view": [
+            0,
+            280,
+            1000,
+            425
+          ]
+        },
+        {
+          "rows": [
+            52
+          ],
+          "ref": [
+            320,
+            410,
+            650,
+            495
+          ],
+          "query": [
+            270,
+            535,
+            750,
+            625
+          ],
+          "ref_view": [
+            220,
+            390,
+            770,
+            505
+          ],
+          "query_view": [
+            0,
+            465,
+            1000,
+            705
+          ]
+        },
+        {
+          "rows": [
+            53,
+            54
+          ],
+          "ref": [
+            200,
+            690,
+            995,
+            865
+          ],
+          "query": [
+            300,
+            825,
+            995,
+            895
+          ],
+          "ref_view": [
+            0,
+            535,
+            1000,
+            870
+          ],
+          "query_view": [
+            0,
+            775,
+            1000,
+            915
+          ],
+          "note": "동일 input의 검·검집 annotation은 canonical/acceptable targets로 보존"
+        },
+        {
+          "rows": [
+            55
+          ],
+          "ref": [
+            320,
+            875,
+            870,
+            970
+          ],
+          "query": [
+            320,
+            955,
+            650,
+            995
+          ],
+          "ref_view": [
+            0,
+            865,
+            1000,
+            1000
+          ],
+          "query_view": [
+            280,
+            945,
+            700,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_bfc78829580b2acb",
+      "source_image_sha256": [
+        "e377bf324be8cb527b27938d482eb32bb995f09324f88bd199e7c227351a6a15",
+        "2dfcb24703823bc750c2e2efdef8f21576714213d0aa48331dc87f8355450ee4"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            56
+          ],
+          "ref": [
+            0,
+            40,
+            995,
+            830
+          ],
+          "query": [
+            180,
+            270,
+            985,
+            865
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_59f9245c9dbc51ab",
+      "source_image_sha256": [
+        "9d04ead7e97ccb74b7969c93686077336c99b7a5334c08b2aaf3912c6284c989",
+        "10795a8ae8b6228d4e07f8f76dc5eb3d4853f5ae4f747ea9d2bb0a22d1c72021"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            57,
+            58
+          ],
+          "ref": [
+            0,
+            185,
+            995,
+            395
+          ],
+          "query": [
+            0,
+            180,
+            660,
+            420
+          ],
+          "ref_view": [
+            0,
+            150,
+            1000,
+            460
+          ],
+          "query_view": [
+            0,
+            150,
+            1000,
+            585
+          ]
+        },
+        {
+          "rows": [
+            59
+          ],
+          "ref": [
+            90,
+            570,
+            995,
+            955
+          ],
+          "query": [
+            0,
+            690,
+            650,
+            885
+          ],
+          "ref_view": [
+            0,
+            475,
+            1000,
+            960
+          ],
+          "query_view": [
+            0,
+            640,
+            1000,
+            895
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_92846e30a78d4fde",
+      "source_image_sha256": [
+        "3f6cf2f1e3daab1c8c3bf133bf6ef3f6ca022b71452e53465d3b98e3a473d616",
+        "3c776f24ad12544e194dd6cb01683c076cd3dffb30a0f7c974513e77667fe1ef"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            60
+          ],
+          "ref": [
+            180,
+            85,
+            750,
+            280
+          ],
+          "query": [
+            0,
+            175,
+            795,
+            420
+          ],
+          "ref_view": [
+            0,
+            0,
+            1000,
+            355
+          ],
+          "query_view": [
+            0,
+            0,
+            1000,
+            425
+          ]
+        },
+        {
+          "rows": [
+            61
+          ],
+          "ref": [
+            0,
+            580,
+            790,
+            850
+          ],
+          "query": [
+            100,
+            670,
+            865,
+            980
+          ],
+          "ref_view": [
+            0,
+            490,
+            1000,
+            855
+          ],
+          "query_view": [
+            0,
+            650,
+            1000,
+            990
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_2f85f995b82ca562",
+      "source_image_sha256": [
+        "7459b3e03a429790043687b621b3c514c562dea75064a294c15c9fc89e7895d8",
+        "39ec75ad9342d006c781ca48be62023fdc3d2eee809cbd02a04c0eb00d3e02c1"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            62,
+            63
+          ],
+          "ref": [
+            250,
+            55,
+            995,
+            250
+          ],
+          "query": [
+            0,
+            135,
+            995,
+            320
+          ],
+          "ref_view": [
+            0,
+            50,
+            1000,
+            350
+          ],
+          "query_view": [
+            0,
+            110,
+            1000,
+            330
+          ]
+        },
+        {
+          "rows": [
+            64
+          ],
+          "ref": [
+            0,
+            755,
+            995,
+            945
+          ],
+          "query": [
+            340,
+            835,
+            995,
+            900
+          ],
+          "ref_view": [
+            0,
+            715,
+            1000,
+            945
+          ],
+          "query_view": [
+            280,
+            820,
+            1000,
+            920
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_ff36b12a8e43969c",
+      "source_image_sha256": [
+        "8abdb2925a5842cc36208d3e4883f56874f23dfa6e6cd4c42086a1f17dc001b8",
+        "82d6a6591d71badeaa5efb12fce4388f1eae8cf9a91fcccbf809c72c8145addc"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            65
+          ],
+          "ref": [
+            40,
+            100,
+            800,
+            195
+          ],
+          "query": [
+            60,
+            140,
+            830,
+            300
+          ],
+          "ref_view": [
+            0,
+            50,
+            1000,
+            235
+          ],
+          "query_view": [
+            0,
+            85,
+            1000,
+            305
+          ]
+        },
+        {
+          "rows": [
+            66
+          ],
+          "ref": [
+            0,
+            330,
+            790,
+            480
+          ],
+          "query": [
+            100,
+            520,
+            995,
+            725
+          ],
+          "ref_view": [
+            0,
+            325,
+            1000,
+            610
+          ],
+          "query_view": [
+            0,
+            415,
+            1000,
+            750
+          ]
+        },
+        {
+          "rows": [
+            67
+          ],
+          "ref": [
+            5,
+            755,
+            950,
+            910
+          ],
+          "query": [
+            0,
+            810,
+            995,
+            990
+          ],
+          "ref_view": [
+            0,
+            725,
+            1000,
+            915
+          ],
+          "query_view": [
+            0,
+            795,
+            1000,
+            995
+          ],
+          "note": "손 close-up의 인물 연결은 기존 human annotation을 따릅니다."
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_d6b57683fec98850",
+      "source_image_sha256": [
+        "10d0dbe6abded8c303d8a168d78b2f45e38bd87e6d47b5d1f33c544b5d63f3d1",
+        "6475658f45ace2ecd1546f3aaf9739d839bc3164ea88f09fa91e08d7bd8f7232"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            68
+          ],
+          "ref": [
+            0,
+            5,
+            700,
+            805
+          ],
+          "query": [
+            220,
+            350,
+            930,
+            895
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_c87d11a5dcae9c7b",
+      "source_image_sha256": [
+        "a4e389637b5e32836e7c006c99085ee7f6a9139dadb058df42666191e5967fce",
+        "bc94e8472646b1f0aec04b18d7b58f36490a2fd07df49174db9d82d91fd119d6"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            71
+          ],
+          "ref": [
+            260,
+            15,
+            695,
+            365
+          ],
+          "query": [
+            400,
+            200,
+            995,
+            550
+          ],
+          "ref_view": [
+            240,
+            0,
+            760,
+            370
+          ],
+          "query_view": [
+            0,
+            70,
+            1000,
+            555
+          ]
+        },
+        {
+          "rows": [
+            72
+          ],
+          "ref": [
+            0,
+            515,
+            995,
+            985
+          ],
+          "query": [
+            130,
+            700,
+            995,
+            985
+          ],
+          "ref_view": [
+            0,
+            505,
+            1000,
+            990
+          ],
+          "query_view": [
+            0,
+            695,
+            1000,
+            990
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_f9e2052504a9013f",
+      "source_image_sha256": [
+        "d061b6393bdddd992c082f629bf2af7c6952bf0ca36401839101e4cb89a5b582",
+        "b9cfe9f94373de63f49e7f26828d9a90c53fdb9b8b645e3b80c0827c8a9fceca"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            73,
+            74
+          ],
+          "ref": [
+            60,
+            210,
+            920,
+            520
+          ],
+          "query": [
+            0,
+            275,
+            995,
+            475
+          ],
+          "ref_view": [
+            0,
+            90,
+            1000,
+            595
+          ],
+          "query_view": [
+            0,
+            220,
+            1000,
+            655
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_d75966ee681869dc",
+      "source_image_sha256": [
+        "eb3f8002df8a9c91509cc426c2a16017ae3796a615fc9de313fbc4c8756299d0",
+        "6f0dbc2f16f0b10032f68c09af70e47a68e31b90eb3996d0b4a217bfb3fffaaa"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            76
+          ],
+          "ref": [
+            390,
+            235,
+            995,
+            865
+          ],
+          "query": [
+            170,
+            175,
+            995,
+            670
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_bf123a068e30d18e",
+      "source_image_sha256": [
+        "af2c8decc9e8cb806e2730fc95701f076125b24114246c5fa60998d7324e6acd",
+        "cae201e8f04d99ace069754efb954c7a723d8d091e8aa5f68c49ee91ef3750bb"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            77
+          ],
+          "ref": [
+            0,
+            120,
+            995,
+            405
+          ],
+          "query": [
+            130,
+            295,
+            995,
+            485
+          ],
+          "ref_view": [
+            0,
+            65,
+            1000,
+            410
+          ],
+          "query_view": [
+            0,
+            40,
+            1000,
+            500
+          ]
+        },
+        {
+          "rows": [
+            78
+          ],
+          "ref": [
+            0,
+            695,
+            610,
+            835
+          ],
+          "query": [
+            140,
+            605,
+            710,
+            855
+          ],
+          "ref_view": [
+            0,
+            515,
+            1000,
+            920
+          ],
+          "query_view": [
+            0,
+            560,
+            1000,
+            990
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_d8ea8aaf9bc0df72",
+      "source_image_sha256": [
+        "0dc3f4a826c204ba4b6fe2243533d50d320d7036caa1951553c74e9f9dc1fd5a",
+        "421d00ef3764d4088c648779f149a5a51ef5ffb7a47a55bdce6203268059e72f"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            111
+          ],
+          "ref": [
+            100,
+            505,
+            600,
+            650
+          ],
+          "query": [
+            160,
+            120,
+            700,
+            535
+          ],
+          "ref_view": [
+            80,
+            410,
+            1000,
+            695
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_9378aaa606117284",
+      "source_image_sha256": [
+        "4ba4c491bf547bb2367b65b6a0f3f8d0d17573d8d41d045a179305a247b160ba",
+        "6db4bf4391a2a54913c49c7f2eedb9cfa3d73be0b78cac442d569be124a7dacb"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            113
+          ],
+          "ref": [
+            210,
+            390,
+            800,
+            925
+          ],
+          "query": [
+            210,
+            540,
+            795,
+            970
+          ]
+        }
+      ]
+    },
+    {
+      "source_pair_id": "err_31ce0bef965b54fc",
+      "source_image_sha256": [
+        "49d93f62d3232c74187e9751fc34251c75d7ea67082e2bb9434f89e10d0c33ef",
+        "14799d6d1df5d76add733a63f16d21e2ffbc37edf1772af118e4127e8197e088"
+      ],
+      "assignments": [
+        {
+          "rows": [
+            114
+          ],
+          "ref": [
+            10,
+            60,
+            955,
+            985
+          ],
+          "query": [
+            210,
+            320,
+            570,
+            745
+          ]
+        }
+      ]
+    }
+  ]
+}

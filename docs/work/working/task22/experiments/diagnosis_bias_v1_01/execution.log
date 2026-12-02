@@ -1,0 +1,104 @@
+
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/750 [00:00<02:44,  4.54it/s]
+Loading weights:   0%|          | 2/750 [00:00<03:31,  3.53it/s]
+Loading weights:   2%|▏         | 13/750 [00:00<00:26, 27.79it/s]
+Loading weights:   3%|▎         | 24/750 [00:00<00:15, 47.75it/s]
+Loading weights:   5%|▍         | 34/750 [00:00<00:11, 61.25it/s]
+Loading weights:   6%|▌         | 44/750 [00:00<00:09, 71.10it/s]
+Loading weights:   7%|▋         | 56/750 [00:01<00:08, 84.03it/s]
+Loading weights:   9%|▉         | 66/750 [00:01<00:07, 87.94it/s]
+Loading weights:  10%|█         | 76/750 [00:01<00:07, 90.54it/s]
+Loading weights:  12%|█▏        | 87/750 [00:01<00:06, 95.01it/s]
+Loading weights:  13%|█▎        | 100/750 [00:01<00:06, 104.10it/s]
+Loading weights:  15%|█▍        | 111/750 [00:01<00:06, 104.95it/s]
+Loading weights:  16%|█▋        | 122/750 [00:01<00:05, 105.91it/s]
+Loading weights:  18%|█▊        | 133/750 [00:01<00:05, 106.65it/s]
+Loading weights:  19%|█▉        | 144/750 [00:01<00:05, 107.07it/s]
+Loading weights:  21%|██        | 155/750 [00:01<00:05, 107.36it/s]
+Loading weights:  22%|██▏       | 166/750 [00:02<00:05, 107.40it/s]
+Loading weights:  24%|██▎       | 177/750 [00:02<00:05, 107.60it/s]
+Loading weights:  25%|██▌       | 188/750 [00:02<00:05, 107.41it/s]
+Loading weights:  27%|██▋       | 199/750 [00:02<00:05, 107.38it/s]
+Loading weights:  28%|██▊       | 210/750 [00:02<00:05, 107.77it/s]
+Loading weights:  29%|██▉       | 221/750 [00:02<00:04, 108.00it/s]
+Loading weights:  31%|███       | 232/750 [00:02<00:04, 107.59it/s]
+Loading weights:  32%|███▏      | 243/750 [00:02<00:04, 107.65it/s]
+Loading weights:  34%|███▍      | 254/750 [00:02<00:04, 106.92it/s]
+Loading weights:  35%|███▌      | 265/750 [00:03<00:04, 106.94it/s]
+Loading weights:  37%|███▋      | 276/750 [00:03<00:04, 106.16it/s]
+Loading weights:  38%|███▊      | 287/750 [00:03<00:04, 105.81it/s]
+Loading weights:  40%|███▉      | 298/750 [00:03<00:04, 106.02it/s]
+Loading weights:  41%|████      | 309/750 [00:03<00:04, 106.27it/s]
+Loading weights:  43%|████▎     | 320/750 [00:03<00:04, 106.37it/s]
+Loading weights:  44%|████▍     | 331/750 [00:03<00:03, 106.44it/s]
+Loading weights:  46%|████▌     | 342/750 [00:03<00:03, 106.16it/s]
+Loading weights:  47%|████▋     | 353/750 [00:03<00:03, 106.10it/s]
+Loading weights:  49%|████▊     | 364/750 [00:03<00:03, 106.49it/s]
+Loading weights:  50%|█████     | 375/750 [00:04<00:03, 107.06it/s]
+Loading weights:  51%|█████▏    | 386/750 [00:04<00:03, 106.70it/s]
+Loading weights:  53%|█████▎    | 397/750 [00:04<00:03, 107.02it/s]
+Loading weights:  70%|██████▉   | 522/750 [00:04<00:00, 443.13it/s]
+Loading weights:  87%|████████▋ | 655/750 [00:04<00:00, 702.85it/s]
+Loading weights:  98%|█████████▊| 737/750 [00:04<00:00, 719.64it/s]
+Loading weights: 100%|██████████| 750/750 [00:04<00:00, 163.41it/s]
+same_reference_base: 1/6 ok 6.843s
+same_reference_base: 2/6 ok 6.118s
+same_reference_base: 3/6 ok 7.558s
+same_reference_base: 4/6 ok 7.538s
+same_reference_base: 5/6 ok 7.322s
+same_reference_base: 6/6 ok 7.14s
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+validation_epoch1: 1/16 ok 6.8s
+validation_epoch1: 2/16 ok 5.22s
+validation_epoch1: 3/16 ok 6.953s
+validation_epoch1: 4/16 ok 7.23s
+validation_epoch1: 5/16 ok 7.534s
+validation_epoch1: 6/16 ok 7.382s
+validation_epoch1: 7/16 ok 6.178s
+validation_epoch1: 8/16 ok 6.625s
+validation_epoch1: 9/16 ok 8.231s
+validation_epoch1: 10/16 ok 6.308s
+validation_epoch1: 11/16 ok 6.717s
+validation_epoch1: 12/16 ok 6.789s
+validation_epoch1: 13/16 ok 8.382s
+validation_epoch1: 14/16 ok 7.716s
+validation_epoch1: 15/16 ok 11.358s
+validation_epoch1: 16/16 ok 6.618s
+validation_epoch2: 1/16 ok 6.318s
+validation_epoch2: 2/16 ok 7.075s
+validation_epoch2: 3/16 ok 6.218s
+validation_epoch2: 4/16 ok 7.038s
+validation_epoch2: 5/16 ok 7.079s
+validation_epoch2: 6/16 ok 7.015s
+validation_epoch2: 7/16 ok 6.984s
+validation_epoch2: 8/16 ok 7.01s
+validation_epoch2: 9/16 ok 6.997s
+validation_epoch2: 10/16 ok 7.0s
+validation_epoch2: 11/16 ok 6.871s
+validation_epoch2: 12/16 ok 7.078s
+validation_epoch2: 13/16 ok 6.878s
+validation_epoch2: 14/16 ok 7.075s
+validation_epoch2: 15/16 ok 6.996s
+validation_epoch2: 16/16 ok 6.289s
+train_probe_epoch3: 1/12 ok 6.857s
+train_probe_epoch3: 2/12 ok 7.232s
+train_probe_epoch3: 3/12 ok 6.95s
+train_probe_epoch3: 4/12 ok 7.04s
+train_probe_epoch3: 5/12 ok 7.09s
+train_probe_epoch3: 6/12 ok 7.477s
+train_probe_epoch3: 7/12 ok 6.812s
+train_probe_epoch3: 8/12 ok 6.879s
+train_probe_epoch3: 9/12 ok 7.028s
+train_probe_epoch3: 10/12 ok 6.908s
+train_probe_epoch3: 11/12 ok 6.276s
+train_probe_epoch3: 12/12 ok 6.982s
+same_reference_epoch3: 1/6 ok 7.262s
+same_reference_epoch3: 2/6 ok 7.042s
+same_reference_epoch3: 3/6 ok 6.408s
+same_reference_epoch3: 4/6 ok 6.951s
+same_reference_epoch3: 5/6 ok 7.357s
+same_reference_epoch3: 6/6 ok 7.038s
+DIAGNOSIS_COMPLETE /content/drive/MyDrive/capstone_colab/task22_lora_sft_v1/runs/diagnosis_bias_v1_01

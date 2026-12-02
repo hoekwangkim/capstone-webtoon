@@ -1,0 +1,28 @@
+// 검수 결과가 미완료·보류·합성 원본 승인을 잘못 학습 완료로 취급하지 않는지 확인합니다.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const path='/Users/a/Documents/Codex/2026-11-26/lo/';
+const html=fs.readFileSync(path+'work/negative_candidates/review.html','utf8');
+const data=JSON.parse(fs.readFileSync(path+'outputs/hard_negative_presence_review_2026-11-27/manifest.json'));
+const code=html.slice(html.indexOf('function complete('),html.indexOf('try{const saved='));
+const ctx={DATA:data,FIELDS:['boxes','identity','lr','presence','notes','feasible']};vm.createContext(ctx);vm.runInContext(code,ctx);
+const hn=data.items.find(x=>x.candidate_type==='hard_negative'),syn=data.items.find(x=>x.candidate_type==='synthesis_source');
+const normal={boxes:'valid',identity:'same',lr:'absent',presence:'absent',notes:'검증용',feasible:'',fullScope:true};
+assert.equal(ctx.complete(undefined,hn),false);
+assert.equal(ctx.complete({...normal,notes:''},hn),false);
+assert.equal(ctx.complete({...normal,fullScope:false},hn),false);
+assert.match(ctx.decision(normal,hn),/^정상 label 승인 후보/);
+assert.equal(ctx.complete(normal,syn),false);
+assert.match(ctx.decision({...normal,feasible:'yes'},syn),/편집본은 아직 없으며 학습 준비 완료가 아닙니다/);
+assert.match(ctx.decision({...normal,boxes:'invalid',feasible:'yes'},syn),/^보류/);
+assert.match(ctx.decision({...normal,presence:'uncertain'},hn),/^보류/);
+assert.match(ctx.decision({...normal,presence:'present'},hn),/^실제 생성소멸 후보/);
+assert.match(ctx.decision({...normal,lr:'present',presence:'present'},hn),/^복합 오류 후보/);
+assert.match(ctx.decision({...normal,identity:'different'},hn),/^보류/);
+assert.match(ctx.decision({...normal,identity:'different',lr:'not_applicable',presence:'not_applicable'},hn),/^다른 인물 후보/);
+const payload={batch_id:data.batch_id,manifest_sha256:data.manifest_sha256,reviewer:'검증용',answers:{[hn.id]:normal}};
+assert.equal(ctx.validatedImport(payload).answers[hn.id].notes,'검증용');
+assert.throws(()=>ctx.validatedImport({...payload,manifest_sha256:'다른 값'}));
+assert.throws(()=>ctx.validatedImport({...payload,answers:{'unknown-id':normal}}));
+assert.throws(()=>ctx.validatedImport({...payload,answers:{[hn.id]:{...normal,boxes:'approved'}}}));
+assert.throws(()=>ctx.validatedImport({...payload,answers:{[hn.id]:{...normal,fullScope:'yes'}}}));
+console.log('검수 판정·import 검증 17개 통과');

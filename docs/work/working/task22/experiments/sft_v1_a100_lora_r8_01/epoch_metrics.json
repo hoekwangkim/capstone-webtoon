@@ -1,0 +1,26 @@
+[
+  {
+    "epoch": 1,
+    "updates": 18,
+    "train_token_nll": 0.6754963026860709,
+    "validation_token_nll": 0.26446313169030916,
+    "adapter": "adapter_epoch1",
+    "adapter_sha256": "3ee366ae21b231a827633ef70409f301502af4850518d2b67acd548353aa7649"
+  },
+  {
+    "epoch": 2,
+    "updates": 36,
+    "train_token_nll": 0.2288361983465892,
+    "validation_token_nll": 0.19080853473572504,
+    "adapter": "adapter_epoch2",
+    "adapter_sha256": "9da828fd41f4c05138399def43389330e07540aa4b515add0288a6c7de079ed7"
+  },
+  {
+    "epoch": 3,
+    "updates": 54,
+    "train_token_nll": 0.1905455612575495,
+    "validation_token_nll": 0.18521033622501862,
+    "adapter": "adapter_epoch3",
+    "adapter_sha256": "74584896838af45fb90b86319b4ca47dd648028afd6c09fb8dcd30d1ce9683d8"
+  }
+]

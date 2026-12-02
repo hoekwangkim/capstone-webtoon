@@ -1,0 +1,7 @@
+{
+  "status": "kept_connected",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "verified_at": "2026-11-28T01:42:14.326616+09:00",
+  "evidence": "Aside: 연결된 GPU runtime / A100(Python 3); 학습 셀 종료",
+  "reason": "사용자 완료 후 GPU 유지 지시"
+}

@@ -1,0 +1,151 @@
+[
+  {
+    "epoch": 1,
+    "updates": 18,
+    "validation_token_nll": 0.35533798392329896,
+    "running_train_token_nll": 0.7854196030318096,
+    "train_weighted_objective": 0.7356634846755437
+  },
+  {
+    "epoch": 2,
+    "updates": 36,
+    "validation_token_nll": 0.2017475403384084,
+    "running_train_token_nll": 0.27505795968396046,
+    "train_weighted_objective": 0.2798797331750393
+  },
+  {
+    "epoch": 3,
+    "updates": 54,
+    "validation_token_nll": 0.17357893105596303,
+    "running_train_token_nll": 0.1921656614970616,
+    "train_weighted_objective": 0.21149947542165007,
+    "adapter": "adapter_epoch3",
+    "adapter_sha256": "11c1fa3101a15226514013f7934cd0fb6e42570a2940f62aebd652412b6009b7",
+    "train_eval_token_nll": 0.1676368917725099
+  },
+  {
+    "epoch": 4,
+    "updates": 72,
+    "validation_token_nll": 0.16315853250612106,
+    "running_train_token_nll": 0.1570975153852174,
+    "train_weighted_objective": 0.17611918462706463
+  },
+  {
+    "epoch": 5,
+    "updates": 90,
+    "validation_token_nll": 0.15513470293155737,
+    "running_train_token_nll": 0.1305239278286375,
+    "train_weighted_objective": 0.14745438689632076
+  },
+  {
+    "epoch": 6,
+    "updates": 108,
+    "validation_token_nll": 0.15583918385385048,
+    "running_train_token_nll": 0.10817895648680548,
+    "train_weighted_objective": 0.12095186963145221
+  },
+  {
+    "epoch": 7,
+    "updates": 126,
+    "validation_token_nll": 0.15196294408114183,
+    "running_train_token_nll": 0.08477365411507587,
+    "train_weighted_objective": 0.09746734285727143
+  },
+  {
+    "epoch": 8,
+    "updates": 144,
+    "validation_token_nll": 0.1659289115392381,
+    "running_train_token_nll": 0.06496337015321979,
+    "train_weighted_objective": 0.0724802769121847
+  },
+  {
+    "epoch": 9,
+    "updates": 162,
+    "validation_token_nll": 0.16825479860018405,
+    "running_train_token_nll": 0.05022831193463106,
+    "train_weighted_objective": 0.053336157734572356
+  },
+  {
+    "epoch": 10,
+    "updates": 180,
+    "validation_token_nll": 0.17441246249313866,
+    "running_train_token_nll": 0.038207168198223174,
+    "train_weighted_objective": 0.04386180633529355,
+    "adapter": "adapter_epoch10",
+    "adapter_sha256": "6bdd296563578ae3aa88c20f5d85a82f1b73a7f8a0fcc02b71611023fa73f634",
+    "train_eval_token_nll": 0.029253504401603615
+  },
+  {
+    "epoch": 11,
+    "updates": 198,
+    "validation_token_nll": 0.17070942468542075,
+    "running_train_token_nll": 0.028076067547932248,
+    "train_weighted_objective": 0.033364574113095714
+  },
+  {
+    "epoch": 12,
+    "updates": 216,
+    "validation_token_nll": 0.18747268958992902,
+    "running_train_token_nll": 0.018637433428707238,
+    "train_weighted_objective": 0.018197992328870375
+  },
+  {
+    "epoch": 13,
+    "updates": 234,
+    "validation_token_nll": 0.18298831357931097,
+    "running_train_token_nll": 0.012473148276618813,
+    "train_weighted_objective": 0.010356163073863302
+  },
+  {
+    "epoch": 14,
+    "updates": 252,
+    "validation_token_nll": 0.1865973317130868,
+    "running_train_token_nll": 0.008402598226143759,
+    "train_weighted_objective": 0.005946942475774059
+  },
+  {
+    "epoch": 15,
+    "updates": 270,
+    "validation_token_nll": 0.1922898431020301,
+    "running_train_token_nll": 0.006569202922573138,
+    "train_weighted_objective": 0.004582936437405546
+  },
+  {
+    "epoch": 16,
+    "updates": 288,
+    "validation_token_nll": 0.19565695892132465,
+    "running_train_token_nll": 0.00535117898926562,
+    "train_weighted_objective": 0.0036782684920971015
+  },
+  {
+    "epoch": 17,
+    "updates": 306,
+    "validation_token_nll": 0.1946992897989583,
+    "running_train_token_nll": 0.004706688194240879,
+    "train_weighted_objective": 0.0032244109277339054
+  },
+  {
+    "epoch": 18,
+    "updates": 324,
+    "validation_token_nll": 0.1973444678612231,
+    "running_train_token_nll": 0.004362748356136088,
+    "train_weighted_objective": 0.002983096030948218
+  },
+  {
+    "epoch": 19,
+    "updates": 342,
+    "validation_token_nll": 0.19891990012200994,
+    "running_train_token_nll": 0.004135780333028418,
+    "train_weighted_objective": 0.0028460500172514
+  },
+  {
+    "epoch": 20,
+    "updates": 360,
+    "validation_token_nll": 0.19572145463233548,
+    "running_train_token_nll": 0.004117330533479871,
+    "train_weighted_objective": 0.0028222377125140547,
+    "adapter": "adapter_epoch20",
+    "adapter_sha256": "86ea0bd6784cd33694ee661aaa85885c9ae2229962c74fc7f88a9389ffdf772b",
+    "train_eval_token_nll": 0.004177395127670181
+  }
+]

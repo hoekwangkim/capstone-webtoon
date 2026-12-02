@@ -1,0 +1,442 @@
+[
+  {
+    "group_id": "g_062658658d3a8b63",
+    "split": "validation",
+    "pair_ids": [
+      "err_2f85f995b82ca562",
+      "fp_c23",
+      "fp_c24"
+    ],
+    "episodes": [
+      "사신소년_2부/ep064"
+    ]
+  },
+  {
+    "group_id": "g_0ed13ec1bc4a3a0f",
+    "split": "validation",
+    "pair_ids": [
+      "err_d78271741521fb5e"
+    ],
+    "episodes": [
+      "사신소년_2부/ep053"
+    ]
+  },
+  {
+    "group_id": "g_136edd983b6d4037",
+    "split": "train",
+    "pair_ids": [
+      "err_bfc78829580b2acb"
+    ],
+    "episodes": [
+      "사신소년_2부/ep056"
+    ]
+  },
+  {
+    "group_id": "g_16ae0c8cf3fca4eb",
+    "split": "train",
+    "pair_ids": [
+      "err_a144b23eb9a6cf25",
+      "fp_c10"
+    ],
+    "episodes": [
+      "복학왕/ep134"
+    ]
+  },
+  {
+    "group_id": "g_1f4501079eecac11",
+    "split": "train",
+    "pair_ids": [
+      "err_3442f64b7ff9a32e"
+    ],
+    "episodes": [
+      "사신소년_1부/ep079"
+    ]
+  },
+  {
+    "group_id": "g_23f98586244f9b57",
+    "split": "train",
+    "pair_ids": [
+      "err_31ce0bef965b54fc",
+      "err_9378aaa606117284"
+    ],
+    "episodes": [
+      "공작님의 아이만 필요합니다/ep028"
+    ]
+  },
+  {
+    "group_id": "g_2f7054bc3b6f5d2f",
+    "split": "train",
+    "pair_ids": [
+      "err_1bc8df81615aec41",
+      "fp_c17"
+    ],
+    "episodes": [
+      "사신소년_2부/ep040"
+    ]
+  },
+  {
+    "group_id": "g_345f5d76655bc78a",
+    "split": "train",
+    "pair_ids": [
+      "fp_c06",
+      "fp_c07",
+      "fp_c08"
+    ],
+    "episodes": [
+      "복학왕/ep106"
+    ]
+  },
+  {
+    "group_id": "g_3aa9073557309dd7",
+    "split": "train",
+    "pair_ids": [
+      "err_f9e2052504a9013f",
+      "fp_c27",
+      "fp_c28"
+    ],
+    "episodes": [
+      "사신소년_2부/ep116"
+    ]
+  },
+  {
+    "group_id": "g_3c1e464c71b972cb",
+    "split": "train",
+    "pair_ids": [
+      "err_d6b57683fec98850"
+    ],
+    "episodes": [
+      "사신소년_2부/ep075"
+    ]
+  },
+  {
+    "group_id": "g_3f2a98e3624295a5",
+    "split": "validation",
+    "pair_ids": [
+      "err_3eb87d20184038e7"
+    ],
+    "episodes": [
+      "사신소년_1부/ep045"
+    ]
+  },
+  {
+    "group_id": "g_4069fcd0d0de595a",
+    "split": "train",
+    "pair_ids": [
+      "err_24a77f36a9cea2e5"
+    ],
+    "episodes": [
+      "사신소년_2부/ep036"
+    ]
+  },
+  {
+    "group_id": "g_4179ff25e34b5440",
+    "split": "train",
+    "pair_ids": [
+      "err_57740104cd3f58bb"
+    ],
+    "episodes": [
+      "복학왕/ep114"
+    ]
+  },
+  {
+    "group_id": "g_4fd4d7d264466c6a",
+    "split": "train",
+    "pair_ids": [
+      "err_bf123a068e30d18e",
+      "fp_c30"
+    ],
+    "episodes": [
+      "사신소년_2부/ep128"
+    ]
+  },
+  {
+    "group_id": "g_5b6618e1eb0e6d89",
+    "split": "train",
+    "pair_ids": [
+      "fp_c04"
+    ],
+    "episodes": [
+      "복학왕/ep091"
+    ]
+  },
+  {
+    "group_id": "g_5b83ce03225d7040",
+    "split": "train",
+    "pair_ids": [
+      "fp_c13"
+    ],
+    "episodes": [
+      "복학왕/ep235"
+    ]
+  },
+  {
+    "group_id": "g_5f55aa4d3f4df031",
+    "split": "train",
+    "pair_ids": [
+      "fp_c14"
+    ],
+    "episodes": [
+      "사신소년_1부/ep080"
+    ]
+  },
+  {
+    "group_id": "g_68b375552a17a520",
+    "split": "train",
+    "pair_ids": [
+      "err_922ad79147e6e210",
+      "fp_c05"
+    ],
+    "episodes": [
+      "복학왕/ep097"
+    ]
+  },
+  {
+    "group_id": "g_6a75988c09330ab5",
+    "split": "train",
+    "pair_ids": [
+      "err_118f48be1401fe98"
+    ],
+    "episodes": [
+      "사신소년_2부/ep049"
+    ]
+  },
+  {
+    "group_id": "g_6e81c32c281a84de",
+    "split": "validation",
+    "pair_ids": [
+      "err_1558ee470e0925a8"
+    ],
+    "episodes": [
+      "복학왕/ep084"
+    ]
+  },
+  {
+    "group_id": "g_73d89f0818633aa0",
+    "split": "train",
+    "pair_ids": [
+      "err_70bae0ba845c01a9"
+    ],
+    "episodes": [
+      "사신소년_2부/ep035"
+    ]
+  },
+  {
+    "group_id": "g_74c2bdb405b8a362",
+    "split": "train",
+    "pair_ids": [
+      "err_bb4147c92307690c",
+      "fp_c11",
+      "fp_c12"
+    ],
+    "episodes": [
+      "복학왕/ep166"
+    ]
+  },
+  {
+    "group_id": "g_76df9b46c46c225b",
+    "split": "train",
+    "pair_ids": [
+      "err_c87d11a5dcae9c7b",
+      "fp_c26"
+    ],
+    "episodes": [
+      "사신소년_2부/ep088"
+    ]
+  },
+  {
+    "group_id": "g_7e94aad01672df3f",
+    "split": "train",
+    "pair_ids": [
+      "err_3adddc4f41574e49"
+    ],
+    "episodes": [
+      "복학왕/ep111"
+    ]
+  },
+  {
+    "group_id": "g_8acd12d1281c300f",
+    "split": "train",
+    "pair_ids": [
+      "err_d75966ee681869dc",
+      "fp_c29"
+    ],
+    "episodes": [
+      "사신소년_2부/ep117"
+    ]
+  },
+  {
+    "group_id": "g_996dc7b39c81dffb",
+    "split": "train",
+    "pair_ids": [
+      "err_6b28a5a43fdc09b0",
+      "fp_c15",
+      "fp_c16"
+    ],
+    "episodes": [
+      "사신소년_1부/ep093"
+    ]
+  },
+  {
+    "group_id": "g_9a8579ea3e80098a",
+    "split": "validation",
+    "pair_ids": [
+      "err_5ea67ac1ac7b8507",
+      "fp_c03"
+    ],
+    "episodes": [
+      "복학왕/ep088"
+    ]
+  },
+  {
+    "group_id": "g_9e4177321eb44e85",
+    "split": "train",
+    "pair_ids": [
+      "err_abf9b438669b20f6",
+      "fp_c18"
+    ],
+    "episodes": [
+      "사신소년_2부/ep046"
+    ]
+  },
+  {
+    "group_id": "g_aa1bca9fbf0dc116",
+    "split": "train",
+    "pair_ids": [
+      "err_92846e30a78d4fde",
+      "fp_c21",
+      "fp_c22"
+    ],
+    "episodes": [
+      "사신소년_2부/ep060"
+    ]
+  },
+  {
+    "group_id": "g_b6827d48d372a222",
+    "split": "train",
+    "pair_ids": [
+      "err_ff36b12a8e43969c",
+      "fp_c25"
+    ],
+    "episodes": [
+      "사신소년_2부/ep074"
+    ]
+  },
+  {
+    "group_id": "g_bbcbdc04ffeede43",
+    "split": "validation",
+    "pair_ids": [
+      "err_d8ea8aaf9bc0df72"
+    ],
+    "episodes": [
+      "공작님의 아이만 필요합니다/ep027"
+    ]
+  },
+  {
+    "group_id": "g_bf6bee942427e673",
+    "split": "train",
+    "pair_ids": [
+      "err_dacd22d62be9d106"
+    ],
+    "episodes": [
+      "복학왕/ep135",
+      "복학왕/ep136"
+    ]
+  },
+  {
+    "group_id": "g_ccdba24d18ecde92",
+    "split": "validation",
+    "pair_ids": [
+      "err_59f9245c9dbc51ab",
+      "fp_c20"
+    ],
+    "episodes": [
+      "사신소년_2부/ep058"
+    ]
+  },
+  {
+    "group_id": "g_cdad7cbaae47ad47",
+    "split": "validation",
+    "pair_ids": [
+      "err_ffef96ee3f1b8606"
+    ],
+    "episodes": [
+      "사신소년_2부/ep042"
+    ]
+  },
+  {
+    "group_id": "g_d39e25b98788f3b4",
+    "split": "train",
+    "pair_ids": [
+      "err_64ef2a17eec4a936",
+      "fp_c01",
+      "fp_c02"
+    ],
+    "episodes": [
+      "복학왕/ep058"
+    ]
+  },
+  {
+    "group_id": "g_e6e1f580e73aa8e8",
+    "split": "train",
+    "pair_ids": [
+      "err_437bc670bc4375b8",
+      "err_87df59bb2ab7d6f8"
+    ],
+    "episodes": [
+      "복학왕/ep120",
+      "복학왕/ep121"
+    ]
+  },
+  {
+    "group_id": "g_ee4c7014a40e3c6b",
+    "split": "train",
+    "pair_ids": [
+      "err_eb5fc837d3ae3d68",
+      "fp_c09"
+    ],
+    "episodes": [
+      "복학왕/ep133"
+    ]
+  },
+  {
+    "group_id": "g_f396cfbbc68ca8cb",
+    "split": "train",
+    "pair_ids": [
+      "err_6625680611d49559"
+    ],
+    "episodes": [
+      "사신소년_2부/ep054"
+    ]
+  },
+  {
+    "group_id": "g_fcb4e1849a1cfd9e",
+    "split": "train",
+    "pair_ids": [
+      "err_87aff8fd01c43132"
+    ],
+    "episodes": [
+      "복학왕/ep263"
+    ]
+  },
+  {
+    "group_id": "g_fedd2d79141e7411",
+    "split": "train",
+    "pair_ids": [
+      "err_56ab3b7c903a9a7b"
+    ],
+    "episodes": [
+      "사신소년_2부/ep034"
+    ]
+  },
+  {
+    "group_id": "g_ff1b67992ffae136",
+    "split": "train",
+    "pair_ids": [
+      "err_4972997b2bf5aa4a",
+      "fp_c19"
+    ],
+    "episodes": [
+      "사신소년_2부/ep050"
+    ]
+  }
+]

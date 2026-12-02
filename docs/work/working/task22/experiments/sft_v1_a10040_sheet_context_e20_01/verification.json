@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "generation": 25,
+  "original": 16,
+  "with_sheet": 9,
+  "uncovered_preserved": 7,
+  "conditions_rescored": 10,
+  "same_images_pixel_tensor_and_grid": 9,
+  "sheet_images": 5,
+  "prompt_has_only_original_prompt_and_fixed_sheet_note": true,
+  "new_likelihood_forward": 50,
+  "frozen_adapter_and_base_sample": true,
+  "original_sft_sheets_and_tracked_changes_preserved": true,
+  "unit_tests": 4,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "a100_raw_answer_reproduction": true,
+  "meets_primary_goal": false
+}

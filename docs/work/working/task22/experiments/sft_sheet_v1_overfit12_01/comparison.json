@@ -1,0 +1,144 @@
+{
+  "base_train_probe": {
+    "pairs": 12,
+    "valid_for_reporting": true,
+    "structured_hits": 0,
+    "normal_fp": 3,
+    "normal_count": 3,
+    "normal_structured_hits": 0,
+    "different_person_fp": 1,
+    "different_person_count": 1,
+    "different_person_structured_hits": 0,
+    "presence_kind_hits": 0,
+    "presence_structured_hits": 0,
+    "presence_count": 4,
+    "by_kind_structured": {
+      "좌우": {
+        "hits": 0,
+        "count": 4
+      },
+      "생성소멸": {
+        "hits": 0,
+        "count": 4
+      },
+      "없음": {
+        "hits": 0,
+        "count": 4
+      }
+    },
+    "prediction_counts": {
+      "좌우": 12
+    },
+    "invalid_count": 0,
+    "typed_micro": {
+      "tp": 4,
+      "fp": 8,
+      "fn": 4,
+      "tn": null,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "precision_fraction": "4/12",
+      "recall_fraction": "4/8"
+    },
+    "diagnostics": {
+      "ok": 12
+    }
+  },
+  "train_update030": {
+    "pairs": 12,
+    "valid_for_reporting": true,
+    "structured_hits": 6,
+    "normal_fp": 2,
+    "normal_count": 3,
+    "normal_structured_hits": 1,
+    "different_person_fp": 0,
+    "different_person_count": 1,
+    "different_person_structured_hits": 1,
+    "presence_kind_hits": 3,
+    "presence_structured_hits": 2,
+    "presence_count": 4,
+    "by_kind_structured": {
+      "좌우": {
+        "hits": 2,
+        "count": 4
+      },
+      "생성소멸": {
+        "hits": 2,
+        "count": 4
+      },
+      "없음": {
+        "hits": 2,
+        "count": 4
+      }
+    },
+    "prediction_counts": {
+      "좌우": 5,
+      "생성소멸": 5,
+      "없음": 2
+    },
+    "invalid_count": 0,
+    "typed_micro": {
+      "tp": 6,
+      "fp": 4,
+      "fn": 2,
+      "tn": null,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666665,
+      "precision_fraction": "6/10",
+      "recall_fraction": "6/8"
+    },
+    "diagnostics": {
+      "ok": 12
+    }
+  },
+  "train_update060": {
+    "pairs": 12,
+    "valid_for_reporting": true,
+    "structured_hits": 12,
+    "normal_fp": 0,
+    "normal_count": 3,
+    "normal_structured_hits": 3,
+    "different_person_fp": 0,
+    "different_person_count": 1,
+    "different_person_structured_hits": 1,
+    "presence_kind_hits": 4,
+    "presence_structured_hits": 4,
+    "presence_count": 4,
+    "by_kind_structured": {
+      "좌우": {
+        "hits": 4,
+        "count": 4
+      },
+      "생성소멸": {
+        "hits": 4,
+        "count": 4
+      },
+      "없음": {
+        "hits": 4,
+        "count": 4
+      }
+    },
+    "prediction_counts": {
+      "좌우": 4,
+      "생성소멸": 4,
+      "없음": 4
+    },
+    "invalid_count": 0,
+    "typed_micro": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_fraction": "8/8",
+      "recall_fraction": "8/8"
+    },
+    "diagnostics": {
+      "ok": 12
+    }
+  }
+}

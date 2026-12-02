@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "same_three_images": 9,
+  "independent_score_conditions": 4,
+  "generations": 18,
+  "likelihood": 36,
+  "adapter_unchanged": true,
+  "existing_changes_preserved": true
+}

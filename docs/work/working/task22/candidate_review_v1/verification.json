@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "original_crop_pixel_matches": 96,
+  "source_episodes": 19,
+  "existing_bundle_checksums_preserved": true,
+  "existing_tracked_files_preserved": 6,
+  "review_logic_checks": 17,
+  "aside_ui": [
+    "candidate_navigation",
+    "image_load",
+    "full_resolution_zoom",
+    "draft_save",
+    "qa_json_download",
+    "reload_draft_restore",
+    "real_review_starts_empty"
+  ],
+  "human_review_answers": 0,
+  "synthetic_images_created": 0,
+  "new_inference_calls": 0,
+  "new_training_rows": 0,
+  "branch_head_index_unchanged": true,
+  "manifest_sha256": "8fb60041b05ccbd29d159283e9aad87280750b8fc6e1c4822d69be20486247ee"
+}

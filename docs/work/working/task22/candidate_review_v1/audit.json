@@ -1,0 +1,42 @@
+{
+  "source_sha256": {
+    "복학왕/ep091": "2e46e18a1330a936d78020e51e28b92c7202ab32ec145e1e502aa165fce6ce3d",
+    "복학왕/ep166": "cd025cf60e598099856413abeea9f24fbe75f7c10fb8ff1daee8e4ecfc0f8313",
+    "사신소년_2부/ep046": "dc12936a45d1b70c545564a8182f8c66c5ccb746bad0d3db07a35f0da586a0f8",
+    "사신소년_2부/ep117": "7165d73632880ef0f5d3159dfef6e42189b716cecc3a3ba33e1c0e0510f3ef0e",
+    "사신소년_2부/ep050": "937bcaf94057dd0b2872c513c623d6f24ef31c94c98be88ba2d7b438abf59b81",
+    "사신소년_2부/ep080": "7b905c520b60ef18c4b8b2e1db03eca466d8c8f91bdc17de728ba96f6c345a4b",
+    "사신소년_2부/ep088": "74059f9c508ede96d15c87d699f974947da211463fd1c91f9f6c187a096ddd92",
+    "복학왕/ep058": "1fbb6944286bcd0b29eb5798e4cf994d924078dcc1243f68265390f651ad0a65",
+    "사신소년_2부/ep056": "dfdcd2d582d4f3b2b4f0e7dfae01dfd4c8928538e6fd5a891840595bdb80f010",
+    "사신소년_2부/ep075": "18c1b64c09eb2bc8149104ebae398afc289171b3a3761bcabb5dc27a79fc0cb9",
+    "사신소년_2부/ep060": "acb59a2fe26911fe29dadd398d0f7788c8fe7e024ccf0cb893474496bb484348",
+    "사신소년_2부/ep040": "b657c72452ad607f00f7b629ac2f3169650f6b2c5a530ae79e4c52c655d0a9b1",
+    "사신소년_1부/ep080": "8a0493f47bed667c04476183b23b3a7392ed76c868c3cddc0293bc09e62994eb",
+    "복학왕/ep106": "eb5df0d032458dc93ae24ebf157a11bedefd376664cb9349b36cbb5cf3306cdd",
+    "공작님의 아이만 필요합니다/ep029": "3de4f9c5fcf630385ac2ce110e4034c76307a97dbfcf01fc0aca1606dfbbb975",
+    "복학왕/ep235": "2bf543e3df94fc62aff13989fff20846b04e8fe3d4708835f51bc360feeef997",
+    "복학왕/ep097": "c9ae408465cc6b394e206222997cfe07e55d50920a743940d91cd15f3c302078",
+    "사신소년_1부/ep079": "756a8a2015a2806f27da4132430b1008a14422b28621ca86c7dcc6c594a817ad",
+    "사신소년_2부/ep074": "95e0fe3dcc0567cf6c63f3ba6af1c90ec4e46cfd51a7fe714bc4ca7230ad2fcf"
+  },
+  "validation_episodes_excluded": [
+    "공작님의 아이만 필요합니다/ep027",
+    "복학왕/ep084",
+    "복학왕/ep088",
+    "사신소년_2부/ep042",
+    "사신소년_2부/ep053",
+    "사신소년_2부/ep058",
+    "사신소년_2부/ep064"
+  ],
+  "existing_review_keys_excluded": true,
+  "unique_pair_images": 48,
+  "all_pending": true,
+  "new_synthetic_images": 0,
+  "new_sft_rows": 0,
+  "new_generation_count": 0,
+  "data_bundle_checksums_sha256": "6a1ea0e493421e3d983c671ce9a4d5dbc076ad6a29a0dc663044a8739adc5638",
+  "mining_source_sha256": "2c369b0064df899523e482657b62066ae8f81e288383e3bb3b088f2f837ef87b",
+  "same_episode_is_same_group": true,
+  "actual_error_status": "의심 후보; human 확인 필요"
+}

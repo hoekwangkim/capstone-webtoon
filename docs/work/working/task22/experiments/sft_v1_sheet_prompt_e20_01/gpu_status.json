@@ -1,0 +1,7 @@
+{
+  "status": "kept_connected",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "verified_at": "2026-11-28T01:16:54.796060+09:00",
+  "evidence": "Aside runtime 상태: 연결된 GPU backend / A100(Python 3)",
+  "reason": "사용자 최신 지시: 작업 완료 후 GPU를 멈추지 않음"
+}

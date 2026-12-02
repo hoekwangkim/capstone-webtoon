@@ -1,0 +1,18 @@
+{
+  "status": "released",
+  "verified_at_kst": "2026-11-27 06:07 KST",
+  "browser": "Aside",
+  "notebook_url": "https://colab.research.google.com/drive/1g40LQ89uGJaCS-Jp7E5U34EApisTjJBZ",
+  "action": "disconnect_and_delete_runtime_confirmed",
+  "session_manager_text": "활성 세션 없음",
+  "connection_header": "다시 연결 A100 고용량 RAM",
+  "proof": "gpu_release_sessions.png",
+  "proof_sha256": "94d68502e9e38f82dd568fe906202dcb82cdc6b291cbfc0bd1a6448c61da9d9f",
+  "proof_visually_checked_by_primary": true,
+  "aside_session_id": "VX1S8ZsoG5l4Uyn0",
+  "recovery": "기존 Colab 탭의 CDP timeout 후 동일 notebook 새 Aside 탭에서 기존 runtime에 연결해 종료",
+  "new_gpu_allocation": false,
+  "new_cell_execution": false,
+  "existing_user_tabs_preserved": true,
+  "artifacts_verified_before_release": true
+}

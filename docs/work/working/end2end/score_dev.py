@@ -1,6 +1,7 @@
 # end-to-end 기준선: 판정 답(out_judge_<판>.jsonl)을 정답지와 맞대어 채점한다. 단계 3은 개발용 회차만 넣는다.
 # 쓰는 법: python score_dev.py <오류사례_목록.xlsx> <out_judge_*.jsonl> [결과 json] [dev|report]
-#   dev(기본) = 개발용 6회차, report = report_episodes.json의 보고용 회차(단계 5).
+#   dev(기본) = 개발용 6회차, report = report_episodes.json의 보고용 회차(단계 5),
+#   t44 = 실제 오류 시험셋 44교시 13회차(../testset/real_44_testset.json, ADR_데이터_분할 결정 6). 그 파일의 excluded 줄(82·90)은 뺀다.
 # 규칙(계획서 「조건」): "있음" 답의 검사 조각 y 범위가 정답 줄 「오류 위치 y」와 겹치고 종류가 같으면 그 줄을 찾음.
 #   한 줄에 맞은 답이 여럿이면 하나만 맞음, 나머지는 중복. precision = 맞음 / ("있음" 답 - 중복).
 # 질문 v1부터 "같은인물: 아니오"인 답은 "없음"으로 본다(짝이 틀렸다고 model이 답한 것). 이 규칙을 빼고 센 값도 함께 낸다.
@@ -22,6 +23,8 @@ DEV = {("복학왕", 3), ("복학왕", 49), ("사신소년_2부", 34), ("사신�
 CODES = {"좌우", "생성소멸", "색속성"}
 DROP = {18, 33}
 PENDING = {3}
+T44 = json.load(open(os.path.join(HERE, "..", "testset", "real_44_testset.json"), encoding="utf-8"))
+T44_DROP = {e["row"] for e in T44["excluded"]}
 
 
 def parse(text):
@@ -61,6 +64,8 @@ def kinds(a, same_obj=False):
 def episode_set(which):
     if which == "dev":
         return DEV
+    if which == "t44":
+        return {(e.split("/")[0], int(e.split("/ep")[1])) for e in T44["episodes"]}
     eps = json.load(open(os.path.join(HERE, "report_episodes.json"), encoding="utf-8"))["episodes"]
     return {(e.split("/")[0], int(e.split("/ep")[1])) for e in eps}
 
@@ -74,7 +79,7 @@ def answer_lines(xlsx, summary, eps=DEV):
             key = (r[0], int(r[1]))
         except (TypeError, ValueError):
             continue
-        if key not in eps or r[4] not in CODES or line in DROP or r[11] is None:
+        if key not in eps or r[4] not in CODES or line in DROP or line in T44_DROP or r[11] is None:
             continue
         tag = f"{key[0]}_ep{key[1]:03d}"
         y0, y1 = int(r[11]), int(r[12])
@@ -141,6 +146,10 @@ def main(xlsx, out_path, save=None, which="dev"):
     eps = episode_set(which)
     lines_all = answer_lines(xlsx, summary, eps)
     lines_wo3 = [L for L in lines_all if L["line"] not in PENDING]
+    if which == "t44":   # 정답지 줄이 시험셋 파일(사람 확인 결과)과 같아야 한다
+        want = {(L["row"], L["code"], tuple(L["y"])) for L in T44["lines"]}
+        got = {(L["line"], L["code"], tuple(L["y"])) for L in lines_all}
+        assert want == got, ("정답지와 real_44_testset.json이 다름", sorted(want ^ got))
     rows = {}
     for l in open(out_path, encoding="utf-8"):
         if l.strip():

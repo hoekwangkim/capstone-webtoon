@@ -1,0 +1,197 @@
+{
+ "44교시 생존 수업_ep032": {
+  "size": [
+   690,
+   115260
+  ],
+  "margin": 0,
+  "pieces_used": 125,
+  "appearances": 132,
+  "head_only_appearances": 8,
+  "pairs": 106,
+  "first_appearances": 26,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 109
+ },
+ "44교시 생존 수업_ep033": {
+  "size": [
+   690,
+   112317
+  ],
+  "margin": 0,
+  "pieces_used": 110,
+  "appearances": 101,
+  "head_only_appearances": 17,
+  "pairs": 75,
+  "first_appearances": 26,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 99
+ },
+ "44교시 생존 수업_ep001": {
+  "size": [
+   690,
+   164852
+  ],
+  "margin": 0,
+  "pieces_used": 137,
+  "appearances": 256,
+  "head_only_appearances": 27,
+  "pairs": 187,
+  "first_appearances": 69,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 129
+ },
+ "44교시 생존 수업_ep002": {
+  "size": [
+   690,
+   151324
+  ],
+  "margin": 0,
+  "pieces_used": 110,
+  "appearances": 144,
+  "head_only_appearances": 21,
+  "pairs": 106,
+  "first_appearances": 38,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 77
+ },
+ "44교시 생존 수업_ep005": {
+  "size": [
+   690,
+   154702
+  ],
+  "margin": 0,
+  "pieces_used": 125,
+  "appearances": 237,
+  "head_only_appearances": 16,
+  "pairs": 196,
+  "first_appearances": 41,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 101
+ },
+ "44교시 생존 수업_ep007": {
+  "size": [
+   690,
+   134458
+  ],
+  "margin": 0,
+  "pieces_used": 103,
+  "appearances": 138,
+  "head_only_appearances": 9,
+  "pairs": 116,
+  "first_appearances": 22,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 72
+ },
+ "44교시 생존 수업_ep008": {
+  "size": [
+   690,
+   149460
+  ],
+  "margin": 0,
+  "pieces_used": 126,
+  "appearances": 139,
+  "head_only_appearances": 19,
+  "pairs": 118,
+  "first_appearances": 21,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 82
+ },
+ "44교시 생존 수업_ep009": {
+  "size": [
+   690,
+   124706
+  ],
+  "margin": 0,
+  "pieces_used": 133,
+  "appearances": 148,
+  "head_only_appearances": 7,
+  "pairs": 118,
+  "first_appearances": 30,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 85
+ },
+ "44교시 생존 수업_ep010": {
+  "size": [
+   690,
+   127450
+  ],
+  "margin": 0,
+  "pieces_used": 102,
+  "appearances": 145,
+  "head_only_appearances": 12,
+  "pairs": 116,
+  "first_appearances": 29,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 72
+ },
+ "44교시 생존 수업_ep013": {
+  "size": [
+   690,
+   124300
+  ],
+  "margin": 0,
+  "pieces_used": 101,
+  "appearances": 151,
+  "head_only_appearances": 6,
+  "pairs": 116,
+  "first_appearances": 35,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 72
+ },
+ "44교시 생존 수업_ep018": {
+  "size": [
+   690,
+   122833
+  ],
+  "margin": 0,
+  "pieces_used": 112,
+  "appearances": 184,
+  "head_only_appearances": 8,
+  "pairs": 156,
+  "first_appearances": 28,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 84
+ },
+ "44교시 생존 수업_ep020": {
+  "size": [
+   690,
+   125221
+  ],
+  "margin": 0,
+  "pieces_used": 115,
+  "appearances": 141,
+  "head_only_appearances": 16,
+  "pairs": 102,
+  "first_appearances": 39,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 77
+ },
+ "44교시 생존 수업_ep034": {
+  "size": [
+   690,
+   124914
+  ],
+  "margin": 0,
+  "pieces_used": 128,
+  "appearances": 150,
+  "head_only_appearances": 16,
+  "pairs": 102,
+  "first_appearances": 48,
+  "ccip_threshold": 0.1013,
+  "head_conf": 0.5,
+  "sec": 84
+ }
+}

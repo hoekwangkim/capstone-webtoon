@@ -1,0 +1,277 @@
+{
+ "made": "2026-12-06",
+ "bundle": "fold3_v3",
+ "rule": "- 쌍: bundle metadata 한 줄 = 한 쌍(기준 컷 + 검사 컷).\n- 그림(컷): 쌍에 들어간 그림을 rendered_raw_sha256으로 중복 제거한 수. 같은 기준 컷을 여러 쌍이 쓰면 1장으로 셈.\n- 회차: (작품, 회차 번호), 그림마다 셈(두 그림이 다른 회차인 쌍이 있음). 회차 번호는 geometry source 경로의 ep 폴더, 히어로킬러는 id의 epNNN(source가 없음).\n- 실제/합성: metadata real. 정상 쌍의 real=False는 합성 작업 회차에서 고른 정상 쌍이고, 그림은 고치지 않은 원본이다.\n- 출처: src(train422 = 학습용으로 모은 422쌍, t44 = 44교시, hk = 히어로킬러).",
+ "total": {
+  "works": 9,
+  "episodes": 169,
+  "images": 486,
+  "image_slots": 572,
+  "pairs": 286,
+  "error": 111,
+  "nodiff": 175,
+  "error_real": 17,
+  "error_synth": 94
+ },
+ "error_kind": {
+  "합성|생성소멸": 55,
+  "합성|좌우": 39,
+  "실제|생성소멸": 7,
+  "실제|좌우": 10
+ },
+ "nodiff_source": {
+  "train422": 14,
+  "합성 작업 회차": 122,
+  "t44": 26,
+  "hk": 13
+ },
+ "cross_episode_pairs": [
+  "err_dacd22d62be9d106_r18_19"
+ ],
+ "by_fold": {
+  "A": {
+   "works": 2,
+   "train_pairs": 197,
+   "episodes": 60,
+   "images": 149,
+   "image_slots": 178,
+   "pairs": 89,
+   "error": 33,
+   "nodiff": 56,
+   "error_real": 3,
+   "error_synth": 30
+  },
+  "B": {
+   "works": 4,
+   "train_pairs": 190,
+   "episodes": 52,
+   "images": 159,
+   "image_slots": 192,
+   "pairs": 96,
+   "error": 47,
+   "nodiff": 49,
+   "error_real": 12,
+   "error_synth": 35
+  },
+  "C": {
+   "works": 3,
+   "train_pairs": 185,
+   "episodes": 57,
+   "images": 178,
+   "image_slots": 202,
+   "pairs": 101,
+   "error": 31,
+   "nodiff": 70,
+   "error_real": 2,
+   "error_synth": 29
+  }
+ },
+ "by_work": {
+  "복학왕": {
+   "fold": "A",
+   "works": 1,
+   "episodes": 9,
+   "images": 18,
+   "image_slots": 18,
+   "pairs": 9,
+   "error": 3,
+   "nodiff": 6,
+   "error_real": 3,
+   "error_synth": 0
+  },
+  "소녀의 세계": {
+   "fold": "A",
+   "works": 1,
+   "episodes": 51,
+   "images": 131,
+   "image_slots": 160,
+   "pairs": 80,
+   "error": 30,
+   "nodiff": 50,
+   "error_real": 0,
+   "error_synth": 30
+  },
+  "공작님의 아이만 필요합니다": {
+   "fold": "B",
+   "works": 1,
+   "episodes": 11,
+   "images": 35,
+   "image_slots": 44,
+   "pairs": 22,
+   "error": 9,
+   "nodiff": 13,
+   "error_real": 1,
+   "error_synth": 8
+  },
+  "사신소년_1부": {
+   "fold": "B",
+   "works": 1,
+   "episodes": 2,
+   "images": 8,
+   "image_slots": 8,
+   "pairs": 4,
+   "error": 1,
+   "nodiff": 3,
+   "error_real": 1,
+   "error_synth": 0
+  },
+  "사신소년_2부": {
+   "fold": "B",
+   "works": 1,
+   "episodes": 8,
+   "images": 30,
+   "image_slots": 30,
+   "pairs": 15,
+   "error": 10,
+   "nodiff": 5,
+   "error_real": 10,
+   "error_synth": 0
+  },
+  "신의 탑": {
+   "fold": "B",
+   "works": 1,
+   "episodes": 31,
+   "images": 86,
+   "image_slots": 110,
+   "pairs": 55,
+   "error": 27,
+   "nodiff": 28,
+   "error_real": 0,
+   "error_synth": 27
+  },
+  "44교시 생존 수업": {
+   "fold": "C",
+   "works": 1,
+   "episodes": 10,
+   "images": 55,
+   "image_slots": 56,
+   "pairs": 28,
+   "error": 2,
+   "nodiff": 26,
+   "error_real": 2,
+   "error_synth": 0
+  },
+  "하렘의 남자들": {
+   "fold": "C",
+   "works": 1,
+   "episodes": 31,
+   "images": 84,
+   "image_slots": 106,
+   "pairs": 53,
+   "error": 22,
+   "nodiff": 31,
+   "error_real": 0,
+   "error_synth": 22
+  },
+  "히어로킬러": {
+   "fold": "C",
+   "works": 1,
+   "episodes": 16,
+   "images": 39,
+   "image_slots": 40,
+   "pairs": 20,
+   "error": 7,
+   "nodiff": 13,
+   "error_real": 0,
+   "error_synth": 7
+  }
+ },
+ "stages": {
+  "fold3_v1": {
+   "all": {
+    "pairs": 391,
+    "error": 181,
+    "nodiff": 210,
+    "error_real": 28,
+    "error_synth": 153
+   },
+   "by_src": {
+    "train422": {
+     "pairs": 323,
+     "error": 160,
+     "nodiff": 163,
+     "error_real": 23,
+     "error_synth": 137
+    },
+    "t44": {
+     "pairs": 37,
+     "error": 5,
+     "nodiff": 32,
+     "error_real": 5,
+     "error_synth": 0
+    },
+    "hk": {
+     "pairs": 31,
+     "error": 16,
+     "nodiff": 15,
+     "error_real": 0,
+     "error_synth": 16
+    }
+   }
+  },
+  "fold3_v2": {
+   "all": {
+    "pairs": 389,
+    "error": 179,
+    "nodiff": 210,
+    "error_real": 26,
+    "error_synth": 153
+   },
+   "by_src": {
+    "train422": {
+     "pairs": 323,
+     "error": 160,
+     "nodiff": 163,
+     "error_real": 23,
+     "error_synth": 137
+    },
+    "t44": {
+     "pairs": 35,
+     "error": 3,
+     "nodiff": 32,
+     "error_real": 3,
+     "error_synth": 0
+    },
+    "hk": {
+     "pairs": 31,
+     "error": 16,
+     "nodiff": 15,
+     "error_real": 0,
+     "error_synth": 16
+    }
+   }
+  },
+  "fold3_v3": {
+   "all": {
+    "pairs": 286,
+    "error": 111,
+    "nodiff": 175,
+    "error_real": 17,
+    "error_synth": 94
+   },
+   "by_src": {
+    "train422": {
+     "pairs": 238,
+     "error": 102,
+     "nodiff": 136,
+     "error_real": 15,
+     "error_synth": 87
+    },
+    "t44": {
+     "pairs": 28,
+     "error": 2,
+     "nodiff": 26,
+     "error_real": 2,
+     "error_synth": 0
+    },
+    "hk": {
+     "pairs": 20,
+     "error": 7,
+     "nodiff": 13,
+     "error_real": 0,
+     "error_synth": 7
+    }
+   }
+  }
+ }
+}

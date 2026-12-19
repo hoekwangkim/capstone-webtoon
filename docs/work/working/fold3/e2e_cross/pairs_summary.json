@@ -1,0 +1,127 @@
+{
+ "44교시 생존 수업_ep001": {
+  "appearances": 256,
+  "pairs": 255,
+  "first_appearances": 1,
+  "prev_other_episode": 147,
+  "prev_later_same_episode": 55,
+  "dup_skipped_rows": 6,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep002": {
+  "appearances": 144,
+  "pairs": 144,
+  "first_appearances": 0,
+  "prev_other_episode": 92,
+  "prev_later_same_episode": 27,
+  "dup_skipped_rows": 0,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep005": {
+  "appearances": 237,
+  "pairs": 237,
+  "first_appearances": 0,
+  "prev_other_episode": 158,
+  "prev_later_same_episode": 41,
+  "dup_skipped_rows": 10,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep007": {
+  "appearances": 138,
+  "pairs": 138,
+  "first_appearances": 0,
+  "prev_other_episode": 89,
+  "prev_later_same_episode": 24,
+  "dup_skipped_rows": 0,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep008": {
+  "appearances": 139,
+  "pairs": 139,
+  "first_appearances": 0,
+  "prev_other_episode": 89,
+  "prev_later_same_episode": 24,
+  "dup_skipped_rows": 3,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep009": {
+  "appearances": 148,
+  "pairs": 148,
+  "first_appearances": 0,
+  "prev_other_episode": 106,
+  "prev_later_same_episode": 17,
+  "dup_skipped_rows": 7,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep010": {
+  "appearances": 145,
+  "pairs": 144,
+  "first_appearances": 1,
+  "prev_other_episode": 92,
+  "prev_later_same_episode": 28,
+  "dup_skipped_rows": 4,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep013": {
+  "appearances": 151,
+  "pairs": 151,
+  "first_appearances": 0,
+  "prev_other_episode": 96,
+  "prev_later_same_episode": 31,
+  "dup_skipped_rows": 5,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep018": {
+  "appearances": 184,
+  "pairs": 184,
+  "first_appearances": 0,
+  "prev_other_episode": 124,
+  "prev_later_same_episode": 32,
+  "dup_skipped_rows": 0,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep020": {
+  "appearances": 141,
+  "pairs": 140,
+  "first_appearances": 1,
+  "prev_other_episode": 80,
+  "prev_later_same_episode": 25,
+  "dup_skipped_rows": 5,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep032": {
+  "appearances": 132,
+  "pairs": 132,
+  "first_appearances": 0,
+  "prev_other_episode": 63,
+  "prev_later_same_episode": 37,
+  "dup_skipped_rows": 12,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep033": {
+  "appearances": 101,
+  "pairs": 101,
+  "first_appearances": 0,
+  "prev_other_episode": 59,
+  "prev_later_same_episode": 21,
+  "dup_skipped_rows": 10,
+  "ccip_threshold": 0.135
+ },
+ "44교시 생존 수업_ep034": {
+  "appearances": 150,
+  "pairs": 148,
+  "first_appearances": 2,
+  "prev_other_episode": 112,
+  "prev_later_same_episode": 18,
+  "dup_skipped_rows": 1,
+  "ccip_threshold": 0.135
+ },
+ "_all": {
+  "appearances": 2066,
+  "pairs": 2061,
+  "ccip_threshold": 0.135,
+  "th_factor": 1.0,
+  "dup_mad": 2.0,
+  "sec": 608
+ }
+}

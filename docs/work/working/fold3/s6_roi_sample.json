@@ -1,0 +1,407 @@
+{
+ "task": "task_28 S6 정답 위치 상한",
+ "made": "2026-12-05",
+ "n_pick": 40,
+ "n_error": 111,
+ "rule": "작품×종류 16칸, 칸마다 1 + 남은 24를 (칸 크기−1) 비례 최대 나머지, 칸 안 id sha256 순서",
+ "size_bins": {
+  "basis": "ROI 긴 변, S2 렌더 그림 px. 두 그림 중 짧은 쪽. visual token 1개 = 32×32px(patch 16 × merge 2)",
+  "bins": [
+   [
+    "<32px",
+    0,
+    32
+   ],
+   [
+    "32-96px",
+    32,
+    96
+   ],
+   [
+    ">=96px",
+    96,
+    null
+   ]
+  ]
+ },
+ "cells": [
+  {
+   "work": "44교시 생존 수업",
+   "종류": "생성소멸",
+   "n": 1,
+   "pick": 1
+  },
+  {
+   "work": "44교시 생존 수업",
+   "종류": "좌우",
+   "n": 1,
+   "pick": 1
+  },
+  {
+   "work": "공작님의 아이만 필요합니다",
+   "종류": "생성소멸",
+   "n": 5,
+   "pick": 2
+  },
+  {
+   "work": "공작님의 아이만 필요합니다",
+   "종류": "좌우",
+   "n": 4,
+   "pick": 2
+  },
+  {
+   "work": "복학왕",
+   "종류": "생성소멸",
+   "n": 3,
+   "pick": 1
+  },
+  {
+   "work": "사신소년_1부",
+   "종류": "좌우",
+   "n": 1,
+   "pick": 1
+  },
+  {
+   "work": "사신소년_2부",
+   "종류": "생성소멸",
+   "n": 2,
+   "pick": 1
+  },
+  {
+   "work": "사신소년_2부",
+   "종류": "좌우",
+   "n": 8,
+   "pick": 3
+  },
+  {
+   "work": "소녀의 세계",
+   "종류": "생성소멸",
+   "n": 19,
+   "pick": 6
+  },
+  {
+   "work": "소녀의 세계",
+   "종류": "좌우",
+   "n": 11,
+   "pick": 4
+  },
+  {
+   "work": "신의 탑",
+   "종류": "생성소멸",
+   "n": 22,
+   "pick": 6
+  },
+  {
+   "work": "신의 탑",
+   "종류": "좌우",
+   "n": 5,
+   "pick": 2
+  },
+  {
+   "work": "하렘의 남자들",
+   "종류": "생성소멸",
+   "n": 7,
+   "pick": 2
+  },
+  {
+   "work": "하렘의 남자들",
+   "종류": "좌우",
+   "n": 15,
+   "pick": 5
+  },
+  {
+   "work": "히어로킬러",
+   "종류": "생성소멸",
+   "n": 3,
+   "pick": 1
+  },
+  {
+   "work": "히어로킬러",
+   "종류": "좌우",
+   "n": 4,
+   "pick": 2
+  }
+ ],
+ "ids": [
+  {
+   "fold": "C",
+   "id": "t44_error_95",
+   "work": "44교시 생존 수업",
+   "종류": "생성소멸",
+   "real": true
+  },
+  {
+   "fold": "C",
+   "id": "t44_error_81",
+   "work": "44교시 생존 수업",
+   "종류": "좌우",
+   "real": true
+  },
+  {
+   "fold": "B",
+   "id": "synth_S008_E",
+   "work": "공작님의 아이만 필요합니다",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S005_E",
+   "work": "공작님의 아이만 필요합니다",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S002_E",
+   "work": "공작님의 아이만 필요합니다",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S015_E",
+   "work": "공작님의 아이만 필요합니다",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "err_57740104cd3f58bb_r13",
+   "work": "복학왕",
+   "종류": "생성소멸",
+   "real": true
+  },
+  {
+   "fold": "B",
+   "id": "err_6b28a5a43fdc09b0_r27",
+   "work": "사신소년_1부",
+   "종류": "좌우",
+   "real": true
+  },
+  {
+   "fold": "B",
+   "id": "err_6625680611d49559_r53_54",
+   "work": "사신소년_2부",
+   "종류": "생성소멸",
+   "real": true
+  },
+  {
+   "fold": "B",
+   "id": "err_abf9b438669b20f6_r39",
+   "work": "사신소년_2부",
+   "종류": "좌우",
+   "real": true
+  },
+  {
+   "fold": "B",
+   "id": "err_92846e30a78d4fde_r61",
+   "work": "사신소년_2부",
+   "종류": "좌우",
+   "real": true
+  },
+  {
+   "fold": "B",
+   "id": "err_56ab3b7c903a9a7b_r28",
+   "work": "사신소년_2부",
+   "종류": "좌우",
+   "real": true
+  },
+  {
+   "fold": "A",
+   "id": "synth_S134_E",
+   "work": "소녀의 세계",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S178_E",
+   "work": "소녀의 세계",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S181_E",
+   "work": "소녀의 세계",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S167_E",
+   "work": "소녀의 세계",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S135_E",
+   "work": "소녀의 세계",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S155_E",
+   "work": "소녀의 세계",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S187_E",
+   "work": "소녀의 세계",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S164_E",
+   "work": "소녀의 세계",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S157_E",
+   "work": "소녀의 세계",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "A",
+   "id": "synth_S186_E",
+   "work": "소녀의 세계",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S098_E",
+   "work": "신의 탑",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S115_E",
+   "work": "신의 탑",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S108_E",
+   "work": "신의 탑",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S089_E",
+   "work": "신의 탑",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S122_E",
+   "work": "신의 탑",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S113_E",
+   "work": "신의 탑",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S119_E",
+   "work": "신의 탑",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "B",
+   "id": "synth_S088_E",
+   "work": "신의 탑",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "synth_S069_E",
+   "work": "하렘의 남자들",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "synth_S056_E",
+   "work": "하렘의 남자들",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "synth_S060_E",
+   "work": "하렘의 남자들",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "synth_S055_E",
+   "work": "하렘의 남자들",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "synth_S065_E",
+   "work": "하렘의 남자들",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "synth_S035_E",
+   "work": "하렘의 남자들",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "synth_S071_E",
+   "work": "하렘의 남자들",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep040_syn",
+   "work": "히어로킬러",
+   "종류": "생성소멸",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep180_syn",
+   "work": "히어로킬러",
+   "종류": "좌우",
+   "real": false
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep216_syn",
+   "work": "히어로킬러",
+   "종류": "좌우",
+   "real": false
+  }
+ ]
+}

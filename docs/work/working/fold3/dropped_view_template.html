@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빠진 103쌍 — 어떤 오류였고 모델이 무엇을 잡았나</title>
+<style>
+  :root {
+    --bg: #f5f5f3; --card: #fff; --ink: #1c1c1a; --mute: #6b6b66; --line: #e2e2dd;
+    --l1: #1b5e20; --l2: #2e7d32; --l3: #558b2f; --l4: #8d6e00; --l5: #9e9d24; --miss: #b71c1c;
+    --fp: #c62828; --ok: #546e7a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; font-size: 14px; }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  header h1 { font-size: 16px; margin: 0; }
+  .seg { display: inline-flex; border: 1px solid #999; border-radius: 7px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: #fff; padding: 5px 12px; cursor: pointer; font: inherit; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  button, select { font: inherit; }
+  .btn { padding: 5px 11px; border: 1px solid #888; border-radius: 6px; background: #fff; cursor: pointer; }
+  .hint { color: var(--mute); font-size: 12px; }
+  main { flex: 1; min-height: 0; overflow: auto; }
+  /* 요약 */
+  #sum { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .note { color: var(--mute); font-size: 13px; line-height: 1.55; margin: 4px 0 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .card .k { color: var(--mute); font-size: 12px; }
+  .card .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .card .s { color: var(--mute); font-size: 12px; margin-top: 2px; }
+  h2 { font-size: 15px; margin: 22px 0 6px; }
+  table { border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: 100%; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  th { background: #fafaf8; font-weight: 600; font-size: 13px; }
+  th:first-child, td:first-child { text-align: left; }
+  td.desc { text-align: left; color: var(--mute); font-size: 12px; }
+  tr.click:hover td { background: #f0f4ff; cursor: pointer; }
+  td.cell.click:hover { background: #dfe8ff; cursor: pointer; }
+  tr.total td { font-weight: 700; background: #fafaf8; }
+  .lv { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  /* 쌍 보기 */
+  #pair { height: 100%; display: flex; gap: 12px; padding: 10px 14px 12px; }
+  .imgs { flex: 1; min-width: 0; display: flex; gap: 10px; }
+  figure { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  figcaption { font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  figure img { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; object-fit: contain; background: #fafafa; border: 1px solid #ccc; cursor: zoom-in; }
+  aside { width: 440px; flex: none; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .pos { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+  .tag { padding: 1px 8px; border-radius: 10px; background: #ecece8; font-size: 12px; }
+  .memo { background: #fff8e1; border: 1px solid #f3e1a8; border-radius: 6px; padding: 6px 8px; font-size: 13px; margin: 8px 0 10px; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; font-size: 13px; }
+  .cmp th, .cmp td:first-child { white-space: nowrap; }
+  .cmp td:first-child { width: 1%; font-weight: 600; }
+  .cmp td.m { text-align: center; width: 1%; font-weight: 700; }
+  .yes { color: var(--l2); } .no { color: var(--miss); } .na { color: #aaa; }
+  .id { color: #999; font-size: 11px; margin-top: 10px; word-break: break-all; }
+  #zoom { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); overflow: auto; z-index: 9; cursor: zoom-out; }
+  #zoom img { display: block; margin: 20px auto; max-width: none; }
+  .empty { padding: 40px; color: var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>빠진 103쌍 — 어떤 오류였고 모델이 무엇을 잡았나</h1>
+  <div class="seg"><button id="vSum" class="on">요약</button><button id="vPair">쌍 보기</button></div>
+  <label>보기 <select id="filt"></select></label>
+  <button class="btn" id="prev">← 이전</button><button class="btn" id="next">다음 →</button>
+  <span class="hint">단축키 ←/→ 이동 · T 요약/쌍 전환 · 그림 누르면 원래 크기 · Esc 닫기</span>
+</header>
+<main>
+  <div id="sum"></div>
+  <div id="pair" hidden></div>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+const D = /*DATA*/null;
+const items = D.items;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+const LEVELS = [
+  ["근거까지", "#1b5e20", "종류·부위·근거 모두 맞음"],
+  ["종류·부위까지", "#2e7d32", "종류·부위는 맞고 근거 설명이 틀림"],
+  ["종류까지", "#558b2f", "종류(좌우/생성소멸)는 맞고 부위가 틀림"],
+  ["근거만 맞음", "#8d6e00", "같은 물건을 짚었지만 종류가 틀림"],
+  ["있음만", "#9e9d24", "「있음」은 맞혔지만 종류가 틀림"],
+  ["못 잡음", "#b71c1c", "「없음」이라고 답함"],
+  ["오탐", "#c62828", "정상 쌍인데 「있음」이라고 답함"],
+  ["맞게 없음", "#546e7a", "정상 쌍에 「없음」이라고 답함"],
+];
+const LV = Object.fromEntries(LEVELS.map(([k, c, d]) => [k, { c, d }]));
+const isErr = it => it.group === "error";
+const caught = it => isErr(it) && it.positive;
+const badge = lv => { const b = el("span", "lv", lv); b.style.background = LV[lv].c; return b; };
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "—";
+
+// 보기(필터)
+const FILTERS = [
+  ["전체 103쌍", () => true],
+  ["오류 쌍만", isErr],
+  ["잡은 오류(「있음」)", caught],
+  ["못 잡은 오류", it => it.level === "못 잡음"],
+  ["근거까지 맞은 오류", it => isErr(it) && it.hit["근거"]],
+  ["실제 오류만", it => isErr(it) && it.real],
+  ["합성 오류만", it => isErr(it) && !it.real],
+  ["정상 쌍만", it => !isErr(it)],
+  ["정상 쌍 오탐", it => it.level === "오탐"],
+];
+let custom = null;          // 요약표에서 누른 칸
+let view = "sum", list = items.slice(), pos = 0;
+
+function fillFilter() {
+  const s = $("filt"); s.replaceChildren();
+  FILTERS.forEach(([name], i) => { const o = el("option", null, name); o.value = String(i); s.append(o); });
+  if (custom) { const o = el("option", null, "표에서 고름: " + custom[0]); o.value = "c"; s.append(o); s.value = "c"; }
+}
+function setFilter(name, fn, toPair = true) {
+  custom = [name, fn]; fillFilter();
+  list = items.filter(fn); pos = 0;
+  if (toPair) setView("pair"); else renderPair();
+}
+$("filt").addEventListener("change", e => {
+  const v = e.target.value;
+  if (v !== "c") { custom = null; fillFilter(); $("filt").value = v; list = items.filter(FILTERS[+v][1]); }
+  else list = items.filter(custom[1]);
+  pos = 0; setView("pair");
+});
+
+// 요약
+function table(head, rows, opts = {}) {
+  const t = el("table"), thead = el("thead"), tr = el("tr");
+  head.forEach(h => tr.append(el("th", null, h))); thead.append(tr); t.append(thead);
+  const tb = el("tbody");
+  rows.forEach(r => {
+    const row = el("tr", r.total ? "total" : (r.onClick ? "click" : ""));
+    r.cells.forEach((c, i) => {
+      const td = el("td", c && c.cls ? c.cls : null);
+      const v = c && typeof c === "object" && !(c instanceof Node) ? c.v : c;
+      if (v instanceof Node) td.append(v); else td.textContent = v == null ? "" : v;
+      if (c && c.onClick) { td.classList.add("cell", "click"); td.addEventListener("click", ev => { ev.stopPropagation(); c.onClick(); }); }
+      row.append(td);
+    });
+    if (r.onClick) row.addEventListener("click", r.onClick);
+    tb.append(row);
+  });
+  t.append(tb); return t;
+}
+function cnt(fn, label) { const n = items.filter(fn).length; return n ? { v: n, onClick: () => setFilter(label, fn) } : 0; }
+
+function renderSum() {
+  const S = $("sum"); S.replaceChildren();
+  const d = D.dropped_103, k = D.kept_286;
+  S.append(el("p", "note",
+    `모델: ${D.model}. 답변은 389쌍 채점(fold3_scores.json)에서 가져왔고, 이 103쌍은 팀원 검토에서 X로 빠진 쌍입니다. ` +
+    `종류·부위·근거 일치는 ${D.judge} 판정입니다. 표의 숫자를 누르면 그 쌍들만 「쌍 보기」로 엽니다.`));
+
+  const cards = el("div", "cards");
+  [["빠진 쌍", `${items.length}`, `오류 ${d.error} · 정상 ${d.nodiff}`],
+   ["모델이 잡은 오류(「있음」)", `${d.caught} / ${d.error}`, `${pct(d.caught, d.error)} · 남은 286쌍은 ${k.caught}/${k.error} (${pct(k.caught, k.error)})`],
+   ["근거까지 맞은 오류", `${d.reason} / ${d.error}`, `${pct(d.reason, d.error)} · 남은 286쌍은 ${k.reason}/${k.error} (${pct(k.reason, k.error)})`],
+   ["정상 쌍 오탐", `${d.fp} / ${d.nodiff}`, `${pct(d.fp, d.nodiff)} · 남은 286쌍은 ${k.fp}/${k.nodiff} (${pct(k.fp, k.nodiff)})`],
+  ].forEach(([kk, v, s]) => { const c = el("div", "card"); c.append(el("div", "k", kk), el("div", "v", v), el("div", "s", s)); cards.append(c); });
+  S.append(cards);
+
+  // 1. 잡은 정도
+  S.append(el("h2", null, "1. 오류 68쌍을 어디까지 잡았나"));
+  const cols = [["좌우", it => it.gold["종류"] === "좌우"], ["생성소멸", it => it.gold["종류"] === "생성소멸"],
+                ["실제", it => it.real], ["합성", it => !it.real]];
+  const rows1 = LEVELS.filter(([lv]) => !["오탐", "맞게 없음"].includes(lv)).map(([lv, , desc]) => {
+    const base = it => it.level === lv;
+    return { onClick: () => setFilter(lv, base),
+             cells: [badge(lv), { v: desc, cls: "desc" }, ...cols.map(([cn, f]) => cnt(it => base(it) && f(it), `${lv} · ${cn}`)), items.filter(base).length] };
+  });
+  rows1.push({ total: true, cells: ["합계", "", ...cols.map(([, f]) => items.filter(it => isErr(it) && f(it)).length), items.filter(isErr).length] });
+  S.append(table(["잡은 정도", "뜻", "좌우", "생성소멸", "실제 오류", "합성 오류", "합계"], rows1));
+
+  // 2. 부위별
+  S.append(el("h2", null, "2. 정답 부위별"));
+  const parts = [...new Set(items.filter(isErr).map(it => it.gold["부위"]))]
+    .sort((a, b) => items.filter(it => isErr(it) && it.gold["부위"] === b).length - items.filter(it => isErr(it) && it.gold["부위"] === a).length);
+  const rows2 = parts.map(p => {
+    const f = it => isErr(it) && it.gold["부위"] === p, n = items.filter(f).length;
+    const c = items.filter(it => f(it) && it.positive).length, kp = items.filter(it => f(it) && it.hit["종류·부위"]).length, r = items.filter(it => f(it) && it.hit["근거"]).length;
+    return { onClick: () => setFilter(`부위 ${p}`, f),
+             cells: [p, n, cnt(it => f(it) && it.positive, `부위 ${p} · 잡음`), pct(c, n), cnt(it => f(it) && it.hit["종류·부위"], `부위 ${p} · 종류·부위`), cnt(it => f(it) && it.hit["근거"], `부위 ${p} · 근거`)] };
+  });
+  S.append(table(["부위", "오류", "「있음」", "잡은 비율", "종류·부위 맞음", "근거 맞음"], rows2));
+
+  // 3. 빠진 이유(팀원 메모)
+  S.append(el("h2", null, "3. 팀원 메모별 (빠진 이유)"));
+  const groups = ["메모 없음", "잘 안 보임", "너무 작음", "픽셀 오류", "애매함·어색함", "기타"].filter(g => items.some(it => it.memo_group === g));
+  const rows3 = groups.map(g => {
+    const f = it => it.memo_group === g;
+    const raw = [...new Set(items.filter(f).map(it => it.memo).filter(Boolean))].join(" / ");
+    return { onClick: () => setFilter(`메모 ${g}`, f),
+             cells: [g, { v: raw, cls: "desc" }, cnt(it => f(it) && isErr(it), `메모 ${g} · 오류`), cnt(it => f(it) && caught(it), `메모 ${g} · 잡음`), cnt(it => f(it) && !isErr(it), `메모 ${g} · 정상`), cnt(it => f(it) && it.level === "오탐", `메모 ${g} · 오탐`)] };
+  });
+  S.append(table(["메모", "원래 메모", "오류", "잡은 오류", "정상", "정상 오탐"], rows3));
+
+  // 4. 작품별
+  S.append(el("h2", null, "4. 작품별"));
+  const works = [...new Set(items.map(it => it.fold + "|" + it.work))].sort();
+  const rows4 = works.map(w => {
+    const [F, name] = w.split("|"), f = it => it.fold === F && it.work === name;
+    const e = items.filter(it => f(it) && isErr(it));
+    return { onClick: () => setFilter(`${name}`, f),
+             cells: [`${name} (${F})`, `${e.length} (${e.filter(it => it.real).length} / ${e.filter(it => !it.real).length})`,
+                     cnt(it => f(it) && caught(it), `${name} · 잡음`), cnt(it => f(it) && isErr(it) && it.hit["근거"], `${name} · 근거`),
+                     items.filter(it => f(it) && !isErr(it)).length, cnt(it => f(it) && it.level === "오탐", `${name} · 오탐`)] };
+  });
+  S.append(table(["작품 (fold)", "오류 (실제 / 합성)", "잡은 오류", "근거 맞음", "정상", "정상 오탐"], rows4));
+
+  // 5. 정상 쌍
+  S.append(el("h2", null, "5. 정상 35쌍"));
+  const rows5 = [["오탐"], ["맞게 없음"]].map(([lv]) => {
+    const f = it => it.level === lv;
+    return { onClick: () => setFilter(lv, f), cells: [badge(lv), { v: LV[lv].d, cls: "desc" }, cnt(it => f(it) && it.real, `${lv} · 실제 정상`), cnt(it => f(it) && !it.real, `${lv} · 합성 작업 회차`), items.filter(f).length] };
+  });
+  S.append(table(["결과", "뜻", "실제 정상 쌍", "합성 작업 회차에서 고른 쌍", "합계"], rows5));
+  S.append(el("p", "note", `만든 시각 ${D.generated_at}. 정상 쌍의 그림은 모두 고치지 않은 원본입니다.`));
+}
+
+// 쌍 보기
+const FIELDS = ["차이", "종류", "부위", "소품", "근거"];
+function mark(it, f) {
+  if (!isErr(it)) {
+    if (f === "차이") return it.positive ? ["✗", "no"] : ["✓", "yes"];
+    return ["", "na"];
+  }
+  const key = { "차이": "있음", "종류": "종류", "부위": "종류·부위", "근거": "근거" }[f];
+  if (!key) return ["", "na"];
+  return it.hit[key] ? ["✓", "yes"] : ["✗", "no"];
+}
+function renderPair() {
+  const P = $("pair"); P.replaceChildren();
+  if (!list.length) { P.append(el("div", "empty", "이 보기에 맞는 쌍이 없습니다.")); return; }
+  pos = Math.max(0, Math.min(pos, list.length - 1));
+  const it = list[pos];
+  const imgs = el("div", "imgs");
+  it.imgs.forEach((uri, k) => {
+    const f = el("figure"), img = el("img");
+    img.src = uri; img.alt = it.caps[k];
+    img.addEventListener("click", () => { const z = $("zoom"); z.firstElementChild.src = uri; z.style.display = "block"; });
+    f.append(el("figcaption", null, it.caps[k]), img); imgs.append(f);
+  });
+  const A = el("aside");
+  const top = el("div"); top.append(el("span", "pos", `${pos + 1} / ${list.length}`), document.createTextNode(`  · 전체 ${it.no}번`)); A.append(top);
+  const tags = el("div", "tags");
+  tags.append(badge(it.level));
+  [`fold ${it.fold}`, it.work, isErr(it) ? (it.real ? "실제 오류" : "합성 오류") : (it.real ? "실제 정상 쌍" : "합성 작업 회차 정상 쌍"), it.src]
+    .forEach(t => tags.append(el("span", "tag", t)));
+  A.append(tags);
+  A.append(el("div", "note", LV[it.level].d));
+  A.append(el("div", "memo", "팀원 메모: " + (it.memo || "(메모 없음)")));
+  const rows = FIELDS.map(f => { const [m, c] = mark(it, f); return { cells: [f, it.gold[f] ?? "", it.answer[f] ?? "", { v: m, cls: "m " + c }] }; });
+  const t = table(["항목", "정답", "모델 답", "일치"], rows); t.classList.add("cmp"); A.append(t);
+  A.append(el("div", "note", isErr(it)
+    ? "일치: 차이=「있음」 맞음, 종류=좌우/생성소멸 맞음, 부위=종류와 부위 모두 맞음, 근거=설명이 정답과 같은 차이를 가리킴. 판정은 Claude(사람 확인 전)."
+    : "정상 쌍: 모델이 「있음」이라고 하면 오탐(✗)입니다."));
+  A.append(el("div", "id", it.id));
+  P.append(imgs, A);
+}
+
+function setView(v) {
+  view = v;
+  $("sum").hidden = v !== "sum"; $("pair").hidden = v !== "pair";
+  $("vSum").classList.toggle("on", v === "sum"); $("vPair").classList.toggle("on", v === "pair");
+  if (v === "pair") renderPair();
+  document.querySelector("main").scrollTop = 0;
+}
+$("vSum").addEventListener("click", () => setView("sum"));
+$("vPair").addEventListener("click", () => setView("pair"));
+$("prev").addEventListener("click", () => { if (view !== "pair") setView("pair"); else { pos--; renderPair(); } });
+$("next").addEventListener("click", () => { if (view !== "pair") setView("pair"); else { pos++; renderPair(); } });
+$("zoom").addEventListener("click", () => { $("zoom").style.display = "none"; });
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === "Escape") { $("zoom").style.display = "none"; return; }
+  if (e.key === "t" || e.key === "T") { setView(view === "sum" ? "pair" : "sum"); return; }
+  if (view !== "pair") return;
+  if (e.key === "ArrowRight") { pos++; renderPair(); }
+  if (e.key === "ArrowLeft") { pos--; renderPair(); }
+});
+
+fillFilter(); renderSum(); setView("sum");
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+ "purpose": "half_lr: 실제 좌우·손·팔 train 29 → 15",
+ "seed": 20261130,
+ "by_work": {
+  "복학왕": {
+   "real_lr_hand": 6,
+   "dropped": 3,
+   "kept": 3
+  },
+  "사신소년_1부": {
+   "real_lr_hand": 1,
+   "dropped": 0,
+   "kept": 1
+  },
+  "사신소년_2부": {
+   "real_lr_hand": 22,
+   "dropped": 11,
+   "kept": 11
+  }
+ },
+ "drop_ids": [
+  "err_1bc8df81615aec41_r35",
+  "err_56ab3b7c903a9a7b_r28",
+  "err_6625680611d49559_r51",
+  "err_6625680611d49559_r55",
+  "err_87df59bb2ab7d6f8_r15",
+  "err_a144b23eb9a6cf25_r17",
+  "err_abf9b438669b20f6_r39",
+  "err_bf123a068e30d18e_r77",
+  "err_d6b57683fec98850_r68",
+  "err_d75966ee681869dc_r76",
+  "err_eb5fc837d3ae3d68_r16",
+  "err_f9e2052504a9013f_r73_74",
+  "err_ff36b12a8e43969c_r65",
+  "err_ff36b12a8e43969c_r66"
+ ]
+}

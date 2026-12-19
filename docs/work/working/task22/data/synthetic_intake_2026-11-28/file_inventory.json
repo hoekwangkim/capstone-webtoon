@@ -1,0 +1,10 @@
+{
+  "root": "/Users/a/Google Drive/My Drive/캡디_웹툰 테스트/webtoon_data",
+  "source_workbook": "합성오류_목록.xlsx",
+  "workbook_sha256": "8321a8e9b7c2bb445a90040b8ec9d41bb66f661bd44412388e53bfa61a179ddd",
+  "listed_image_paths": 494,
+  "existing_image_paths": 494,
+  "unlisted_files": [],
+  "missing_files": [],
+  "reserved_hash_files": 80
+}

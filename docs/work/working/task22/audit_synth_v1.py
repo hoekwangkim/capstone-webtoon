@@ -62,7 +62,35 @@ def drive_path(drive, win):
     return drive.joinpath(*parts[i:]), nfc("/".join(parts[i:]))
 
 
-def parse_rows(xlsx):
+CTX = r"문맥 재검수\((\d+)\): ([^\n]+)\n([^\n]*)"
+RECORD_SPLIT = r"\n\s*(?:수정 전 기록|이전 기록|이전 제작·검토 기록)"
+REF_LINE = r"(?:회차 내 기준컷|회차 내 (?:별도 )?미수정 비교|미수정 기준)"
+
+
+def latest_context(memo, top, loc):
+    """2026-11-28 이후 메모는 최신 기록이 맨 위에 있고 이전 기록이 아래에 이어집니다.
+    최신 기록의 문맥 판정을 먼저 쓰고, 없으면 팀원이 적은 현재 상태('위치 확인' 열)로 판단합니다.
+    - 검토·재승인 대기, 판정 보류 → 그대로 보류
+    - 기존 이미지·대상 유지 → 이전 문맥 판정 그대로(팀원 기록: 사용자 승인을 새 독립 검증 통과로 바꾸지 않음)
+    - 사용자 승인 완료 + 별도 미수정 근거 확보 → 적합(보류 사유였던 독립 기준컷을 팀원이 확보하고 승인함)
+    - 그 외(근거 보완만 있고 승인 표기 없음 등) → 승인 표기 없음으로 보류"""
+    m = re.search(CTX, top)
+    if m:
+        return m.group(2).strip(), m.group(3).strip(), f"최신 기록 문맥 재검수 {m.group(1)}"
+    old = re.search(CTX, memo)
+    loc = loc or ""
+    if re.search(r"검토 대기|재승인 대기", loc):
+        return "팀원 검토 대기", loc, "팀원 최신 상태(위치 확인 열)"
+    if "판정 보류" in loc:
+        return "판정 보류", loc, "팀원 최신 상태(위치 확인 열)"
+    if "기존 이미지·대상 유지" in loc and old:
+        return old.group(2).strip(), old.group(3).strip(), f"기존본 유지 승인, 이전 문맥 재검수 {old.group(1)} 판정 유지"
+    if "사용자 승인 완료" in loc and "별도 미수정 근거 확보" in loc:
+        return "적합", loc, "팀원 최신 상태(위치 확인 열): 사용자 승인 완료·별도 미수정 근거 확보"
+    return "승인 표기 없음", loc, "팀원 최신 상태(위치 확인 열)"
+
+
+def parse_rows(xlsx, latest=False):
     wb = openpyxl.load_workbook(xlsx, data_only=True)
     eps = {}
     for r in list(wb["회차목록"].iter_rows(values_only=True))[1:]:
@@ -73,17 +101,30 @@ def parse_rows(xlsx):
         r = tuple(nfc(v) if isinstance(v, str) else v for v in r)
         if i == 1 or not any(v is not None for v in r):
             continue
+        if latest and r[0] not in WORK_DIRS:
+            continue  # 형식이 다른 작품(소녀의 세계)은 별도 감사
         memo = r[10] or ""
         sid = re.match(r"(S\d+)", memo).group(1)
-        ctx = re.search(r"문맥 재검수\((\d+)\): ([^\n]+)\n([^\n]*)", memo)
-        ref = re.search(r"회차 내 기준컷: ([^\n]+)", memo).group(1)
+        if latest:
+            top = re.split(RECORD_SPLIT, memo)[0]
+            verdict, note, source = latest_context(memo, top, r[13])
+            lines = [ln for ln in top.split("\n") if re.search(REF_LINE, ln)]
+            if not any(re.search(r"P\d+ ?\[", ln) for ln in lines):
+                lines = re.findall(r"회차 내 기준컷: ([^\n]+)", memo)[:1]
+            ref = " / ".join(lines)
+            sha = re.search(r"(?:원본|원고) SHA-256:? ([0-9a-f]{64})", top) or \
+                re.search(r"(?:원본|원고) SHA-256:? ([0-9a-f]{64})", memo)
+        else:
+            ctx = re.search(CTX, memo)
+            verdict, note, source = ctx.group(2).strip(), ctx.group(3).strip(), None
+            ref = re.search(r"회차 내 기준컷: ([^\n]+)", memo).group(1)
+            sha = re.search(r"(?:원본|원고) SHA-256 ([0-9a-f]{64})", memo)
         refs = [{"P": m.group(1), "box": [int(x) for x in m.group(2).split(",")]}
-                for m in re.finditer(r"(P\d+) \[([\d, ]+)\]", ref)]
-        sha = re.search(r"(?:원본|원고) SHA-256 ([0-9a-f]{64})", memo)
+                for m in re.finditer(r"(P\d+) ?\[([\d, ]+)\]" if latest else r"(P\d+) \[([\d, ]+)\]", ref)]
         rows.append({"xlsx_row": i, "case_id": sid, "work": r[0], "episode_label": str(r[1]),
                      "error_win": r[2], "normal_win": r[3], "code": r[4], "person": r[5], "part": r[6],
                      "prop": r[7], "change": r[8], "y0": int(r[11]), "y1": int(r[12]), "location_check": r[13],
-                     "context_verdict": ctx.group(2).strip(), "context_note": ctx.group(3).strip(),
+                     "context_verdict": verdict, "context_note": note, "context_source": source,
                      "ref_text": ref, "refs": refs, "memo_original_sha": sha.group(1) if sha else None,
                      "name_unconfirmed": "이름 미확인" in memo,
                      "episode_meta": eps.get((r[0], "0.0" if str(r[1]) == "프롤로그" else str(r[1])))})
@@ -120,10 +161,10 @@ def locate(orig, cut, y0):
     return None
 
 
-def main(drive, outputs, out):
+def main(drive, outputs, out, xlsx=None, latest_record=False):
     out.mkdir(exist_ok=False)
-    xlsx = drive / "합성오류_목록.xlsx"
-    rows = parse_rows(xlsx)
+    xlsx = xlsx or drive / "합성오류_목록.xlsx"
+    rows = parse_rows(xlsx, latest_record)
     keys, drive_files = existing_keys(outputs, drive)
     heldout = {(nfc(x[0]), x[1]) for x in json.loads((outputs / "sft_sheet_v1/protocol.json").read_text())["heldout_episodes"]}
     sft_eps = {k.split(":", 1)[1]: v for k, v in keys.items() if k.startswith("episode:")}
@@ -326,7 +367,8 @@ def main(drive, outputs, out):
                 "cut_y_range_in_episode": [c["y0"], c["y1"]],
                 "label_evidence": {"production": "팀원 제작 합성(제작 의도로 정답 지정)",
                                    "user_approval": "2026-11-27 사용자(팀원) 승인 기록",
-                                   "context_review": f"문맥 재검수 20261127: {c['context_verdict']}(검수 주체 미기재)",
+                                   "context_review": (f"{c['context_source']}: {c['context_verdict']}" if c.get("context_source")
+                                                      else f"문맥 재검수 20261127: {c['context_verdict']}(검수 주체 미기재)"),
                                    "context_note": c["context_note"]},
                 "box": {"status": "확인 필요", "reason": "대상 인물 box 없음(metadata.json·검토자료 미업로드). 변경 영역 bbox만 픽셀 diff로 산출",
                         "change_bbox_in_check_cut": ci.get("change_bbox_in_cut")},
@@ -424,4 +466,7 @@ if __name__ == "__main__":
     p.add_argument("--drive", type=Path, required=True)
     p.add_argument("--outputs", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--xlsx", type=Path, help="기본값: <drive>/합성오류_목록.xlsx")
+    p.add_argument("--latest-record", action="store_true",
+                   help="2026-11-28 이후 누적 메모 형식: 최신 기록 기준으로 문맥 판정·기준컷을 읽고 WORK_DIRS 밖 작품은 건너뜀")
     main(**vars(p.parse_args()))

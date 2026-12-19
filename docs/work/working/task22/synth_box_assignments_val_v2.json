@@ -1,0 +1,274 @@
+{
+ "S023": {
+  "query": [
+   0,
+   225,
+   1000,
+   910
+  ],
+  "ref": [
+   0,
+   320,
+   890,
+   845
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S025": {
+  "query": [
+   180,
+   30,
+   1000,
+   1000
+  ],
+  "ref": [
+   0,
+   235,
+   680,
+   877
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S044": {
+  "query": [
+   0,
+   180,
+   1000,
+   850
+  ],
+  "ref": [
+   0,
+   125,
+   1000,
+   960
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S051": {
+  "query": [
+   0,
+   45,
+   1000,
+   680
+  ],
+  "ref": [
+   0,
+   310,
+   760,
+   740
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S054": {
+  "query": [
+   300,
+   275,
+   700,
+   785
+  ],
+  "ref": [
+   235,
+   300,
+   900,
+   648
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S076": {
+  "query": [
+   159,
+   350,
+   825,
+   785
+  ],
+  "ref": [
+   595,
+   280,
+   960,
+   530
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": "REF 오른쪽 위 인서트(꽃 장식·회색 높은 깃)로 매칭. 아래 춤추는 뒷모습 인물(금색 견장·긴 흑발)도 동일인일 수 있음"
+ },
+ "S085": {
+  "query": [
+   5,
+   340,
+   610,
+   885
+  ],
+  "ref": [
+   375,
+   165,
+   815,
+   840
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S099": {
+  "query": [
+   115,
+   80,
+   392,
+   565
+  ],
+  "ref": [
+   0,
+   165,
+   630,
+   897
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S109": {
+  "query": [
+   485,
+   45,
+   820,
+   775
+  ],
+  "ref": [
+   115,
+   165,
+   392,
+   800
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": "REF 왼쪽 인서트는 짧은 머리, QUERY는 긴 포니테일 — 하늘색 셔츠로 매칭"
+ },
+ "S121": {
+  "query": [
+   10,
+   180,
+   525,
+   895
+  ],
+  "ref": [
+   770,
+   230,
+   1000,
+   905
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": "REF 오른쪽 컷의 흑발·붉은 단추 깃 인물로 매칭(왼쪽 컷 하단 붉은 단추 코트도 같은 인물일 수 있음)"
+ },
+ "S127": {
+  "query": [
+   125,
+   150,
+   725,
+   897
+  ],
+  "ref": [
+   80,
+   112,
+   268,
+   422
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ },
+ "S148": {
+  "query": [
+   425,
+   160,
+   1000,
+   985
+  ],
+  "ref": [
+   110,
+   125,
+   900,
+   1000
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": false,
+  "note": "REF는 옆얼굴 상반신, 들어 올린 손의 손목이 소매·컷 하단에 가려 팔찌 유무 판단 어려움"
+ },
+ "S159": {
+  "query": [
+   260,
+   15,
+   965,
+   985
+  ],
+  "ref": [
+   310,
+   0,
+   1000,
+   1000
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": false,
+  "note": "REF는 옆얼굴이라 한쪽 뺨만 보이고 그 뺨에 점 없음, 반대쪽 뺨은 안 보임"
+ },
+ "S161": {
+  "query": [
+   5,
+   115,
+   665,
+   975
+  ],
+  "ref": [
+   160,
+   100,
+   580,
+   705
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": "REF에서는 젓가락이 아니라 펜을 든 손이 보임"
+ },
+ "S171": {
+  "query": [
+   75,
+   262,
+   515,
+   982
+  ],
+  "ref": [
+   215,
+   130,
+   680,
+   950
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": "REF 인물은 짧은 머리, QUERY는 머리띠·긴 머리 — 같은 더플코트로 매칭"
+ },
+ "S188": {
+  "query": [
+   405,
+   255,
+   960,
+   980
+  ],
+  "ref": [
+   90,
+   8,
+   1000,
+   945
+  ],
+  "ref_identity": "clear",
+  "attribute_visible_in_ref": true,
+  "note": ""
+ }
+}

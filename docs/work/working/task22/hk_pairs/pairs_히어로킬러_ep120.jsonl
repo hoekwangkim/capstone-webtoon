@@ -1,0 +1,52 @@
+{"episode": "히어로킬러/ep120", "query": {"piece": 2, "y0": 1623, "y1": 2708, "i": 0, "box": [158, 211, 552, 916], "score": 0.831}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 3, "y0": 2892, "y1": 4353, "i": 0, "box": [7, 275, 689, 1160], "score": 0.377}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 4, "y0": 4744, "y1": 5747, "i": 0, "box": [5, 231, 575, 850], "score": 0.713}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 4, "y0": 4744, "y1": 5747, "i": 1, "box": [570, 580, 690, 1000], "score": 0.539}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 5, "y0": 6268, "y1": 7133, "i": 0, "box": [0, 78, 689, 863], "score": 0.725}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 6, "y0": 7466, "y1": 8271, "i": 0, "box": [499, 324, 690, 737], "score": 0.737}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 6, "y0": 7466, "y1": 8271, "i": 1, "box": [16, 209, 322, 799], "score": 0.509}, "prev": {"piece": 3, "y0": 2892, "y1": 4353, "i": 0, "box": [7, 275, 689, 1160]}, "dist": 0.0429}
+{"episode": "히어로킬러/ep120", "query": {"piece": 7, "y0": 8522, "y1": 11124, "i": 0, "box": [0, 1543, 689, 2295], "score": 0.602}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 10, "y0": 18049, "y1": 19068, "i": 0, "box": [0, 268, 336, 855], "score": 0.849}, "prev": {"piece": 3, "y0": 2892, "y1": 4353, "i": 0, "box": [7, 275, 689, 1160]}, "dist": 0.0557}
+{"episode": "히어로킬러/ep120", "query": {"piece": 10, "y0": 18049, "y1": 19068, "i": 1, "box": [312, 335, 690, 856], "score": 0.827}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 11, "y0": 19226, "y1": 20290, "i": 0, "box": [469, 159, 690, 792], "score": 0.585}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 12, "y0": 20544, "y1": 21848, "i": 0, "box": [317, 267, 690, 1037], "score": 0.669}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 13, "y0": 22016, "y1": 22645, "i": 0, "box": [1, 1, 688, 388], "score": 0.484}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 15, "y0": 23430, "y1": 24213, "i": 0, "box": [2, 99, 689, 781], "score": 0.593}, "prev": {"piece": 5, "y0": 6268, "y1": 7133, "i": 0, "box": [0, 78, 689, 863]}, "dist": 0.0562}
+{"episode": "히어로킬러/ep120", "query": {"piece": 18, "y0": 26775, "y1": 28216, "i": 0, "box": [1, 169, 690, 1197], "score": 0.729}, "prev": {"piece": 10, "y0": 18049, "y1": 19068, "i": 1, "box": [312, 335, 690, 856]}, "dist": 0.0779}
+{"episode": "히어로킬러/ep120", "query": {"piece": 19, "y0": 28451, "y1": 29647, "i": 0, "box": [361, 547, 425, 748], "score": 0.795}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 19, "y0": 28451, "y1": 29647, "i": 1, "box": [296, 509, 373, 729], "score": 0.787}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 19, "y0": 28451, "y1": 29647, "i": 2, "box": [418, 533, 468, 684], "score": 0.766}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 20, "y0": 29964, "y1": 30933, "i": 0, "box": [131, 177, 690, 786], "score": 0.805}, "prev": {"piece": 2, "y0": 1623, "y1": 2708, "i": 0, "box": [158, 211, 552, 916]}, "dist": 0.0917}
+{"episode": "히어로킬러/ep120", "query": {"piece": 21, "y0": 31010, "y1": 32009, "i": 0, "box": [2, 97, 686, 802], "score": 0.424}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 23, "y0": 33295, "y1": 34309, "i": 0, "box": [0, 2, 690, 1013], "score": 0.961}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 24, "y0": 34973, "y1": 35700, "i": 0, "box": [4, 2, 690, 725], "score": 0.918}, "prev": {"piece": 10, "y0": 18049, "y1": 19068, "i": 1, "box": [312, 335, 690, 856]}, "dist": 0.0862}
+{"episode": "히어로킬러/ep120", "query": {"piece": 25, "y0": 35925, "y1": 37960, "i": 0, "box": [4, 216, 654, 1784], "score": 0.499}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 27, "y0": 38999, "y1": 39711, "i": 0, "box": [1, 3, 688, 697], "score": 0.359}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 28, "y0": 40068, "y1": 42453, "i": 0, "box": [0, 1340, 690, 2253], "score": 0.91}, "prev": {"piece": 23, "y0": 33295, "y1": 34309, "i": 0, "box": [0, 2, 690, 1013]}, "dist": 0.0346}
+{"episode": "히어로킬러/ep120", "query": {"piece": 28, "y0": 40068, "y1": 42453, "i": 1, "box": [6, 185, 690, 951], "score": 0.817}, "prev": {"piece": 5, "y0": 6268, "y1": 7133, "i": 0, "box": [0, 78, 689, 863]}, "dist": 0.0824}
+{"episode": "히어로킬러/ep120", "query": {"piece": 30, "y0": 44115, "y1": 45105, "i": 0, "box": [146, 12, 690, 982], "score": 0.919}, "prev": {"piece": 28, "y0": 40068, "y1": 42453, "i": 1, "box": [6, 185, 690, 951]}, "dist": 0.0694}
+{"episode": "히어로킬러/ep120", "query": {"piece": 31, "y0": 45206, "y1": 46096, "i": 0, "box": [463, 355, 690, 878], "score": 0.875}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 31, "y0": 45206, "y1": 46096, "i": 1, "box": [122, 225, 515, 878], "score": 0.768}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 32, "y0": 46407, "y1": 47182, "i": 0, "box": [85, 283, 255, 721], "score": 0.843}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 32, "y0": 46407, "y1": 47182, "i": 1, "box": [214, 358, 355, 722], "score": 0.801}, "prev": {"piece": 19, "y0": 28451, "y1": 29647, "i": 2, "box": [418, 533, 468, 684]}, "dist": 0.0746}
+{"episode": "히어로킬러/ep120", "query": {"piece": 33, "y0": 47518, "y1": 48270, "i": 0, "box": [2, 121, 689, 749], "score": 0.908}, "prev": {"piece": 28, "y0": 40068, "y1": 42453, "i": 1, "box": [6, 185, 690, 951]}, "dist": 0.09}
+{"episode": "히어로킬러/ep120", "query": {"piece": 34, "y0": 48647, "y1": 49829, "i": 0, "box": [0, 0, 690, 1116], "score": 0.8}, "prev": {"piece": 23, "y0": 33295, "y1": 34309, "i": 0, "box": [0, 2, 690, 1013]}, "dist": 0.052}
+{"episode": "히어로킬러/ep120", "query": {"piece": 36, "y0": 52282, "y1": 53028, "i": 0, "box": [131, 422, 225, 690], "score": 0.75}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 36, "y0": 52282, "y1": 53028, "i": 1, "box": [463, 466, 635, 707], "score": 0.321}, "prev": {"piece": 19, "y0": 28451, "y1": 29647, "i": 2, "box": [418, 533, 468, 684]}, "dist": 0.0805}
+{"episode": "히어로킬러/ep120", "query": {"piece": 37, "y0": 53523, "y1": 54230, "i": 0, "box": [0, 1, 488, 706], "score": 0.629}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 38, "y0": 54397, "y1": 55267, "i": 0, "box": [113, 107, 690, 834], "score": 0.443}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 41, "y0": 57435, "y1": 58736, "i": 0, "box": [250, 458, 448, 808], "score": 0.814}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 44, "y0": 62333, "y1": 63373, "i": 0, "box": [0, 150, 546, 1023], "score": 0.734}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 45, "y0": 63885, "y1": 64797, "i": 0, "box": [297, 521, 411, 737], "score": 0.754}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 45, "y0": 63885, "y1": 64797, "i": 1, "box": [0, 11, 337, 826], "score": 0.677}, "prev": {"piece": 27, "y0": 38999, "y1": 39711, "i": 0, "box": [1, 3, 688, 697]}, "dist": 0.1005}
+{"episode": "히어로킬러/ep120", "query": {"piece": 46, "y0": 64947, "y1": 68534, "i": 0, "box": [0, 2394, 689, 3586], "score": 0.32}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 48, "y0": 69769, "y1": 73173, "i": 0, "box": [480, 2036, 666, 2326], "score": 0.409}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 48, "y0": 69769, "y1": 73173, "i": 1, "box": [40, 1566, 673, 2560], "score": 0.402}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 48, "y0": 69769, "y1": 73173, "i": 2, "box": [0, 2698, 689, 3354], "score": 0.304}, "prev": {"piece": 46, "y0": 64947, "y1": 68534, "i": 0, "box": [0, 2394, 689, 3586]}, "dist": 0.0866}
+{"episode": "히어로킬러/ep120", "query": {"piece": 50, "y0": 73971, "y1": 76738, "i": 0, "box": [3, 1277, 690, 2739], "score": 0.656}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 50, "y0": 73971, "y1": 76738, "i": 1, "box": [340, 77, 626, 418], "score": 0.534}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 52, "y0": 80108, "y1": 80774, "i": 0, "box": [119, 59, 353, 357], "score": 0.858}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 52, "y0": 80108, "y1": 80774, "i": 1, "box": [340, 10, 690, 455], "score": 0.311}, "prev": {"piece": 48, "y0": 69769, "y1": 73173, "i": 0, "box": [480, 2036, 666, 2326]}, "dist": 0.0763}
+{"episode": "히어로킬러/ep120", "query": {"piece": 55, "y0": 83403, "y1": 87836, "i": 0, "box": [1, 927, 689, 2152], "score": 0.534}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 58, "y0": 92913, "y1": 93502, "i": 0, "box": [154, 184, 683, 588], "score": 0.827}, "prev": null, "dist": null}
+{"episode": "히어로킬러/ep120", "query": {"piece": 60, "y0": 95188, "y1": 96309, "i": 0, "box": [2, 3, 690, 1121], "score": 0.916}, "prev": {"piece": 23, "y0": 33295, "y1": 34309, "i": 0, "box": [0, 2, 690, 1013]}, "dist": 0.0411}

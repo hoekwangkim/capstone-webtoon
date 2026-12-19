@@ -1,0 +1,415 @@
+{
+ "excluded_test_pairs": [
+  "error|83",
+  "error|85",
+  "error|86",
+  "error|87",
+  "error|88",
+  "error|89",
+  "error|91",
+  "error|92",
+  "hk_ep056_nod",
+  "hk_ep068_syn",
+  "hk_ep120_syn",
+  "hk_ep132_nod",
+  "hk_ep144_nod",
+  "hk_ep156_syn",
+  "hk_ep168_nod",
+  "hk_ep240_syn",
+  "nodiff|n01",
+  "nodiff|n06",
+  "nodiff|n14",
+  "nodiff|n15",
+  "nodiff|n24",
+  "nodiff|n40",
+  "nodiff|n51"
+ ],
+ "t44": {
+  "학습 전": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 3,
+    "typed": 3,
+    "fp": 19,
+    "precision": 0.136,
+    "recall": 0.231,
+    "f1": 0.171,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 1,
+    "typed": 1,
+    "fp": 15,
+    "precision": 0.062,
+    "recall": 0.2,
+    "f1": 0.095,
+    "chance_precision": 0.135
+   }
+  },
+  "train422 control": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 9,
+    "typed": 6,
+    "fp": 7,
+    "precision": 0.562,
+    "recall": 0.692,
+    "f1": 0.621,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 3,
+    "typed": 3,
+    "fp": 5,
+    "precision": 0.375,
+    "recall": 0.6,
+    "f1": 0.462,
+    "chance_precision": 0.135
+   }
+  },
+  "train422 seed2": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 5,
+    "typed": 5,
+    "fp": 6,
+    "precision": 0.455,
+    "recall": 0.385,
+    "f1": 0.417,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 2,
+    "typed": 2,
+    "fp": 5,
+    "precision": 0.286,
+    "recall": 0.4,
+    "f1": 0.333,
+    "chance_precision": 0.135
+   }
+  },
+  "train422 seed3": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 6,
+    "typed": 4,
+    "fp": 6,
+    "precision": 0.5,
+    "recall": 0.462,
+    "f1": 0.48,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 2,
+    "typed": 2,
+    "fp": 3,
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4,
+    "chance_precision": 0.135
+   }
+  },
+  "train70 s1": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 6,
+    "typed": 5,
+    "fp": 3,
+    "precision": 0.667,
+    "recall": 0.462,
+    "f1": 0.545,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 2,
+    "typed": 2,
+    "fp": 1,
+    "precision": 0.667,
+    "recall": 0.4,
+    "f1": 0.5,
+    "chance_precision": 0.135
+   }
+  },
+  "train70 s2": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 6,
+    "typed": 3,
+    "fp": 3,
+    "precision": 0.667,
+    "recall": 0.462,
+    "f1": 0.545,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 2,
+    "typed": 2,
+    "fp": 1,
+    "precision": 0.667,
+    "recall": 0.4,
+    "f1": 0.5,
+    "chance_precision": 0.135
+   }
+  },
+  "train70 s3": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 6,
+    "typed": 5,
+    "fp": 5,
+    "precision": 0.545,
+    "recall": 0.462,
+    "f1": 0.5,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 2,
+    "typed": 2,
+    "fp": 2,
+    "precision": 0.5,
+    "recall": 0.4,
+    "f1": 0.444,
+    "chance_precision": 0.135
+   }
+  },
+  "+A": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 5,
+    "typed": 5,
+    "fp": 7,
+    "precision": 0.417,
+    "recall": 0.385,
+    "f1": 0.4,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 2,
+    "typed": 2,
+    "fp": 6,
+    "precision": 0.25,
+    "recall": 0.4,
+    "f1": 0.308,
+    "chance_precision": 0.135
+   }
+  },
+  "+B": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 6,
+    "typed": 2,
+    "fp": 16,
+    "precision": 0.273,
+    "recall": 0.462,
+    "f1": 0.343,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 1,
+    "typed": 0,
+    "fp": 12,
+    "precision": 0.077,
+    "recall": 0.2,
+    "f1": 0.111,
+    "chance_precision": 0.135
+   }
+  },
+  "+A+B": {
+   "전체": {
+    "error_n": 13,
+    "nodiff_n": 39,
+    "hit": 7,
+    "typed": 5,
+    "fp": 16,
+    "precision": 0.304,
+    "recall": 0.538,
+    "f1": 0.389,
+    "chance_precision": 0.25
+   },
+   "얼굴만": {
+    "error_n": 5,
+    "nodiff_n": 32,
+    "hit": 3,
+    "typed": 3,
+    "fp": 12,
+    "precision": 0.2,
+    "recall": 0.6,
+    "f1": 0.3,
+    "chance_precision": 0.135
+   }
+  }
+ },
+ "hk": {
+  "train422 control": {
+   "전체": {
+    "error_n": 20,
+    "nodiff_n": 19,
+    "hit": 9,
+    "typed": 9,
+    "fp": 8,
+    "precision": 0.529,
+    "recall": 0.45,
+    "f1": 0.486,
+    "chance_precision": 0.513
+   },
+   "얼굴만": {
+    "error_n": 16,
+    "nodiff_n": 15,
+    "hit": 5,
+    "typed": 5,
+    "fp": 5,
+    "precision": 0.5,
+    "recall": 0.312,
+    "f1": 0.385,
+    "chance_precision": 0.516
+   }
+  },
+  "train422 seed2": {
+   "전체": {
+    "error_n": 20,
+    "nodiff_n": 19,
+    "hit": 11,
+    "typed": 8,
+    "fp": 9,
+    "precision": 0.55,
+    "recall": 0.55,
+    "f1": 0.55,
+    "chance_precision": 0.513
+   },
+   "얼굴만": {
+    "error_n": 16,
+    "nodiff_n": 15,
+    "hit": 7,
+    "typed": 4,
+    "fp": 6,
+    "precision": 0.538,
+    "recall": 0.438,
+    "f1": 0.483,
+    "chance_precision": 0.516
+   }
+  },
+  "train422 seed3": {
+   "전체": {
+    "error_n": 20,
+    "nodiff_n": 19,
+    "hit": 7,
+    "typed": 7,
+    "fp": 7,
+    "precision": 0.5,
+    "recall": 0.35,
+    "f1": 0.412,
+    "chance_precision": 0.513
+   },
+   "얼굴만": {
+    "error_n": 16,
+    "nodiff_n": 15,
+    "hit": 5,
+    "typed": 5,
+    "fp": 4,
+    "precision": 0.556,
+    "recall": 0.312,
+    "f1": 0.4,
+    "chance_precision": 0.516
+   }
+  },
+  "train70 s1": {
+   "전체": {
+    "error_n": 20,
+    "nodiff_n": 19,
+    "hit": 7,
+    "typed": 3,
+    "fp": 5,
+    "precision": 0.583,
+    "recall": 0.35,
+    "f1": 0.438,
+    "chance_precision": 0.513
+   },
+   "얼굴만": {
+    "error_n": 16,
+    "nodiff_n": 15,
+    "hit": 5,
+    "typed": 2,
+    "fp": 3,
+    "precision": 0.625,
+    "recall": 0.312,
+    "f1": 0.417,
+    "chance_precision": 0.516
+   }
+  },
+  "train70 s2": {
+   "전체": {
+    "error_n": 20,
+    "nodiff_n": 19,
+    "hit": 8,
+    "typed": 6,
+    "fp": 8,
+    "precision": 0.5,
+    "recall": 0.4,
+    "f1": 0.444,
+    "chance_precision": 0.513
+   },
+   "얼굴만": {
+    "error_n": 16,
+    "nodiff_n": 15,
+    "hit": 5,
+    "typed": 3,
+    "fp": 5,
+    "precision": 0.5,
+    "recall": 0.312,
+    "f1": 0.385,
+    "chance_precision": 0.516
+   }
+  },
+  "train70 s3": {
+   "전체": {
+    "error_n": 20,
+    "nodiff_n": 19,
+    "hit": 6,
+    "typed": 3,
+    "fp": 8,
+    "precision": 0.429,
+    "recall": 0.3,
+    "f1": 0.353,
+    "chance_precision": 0.513
+   },
+   "얼굴만": {
+    "error_n": 16,
+    "nodiff_n": 15,
+    "hit": 4,
+    "typed": 2,
+    "fp": 4,
+    "precision": 0.5,
+    "recall": 0.25,
+    "f1": 0.333,
+    "chance_precision": 0.516
+   }
+  }
+ }
+}

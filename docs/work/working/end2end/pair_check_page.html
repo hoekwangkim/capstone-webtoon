@@ -7,76 +7,146 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161816;--card:#202320;--ink:#e8ebe6;--sub:#9aa396;--line:#353a33;--accent:#6cc092;--warn:#e0b33c;--bad:#ff7a6b;--onaccent:#0f140f;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#161816;--card:#202320;--ink:#e8ebe6;--sub:#9aa396;--line:#353a33;--accent:#6cc092;--warn:#e0b33c;--bad:#ff7a6b;--onaccent:#0f140f;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 0}
-.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-h1{font-size:17px;margin:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-ui);display:flex;flex-direction:column}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px;width:100%}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:8px 0}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+h1{font-size:16px;margin:0}
 .sub{color:var(--sub);font-size:13px}
 .grow{flex:1}
-.intro{margin:14px 0;max-width:75ch}
-section.pair{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 16px}
-section.pair.done{border-color:var(--accent)}
-.pid{font:600 14px var(--f-mono);margin-bottom:6px}
-.desc{margin:0 0 8px;font-size:14px}
-.q{margin:10px 0 0;font-size:14px;font-weight:600}
-.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:640px){.imgs{grid-template-columns:1fr}}
-.imgs figure{margin:0;background:var(--bg);border-radius:8px;padding:4px}
+kbd{font:12px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+main{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:10px}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.pid{font:600 14px var(--f-mono)}
+.state{font-size:13px;color:var(--sub)}
+.state.done{color:var(--accent);font-weight:600}
+.desc{margin:0;font-size:14px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0}
+.imgs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;min-height:0}
 .imgs figcaption{font-size:13px;color:var(--sub);margin:0 0 4px 4px}
-.imgs img{display:block;width:100%;height:auto}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+.imgs img{display:block;width:100%;flex:1;min-height:0;object-fit:contain}
+.qs{padding:8px 0 4px}
+.qrow{border:2px solid transparent;border-radius:9px;padding:6px 8px;margin-bottom:4px}
+.qrow.active{border-color:var(--accent);background:var(--card)}
+.q{margin:0 0 6px;font-size:14px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
 button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:600}
 button.on.no{background:var(--bad);border-color:var(--bad)}
 button.on.hm{background:var(--warn);border-color:var(--warn)}
+button.on kbd{background:transparent;color:inherit;border-color:currentColor}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.send{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 40px}
-.send textarea{width:100%;font:12px/1.4 var(--f-mono);min-height:60px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0 10px}
+.send{background:var(--card);border-top:1px solid var(--line);padding:8px 0}
+.send textarea{width:100%;font:12px/1.4 var(--f-mono);height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px;margin-top:6px}
+.help{font-size:13px;color:var(--sub)}
+details.intro{font-size:14px;margin-top:4px}details.intro summary{cursor:pointer;font-weight:600}details.intro ul{margin:4px 0;padding-left:20px}
 </style></head><body>
-<header><div class="wrap top"><h1>__TITLE__</h1><span class="sub">빨간 테두리 두 개가 같은 인물인가</span><span class="grow"></span><span id="prog"></span></div></header>
+<header><div class="wrap">
+<div class="top"><h1>__TITLE__</h1><span class="grow"></span><span id="prog" class="sub"></span></div>
+<div class="help">왼쪽이 앞 컷, 오른쪽이 검사할 컷입니다. 테두리 안에 여러 명이면 한가운데 주된 인물을 봅니다.
+단축키: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 답 고르기 · <kbd>↑</kbd><kbd>↓</kbd> 질문 바꾸기 · <kbd>←</kbd><kbd>→</kbd> 이전/다음 쌍 · <kbd>Enter</kbd> 안 고른 쌍으로 · <kbd>C</kbd> 답 복사</div>
+__INTRO__
+<div class="bar"><i id="barfill"></i></div>
+</div></header>
 <main class="wrap">
-<div class="intro"><p>model이 "같은 인물"이라고 짝지은 두 컷입니다. 왼쪽이 앞 컷, 오른쪽이 검사할 컷입니다. 두 <b>빨간 테두리 안의 인물</b>이 같은 사람인지 골라 주세요. 다 고르면 맨 아래 「답 복사」를 눌러 Claude에게 붙여 넣어 주세요.</p>
-<p class="sub">테두리 안에 여러 명이 있으면 테두리 한가운데의 주된 인물을 기준으로 봅니다.</p></div>
-<div id="list"></div>
-<div class="send"><p><b>답 보내기</b> <span class="sub" id="sum"></span></p>
-<button type="button" id="copy">답 복사</button>
-<textarea id="out" readonly aria-label="보낼 답"></textarea><p class="sub" id="msg" role="status"></p></div>
+<div class="head"><span class="pid" id="pid"></span><span class="state" id="state"></span><p class="desc" id="desc"></p></div>
+<div class="imgs"><figure><figcaption>앞 컷</figcaption><img id="imgPrev" alt=""></figure><figure><figcaption>검사할 컷</figcaption><img id="imgCur" alt=""></figure></div>
+<div class="qs" id="qs"></div>
+<div class="nav"><button type="button" id="prev">← 이전</button><button type="button" id="next">다음 →</button><button type="button" id="todo">Enter 안 고른 쌍으로</button><span class="sub" id="sum"></span></div>
 </main>
+<div class="send"><div class="wrap"><button type="button" id="copy"><kbd>C</kbd> 답 복사</button> <span class="sub" id="msg" role="status">다 고르면 복사해서 받은 사람에게 보내 주세요.</span>
+<textarea id="out" readonly aria-label="보낼 답"></textarea></div></div>
 <script>
 const ITEMS = __ITEMS__;
 const LS = "__LSKEY__";
 const OPTS = [["same", "같은 인물", ""], ["diff", "다른 인물", "no"], ["unsure", "모르겠음", "hm"]];
 const OPTS_T = [["yes", "맞음", ""], ["no", "아님", "no"], ["unsure", "모르겠음", "hm"]];
-const keys = i => i.q2 ? [i.id + "_t", i.id] : [i.id];
-let ans = {};
+// 질문 목록: q2가 있으면 [① q2, ② 같은 인물], 없으면 [같은 인물]. 답 키는 예전과 같다(id+"_t", id).
+// 앞 컷 짝이 없는 등장(prev가 빈 값이거나 only_t)은 비교할 짝이 없으므로 ①만 묻는다. prev_label이 있으면 왼쪽 그림 이름으로 쓴다.
+const qsOf = i => i.q2 ? [[i.id + "_t", OPTS_T, i.q2]].concat(i.prev && !i.only_t ? [[i.id, OPTS, "② 왼쪽(앞 컷)과 오른쪽 빨간 테두리가 같은 인물인가"]] : [])
+                       : [[i.id, OPTS, "빨간 테두리 두 인물이 같은 사람인가"]];
+const done = i => qsOf(i).every(([k]) => ans[k]);
+let ans = {}, cur = 0, qa = 0, timer = null;
 try { ans = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { ans = {}; }
+try { cur = Math.min(ITEMS.length - 1, Math.max(0, +localStorage.getItem(LS + ":cur") || 0)); } catch (e) {}
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-function sync() {
-  try { localStorage.setItem(LS, JSON.stringify(ans)); } catch (e) {}
-  const n = ITEMS.filter(i => keys(i).every(k => ans[k])).length;
-  $("prog").textContent = `${n}/${ITEMS.length}`;
-  $("sum").textContent = n === ITEMS.length ? "모두 골랐습니다." : `${ITEMS.length - n}쌍 남음`;
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify(ans)); localStorage.setItem(LS + ":cur", cur); } catch (e) {}
+  const n = ITEMS.filter(done).length;
+  $("prog").textContent = `${cur + 1}번째 쌍 / ${ITEMS.length} · 고름 ${n}`;
+  $("barfill").style.width = `${100 * n / ITEMS.length}%`;
+  $("sum").textContent = n === ITEMS.length ? "모두 골랐습니다. C를 눌러 복사하세요." : `${ITEMS.length - n}쌍 남음`;
   $("out").value = JSON.stringify({v: 1, page: "__TITLE__", ans});
-  ITEMS.forEach(i => { const s = document.getElementById(i.id); s.classList.toggle("done", keys(i).every(k => ans[k]));
-    s.querySelectorAll("button").forEach(b => { const on = ans[b.dataset.k] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); });
 }
-ITEMS.forEach(it => {
-  const s = el("section", "pair"); s.id = it.id; s.append(el("div", "pid", it.id));
-  const g = el("div", "imgs");
-  [["앞 컷", it.prev], ["검사할 컷", it.cur]].forEach(([cap, src]) => { const f = el("figure"); f.append(el("figcaption", "", cap)); const im = el("img"); im.src = src; im.alt = `${it.id} ${cap}, 빨간 테두리가 대상 인물`; f.append(im); g.append(f); });
-  if (it.desc) s.append(el("p", "desc", it.desc));
-  s.append(g);
-  const row = (k, opts, q) => { if (q) s.append(el("p", "q", q)); const b = el("div", "btns");
-    opts.forEach(([v, name, cls]) => { const x = el("button", cls, name); x.type = "button"; x.dataset.v = v; x.dataset.k = k; x.onclick = () => { ans[k] = v; sync(); }; b.append(x); });
-    s.append(b); };
-  if (it.q2) row(it.id + "_t", OPTS_T, it.q2);
-  row(it.id, OPTS, it.q2 ? "② 왼쪽(앞 컷)과 오른쪽 빨간 테두리가 같은 인물인가" : "");
-  $("list").append(s);
+function show() {
+  const it = ITEMS[cur], qs = qsOf(it);
+  $("pid").textContent = it.id;
+  $("desc").textContent = it.desc || "";
+  $("state").textContent = done(it) ? "고름" : "안 고름";
+  $("state").className = "state" + (done(it) ? " done" : "");
+  $("imgPrev").src = it.prev; $("imgPrev").alt = `${it.id} 앞 컷, 빨간 테두리가 대상 인물`;
+  $("imgPrev").style.display = it.prev ? "" : "none";
+  $("imgPrev").previousElementSibling.textContent = it.prev ? (it.prev_label || "앞 컷") : "앞 컷 — 짝이 없는 등장입니다. ①만 고르면 됩니다.";
+  $("imgCur").src = it.cur; $("imgCur").alt = `${it.id} 검사할 컷, 빨간 테두리가 대상 인물`;
+  const box = $("qs"); box.textContent = "";
+  qs.forEach(([k, opts, q], j) => {
+    const r = el("div", "qrow" + (j === qa ? " active" : "")); r.onclick = () => { qa = j; show(); };
+    r.append(el("p", "q", q));
+    const b = el("div", "btns");
+    opts.forEach(([v, name, cls], n) => {
+      const x = el("button", cls); x.type = "button";
+      const on = ans[k] === v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on);
+      if (j === qa) { x.append(el("kbd", "", String(n + 1)), " "); }
+      x.append(name);
+      x.onclick = e => { e.stopPropagation(); qa = j; pick(n); };
+      b.append(x);
+    });
+    r.append(b); box.append(r);
+  });
+  save();
+}
+function go(i, q) { clearTimeout(timer); cur = (i + ITEMS.length) % ITEMS.length; qa = q != null ? q : firstOpen(ITEMS[cur]); show(); }
+function firstOpen(it) { const j = qsOf(it).findIndex(([k]) => !ans[k]); return j < 0 ? 0 : j; }
+function nextTodo() { for (let d = 1; d <= ITEMS.length; d++) { const i = (cur + d) % ITEMS.length; if (!done(ITEMS[i])) return go(i); } go(cur); }
+function pick(n) {
+  const it = ITEMS[cur], qs = qsOf(it), [k, opts] = qs[qa];
+  if (!opts[n]) return;
+  ans[k] = opts[n][0];
+  closeIntro();
+  // 이 쌍에 안 고른 질문이 남으면 그 질문으로, 다 골랐으면 잠깐 보여 준 뒤 다음 쌍으로 넘어간다.
+  const j = qs.findIndex(([kk]) => !ans[kk]);
+  if (j >= 0) { qa = j; show(); return; }
+  show();
+  clearTimeout(timer);
+  if (cur < ITEMS.length - 1) timer = setTimeout(() => go(cur + 1, 0), 250);
+}
+function copy() { save(); const t = $("out"); const manual = () => { t.focus(); t.select(); $("msg").textContent = "자동 복사가 막혔습니다. 선택된 글을 직접 복사해 주세요."; };
+  try { navigator.clipboard.writeText(t.value).then(() => { $("msg").textContent = "복사했습니다. 메신저에 붙여 넣어 보내 주세요."; }, manual); } catch (e) { manual(); } }
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === "TEXTAREA") return;
+  const nq = qsOf(ITEMS[cur]).length;
+  if (["1", "2", "3"].includes(e.key)) pick(+e.key - 1);
+  else if (e.key === "ArrowRight") go(cur + 1, 0);
+  else if (e.key === "ArrowLeft") go(cur - 1, 0);
+  else if (e.key === "ArrowDown") { qa = Math.min(nq - 1, qa + 1); show(); }
+  else if (e.key === "ArrowUp") { qa = Math.max(0, qa - 1); show(); }
+  else if (e.key === "Enter") nextTodo();
+  else if (e.key === "c" || e.key === "C" || e.key === "ㅊ") copy();
+  else return;
+  e.preventDefault();
 });
-$("copy").onclick = () => { sync(); const t = $("out"); const manual = () => { t.focus(); t.select(); $("msg").textContent = "자동 복사가 막혔습니다. 선택된 글을 직접 복사해 주세요."; };
-  try { navigator.clipboard.writeText(t.value).then(() => { $("msg").textContent = "복사했습니다. Claude 대화창에 붙여 넣으세요."; }, manual); } catch (e) { manual(); } };
-sync();
+$("prev").onclick = () => go(cur - 1, 0);
+$("next").onclick = () => go(cur + 1, 0);
+$("todo").onclick = nextTodo;
+$("copy").onclick = copy;
+// 안내는 처음에만 펼쳐 둔다. 하나라도 고르면 접어서 그림을 크게 보여 준다.
+function closeIntro() { const d = document.querySelector("details.intro"); if (d) d.open = false; }
+if (Object.keys(ans).length) closeIntro();
+go(cur);
 </script>
 </body></html>

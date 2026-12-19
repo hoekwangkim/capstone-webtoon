@@ -905,5 +905,53 @@
   "first_appearances": 44,
   "ccip_threshold": 0.1013,
   "sec": 59
+ },
+ "히어로킬러_ep040": {
+  "size": [
+   690,
+   121850
+  ],
+  "margin": 0,
+  "pieces_all": 65,
+  "pieces_used": 65,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 48,
+  "pairs": 23,
+  "first_appearances": 25,
+  "ccip_threshold": 0.1013,
+  "sec": 36
+ },
+ "히어로킬러_ep056": {
+  "size": [
+   690,
+   139021
+  ],
+  "margin": 0,
+  "pieces_all": 85,
+  "pieces_used": 85,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 85,
+  "pairs": 58,
+  "first_appearances": 27,
+  "ccip_threshold": 0.1013,
+  "sec": 45
+ },
+ "히어로킬러_ep108": {
+  "size": [
+   690,
+   110964
+  ],
+  "margin": 0,
+  "pieces_all": 56,
+  "pieces_used": 56,
+  "repeat_from_piece": null,
+  "repeat_y_shift": null,
+  "appearances": 50,
+  "pairs": 21,
+  "first_appearances": 29,
+  "ccip_threshold": 0.1013,
+  "sec": 29
  }
 }

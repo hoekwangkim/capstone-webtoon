@@ -20,9 +20,13 @@ from measure_cut_distance import find_root, resolve  # noqa: E402
 SEED = 20261122
 
 
-def render(bgr, side):
+def render(bgr, side, pad=None):
     im = Image.fromarray(cv2.cvtColor(bgr[side["y0"]:side["y1"]], cv2.COLOR_BGR2RGB))
     ImageDraw.Draw(im).rectangle(side["box"], outline=(255, 40, 30), width=6)
+    if pad is not None:   # 조각이 길면 인물이 작게 보이므로, 상자 둘레로 상자 크기의 pad배만큼 더 넣고 잘라 보여 준다
+        x0, y0, x1, y1 = side["box"]
+        dx, dy = (x1 - x0) * pad, (y1 - y0) * pad
+        im = im.crop((max(0, int(x0 - dx)), max(0, int(y0 - dy)), min(im.width, int(x1 + dx)), min(im.height, int(y1 + dy))))
     sc = min(1.0, 560 / im.width, 900 / im.height)
     if sc < 1:
         im = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
@@ -31,9 +35,10 @@ def render(bgr, side):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def write_page(out, items, title, lskey):
+def write_page(out, items, title, lskey, intro=""):
+    """intro: 페이지 머리에 접어 두는 안내(이 스크립트들이 쓰는 고정 HTML만 넣는다)."""
     page = open(os.path.join(HERE, "pair_check_page.html"), encoding="utf-8").read()
-    page = page.replace("__TITLE__", title).replace("__LSKEY__", lskey)
+    page = page.replace("__TITLE__", title).replace("__LSKEY__", lskey).replace("__INTRO__", intro)
     # <script> 안에 넣으므로 모델 답 글에 "</script>"가 있어도 script가 끝나지 않게 "</"를 바꾼다(JSON 값은 그대로).
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
     open(out, "w", encoding="utf-8").write(page.replace("__ITEMS__", data))

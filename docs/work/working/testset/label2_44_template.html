@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>44교시 시험셋 두 번째 확인</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; margin: 0; background: #f4f4f2; color: #1d1d1b; }
+  header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid #ddd; padding: 10px 20px; display: flex; gap: 16px; align-items: center; }
+  header h1 { font-size: 17px; margin: 0; }
+  #progress { font-size: 14px; color: #555; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid #888; border-radius: 6px; background: #fff; cursor: pointer; }
+  button.primary { background: #1d1d1b; color: #fff; border-color: #1d1d1b; }
+  main { max-width: 1300px; margin: 0 auto; padding: 16px 20px 80px; }
+  h2.part { font-size: 18px; margin: 28px 0 6px; }
+  .guide { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; margin: 16px 0; padding: 14px 16px; }
+  .card.done { border-left: 6px solid #2e7d32; }
+  .card h3 { font-size: 15px; margin: 0 0 6px; }
+  .what { font-size: 14px; margin: 0 0 8px; }
+  .imgs { display: flex; gap: 12px; align-items: flex-start; overflow-x: auto; }
+  figure { margin: 0; flex: 0 0 auto; }
+  figure img { display: block; max-width: 520px; max-height: 1100px; border: 1px solid #ccc; cursor: zoom-in; }
+  figcaption { font-size: 12px; color: #555; margin-bottom: 4px; }
+  .q { margin-top: 10px; font-size: 14px; }
+  .q > div:first-child { font-weight: 600; margin-bottom: 4px; }
+  .q label { margin-right: 12px; white-space: nowrap; display: inline-block; }
+  input[type=text] { width: 100%; font: inherit; font-size: 14px; box-sizing: border-box; padding: 4px; }
+  #zoom { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 9; overflow: auto; cursor: zoom-out; }
+  #zoom img { display: block; margin: 20px auto; max-width: 95vw; }
+</style>
+</head>
+<body>
+<header>
+  <h1>44교시 시험셋 두 번째 확인</h1>
+  <span id="progress"></span>
+  <button class="primary" id="dl">답 내려받기 (JSON)</button>
+</header>
+<main>
+  <div class="guide">
+    <b>1부</b>: 지난번 「오류 있음」으로 고른 쌍입니다. 빨간 테두리 인물에게 어떤 오류가 있는지 종류·부위·내용을 적어 주세요. 오류가 아니었다면 「오류 아님」을 고릅니다.<br>
+    <b>2부</b>: 정답지 오류 13줄의 정상 컷·오류 컷입니다. 파란 번호 상자 중 <b>오류가 난 인물</b>의 번호를 양쪽에서 하나씩 고릅니다. 상자가 그 인물을 못 잡았으면 「없음」을 고릅니다.<br>
+    그림을 누르면 크게 보입니다. 답은 브라우저에 자동 저장됩니다. 다 끝나면 「답 내려받기」를 눌러 JSON 파일을 주세요.
+  </div>
+  <h2 class="part">1부 · 오류 내용 적기</h2>
+  <div id="p1"></div>
+  <h2 class="part">2부 · 대상 인물 번호 고르기</h2>
+  <div id="p2"></div>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "label2-44-testset";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+const CODES = ["좌우", "생성소멸", "색속성", "개수", "오류 아님"];
+const PARTS = ["머리", "얼굴", "상의", "하의", "손·팔", "신발", "소품"];
+function el(tag, attrs, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const A = id => (saved[id] = saved[id] || {});
+function save() { localStorage.setItem(KEY, JSON.stringify(saved)); progress(); }
+function done1(it) { const a = saved[it.id] || {}; return a.code === "오류 아님" || (a.code && a.part && a.what); }
+function done2(it) { const a = saved[it.id] || {}; return a.normal && a.error; }
+function progress() {
+  const n = DATA.part1.filter(done1).length + DATA.part2.filter(done2).length;
+  document.getElementById("progress").textContent = `${n} / ${DATA.part1.length + DATA.part2.length} 완료`;
+  DATA.part1.forEach(it => document.getElementById(it.id).classList.toggle("done", !!done1(it)));
+  DATA.part2.forEach(it => document.getElementById(it.id).classList.toggle("done", !!done2(it)));
+}
+function radios(id, key, title, opts) {
+  const box = el("div", {class: "q"});
+  box.append(el("div", null, title));
+  for (const o of opts) {
+    const lab = el("label");
+    const r = el("input", {type: "radio", name: id + key, value: o});
+    if (A(id)[key] === o) r.checked = true;
+    r.addEventListener("change", () => { A(id)[key] = o; save(); });
+    lab.append(r, " " + o);
+    box.append(lab);
+  }
+  return box;
+}
+function text(id, key, title) {
+  const box = el("div", {class: "q"});
+  box.append(el("div", null, title));
+  const t = el("input", {type: "text"});
+  t.value = A(id)[key] || "";
+  t.addEventListener("input", () => { A(id)[key] = t.value; save(); });
+  box.append(t);
+  return box;
+}
+function card(it) {
+  const c = el("section", {class: "card", id: it.id});
+  c.append(el("h3", null, it.head));
+  if (it.what) c.append(el("div", {class: "what"}, "정답지: " + it.what));
+  const imgs = el("div", {class: "imgs"});
+  for (const [cap, src] of it.imgs) {
+    const f = el("figure"), img = el("img", {src, alt: cap, loading: "lazy"});
+    img.addEventListener("click", () => { const z = document.getElementById("zoom"); z.firstElementChild.src = src; z.style.display = "block"; });
+    f.append(el("figcaption", null, cap), img);
+    imgs.append(f);
+  }
+  c.append(imgs);
+  return c;
+}
+for (const it of DATA.part1) {
+  const c = card(it);
+  c.append(radios(it.id, "code", "① 오류 종류", CODES), radios(it.id, "part", "② 부위", PARTS),
+           text(it.id, "prop", "③ 소품이면 이름 (아니면 비워 둠)"), text(it.id, "what", "④ 무엇이 어떻게 (예: 상의 단추: 있음 → 없음)"));
+  document.getElementById("p1").append(c);
+}
+for (const it of DATA.part2) {
+  const c = card(it);
+  const nums = n => [...Array(n).keys()].map(i => String(i + 1)).concat(["없음"]);
+  c.append(radios(it.id, "normal", "① 정상 컷에서 대상 인물 번호", nums(it.nn)), radios(it.id, "error", "② 오류 컷에서 대상 인물 번호", nums(it.ne)));
+  document.getElementById("p2").append(c);
+}
+document.getElementById("zoom").addEventListener("click", e => { e.currentTarget.style.display = "none"; });
+document.getElementById("dl").addEventListener("click", () => {
+  const out = {checked_at: new Date().toISOString(), part1: DATA.part1.map(it => ({id: it.id, ...(saved[it.id] || {})})),
+               part2: DATA.part2.map(it => ({id: it.id, row: it.row, ...(saved[it.id] || {})}))};
+  const a = el("a", {href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/json"})), download: "human_44_label2.json"});
+  document.body.append(a); a.click(); a.remove();
+});
+progress();
+</script>
+</body>
+</html>

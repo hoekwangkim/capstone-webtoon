@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>작화 검수 — 데모</title>
+<style>
+/* 데모 화면 두 개를 한 페이지에 둔다(영상을 한 번에 찍기 위해).
+   1 회차 분석: 회차 한 편을 여러 줄로 펼쳐 한 화면에 다 보여 주고, 그 위에서 pipeline의 저장된 결과를 차례로 그린다
+     (훑기 → 인물 box → 같은 인물 짝 → 한 구간 확대 → 「차이 있음」 답 → 정답 오류 위치 → 정답 오류 컷 확대).
+   2 쌍 단위 검수: 대기열에서 오류 후보를 고르고 → 두 컷을 크게 비교하고 → 판정한다(중간발표 PPT 10번 「예상 화면」의 흐름).
+   두 화면은 같은 fold C 모델의 결과다. 2는 그 모델의 시험 쌍에서 고른 8쌍이고(한 쌍은 다른 작품), 쌍마다 작품 이름을 적는다.
+   화면은 1280×720(16:9) 고정 크기로 그리고 창에 맞춰 통째로 줄인다. 어떤 창에서 봐도 녹화될 모양과 같다.
+   화면 1은 시계 하나(render(t))로만 그린다. 같은 t면 늘 같은 그림이라 다시 찍어도 같고, 아무 순간이나 확인할 수 있다.
+   보이고 안 보이는 것은 class와 visibility로만 바꾼다(숨겨진 창에서는 transition이 돌지 않는다).
+   전체 자동 재생(P 키, 주소 뒤 ?auto=1)은 60초짜리 이야기다: 제작 과정 → 퀴즈(1화 손) → 실제 오류 두 쌍 → 왜 어려운가 → 자동 짝짓기 → 판정 모델 → 실제 오류를 짚은 예(2화 배낭) → 다음 목표 → 마무리.
+     영상에는 성능 수치를 넣지 않는다(2026-12-18 담당자 결정). 수치·한계는 보고서와 README에 적는다. 회차 전체의 「차이 있음」 41과 정답 오류 컷 확대는 직접 조작할 때만 나온다.
+     배낭의 답은 화면 1·2와 다른, 앞서 학습한 모델의 답이다. 회차 화면 바로 뒤에 나와서 자동으로 찾은 쌍처럼 보이기 쉬우므로, 사람이 고른 두 컷이라는 것을 그 장면 내내 자막에 적는다.
+     시계 하나(autoRender(t))로 그리고, 화면 아래 72px 띠에 자막을 넣는다. 그동안 도구 화면은 0.9배로 줄여 자막과 겹치지 않게 한다.
+   주소 뒤 ?t=초 는 그 순간의 정지 화면이다. make_video.py가 이 화면을 한 장씩 찍어 영상을 만든다. */
+:root{--bg:#0d0e11;--surface:#15171c;--line:#2a2e36;--text:#f3f2ef;--muted:#8d919b;--canvas:#1d2026;
+  --red:#ff4f45;--redbg:rgba(255,79,69,.17);--blue:#4c8dff;--green:#3ddc84;--greenbg:rgba(61,220,132,.16);--hold:#8d919b;
+  --cy:#5cc8ff;--gold:#ffd23f}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#000;overflow:hidden;color:var(--text);font:16px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+kbd{font:600 12px/1 ui-monospace,Menlo,monospace;border:1px solid currentColor;border-radius:4px;padding:2px 5px;opacity:.65}
+[hidden]{display:none !important}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--bg);overflow:hidden}
+.tool{position:absolute;inset:0;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;transform-origin:50% 0}
+/* 자동 재생: 도구 화면을 줄이고 아래에 자막 띠를 둔다 */
+.stage.auto{background:#000}
+.stage.auto .tool{transform:scale(.9);border-radius:0 0 12px 12px}
+.stage.auto .src,.stage.auto .epnote{visibility:hidden}
+.stage.auto #st4,.stage.auto .lg .vr{visibility:hidden}
+.stage.story .tool{visibility:hidden}
+.stage.story .tool *{visibility:hidden !important}
+.cap{position:absolute;left:0;right:0;bottom:0;height:72px;background:#000;display:flex;align-items:center;justify-content:center;gap:18px;white-space:nowrap}
+.cap .ph{font-size:17px;font-weight:700;border-radius:99px;padding:5px 15px;background:var(--line);color:var(--text)}
+.cap.off{visibility:hidden}
+.cap .ph.after{background:var(--green);color:#06210f}.cap .ph.lim{background:var(--gold);color:#221a00}.cap .ph.real{background:var(--red);color:#fff}.cap .ph.test{background:var(--blue);color:#fff}
+.cap .tx b{display:block;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.cap .tx small{display:block;font-size:20px;line-height:1.25;color:#c9ccd3}
+.cap .tx small:empty{display:none}
+.sc{position:absolute;left:0;top:0;width:1280px;height:648px;background:var(--bg)}
+/* 도구 화면이 아닌 장면(도입·사용 전·마무리)에서도 도구 이름이 보이게 한다 */
+.brand{position:absolute;right:28px;top:13px;display:none;align-items:center;gap:9px;font-size:16px;font-weight:600;color:var(--muted)}
+.brand .logo{width:22px;height:22px;font-size:12px;border-radius:6px}
+.stage.story .brand{display:flex}
+
+/* 제작 과정: 원통 안쪽에 세운 카드를 가운데에서 돌아본다. 카드는 얇은 세로 조각으로 나눠 휘어 보이게 한다 */
+.sc.full{height:720px}
+#s-pl{perspective:800px;overflow:hidden;background:#0d0e11}
+.plw{position:absolute;left:640px;top:392px;width:0;height:0;transform-style:preserve-3d}
+.pc{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.pc i{position:absolute;top:-220px;height:440px;left:-15.5px;width:31px;background-size:270px 440px;backface-visibility:hidden}
+.pc b{position:absolute;left:-135px;width:270px;top:238px;text-align:center;font-size:31px;white-space:nowrap}
+.pc b small{font-size:21px;color:var(--muted);margin-right:9px;font-weight:600}
+.pt{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:56px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 4px 30px #0d0e11,0 0 14px #0d0e11}
+.pt em{font-style:normal;color:var(--gold)}
+.pn{position:absolute;right:24px;top:14px;font-size:17px;color:var(--muted)}
+
+/* 퀴즈: 실제 오류 두 컷 */
+.inh{position:absolute;left:20px;top:13px;font-size:19px;font-weight:600;color:var(--muted)}
+.in2{position:absolute;top:50px;width:600px;height:500px;border-radius:14px;overflow:hidden;background:var(--canvas)}
+.in2 img{position:absolute;display:block;max-width:none}
+.in2 .hd1{position:absolute;border:4px solid var(--gold);border-radius:8px;box-shadow:0 0 0 3px rgba(0,0,0,.45)}
+.inl{position:absolute;top:560px;width:600px;text-align:center;font-size:30px;font-weight:700;line-height:1.2}
+.inl small{display:block;font-size:18px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.inl em{font-style:normal;color:var(--gold)}.inl i{font-style:normal}
+.cd{position:absolute;left:600px;top:560px;width:76px;height:76px;border-radius:50%;background:rgba(13,14,17,.92);box-shadow:0 0 0 5px #fff,0 10px 40px 8px rgba(0,0,0,.6);display:grid;place-items:center;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* 실제 오류 두 쌍 */
+.erh{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:36px;font-weight:800}
+.er{position:absolute;inset:0}
+.ci{position:absolute;border-radius:14px;overflow:hidden;background:var(--canvas)}
+.ci img{display:block;width:100%;height:100%}
+.ci u{position:absolute;border:6px solid var(--gold);border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 0 24px 4px rgba(255,210,63,.4)}
+.ci u.ds{border-style:dashed}
+.cil{position:absolute;text-align:center;font-size:26px;font-weight:700}
+.cil em{font-style:normal;color:var(--gold)}
+
+/* 배낭: 두 컷과 AI의 답 */
+.ci span{position:absolute;left:12px;top:12px;font-size:17px;font-weight:700;background:rgba(0,0,0,.74);border-radius:99px;padding:4px 14px}
+.bga{position:absolute;left:896px;top:52px;width:364px;height:572px;border-radius:20px;background:var(--surface);border:2px solid var(--blue);padding:26px 28px}
+.bga small{display:block;font-size:20px;font-weight:600;color:#a9c6ff}
+.bga h3{margin:6px 0 0;font-size:30px}
+.bga .w{margin-top:150px;text-align:center;font-size:23px;color:var(--muted);line-height:1.5}
+.bga .r{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:15px 0;margin-top:0}.bga .r:first-of-type{margin-top:20px}
+.bga .r i{font-style:normal;font-size:19px;color:var(--muted);width:50px;flex:none}.bga .r b{font-size:25px}
+.bga .q{margin-top:18px;border-radius:14px;background:rgba(255,79,69,.17);border:2px solid var(--red);padding:20px 18px;text-align:center}
+.bga .q b{display:block;font-size:34px;line-height:1.25}.bga .q span{display:block;font-size:27px;font-weight:700;margin-top:6px;color:#ffb3ae}
+
+/* 회차 13개를 한 화면에 편 벽과 큰 숫자 */
+#s-wl{overflow:hidden}
+.wli{position:absolute;left:0;top:0;transform-origin:0 0}.wli img{display:block;width:100%;height:100%}
+.wlv{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(9,10,13,.95) 30%,rgba(9,10,13,.8) 75%)}
+.wl1{position:absolute;left:0;right:0;top:84px;text-align:center;font-size:40px;font-weight:800;white-space:nowrap;text-shadow:0 2px 18px #000,0 0 6px #000}
+.wl1 em{font-style:normal;background:rgba(9,10,13,.86);border-radius:16px;padding:8px 28px}
+.wl2{position:absolute;left:0;right:0;top:142px;text-align:center;font-size:290px;line-height:1.1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--cy)}
+.wl3{position:absolute;left:0;right:0;top:484px;text-align:center;font-size:36px;font-weight:700;color:#c9ccd3}
+
+/* 퀴즈 정답: 두 컷을 같은 자리에 겹쳐 번갈아 보여 준다 */
+.bk{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.bk .im{position:absolute;left:0;top:0;transform-origin:0 0}.bk .im img{position:absolute;left:0;top:0;width:100%;height:100%}
+.bk .im u{position:absolute;border:7px solid var(--gold);border-radius:50%;box-shadow:0 0 0 4px rgba(0,0,0,.5)}
+.bkt{position:absolute;left:36px;top:30px;font-size:40px;font-weight:800;border-radius:14px;padding:8px 24px;color:#fff;background:#23262d}
+.bkt.e{background:var(--red)}
+
+/* 배낭: 배낭만 밝게 남기고 크게 */
+.sp{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.sp img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.spv{position:absolute;inset:0}
+.spt{position:absolute;left:64px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;transform-origin:0 50%}
+.spt.a{top:150px;font-size:32px;background:var(--blue);border-radius:99px;padding:8px 24px;letter-spacing:0}
+.spt.b{top:226px;font-size:104px;line-height:1.15;color:#fff}
+.spt.c{top:356px;font-size:84px;line-height:1.15;color:var(--gold)}
+.spn{position:absolute;left:20px;top:13px;font-size:19px;font-weight:600;color:#b9bdc6}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+
+/* 사용 전: 사람이 회차를 내려 본다 */
+.bfv{position:absolute;left:56px;top:24px;width:400px;height:600px;overflow:hidden;border-radius:18px;box-shadow:0 0 0 6px #2a2e36}
+.bfv img{position:absolute;left:0;width:400px;display:block}
+.bfr{position:absolute;left:510px;top:24px;width:714px}
+.bfr .n{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.bfr .n b{font-size:76px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bfr .n span{font-size:30px;color:var(--muted);font-weight:600}
+.bfs{position:absolute;transform-origin:0 0}
+.bfs img{display:block;width:100%;height:100%}
+.bfs i{position:absolute;background:rgba(13,14,17,.72)}
+.bfs u{position:absolute;border:3px solid #fff;border-radius:4px;box-shadow:0 0 16px 4px rgba(255,255,255,.5)}
+.bq{position:absolute;left:560px;width:600px;background:#fff;color:#111;font-size:30px;font-weight:700;border-radius:16px;padding:16px 26px;box-shadow:0 14px 50px 10px rgba(0,0,0,.6)}
+
+/* 판정 모델 소개: 두 컷 → 모델 → 답 */
+.mdh{position:absolute;left:40px;top:13px;font-size:19px;font-weight:600;color:var(--muted)}
+.mdi{position:absolute;left:40px;width:336px;height:280px;border-radius:12px;overflow:hidden;background:var(--canvas)}
+.mdi img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.mdi span{position:absolute;left:10px;top:10px;font-size:16px;font-weight:700;background:rgba(0,0,0,.72);border-radius:99px;padding:3px 12px}
+.mda{position:absolute;top:318px;font-size:44px;line-height:1;color:var(--muted);width:60px;text-align:center}
+.mdm{position:absolute;left:446px;top:196px;width:340px;height:290px;border-radius:20px;border:2px solid var(--blue);background:rgba(76,141,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.mdm small{font-size:19px;color:#a9c6ff;font-weight:600}.mdm b{font-size:36px;line-height:1.3}.mdm em{font-style:normal;font-size:27px;font-weight:700}
+.mdm span{font-size:19px;color:#c9ccd3;margin-top:14px;line-height:1.45}
+.mdr{position:absolute;left:856px;top:216px;width:384px;height:250px;border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:26px 30px}
+.mdr small{font-size:19px;font-weight:600;color:var(--muted)}
+.mdr b{display:block;font-size:29px;border-top:1px solid var(--line);padding:21px 0}.mdr b:first-of-type{margin-top:16px}
+
+/* 마무리 */
+#s-fn{overflow:hidden}
+.fbg{position:absolute;left:-40px;top:0;transform-origin:0 0;opacity:.13}
+.fbg img{display:block;width:100%;height:100%}
+.fc{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.fc.nm{top:128px;font-size:30px;font-weight:700;display:flex;justify-content:center;align-items:center;gap:14px}
+.fc.nm .logo{width:42px;height:42px;font-size:22px;border-radius:11px}
+.fc.l1{top:226px;font-size:66px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.fc.l1 em{font-style:normal;color:var(--gold)}
+.fc.l2{top:452px;font-size:29px;font-weight:600;color:#c9ccd3}
+
+/* 첫 화면의 큰 제목, 끝에서 다시 보여 주는 손 */
+.qt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(13,14,17,.7)}
+.qt b{display:block;font-size:124px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.qt span{display:block;font-size:42px;font-weight:700;color:var(--gold);margin-top:8px}
+.in2 .hd1.miss{border:4px dashed #c9ccd3}
+.inm{position:absolute;left:672px;top:62px;font-size:25px;font-weight:700;background:rgba(0,0,0,.82);border:2px solid #c9ccd3;border-radius:99px;padding:6px 20px}
+
+/* 앞 컷을 데려와 옆에 놓는다 */
+#bf-s{position:absolute;left:0;top:0;width:400px}
+.bfc{position:absolute;left:0;width:400px;background-repeat:no-repeat}
+#bf-qw{position:absolute;left:0;width:400px}
+.pbx{position:absolute;border:4px solid var(--cy);border-radius:8px;box-shadow:0 0 18px 3px rgba(92,200,255,.6),inset 0 0 0 1px rgba(0,0,0,.4)}
+.bft{position:absolute;font-size:19px;font-weight:700;background:rgba(0,0,0,.8);border-radius:99px;padding:5px 16px;white-space:nowrap}
+#bf-p{position:absolute;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px 10px rgba(0,0,0,.7),0 0 0 3px var(--cy)}
+#bf-p img{display:block;width:100%}
+#bf-pb{position:absolute;border:3px solid var(--cy);border-radius:3px;box-shadow:0 0 14px 4px rgba(92,200,255,.8)}
+#bf-ln{position:absolute;left:0;top:0;width:1280px;height:648px;pointer-events:none}
+#bf-ln line{stroke:var(--cy);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(92,200,255,.9))}
+.bfs svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.bfs svg line{stroke:var(--cy);stroke-width:2;opacity:.85}
+.bfx{position:absolute;left:950px;top:236px;white-space:nowrap;transform-origin:0 50%}
+.bfx b{display:block;font-size:70px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.bfx span{display:block;font-size:30px;font-weight:700;color:var(--cy)}
+.bfk{position:absolute;left:30px;top:170px;width:230px}
+.bfk small{display:block;font-size:24px;font-weight:600;color:var(--muted)}
+.bfk b{display:block;font-size:128px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:var(--cy);font-variant-numeric:tabular-nums}
+.bfk span{display:block;font-size:32px;font-weight:700}
+
+/* 배낭: 큰 글씨와 정답 위치 표시 */
+.bgt{position:absolute;left:20px;width:862px;top:240px;text-align:center;font-size:92px;font-weight:800;letter-spacing:-.02em;text-shadow:0 4px 30px #000,0 0 12px #000}
+.bgt em{font-style:normal;color:var(--cy)}
+.bgk,.spk{position:absolute;font-size:22px;font-weight:800;background:var(--gold);color:#221a00;border-radius:99px;padding:4px 16px;white-space:nowrap}
+.bgk{left:600px;top:528px}
+.spk{transform:translateX(-50%);font-size:26px;padding:6px 20px}
+
+/* 지금 어디까지 */
+.lm{position:absolute;top:36px;width:590px;height:572px;border-radius:22px;background:var(--surface);border:3px solid var(--line);padding:26px 26px;text-align:center}
+.lm h4{margin:0;font-size:38px;letter-spacing:-.01em}
+.lm small{display:block;font-size:22px;color:var(--muted);margin-top:4px}
+.lm .im{margin:22px auto 0;height:296px;display:flex;gap:12px;justify-content:center}
+.lm .im img{height:100%;border-radius:10px;display:block}
+.lm .im img.w{width:100%;object-fit:cover}
+.lm .rs{margin-top:26px;display:inline-block;font-size:40px;font-weight:800;border-radius:16px;padding:12px 30px}
+.lm.ok{border-color:var(--green)}.lm.ok .rs{background:var(--greenbg);color:var(--green)}
+.lm.no{border-color:var(--gold)}.lm.no .rs{background:rgba(255,210,63,.16);color:var(--gold)}
+#fn-w{position:absolute;inset:0;transform-origin:50% 45%}
+.wl1 i{font-style:normal;color:var(--cy)}
+
+/* 위 줄 */
+.top{display:flex;align-items:center;gap:12px;padding:11px 18px;background:var(--surface);border-bottom:1px solid var(--line);white-space:nowrap}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--text);display:grid;place-items:center;color:var(--bg);font-size:14px;font-weight:700}
+.top b{font-size:18px}
+.tabs{display:flex;background:var(--bg);border-radius:9px;padding:3px}
+.tabs button{border:0;background:none;border-radius:7px;padding:4px 12px;font-size:15px;color:var(--muted)}
+.tabs button.on{background:var(--line);color:var(--text);font-weight:600}
+.crumb{color:var(--muted)}
+.src{margin-left:auto;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.prog{display:flex;align-items:center;gap:9px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog .tr{width:90px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .tr i{display:block;height:100%;width:0;background:var(--text)}
+
+/* ── 1 회차 분석 ── */
+.ep{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
+.epl{display:flex;flex-direction:column;min-height:0;background:var(--surface);border-right:1px solid var(--line);padding:18px 18px 14px}
+.ttl small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.ttl b{display:block;font-size:22px;line-height:1.3;margin-top:2px}
+.ttl span{display:block;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cns{margin-top:16px;display:flex;flex-direction:column}
+.cn{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:11px 0 9px;border-top:1px solid var(--line);color:#4a4e58}
+.cn .lb{font-size:15px;font-weight:600;line-height:1.3;padding-bottom:9px}
+.cn .lb small{display:block;font-size:12.5px;font-weight:400}
+.cn b{font-size:50px;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cn.on{color:var(--text)}
+.cn.on .lb small{color:var(--muted)}
+.cn.cy.on b{color:var(--cy)}
+.cn.red.on b{color:var(--red)}
+.go{margin-top:auto;border:0;background:var(--text);color:var(--bg);border-radius:11px;padding:11px 0;font-size:17px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:9px}
+.epnote{font-size:13px;color:var(--muted);text-align:center;margin-top:7px}
+
+.shw{position:relative;min-width:0;min-height:0}
+.sheet{position:absolute;left:19px;top:8px}
+.sheet>img{display:block;width:100%;height:100%;border-radius:3px}
+.sheet.dim>*{opacity:.28}
+.veil{position:absolute;background:rgba(13,14,17,.74)}
+.scan{position:absolute;height:3px;margin-top:-1px;background:var(--cy);box-shadow:0 0 14px 4px rgba(92,200,255,.75);visibility:hidden}
+.sb{position:absolute;border:1.5px solid var(--cy);border-radius:2px;visibility:hidden}
+.sb.on{visibility:visible}
+.sb.red{border:2px solid var(--red);background:rgba(255,79,69,.25);box-shadow:0 0 0 1px rgba(13,14,17,.6)}
+.sheet.v .sb:not(.red){opacity:.3}
+.lk{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.lk line{stroke:var(--cy);stroke-width:1;opacity:.5;visibility:hidden}
+.lk line.on{visibility:visible}
+.wr{position:absolute;border:2.5px solid #fff;border-radius:4px;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 22px 6px rgba(255,255,255,.35);visibility:hidden}
+.wr span,.gd span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}
+.wr span{bottom:calc(100% + 9px);background:#fff;color:#111}
+.gd{position:absolute;border:3px solid var(--gold);border-radius:4px;box-shadow:0 0 0 2px rgba(13,14,17,.7),0 0 20px 5px rgba(255,210,63,.55);visibility:hidden}
+.gd span{bottom:calc(100% + 8px);background:var(--gold);color:#221a00}
+.on.wr,.on.gd,.on.scan{visibility:visible}
+
+.sum{position:absolute;left:19px;right:19px;bottom:0;height:54px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.sum .ls{flex:1;min-width:0;font-size:15.5px;line-height:1.45}
+.sum .ls b{font-weight:700}
+.sum .ls em{font-style:normal;font-weight:700;color:var(--red)}
+.sum .ls .g{font-weight:700;color:var(--gold)}
+.sum .ls .sp{display:inline-block;width:14px}
+.sum .ls .nx{color:var(--muted);font-size:14px}
+.sum .lg{flex:1;color:var(--muted);font-size:14.5px;display:flex;gap:20px;align-items:center}
+.sum .lg i{display:inline-block;width:14px;height:11px;border:1.5px solid var(--cy);border-radius:2px;margin-right:7px;vertical-align:-1px}
+.sum .lg i.l{height:0;border-width:1px 0 0;vertical-align:4px}
+.sum .lg i.r{border:2px solid var(--red);background:rgba(255,79,69,.25)}
+.sum .go{margin:0;padding:9px 16px;font-size:16px}
+.sum:not(.done) .ls,.sum:not(.done) .go{display:none}
+.sum.done .lg{display:none}
+.stage.auto .sum .ls,.stage.auto .sum .go{display:none}
+.stage.auto .sum.done .lg{display:flex}
+
+/* 구간 확대 카드 */
+.card{position:absolute;left:44px;top:14px;width:902px;height:588px;background:var(--surface);border:1px solid #3a3f49;border-radius:16px;box-shadow:0 30px 90px 20px rgba(0,0,0,.75);display:grid;grid-template-columns:444px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden;visibility:hidden}
+.card.on{visibility:visible}
+.card .hd{grid-column:1 / 3;display:flex;align-items:baseline;gap:12px;padding:11px 16px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.card .hd b{font-size:17px}
+.card .hd span{color:var(--muted);font-size:14.5px}
+.strip{position:relative;overflow:hidden;background:#34363b}
+.sin{position:absolute;left:12px;top:0;width:420px}
+.sin img{display:block;width:420px}
+.cl{position:absolute;left:-5px;right:-5px;border:2px dashed rgba(255,255,255,.75);border-radius:4px}
+.cl span{position:absolute;left:0;top:0;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;border-radius:0 0 7px 0;padding:1px 8px}
+.bx{position:absolute;border:3px solid var(--c);border-radius:4px}
+.bx span{position:absolute;right:-3px;top:-3px;background:var(--c);color:#fff;font-size:12.5px;font-weight:600;padding:0 7px;border-radius:0 4px 0 7px;white-space:nowrap}
+.bx.first{border-style:dashed}
+.bx.pd{box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.prs{display:flex;flex-direction:column;gap:5px;min-height:0;padding:12px 14px}
+.pr{display:flex;align-items:center;gap:9px;height:51px;background:var(--canvas);border-radius:10px;padding:0 11px 0 0;white-space:nowrap;overflow:hidden;visibility:hidden}
+.pr.in{visibility:visible}
+.pr i{align-self:stretch;width:5px;background:var(--c);flex:none}
+.pr img{width:41px;height:41px;border-radius:7px;object-fit:cover;flex:none;display:block}
+.pr .ar{color:var(--muted);font-size:15px}
+.pr .tx{flex:1;min-width:0;line-height:1.25}
+.pr .tx b{display:block;font-size:15.5px}
+.pr .tx small{display:block;font-size:13px;color:var(--muted)}
+.ja{font-size:13.5px;font-weight:600;border-radius:99px;padding:3px 11px;visibility:hidden}
+.pr.jd .ja{visibility:visible}
+.ja.no{background:var(--line);color:var(--muted)}.ja.yes{background:var(--red);color:#fff}
+
+/* 정답 오류 컷 확대: 모델이 가리킨 곳(빨강)과 정답지의 오류 범위(노랑)를 한 컷에서 견준다 */
+.gz{position:absolute;left:150px;top:14px;width:690px;height:588px;background:var(--surface);border:1px solid #3a3f49;border-radius:16px;box-shadow:0 30px 90px 20px rgba(0,0,0,.75);overflow:hidden;visibility:hidden}
+.gz.on{visibility:visible}
+.gz .hd{display:flex;align-items:baseline;gap:12px;padding:11px 16px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gz .hd b{font-size:17px}.gz .hd span{color:var(--muted);font-size:14.5px}
+.gzi{position:absolute;left:24px;top:56px}
+.gzi img{display:block;width:100%;height:100%;border-radius:4px}
+.gzi .rb{position:absolute;border:3px solid var(--red);background:rgba(255,79,69,.16);border-radius:3px}
+.gzi .gb{position:absolute;left:-5px;right:-5px;border:3px solid var(--gold);border-radius:5px}
+.gzl{position:absolute;height:2px;background:var(--c)}
+.gzt{position:absolute;transform:translateY(-50%);border-left:5px solid var(--c);background:var(--canvas);border-radius:0 10px 10px 0;padding:9px 16px 10px 14px;white-space:nowrap;line-height:1.25}
+.gzt small{display:block;font-size:14.5px;font-weight:600;color:var(--c)}
+.gzt b{display:block;font-size:21px}
+.gzt span{display:block;font-size:14.5px;color:var(--muted)}
+
+/* ── 2 쌍 단위 검수 ── */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:0}
+
+/* 왼쪽 대기열 */
+.q{display:flex;flex-direction:column;min-height:0;background:var(--surface);border-right:1px solid var(--line)}
+.q h2{font-size:14px;margin:0;padding:13px 14px 8px;color:var(--muted);font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:0 12px 8px;background:var(--bg);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 0;font-size:15px;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--line);color:var(--text);font-weight:600}
+.ql{flex:1;min-height:0;overflow:hidden;padding:0 8px;display:flex;flex-direction:column;gap:2px}
+.it{display:flex;align-items:center;gap:11px;border:0;background:none;border-radius:11px;padding:6px 8px;text-align:left;width:100%;white-space:nowrap}
+.it:hover{background:var(--bg)}
+.it.on{background:var(--bg);box-shadow:inset 0 0 0 2px var(--text)}
+.it .th{position:relative;width:50px;height:50px;border-radius:8px;overflow:hidden;flex:none;background:var(--canvas)}
+.it .th img{width:100%;height:100%;object-fit:cover;display:block}
+.it .dot{position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+.it .tx{min-width:0;flex:1}
+.it b{display:block;font-size:16px}
+.it small{display:block;font-size:14px;color:var(--muted)}
+.it.sus small{color:var(--red)}
+.mk{font-size:13px;font-weight:600;border-radius:99px;padding:2px 9px;flex:none}
+.mk.e{background:var(--red);color:#fff}.mk.n{background:var(--blue);color:#fff}.mk.h{background:var(--line);color:var(--hold)}
+.keys{padding:9px 14px 11px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:12px;white-space:nowrap}
+
+/* 가운데 작업 화면 */
+.work{display:flex;flex-direction:column;min-height:0;padding:14px 18px 16px;gap:12px}
+.find{display:flex;align-items:center;gap:13px;min-height:38px;white-space:nowrap}
+.chip{font-size:15px;font-weight:700;border-radius:99px;padding:5px 14px}
+.chip.sus{background:var(--red);color:#fff}.chip.none{background:var(--line);color:var(--muted)}
+.find h1{font-size:26px;margin:0}
+.find p{margin:0;color:var(--muted);font-size:19px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.find p b{color:var(--text);font-weight:600}
+.find .wk{margin-left:auto;flex:none;font-size:14.5px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.find .wk.o{color:var(--gold);border-color:rgba(255,210,63,.45)}
+.cmp{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:12px}
+.cut{position:relative;min-height:0;min-width:0;background:var(--canvas);border-radius:14px;overflow:hidden;padding:44px 14px 14px}
+.cut img{width:100%;height:100%;object-fit:contain;display:block}
+.cut span{position:absolute;left:12px;top:10px;font-size:15px;font-weight:600;background:var(--line);border-radius:99px;padding:3px 12px}
+.cut.sus{box-shadow:inset 0 0 0 2px var(--red)}
+.cut.sus span{background:var(--red);color:#fff}
+
+/* 아래 판정 줄 */
+.act{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;height:66px;white-space:nowrap}
+.act .lb{font-weight:600;margin-right:2px;font-size:17px}
+.jb{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--canvas);border-radius:10px;padding:8px 16px;font-weight:600;font-size:17px}
+.jb.e:hover,.jb.e.pick{background:var(--red);border-color:var(--red);color:#fff}
+.jb.n:hover,.jb.n.pick{background:var(--blue);border-color:var(--blue);color:#fff}
+.jb.h:hover,.jb.h.pick{background:var(--hold);border-color:var(--hold);color:#fff}
+.jb.dim{opacity:.38}
+.rev{margin-left:auto;flex:1;display:flex;align-items:center;gap:9px;min-width:0;padding-left:14px;border-left:1px solid var(--line)}
+.rev.hid{visibility:hidden}
+.rev .tg{font-size:14.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px;flex:none}
+.rev .t{flex:1;min-width:0;font-size:14.5px;color:var(--muted);line-height:1.3}
+.rev .t b{display:block;color:var(--text);font-weight:600;font-size:15.5px}
+.rev .t span{display:block;overflow:hidden;text-overflow:ellipsis}
+.res{font-size:15px;font-weight:700;border-radius:99px;padding:5px 13px;flex:none}
+.res.ok{background:var(--greenbg);color:var(--green)}.res.bad{background:var(--redbg);color:var(--red)}.res.hold{background:var(--line);color:var(--hold)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="tool" id="tool">
+<header class="top">
+  <span class="logo">검</span><b>작화 검수</b>
+  <nav class="tabs"><button id="t-ep">1 회차 분석</button><button id="t-rv">2 쌍 단위 검수</button></nav>
+  <span class="crumb" id="crumb"></span>
+  <span class="src" id="src"></span>
+  <span class="prog" id="prog"><span id="ptx"></span><span class="tr"><i id="pbar"></i></span></span>
+</header>
+
+<div class="ep" id="ep">
+  <aside class="epl">
+    <div class="ttl"><small>회차 원고</small><b id="e-name"></b><span id="e-size"></span></div>
+    <div class="cns">
+      <div class="cn" id="st1"><span class="lb">컷 분할</span><b id="c1">0</b></div>
+      <div class="cn cy" id="st2"><span class="lb">인물 탐지<small>몸 + 머리 탐지기</small></span><b id="c2">0</b></div>
+      <div class="cn cy" id="st3"><span class="lb">같은 인물 짝<small>앞선 등장과 한 쌍</small></span><b id="c3">0</b></div>
+      <div class="cn red" id="st4"><span class="lb">「차이 있음」<small>모델이 그렇게 답한 쌍</small></span><b id="c4">0</b></div>
+    </div>
+    <button class="go" id="go"></button>
+    <div class="epnote">저장된 실행 결과 · <kbd>P</kbd> 전체 자동 재생</div>
+  </aside>
+  <div class="shw">
+    <div class="sheet" id="sheet"></div>
+    <div class="sum" id="sum">
+      <div class="lg"><span><i></i>찾은 인물</span><span><i class="l"></i>같은 인물 짝</span><span class="vr"><i class="r"></i>모델이 「차이 있음」이라 답한 쌍</span></div>
+      <div class="ls" id="e-ls"></div>
+      <button class="go" id="next">쌍 단위 검수 보기 <kbd>Enter</kbd></button>
+    </div>
+    <div class="card" id="card">
+      <div class="hd"><b id="k-ttl"></b><span>같은 인물의 앞선 등장과 짝을 짓고, 쌍마다 모델이 차이를 판정합니다</span></div>
+      <div class="strip" id="strip"><div class="sin" id="sin"></div></div>
+      <div class="prs" id="prs"></div>
+    </div>
+    <div class="gz" id="gz"></div>
+  </div>
+</div>
+
+<div class="main" id="rv" hidden>
+  <aside class="q">
+    <h2>검수 대기열</h2>
+    <div class="seg"><button id="f-cand"></button><button id="f-all"></button></div>
+    <div class="ql" id="ql"></div>
+    <div class="keys"><span><kbd>↑</kbd> <kbd>↓</kbd> 이동</span><span><kbd>A</kbd> 후보 / 전체</span></div>
+  </aside>
+  <section class="work">
+    <div class="find"><span class="chip" id="chip"></span><h1 id="ttl"></h1><p id="why"></p><span class="wk" id="wk"></span></div>
+    <div class="cmp">
+      <div class="cut"><span>기준 컷 · 앞선 등장</span><img id="img0" alt="기준 컷"></div>
+      <div class="cut" id="cut1"><span id="cap1"></span><img id="img1" alt="검사 컷"></div>
+    </div>
+    <div class="act">
+      <span class="lb">판정</span>
+      <button class="jb e" data-v="e">오류 <kbd>1</kbd></button>
+      <button class="jb n" data-v="n">정상 <kbd>2</kbd></button>
+      <button class="jb h" data-v="h">보류 <kbd>3</kbd></button>
+      <div class="rev hid" id="rev"><span class="tg">데모용 정답</span><div class="t"><b id="gold"></b><span id="goldsub"></span></div><span class="res" id="mine"></span><span class="res" id="res"></span></div>
+    </div>
+  </section>
+</div>
+</div>
+<div class="sc full" id="s-pl" hidden></div>
+<div class="sc" id="s-in" hidden></div>
+<div class="sc" id="s-er" hidden></div>
+<div class="sc" id="s-bf" hidden></div>
+<div class="sc" id="s-md" hidden></div>
+<div class="sc" id="s-bg" hidden></div>
+<div class="sc full" id="s-fn" hidden></div>
+<div class="sc" id="s-wl" hidden></div>
+<div class="sc" id="s-lm" hidden></div>
+<div class="flash" id="flash" hidden></div>
+<div class="brand"><span class="logo">검</span>작화 검수</div>
+<div class="cap" id="cap" hidden><span class="ph" id="cap-p"></span><div class="tx"><b id="cap-a"></b><small id="cap-b"></small></div></div>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const P = DATA.pairs, E = DATA.ep, SH = E.sheet, $ = id => document.getElementById(id);
+const num = n => n.toLocaleString('en-US');
+const clamp = x => Math.max(0, Math.min(1, x));
+let scene = 'ep';
+
+function fit(){ const s = Math.min(innerWidth / 1280, innerHeight / 720); $('stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
+function show(s){
+  scene = s;
+  $('ep').hidden = s !== 'ep'; $('rv').hidden = s !== 'rv'; $('prog').hidden = s !== 'rv';
+  $('t-ep').className = s === 'ep' ? 'on' : ''; $('t-rv').className = s === 'rv' ? 'on' : '';
+  // 화면 2는 쌍 단위 판정이라는 것을 위 줄에 항상 적는다.
+  $('crumb').textContent = s === 'ep' ? `${E.work} · ${E.no}화` : `별도 시험 · 시험 쌍 가운데 고른 ${P.length}개`;
+  $('src').textContent = s === 'ep' ? '회차 전체 pipeline · 저장된 결과 · fold C 모델 + 머리 탐지기' : '쌍 단위 판정 · 저장된 결과 · fold C 모델';
+}
+
+/* ── 1 회차 분석 ── */
+// 시간표(초). Enter를 누른 때가 0.
+// 「차이 있음」 숫자는 11초에 다 올라간다(영상에서 그 숫자를 말하는 자막이 11초에 나온다). 14초에 정답 오류 컷을 표시하고 17초부터 그 컷을 확대한다.
+const T = {scan: [0, 4], link: [4, 6.5], ring: 6.6, card: [7.2, 10.6], strip: [7.5, 9.6], judge: 9.7, verdict: [10.6, 11], gold: 14, gz: [17, 20], end: 20};
+const KIND = {'좌우': '좌우 불일치', '생성소멸': '요소 생성·소멸'};
+const COL = ['#e0483f', '#2f6fe4', '#1d9a55', '#e08a00', '#9b3fd0', '#0c9aa0'];
+const colOf = (piece, i) => COL[E.boxes.findIndex(b => b.piece === piece && b.i === i) % COL.length];
+const yesOrder = SH.boxes.map((b, i) => i).filter(i => SH.boxes[i][5]);   // 「차이 있음」 box를 회차 순서대로
+let epT = -1;               // -1 대기 · 0~T.end 진행 중 · T.end 끝
+let epClock = null;
+let sb, lk, veil, pr, bx;
+function buildEp(){
+  $('e-name').textContent = `${E.work} ${E.no}화`;
+  $('e-size').textContent = `그림 한 장 · ${E.size[0]} × ${num(E.size[1])} px`;
+  const sheet = $('sheet'); sheet.style.width = SH.w + 'px'; sheet.style.height = SH.h + 'px';
+  const colX = c => c * (SH.cw + SH.gap);
+  sheet.innerHTML = `<img src="${SH.img}" alt="">`
+    + Array.from({length: SH.n}, (_, c) => `<i class="veil" style="left:${colX(c)}px;width:${SH.cw}px"></i>`).join('')
+    + `<svg class="lk" viewBox="0 0 ${SH.w} ${SH.h}">${SH.links.map(l => `<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('')}</svg>`
+    + SH.boxes.map(b => `<i class="sb" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')
+    + `<i class="scan" id="scan" style="width:${SH.cw}px"></i>`
+    + `<div class="wr" id="wr" style="left:${SH.win[0] - 3}px;top:${SH.win[1] - 3}px;width:${SH.win[2] + 6}px;height:${SH.win[3] + 6}px"><span>이 구간을 확대</span></div>`
+    + SH.gold.map(g => `<div class="gd" style="left:${g[0] - 5}px;top:${g[1] - 5}px;width:${g[2] + 10}px;height:${g[3] + 10}px"><span>실제 오류 컷</span></div>`).join('');
+  sb = [...sheet.querySelectorAll('.sb')]; lk = [...sheet.querySelectorAll('.lk line')]; veil = [...sheet.querySelectorAll('.veil')];
+  $('k-ttl').textContent = `구간 확대 · 컷 ${E.win.pieces[0]}–${E.win.pieces[1]}`;
+  $('sin').innerHTML = `<img src="${E.win.img}" alt="">`
+    + E.cuts.map(c => `<div class="cl" style="top:${c.y[0]}px;height:${c.y[1] - c.y[0]}px"><span>컷 ${c.piece}</span></div>`).join('')
+    + E.boxes.map(b => `<div class="bx${b.first ? ' first' : ''}" style="--c:${colOf(b.piece, b.i)};left:${b.box[0]}px;top:${b.box[1]}px;width:${b.box[2] - b.box[0]}px;height:${b.box[3] - b.box[1]}px"><span>${b.src === 'head' ? '머리' : '인물'}${b.first ? ' · 첫 등장' : ''}</span></div>`).join('');
+  $('prs').innerHTML = E.pairs.map(p => `<div class="pr" style="--c:${colOf(p.piece, p.i)}"><i></i>
+    <img src="${p.a}" alt=""><span class="ar">↔</span><img src="${p.b}" alt="">
+    <span class="tx"><b>컷 ${p.prev} ↔ 컷 ${p.piece}</b><small>CCIP 거리 ${p.dist.toFixed(3)}</small></span>
+    <span class="ja ${p.diff === '있음' ? 'yes' : 'no'}">${p.diff === '있음' ? '차이 있음' : p.diff === '없음' ? '차이 없음' : '답 없음'}</span></div>`).join('');
+  pr = [...document.querySelectorAll('.pr')];
+  bx = E.pairs.map(p => document.querySelectorAll('.bx')[E.boxes.findIndex(b => b.piece === p.piece && b.i === p.i)]);
+  const A = E.all;
+  // 「차이 있음」은 컷이 아니라 쌍(인물 등장)마다의 답이다. 한 컷에 여러 개가 있을 수 있다.
+  $('e-ls').innerHTML = `<div><b>${E.no}화</b> ${num(E.pairs_n)}쌍 중 「차이 있음」 <em>${num(E.yes_n)}</em> · 실제 오류 <span class="g">${E.gold_n}</span>건의 내용까지 맞힌 답 <em>${E.gold_hit}</em><i class="sp"></i><b>${A.eps}회차</b> 「차이 있음」 ${num(A.yes)} · 실제 오류 ${A.lines}건 중 맞힌 답 <em>${A.correct}</em></div>
+    <div class="nx">→ 범위를 얼굴이 보이는 인물의 쌍 단위 판정으로 좁혀 검증했습니다. 다음 화면은 같은 모델의 시험 쌍에서 고른 ${P.length}쌍입니다.</div>`;
+  // 정답 오류 컷 확대
+  const G = E.goldcut, gx = 24 + G.w, tx = gx + 34;
+  const tag = (c, y, x0, sm, b, sp) => `<i class="gzl" style="--c:${c};left:${x0}px;top:${56 + y - 1}px;width:${tx - x0}px"></i><div class="gzt" style="--c:${c};left:${tx}px;top:${56 + y}px"><small>${sm}</small><b>${b}</b>${sp ? `<span>${sp}</span>` : ''}</div>`;
+  const gy = G.gold.y[0] + (G.gold.y[1] - G.gold.y[0]) * 0.8;
+  $('gz').innerHTML = `<div class="hd"><b>실제 오류 컷 확대 · 컷 ${G.piece}</b><span>AI가 가리킨 곳과 정답을 견줍니다</span></div>
+    <div class="gzi" style="width:${G.w}px;height:${G.h}px"><img src="${G.img}" alt="">`
+    + G.boxes.map(b => `<i class="rb" style="left:${b.box[0]}px;top:${b.box[1]}px;width:${b.box[2] - b.box[0]}px;height:${b.box[3] - b.box[1]}px"></i>`).join('')
+    + `<i class="gb" style="top:${G.gold.y[0]}px;height:${G.gold.y[1] - G.gold.y[0]}px"></i></div>`
+    + G.boxes.map(b => tag('var(--red)', (b.box[1] + b.box[3]) / 2, 24 + b.box[2], 'AI의 답', `${KIND[b.kind]} · ${b.part}`, '')).join('')
+    + tag('var(--gold)', gy, gx + 5, '정답', `${KIND[G.gold.kind]} · ${G.gold.part}`, `${G.gold.what} (정답지는 높이 범위로 표시)`);
+}
+// t(초)의 화면을 그린다. 같은 t면 늘 같은 화면이다.
+function render(t){
+  epT = t;
+  const idle = t < 0, done = t >= T.end;
+  // 훑기: 아직 안 훑은 곳은 어둡게, 훑는 선이 지나간 인물부터 box를 켠다
+  const p = idle ? 0 : clamp((t - T.scan[0]) / (T.scan[1] - T.scan[0])), ys = p * SH.th;
+  veil.forEach((v, c) => { const top = idle ? SH.h : Math.max(0, Math.min(SH.h, ys - c * SH.h)); v.style.top = top + 'px'; v.style.height = (SH.h - top) + 'px'; });
+  const scanning = !idle && p < 1, cur = Math.min(SH.n - 1, Math.floor(ys / SH.h));
+  $('scan').classList.toggle('on', scanning); $('scan').style.left = cur * (SH.cw + SH.gap) + 'px'; $('scan').style.top = (ys - cur * SH.h) + 'px';
+  let nb = 0; sb.forEach((el, i) => { const on = !idle && SH.boxes[i][4] <= p; el.classList.toggle('on', on); nb += on; });
+  // 같은 인물 짝: 선을 차례로 긋고, 「차이 있음」을 보여 줄 때는 지운다
+  const nl = idle ? 0 : Math.round(SH.links.length * clamp((t - T.link[0]) / (T.link[1] - T.link[0])));
+  const linksOn = t >= T.link[0] && t < T.verdict[0];
+  lk.forEach((el, i) => el.classList.toggle('on', linksOn && i < nl));
+  // 한 구간 확대: 흰 테두리로 위치를 알리고 카드를 연다
+  const cardOn = t >= T.card[0] && t < T.card[1];
+  $('wr').classList.toggle('on', t >= T.ring && t < T.card[1]);
+  const gzOn = t >= T.gz[0] && t < T.gz[1];
+  $('gz').classList.toggle('on', gzOn);
+  $('card').classList.toggle('on', cardOn); $('sheet').classList.toggle('dim', cardOn || gzOn);
+  const sp = clamp((t - T.strip[0]) / (T.strip[1] - T.strip[0])), my = Math.max(0, E.win.h - $('strip').clientHeight);
+  const y = my * (sp < .5 ? 2 * sp * sp : 1 - 2 * (1 - sp) * (1 - sp));
+  $('sin').style.top = -Math.round(y) + 'px';
+  const lim = y + $('strip').clientHeight * 0.8;
+  E.pairs.forEach((q, i) => { const b = E.boxes.find(b => b.piece === q.piece && b.i === q.i);
+    const inn = cardOn && t >= T.strip[0] && (sp >= 1 || b.box[1] <= lim);
+    pr[i].classList.toggle('in', inn); bx[i].classList.toggle('pd', inn); pr[i].classList.toggle('jd', inn && t >= T.judge + i * 0.1); });
+  // 「차이 있음」 답과 정답 오류 위치
+  const ny = idle ? 0 : Math.round(yesOrder.length * clamp((t - T.verdict[0]) / (T.verdict[1] - T.verdict[0])));
+  yesOrder.forEach((bi, k) => sb[bi].classList.toggle('red', k < ny));
+  $('sheet').classList.toggle('v', t >= T.verdict[0]);
+  document.querySelectorAll('.gd').forEach(g => g.classList.toggle('on', t >= T.gold));
+  // 왼쪽 숫자
+  $('c1').textContent = num(Math.round(E.cuts_n * p)); $('c2').textContent = num(nb); $('c3').textContent = num(nl); $('c4').textContent = num(ny);
+  $('st1').classList.toggle('on', !idle); $('st2').classList.toggle('on', !idle); $('st3').classList.toggle('on', t >= T.link[0]); $('st4').classList.toggle('on', t >= T.verdict[0]);
+  $('go').innerHTML = idle ? '분석 시작 <kbd>Enter</kbd>' : done ? '다시 보기 <kbd>R</kbd>' : '분석 중…';
+  $('sum').classList.toggle('done', done);
+}
+function epStop(){ clearInterval(epClock); epClock = null; }
+function epReset(){ epStop(); render(-1); }
+function epStart(){ epStop(); const t0 = Date.now(); render(0);
+  epClock = setInterval(() => { const t = (Date.now() - t0) / 1000; if (t >= T.end){ epStop(); render(T.end); } else render(t); }, 33); }
+function seek(t){ epStop(); render(t); }   // 확인용: 아무 순간이나 본다
+function epEnter(){ if (epT < 0) epStart(); else if (epT < T.end) seek(T.end); else show('rv'); }
+$('go').onclick = () => epT >= T.end ? epReset() : epEnter();
+$('next').onclick = () => show('rv');
+$('t-ep').onclick = () => show('ep'); $('t-rv').onclick = () => show('rv');
+
+/* ── 2 쌍 단위 검수 ── */
+const pick = {};            // 쌍 번호 → 'e' | 'n' | 'h'
+let cur = 0, filter = 'cand';
+const flagged = p => p.ans['차이'] === '있음';
+const MK = {e: '오류', n: '정상', h: '보류'};
+const kindName = p => p.ans['종류'] === '좌우' ? '좌우 불일치' : '요소 생성·소멸';
+const visible = () => P.map((p, i) => i).filter(i => filter === 'all' || flagged(P[i]));
+function drawQueue(){
+  const nc = P.filter(flagged).length;
+  $('f-cand').textContent = `오류 후보 ${nc}`; $('f-all').textContent = `전체 ${P.length}`;
+  $('f-cand').className = filter === 'cand' ? 'on' : ''; $('f-all').className = filter === 'all' ? 'on' : '';
+  $('ql').innerHTML = visible().map(i => { const p = P[i], f = flagged(p);
+    return `<button class="it${f ? ' sus' : ''}${i === cur ? ' on' : ''}" data-i="${i}">
+      <span class="th"><img src="${p.thumb}" alt="">${f ? '<i class="dot"></i>' : ''}</span>
+      <span class="tx"><b>쌍 ${String(i + 1).padStart(2, '0')}</b><small>${f ? kindName(p) : '차이 없음'}</small></span>
+      ${pick[i] ? `<span class="mk ${pick[i]}">${MK[pick[i]]}</span>` : ''}</button>`; }).join('');
+  document.querySelectorAll('.it').forEach(b => b.onclick = () => select(+b.dataset.i));
+  const done = Object.keys(pick).length;
+  $('ptx').textContent = `판정 ${done} / ${P.length}`; $('pbar').style.width = (done / P.length * 100) + '%';
+}
+function drawWork(){
+  const p = P[cur], f = flagged(p), v = pick[cur], err = p.group === 'error';
+  $('img0').src = p.imgs[0]; $('img1').src = p.imgs[1];
+  $('cut1').className = 'cut' + (f ? ' sus' : '');
+  $('cap1').textContent = f ? '의심 컷 · 현재' : '검사 컷 · 현재';
+  $('chip').className = 'chip ' + (f ? 'sus' : 'none'); $('chip').textContent = f ? '오류 후보' : '후보 아님';
+  $('ttl').textContent = f ? kindName(p) : '차이 없음';
+  $('wk').textContent = p.work; $('wk').className = 'wk' + (p.work === E.work ? '' : ' o');
+  $('why').innerHTML = f ? `<b>${p.ans['부위']}</b> · ${p.ans['근거']}` : '모델이 좌우·생성소멸 범위에서 찾은 차이가 없습니다.';
+  document.querySelectorAll('.jb').forEach(b => { b.classList.toggle('pick', b.dataset.v === v); b.classList.toggle('dim', !!v && b.dataset.v !== v); });
+  // 판정하면 정답을 보여 준다. 실제 도구에는 없는 칸이라 「데모용 정답」이라고 적는다.
+  // 사람의 판정이 맞았는지와 모델이 맞혔는지는 다른 이야기라서 따로 적는다.
+  $('rev').classList.toggle('hid', !v); $('mine').hidden = !v;
+  $('gold').textContent = err ? `오류 있음 (${p.kind})` : '오류 없음';
+  $('goldsub').textContent = err ? p.gold['근거'] : '정상 쌍입니다';
+  const m = v === 'h' ? ['내 판정 보류', 'hold'] : (v === 'e') === err ? ['내 판정 정답', 'ok'] : ['내 판정 오답', 'bad'];
+  $('mine').textContent = m[0]; $('mine').className = 'res ' + m[1];
+  const r = f ? (err ? ['모델 찾음', 'ok'] : ['모델 오탐', 'bad']) : (err ? ['모델 놓침', 'bad'] : ['모델 정상 판정', 'ok']);
+  $('res').textContent = r[0]; $('res').className = 'res ' + r[1];
+}
+function select(i){ cur = i; drawQueue(); drawWork(); }
+function move(d){ const v = visible(), k = v.indexOf(cur); select(v[Math.max(0, Math.min(v.length - 1, (k < 0 ? 0 : k + d)))]); }
+function setFilter(f){ filter = f; const v = visible(); select(v.includes(cur) ? cur : v[0]); }
+function judge(v){ pick[cur] = v; drawQueue(); drawWork(); }
+document.querySelectorAll('.jb').forEach(b => b.onclick = () => judge(b.dataset.v));
+$('f-cand').onclick = () => setFilter('cand'); $('f-all').onclick = () => setFilter('all');
+
+/* ── 전체 자동 재생(영상) ── */
+// 60초. 장면마다 시작 초. 처음 보는 사람이 문제부터 알도록 퀴즈로 시작한다(2026-12-19).
+// reveal: 정답 공개, side: 겹쳐 깜빡이기가 끝나고 나란히 놓는 때, pl: 제작 과정 카드, q: 스크롤이 멈추고 질문이 나오는 때,
+// ep: 앞 컷을 데려오는 때, lk: 회차 전체에 짝을 긋는 때, type: AI의 답이 찍히기 시작하는 때, ans: 답이 다 찍히는 때, spot: 배낭만 밝히는 때, goal: 한계, hand: 처음의 손.
+const AUTO = {quiz: 0, reveal: 3.6, side: 5.35, pl: 7, err: 12.5, err2: 14.25, before: 16, q: 19, ep: 22, lk: 26, tot: 29, model: 32.5, bag: 35.5, type: 38.5, ans: 40, spot: 41.5, goal: 45, hand: 50, fin: 53.5, end: 60};
+const epMap = t => t < 3 ? t / 3 * 4 : Math.min(T.ring - .05, 4 + (t - 3) / 2.2 * 2.5);
+const C = DATA.cases, BA = DATA.bag.ans, SC = DATA.scale, BR = E.bring;
+// 자막: [시작 초, 띠 이름, 띠 색, 큰 줄, 작은 줄]. 띠 이름이 null이면 자막 띠를 감추고 장면 안의 큰 글씨가 자막을 대신한다. 한 장은 적어도 2.5초 보인다.
+const BAG_NOTE = '앞서 학습한 모델 · 학습에 쓰지 않은 작품 · 사람이 고른 두 컷';
+const CAPS = [
+  [0, '퀴즈', 'lim', '두 컷에서 틀린 곳을 찾아보세요', ''],
+  [AUTO.reveal, '정답', 'real', '왼손이 오른손으로 바뀐 채 연재됐습니다', ''],
+  [AUTO.pl, null, '', '웹툰 한 컷이 나오기까지', ''],
+  [AUTO.pl + 2.9, null, '', '그런데도 틀린 그림이 그대로 연재됩니다', ''],
+  [AUTO.err, '실제 오류', 'real', '단추가 사라지거나, 손의 좌우가 바뀌거나', ''],
+  [AUTO.before, '왜 어려운가', '', `${E.no}화 한 편이 ${E.cuts_n}컷입니다`, ''],
+  [AUTO.q, '왜 어려운가', '', '비교할 앞 컷은 이미 화면 밖에 있습니다', ''],
+  [AUTO.ep, '자동 짝짓기', 'after', '같은 인물로 보이는 앞 컷을 찾아 옆에 놓습니다', '저장된 실행 결과를 다시 보여 주는 화면입니다'],
+  [AUTO.lk, '자동 짝짓기', 'after', '회차 전체에서 같은 방식으로 짝을 짓습니다', `${E.no}화 ${E.cuts_n}컷에서 비교할 쌍 ${E.pairs_n}개`],
+  [AUTO.tot, '자동 짝짓기', 'after', `회차 ${SC.eps}개에서 비교할 쌍 ${num(SC.pairs)}개를 자동으로 만들었습니다`, ''],
+  [AUTO.model, '판정 모델', 'test', '공개 AI 모델을 웹툰 비교 쌍으로 추가 학습시켰습니다', ''],
+  [AUTO.bag, `판정 시험 · ${C.bag.no}화`, 'test', '이번에는 사람이 고른 두 컷을 넣었습니다', '앞서 학습한 모델 · 학습에 쓰지 않은 작품 · 실제 연재분'],
+  [AUTO.ans, `판정 시험 · ${C.bag.no}화`, 'test', '실제로 연재된 오류를 AI가 짚었습니다', BAG_NOTE],
+  [AUTO.goal, '지금 어디까지', 'lim', '두 컷을 골라 주면 짚었고, 회차 전체에서는 아직 놓칩니다', '회차 전체를 자동으로 돌렸을 때는 이 배낭을 맞히지 못했습니다'],
+  [AUTO.hand, '다음 목표', 'lim', '처음의 그 손도 아직 못 잡습니다. 다음 목표입니다', ''],
+  [AUTO.fin, null, '', '기억에 맡기던 대조를, AI가 돕도록', ''],
+];
+// 자막에 글로 적은 내용이 저장된 답과 같은지 확인한다. 다르면 멈춘다.
+{ const hand = P.find(p => p.id === 't44_error_81');
+  if (!(BA['차이'] === '있음' && BA['소품'] === '파란 배낭' && BA['근거'] === '파란 배낭: 없음 → 있음'
+    && hand && hand.ans['차이'] === '없음' && hand.kind === '실제 오류'
+    && BR.q.piece > BR.p.piece && SH.links.length === E.pairs_n
+    && CAPS.every((c, i) => (i + 1 < CAPS.length ? CAPS[i + 1][0] : AUTO.end) - c[0] >= 2.5))) throw new Error('자막과 저장된 답이 다릅니다'); }
+
+const ease = x => x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
+const ease3 = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const pop = x => { x = clamp(x); return 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };   // 살짝 커졌다가 제자리로
+const IN = DATA.intro, PW = 600, PH = 500, BK = DATA.blink;
+const BLINK = .36;   // 겹친 두 컷을 바꾸는 간격(초). 1초에 세 번을 넘기지 않는다
+const CD = .8;       // 3 · 2 · 1 한 칸의 길이(초)
+const PL = {R: 900, step: 20.5, n: 9, from: -27, t0: .15, t1: 3.75};   // 원통 반지름, 카드 사이 각도, 카드 한 장의 조각 수, 훑기 시작 각도와 시각
+const BF = {f: 400 / SH.cw, x: 510, y: 128, k: 714 / SH.w, s2: Math.min(1, 990 / SH.w, 600 / SH.h)};   // 휴대폰 화면은 회차 그림을 400px 너비로 본다. 회차 전체 그림의 자리와 크기
+const mark = (c, w, h) => { const [x, y, r, d] = c.mark; return `<u class="${d ? 'ds' : ''}" style="left:${x * h - r * h}px;top:${y * h - r * h}px;width:${2 * r * h}px;height:${2 * r * h}px"></u>`; };
+const panel = (c, l, t, w, h, tag) => `<div class="ci" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><img src="${c.img}" alt="">${tag ? `<span>${tag}</span>` : ''}${mark(c, w, h)}</div>`;
+function buildStory(){
+  const st = DATA.stages, d = 2 * Math.atan(15 / PL.R) * 180 / Math.PI;
+  const css = document.createElement('style'); css.textContent = st.map((s, i) => `.pc.k${i} i{background-image:url(${s.img})}`).join('\n') + `\n.bfc{background-image:url(${SH.img})}`; document.head.append(css);
+  $('s-pl').innerHTML = `<div class="plw" id="plw">` + st.map((s, i) => `<div class="pc k${i}" style="transform:rotateY(${-i * PL.step}deg)">`
+    + Array.from({length: PL.n}, (_, k) => `<i style="background-position:${-k * 30 + .5}px 0;transform:rotateY(${-(k - (PL.n - 1) / 2) * d}deg) translateZ(${-PL.R}px)"></i>`).join('')
+    + `<b style="transform:translateZ(${-PL.R}px)"><small>${i + 1}</small>${s.name}</b></div>`).join('') + `</div>
+    <div class="pt" id="pt1">${CAPS[2][3]}</div><div class="pt" id="pt2">그런데도 <em>틀린 그림이 그대로</em> 연재됩니다</div><div class="pn" id="pn">완성 컷으로 만든 연출 화면</div>`;
+  $('s-in').innerHTML = `<div class="inh">실제 연재 사례 · 「${IN[0].work}」 ${IN[0].no}화</div>` + IN.map((c, i) => `<div class="in2" style="left:${i ? 660 : 20}px"><img src="${c.img}" alt=""><i class="hd1"></i></div>
+    <div class="inl" style="left:${i ? 660 : 20}px"><small>${i ? '오류 컷' : '정상 컷'} · ${i ? '엄지가 바깥쪽' : '엄지가 목 쪽'}</small><span>${i ? '왼손 자리에 <em>오른손</em>' : '<em>왼손</em>'}</span></div>`).join('') + `<div class="cd" id="cd"></div>
+    <div class="inm" id="inm">AI의 답 · 차이 없음</div>
+    <div class="qt" id="qt"><div><b>틀린 그림 찾기</b><span>실제로 연재된 두 컷입니다</span></div></div>
+    <div class="bk" id="bk"><div class="im" id="bk-i" style="width:${BK.size[0]}px;height:${BK.size[1]}px"><img src="${BK.imgs[0]}" alt=""><img src="${BK.imgs[1]}" alt=""><u style="left:${BK.hand[0] - BK.hand[2]}px;top:${BK.hand[1] - BK.hand[2]}px;width:${2 * BK.hand[2]}px;height:${2 * BK.hand[2]}px"></u></div><div class="bkt" id="bk-t"></div></div>`;
+  const er = (id, c, a, b) => `<div class="er" id="${id}">${panel(c.cuts[0], 20, 84, 600, 500)}${panel(c.cuts[1], 660, 84, 600, 500)}
+    <div class="cil" style="left:20px;width:600px;top:598px">${a}</div><div class="cil" style="left:660px;width:600px;top:598px">${b}</div></div>`;
+  $('s-er').innerHTML = `<div class="erh">웹툰에는 이런 작화 오류가 있습니다</div>`
+    + er('er1', C.button, '맨 위 단추가 <em>있음</em>', '맨 위 단추가 <em>없음</em>') + er('er2', C.hand, '엄지가 <em>오른쪽</em>', '엄지가 <em>왼쪽</em>');
+  // 사용 전 → 앞 컷을 데려옴 → 회차 전체에 짝을 그음. 휴대폰 화면은 회차 전체 그림(sheet)의 줄을 세로로 이어 붙인 것이고, 멈추는 컷만 또렷한 그림을 덧댄다
+  const W0 = E.size[0], pc = (b, y) => `left:${b[0] / W0 * 100}%;top:${b[1] / (y[1] - y[0]) * 100}%;width:${(b[2] - b[0]) / W0 * 100}%;height:${(b[3] - b[1]) / (y[1] - y[0]) * 100}%`;
+  $('s-bf').innerHTML = `<div class="bfv" id="bf-v"><div id="bf-s">${Array.from({length: SH.n}, (_, c) => `<i class="bfc" style="top:${c * SH.h * BF.f}px;height:${SH.h * BF.f}px;background-size:${SH.w * BF.f}px ${SH.h * BF.f}px;background-position:${-c * (SH.cw + SH.gap) * BF.f}px 0"></i>`).join('')}
+      <div id="bf-qw" style="top:${BR.q.y[0] * 400 / W0}px;height:${(BR.q.y[1] - BR.q.y[0]) * 400 / W0}px"><img src="${BR.q.img}" alt=""><u class="pbx" id="bf-qb" style="${pc(BR.q.box, BR.q.y)}"></u></div></div></div>
+    <div class="bft" id="bf-qt" style="left:68px;top:36px">지금 보는 컷 · 컷 ${BR.q.piece}</div>
+    <div class="bfr" id="bf-r"><div class="n"><b id="b-n"></b><span>/ ${E.cuts_n}컷</span></div></div>
+    <div class="bfs" id="bf-sh" style="width:${SH.w}px;height:${SH.h}px"><img src="${SH.img}" alt="">${Array.from({length: SH.n}, (_, c) => `<i style="left:${c * (SH.cw + SH.gap)}px;width:${SH.cw}px"></i>`).join('')}
+      <svg viewBox="0 0 ${SH.w} ${SH.h}">${SH.links.map(l => `<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('')}</svg><u id="b-u"></u></div>
+    <div id="bf-pb"></div><svg id="bf-ln" viewBox="0 0 1280 648"><line id="bf-l"/></svg>
+    <div class="bq" id="b-q1" style="top:250px">앞에서는 왼손이었나, 오른손이었나?</div>
+    <div class="bq" id="b-q2" style="top:350px">이 소품이 원래 있었나?</div>
+    <div id="bf-p"><img src="${BR.p.img}" alt=""><u class="pbx" id="bf-ob" style="${pc(BR.p.box, BR.p.y)}"></u><div class="bft" id="bf-pt" style="left:12px;top:12px">앞 컷 · 컷 ${BR.p.piece}</div></div>
+    <div class="bfx" id="bf-x"><b>${BR.q.piece - BR.p.piece}컷 전</b><span>같은 인물의 앞 컷</span></div>
+    <div class="bfk" id="bf-k"><small>${E.no}화 · ${E.cuts_n}컷</small><b id="bf-kn"></b><span>비교할 쌍</span></div>`;
+  const WL = DATA.wall;
+  $('s-wl').innerHTML = `<div class="wli" id="wl-i" style="width:${WL.w}px;height:${WL.h}px"><img src="${WL.img}" alt=""></div><div class="wlv" id="wl-v"></div>
+    <div class="wl1" id="wl-1"><em>회차 ${SC.eps}개 · <span id="wl-c"></span>컷에서 자동으로 만든 <i>비교 쌍</i></em></div><div class="wl2" id="wl-2"></div><div class="wl3" id="wl-3">이 쌍을 AI가 하나씩 비교합니다</div>`;
+  $('s-md').innerHTML = `<div class="mdh">판정 모델 · 두 컷을 받아 다른 곳을 글로 답합니다</div>
+    <div class="mdi" style="top:50px"><img src="${BR.p.img}" alt=""><span>앞 컷</span></div><div class="mdi" style="top:346px"><img src="${BR.q.img}" alt=""><span>검사 컷</span></div>
+    <div class="mda" id="md-1" style="left:381px">→</div>
+    <div class="mdm" id="md-m"><small>공개 AI 모델</small><b>Qwen3-VL-8B</b><em>+ LoRA 추가 학습</em><span>비교 쌍 ${DATA.bag.train_n}개로 학습<br>시험 작품은 학습에 쓰지 않음</span></div>
+    <div class="mda" id="md-2" style="left:791px">→</div>
+    <div class="mdr" id="md-a"><small>AI가 답하는 것</small><b>차이가 있는가?</b><b>무엇이 달라졌는가?</b></div>`;
+  $('s-bg').innerHTML = `<div class="inh">실제 연재 사례 · 「${C.bag.work}」 ${C.bag.no}화 · 노란 동그라미는 정답 위치</div>`
+    + panel(C.bag.cuts[0], 20, 52, 424, 530, '앞 컷') + panel(C.bag.cuts[1], 458, 52, 424, 530, '검사 컷')
+    + `<div class="cil bgl" style="left:20px;width:424px;top:592px">배낭 <em>없음</em></div><div class="cil bgl" style="left:458px;width:424px;top:592px">배낭 <em>있음</em></div>
+    <div class="bgk" id="bg-k">정답 위치</div>
+    <div class="bga"><small>판정 모델</small><h3>AI의 답</h3><div id="bg-w" class="w"></div>
+    <div id="bg-a"><div class="r"><i>인물</i><b>${BA['같은인물'] === '예' ? '같은 인물' : '다른 인물'}</b></div><div class="r"><i>차이</i><b>${BA['차이']}</b></div><div class="r"><i>종류</i><b>${KIND[BA['종류']]}</b></div>
+    <div class="q"><b id="bg-q1"></b><span id="bg-q2">${BA['근거'].split(': ')[1]}</span></div></div></div>
+    <div class="bgt" id="bg-t">이번엔 <em>AI 차례</em></div>
+    <div class="sp" id="sp"><img src="${DATA.spot.img}" id="sp-i" alt=""><div class="spv" id="sp-v"></div>
+      <div class="spn">실제 연재 사례 · 「${C.bag.work}」 ${C.bag.no}화</div><div class="spk" id="sp-k">정답 위치</div>
+      <div class="spt a" id="sp-a">AI의 답 (글)</div><div class="spt b" id="sp-b">${BA['소품']}</div><div class="spt c" id="sp-c">${BA['근거'].split(': ')[1]}</div></div>`;
+  $('s-lm').innerHTML = `<div class="lm ok" id="lm-1" style="left:40px"><h4>사람이 고른 두 컷</h4><small>앞 컷과 검사 컷을 골라서 넣음</small>
+      <div class="im"><img src="${C.bag.cuts[0].img}" alt=""><img src="${C.bag.cuts[1].img}" alt=""></div><div class="rs">파란 배낭을 짚음</div></div>
+    <div class="lm no" id="lm-2" style="left:650px"><h4>회차 전체 · 자동 실행</h4><small>컷 분할부터 짝짓기까지 자동으로</small>
+      <div class="im"><img class="w" src="${WL.img}" alt=""></div><div class="rs">아직 놓침 → 다음 목표</div></div>`;
+  $('s-fn').innerHTML = `<div class="fbg" style="width:${SH.w}px;height:${SH.h}px"><img src="${SH.img}" alt=""></div>
+    <div id="fn-w"><div class="fc nm"><span class="logo">검</span>작화 검수</div>
+    <div class="fc l1"><div id="f1">기억에 맡기던 대조를,</div><div id="f2"><em>AI가 돕도록</em></div></div>
+    <div class="fc l2" id="f3">AI가 의심되는 곳을 짚고, 판단은 사람이 합니다</div></div>`;
+}
+// 일정한 빠르기로 훑다가 업로드 카드에서 부드럽게 멈춘다
+function camAt(t){
+  const x = clamp((t - PL.t0) / (PL.t1 - PL.t0)), a = .18, v = 1 / (1 - a), s = x < a ? v * x * x / (2 * a) : x > 1 - a ? 1 - v * (1 - x) * (1 - x) / (2 * a) : v * (x - a / 2);
+  return PL.from + (5 * PL.step - PL.from) * s;
+}
+function pipeRender(t){
+  // 가운데에서 원통 안쪽을 돌아보다가, 업로드 카드에 멈추면 그 카드로 다가간다
+  const cam = camAt(t), z = ease(clamp((t - 3.75) / 1.75));
+  $('plw').style.transform = `translate3d(0,${12 * z}px,${800 + 290 * z}px) rotateY(${cam}deg)`;
+  // 다가가는 동안 다른 카드를 어둡게 해 지운다. 묶음에 주면 휜 모양이 풀려서 조각마다 주고, 조각이 겹친 자리가 비치지 않게 opacity 대신 brightness를 쓴다
+  const dim = 1 - smooth((t - 3.8) / .7);
+  document.querySelectorAll('.pc').forEach((c, i) => [...c.children].forEach(e => { if (e.tagName === 'B') e.style.opacity = dim; else if (i < 5){ e.style.filter = dim < 1 ? `brightness(${dim})` : ''; e.style.visibility = dim > 0 ? 'visible' : 'hidden'; } }));
+  $('s-pl').style.opacity = smooth(t / .25) * (1 - smooth((t - 5.2) / .28));
+  const q = smooth((t - 2.75) / .3);
+  $('pt1').style.opacity = smooth(t / .3) * (1 - q); $('pt2').style.opacity = t < 2.9 ? 0 : smooth((t - 2.9) / .25);
+  $('pt2').style.transform = `scale(${1 + .06 * (1 - smooth((t - 2.9) / .3))})`;
+}
+// t는 정답을 공개하는 때가 0. 그 전에는 같은 범위를 넓게 보여 주고 3, 2, 1을 센다. miss: 끝에서 다시 보여 줄 때(AI가 놓친 손)
+function introRender(t, miss){
+  const z = t < 0 ? 0 : 1;   // 나란히 놓을 때는 이미 손으로 다가가 있다
+  IN.forEach((c, i) => {
+    const [w, h] = c.size, [wx, wy, wh] = c.wide, [cx, cy, vh] = c.view, H = wh * Math.pow(vh / wh, z), q = (wh - H) / (wh - vh);   // 높이는 일정한 비율로, 가운데는 그에 맞춰 옮긴다
+    const X = wx + (cx - wx) * q, Y = wy + (cy - wy) * q, s = PH / H, el = document.querySelectorAll('.in2')[i];
+    const x = v => (v - X) * s + PW / 2, y = v => (v - Y) * s + PH / 2, im = el.querySelector('img'), b = el.querySelector('.hd1');
+    im.style.width = w * s + 'px'; im.style.left = x(0) + 'px'; im.style.top = y(0) + 'px';
+    b.style.left = x(c.hand[0]) - 8 + 'px'; b.style.top = y(c.hand[1]) - 8 + 'px'; b.style.width = (Math.max(c.hand[2], c.thumb[0] + 7) - c.hand[0]) * s + 16 + 'px';   // 사람이 표시한 손 좌표가 엄지 끝을 자르면 엄지까지 넓힌다
+    b.style.height = (c.hand[3] - c.hand[1]) * s + 16 + 'px';
+    b.hidden = t < 0; b.classList.toggle('miss', !!miss);
+    document.querySelectorAll('.inl')[i].style.visibility = t < 0 ? 'hidden' : 'visible';
+  });
+  $('inm').hidden = !miss;
+  blinkRender(t);
+  if (t < AUTO.side - AUTO.reveal + 1) hit(t, document.getElementById('s-in'), 10);
+  const n = Math.ceil(-t / CD); $('cd').hidden = t >= 0 || n > 3; $('cd').textContent = n;
+  // 첫 화면의 큰 제목. 카운트다운이 시작되기 전에 걷힌다
+  const T0 = t + AUTO.reveal, o = miss ? 0 : 1 - smooth((T0 - .95) / .3); $('qt').hidden = o <= 0; $('qt').style.opacity = o;
+  $('qt').firstElementChild.style.transform = `scale(${1 + .5 * Math.pow(1 - clamp(T0 / .22), 2)})`;
+}
+// 사용 전: 9화를 빠르게 내려 보다가 한 컷에서 멈춘다 → 질문 → (ep) 앞 컷을 데려와 옆에 놓는다 → (lk) 회차 전체에 짝을 긋는다
+function beforeRender(t){
+  const W0 = E.size[0], q = BR.q, p = BR.p, hq = (q.y[1] - q.y[0]) * 400 / W0, hp = (p.y[1] - p.y[0]) * 400 / W0;
+  const pr = ease3(clamp(t / 2.9)), y = (q.y[0] * 400 / W0 - (600 - hq) / 2) * pr, u = t - (AUTO.ep - AUTO.before), v = t - (AUTO.lk - AUTO.before);
+  $('bf-s').style.transform = `translateY(${-y}px)`;
+  $('b-n').textContent = '컷 ' + Math.max(1, Math.round(1 + (q.piece - 1) * pr));
+  // 오른쪽 회차 전체에서 지금 보는 곳. 아직 안 본 곳은 어둡다
+  const top = y / BF.f, bot = (y + 600) / BF.f, c0 = Math.min(SH.n - 1, Math.floor((top + bot) / 2 / SH.h)), sh = $('bf-sh');
+  sh.querySelectorAll('i').forEach((e, c) => { const a = v >= 0 ? SH.h : Math.max(0, Math.min(SH.h, bot - c * SH.h)); e.style.top = a + 'px'; e.style.height = SH.h - a + 'px'; });
+  $('b-u').style.cssText = `left:${c0 * (SH.cw + SH.gap) - 4}px;top:${top - c0 * SH.h - 4}px;width:${SH.cw + 2}px;height:${bot - top + 2}px;visibility:${v >= 0 ? 'hidden' : 'visible'}`;
+  const qa = t >= AUTO.q - AUTO.before + .2 && u < 0; $('b-q1').hidden = !qa; $('b-q2').hidden = !(qa && t >= AUTO.q - AUTO.before + 1.4);
+  // 앞 컷을 데려온다: 지금 보는 곳에서 회차 위쪽의 앞 컷으로 선이 뻗고, 그 컷이 커지며 옆으로 온다
+  const out = 1 - smooth(v / .3), mx = BF.x + (c0 * (SH.cw + SH.gap) + SH.cw / 2) * BF.k, my = BF.y + ((top + bot) / 2 - c0 * SH.h) * BF.k;
+  const r = p.rect, px = BF.x + r[0] * BF.k, py = BF.y + r[1] * BF.k, pw = r[2] * BF.k, ph = r[3] * BF.k, g = smooth(u / .6), fly = ease(clamp((u - .8) / .9));
+  const ln = $('bf-l'); ln.setAttribute('x1', mx); ln.setAttribute('y1', my); ln.setAttribute('x2', lerp(mx, px + pw / 2, g)); ln.setAttribute('y2', lerp(my, py + ph / 2, g));
+  $('bf-ln').style.visibility = u >= 0 && u < 1.9 ? 'visible' : 'hidden'; $('bf-ln').style.opacity = 1 - smooth((u - 1.5) / .4);
+  $('bf-pb').style.cssText = `left:${px - 3}px;top:${py - 3}px;width:${pw + 6}px;height:${ph + 6}px;visibility:${u >= .5 && u < 1.6 ? 'visible' : 'hidden'}`;
+  const card = $('bf-p'); card.style.visibility = u >= .8 && out > 0 ? 'visible' : 'hidden'; card.style.opacity = out;
+  card.style.left = lerp(px, 520, fly) + 'px'; card.style.top = lerp(py, 24 + (600 - hp) / 2, fly) + 'px'; card.style.width = lerp(pw, 400, fly) + 'px';
+  $('bf-pt').style.visibility = u >= 1.7 ? 'visible' : 'hidden';
+  [$('bf-qb'), $('bf-ob')].forEach(e => { e.style.visibility = u >= 1.9 ? 'visible' : 'hidden'; e.style.transform = `scale(${1.25 - .25 * pop((u - 1.9) / .35)})`; });
+  $('bf-qt').style.visibility = u >= 0 && out > 0 ? 'visible' : 'hidden'; $('bf-qt').style.opacity = out;
+  stamp($('bf-x'), u - 2.2); if (v >= 0) $('bf-x').style.opacity = out;
+  $('bf-v').style.opacity = out; $('bf-r').style.opacity = v >= 0 ? 0 : 1 - .75 * smooth((u - .8) / .5);
+  // 회차 전체 그림: 데려오는 동안은 어둡게, 그다음에는 화면을 채우고 짝을 모두 긋는다
+  const z = ease(clamp(v / .6)), k = lerp(BF.k, BF.s2, z);
+  sh.style.left = lerp(BF.x, 1264 - SH.w * BF.s2, z) + 'px'; sh.style.top = lerp(BF.y, 24, z) + 'px'; sh.style.transform = `scale(${k})`;
+  sh.style.opacity = v >= 0 ? lerp(.28, 1, z) : 1 - .72 * smooth((u - .8) / .5);
+  const nl = Math.round(SH.links.length * clamp((v - .5) / 1.8)); sh.querySelectorAll('line').forEach((e, i) => e.style.visibility = i < nl ? 'visible' : 'hidden');
+  $('bf-k').style.opacity = smooth((v - .3) / .3); $('bf-kn').textContent = num(nl);
+}
+function marksRender(root, t, d = 0){ root.querySelectorAll('.ci u').forEach((u, i) => { const x = (t - d - i * .25) / .35; u.style.visibility = x <= 0 ? 'hidden' : 'visible'; u.style.transform = `scale(${1.5 - .5 * pop(x)})`; }); }
+// 부딪히는 순간: 흰 빛이 번쩍이고 화면이 짧게 흔들린다
+function hit(t, el, amp = 12){
+  const f = t >= 0 && t < .3 ? .55 * Math.pow(1 - t / .3, 2) : 0; $('flash').hidden = f <= .01; $('flash').style.opacity = f;
+  const k = t >= 0 && t < .45 ? amp * Math.pow(1 - t / .45, 2) : 0; el.style.transform = k ? `translate(${(Math.sin(t * 71) * k).toFixed(2)}px,${(Math.cos(t * 83) * k * .7).toFixed(2)}px)` : '';
+}
+const stamp = (el, t) => { const x = clamp(t / .16); el.style.visibility = t < 0 ? 'hidden' : 'visible'; el.style.opacity = x; el.style.transform = `scale(${1 + 1.1 * Math.pow(1 - x, 2)})`; };
+// 겹친 두 컷: 정상 컷부터 시작해 번갈아 바꾸면서 손으로 다가간다
+function blinkRender(t){
+  const on = t >= 0 && t < AUTO.side - AUTO.reveal; $('bk').hidden = !on; if (!on) return;
+  const odd = Math.floor(t / BLINK) % 2 === 1, W = BK.size[0], z = ease(clamp((t - .1) / 1.4)), w = W * Math.pow(.5, z), s = 1280 / w, h = 648 / s;
+  const x = Math.max(0, Math.min(W - w, (W - w) * .5 + (BK.hand[0] - w * .56 - (W - w) * .5) * z)), y = Math.max(0, Math.min(BK.size[1] - h, (BK.size[1] - h) * .5 + (BK.hand[1] - h * .5 - (BK.size[1] - h) * .5) * z));
+  $('bk-i').style.transform = `scale(${s}) translate(${-x}px,${-y}px)`;
+  $('bk-i').children[1].style.visibility = odd ? 'visible' : 'hidden';
+  $('bk-t').textContent = odd ? '오류 컷' : '정상 컷'; $('bk-t').className = 'bkt' + (odd ? ' e' : '');
+}
+// 회차 한 편에서 멀어지며 13편이 화면을 채우고, 그 위에 쌍 수가 올라간다. 무엇을 센 숫자인지는 처음부터 숫자 위에 적혀 있다
+function wallRender(t){
+  const WL = DATA.wall, z = ease(clamp(t / 1.15)), s = 6.2 * Math.pow(1 / 6.2, z), fx = WL.from[0] + WL.from[1] / 2, q = (6.2 - s) / 5.2;
+  const X = fx + (WL.w / 2 - fx) * q, Y = WL.h * (.3 + .2 * q);
+  $('wl-i').style.transform = `translate(${640 - X * s}px,${324 - Y * s}px) scale(${s})`;
+  const v = smooth((t - .95) / .35); $('wl-v').style.opacity = v;
+  $('wl-c').textContent = num(Math.round(E.cuts_n + (SC.cuts - E.cuts_n) * z)); $('wl-1').style.opacity = smooth((t - .1) / .2);
+  const c = clamp((t - 1.1) / .75), n = 1 - Math.pow(1 - c, 2.4); $('wl-2').style.opacity = smooth((t - 1.1) / .15); $('wl-2').textContent = num(Math.round(SC.pairs * n));
+  $('wl-2').style.transform = `scale(${c < 1 ? .86 + .1 * c : 1 + .06 * Math.pow(1 - clamp((t - 1.85) / .25), 2)})`;
+  const o = smooth((t - 2.2) / .3); $('wl-3').style.opacity = o; $('wl-3').style.transform = `translateY(${(1 - o) * 14}px)`;
+}
+function modelRender(t){
+  [['md-1', .35], ['md-m', .5], ['md-2', 1.1], ['md-a', 1.25]].forEach(([i, d]) => { const x = smooth((t - d) / .3); $(i).style.opacity = x; $(i).style.transform = `translateX(${(x - 1) * 24}px)`; });
+}
+// 배낭만 밝게 남기고 크게 다가간다. AI의 답이 글로 다 나온 뒤에 나온다
+function spotRender(t){
+  const on = t >= 0; $('sp').hidden = !on; $('sp').style.transform = ''; if (!on) return;
+  const [mx, my, mr] = DATA.spot.mark, [W, H] = DATA.spot.size;
+  const z = 1 - Math.pow(1 - clamp(t / .7), 3), s = 1.95 + .8 * z + .03 * Math.max(0, t - .7), bx = 800 + 140 * z, by = 318;
+  const x = Math.min(0, Math.max(1280 - W * s, bx - mx * s)), y = Math.min(0, Math.max(648 - H * s, by - my * s)), cx = x + mx * s, cy = y + my * s, r = mr * s;
+  $('sp-i').style.cssText = `width:${W}px;height:${H}px;transform:translate(${x}px,${y}px) scale(${s})`;
+  $('sp-v').style.background = `radial-gradient(circle at ${cx}px ${cy}px,rgba(8,9,12,0) ${r * .86}px,rgba(8,9,12,.92) ${r * 1.14}px)`;
+  $('sp-k').style.cssText = `left:${cx}px;top:${Math.min(586, cy + r * .9)}px;opacity:${smooth((t - .6) / .3)}`;
+  stamp($('sp-a'), t - .05); stamp($('sp-b'), t - .2); stamp($('sp-c'), t - .35);
+}
+function bagRender(t){
+  const ty = t - (AUTO.type - AUTO.bag), an = t - (AUTO.ans - AUTO.bag), on = ty >= 0;
+  $('bg-w').hidden = on; $('bg-a').hidden = !on; $('bg-w').innerHTML = '두 컷을<br>비교하는 중' + '.'.repeat(1 + Math.floor(Math.max(0, t) / .4) % 3);
+  const o = smooth(t / .15) * (1 - smooth((t - 1.5) / .3)); $('bg-t').style.opacity = o; $('bg-t').style.transform = `scale(${1 + .8 * Math.pow(1 - clamp(t / .2), 2)})`; $('bg-t').hidden = o <= 0;
+  // 답이 한 줄씩 나오고, 마지막 「없음 → 있음」이 찍히는 때가 ans
+  document.querySelectorAll('#bg-a .r').forEach((e, i) => e.style.visibility = ty >= i * .4 ? 'visible' : 'hidden');
+  const qb = document.querySelector('.bga .q'); qb.style.visibility = ty >= 1.1 ? 'visible' : 'hidden';
+  $('bg-q1').textContent = BA['소품'].slice(0, Math.max(0, Math.ceil((ty - 1.1) / .06))) || '\u00a0';
+  stamp($('bg-q2'), an); qb.style.transform = `scale(${.94 + .06 * pop(an / .4)})`;
+  hit(an, $('s-bg'), 10);
+  document.querySelectorAll('.bgl').forEach(e => e.style.visibility = an >= .45 ? 'visible' : 'hidden');
+  marksRender($('s-bg'), an, .45); $('bg-k').style.visibility = an >= .9 ? 'visible' : 'hidden';
+  spotRender(t - (AUTO.spot - AUTO.bag));
+}
+function limitRender(t){
+  [['lm-1', .1], ['lm-2', 1.1]].forEach(([i, d]) => { const x = smooth((t - d) / .35); $(i).style.opacity = x; $(i).style.transform = `translateY(${(1 - x) * 26}px)`; stamp($(i).querySelector('.rs'), t - d - .7); });
+}
+function endRender(t){
+  document.querySelector('.fbg').style.transform = `translateX(${-t * 9}px) scale(1.5)`;
+  $('fn-w').style.transform = `scale(${1 + .012 * t})`;   // 끝까지 천천히 다가간다
+  [['f1', .2], ['f2', 1.1], ['f3', 2.4]].forEach(([i, d]) => { const x = smooth((t - d) / .5); $(i).style.opacity = x; $(i).style.transform = `translateY(${(1 - x) * 16}px)`; });
+}
+let autoClock = null;
+const SCENES = ['s-pl', 's-in', 's-er', 's-bf', 's-md', 's-bg', 's-wl', 's-lm', 's-fn'];
+function storyOff(){ $('stage').className = 'stage'; [...SCENES, 'cap', 'flash'].forEach(i => $(i).hidden = true); }
+function autoRender(t){
+  const A = AUTO, at = [[A.quiz, 's-in'], [A.pl, 's-pl'], [A.err, 's-er'], [A.before, 's-bf'], [A.tot, 's-wl'], [A.model, 's-md'], [A.bag, 's-bg'], [A.goal, 's-lm'], [A.hand, 's-in'], [A.fin, 's-fn']];
+  const st = at.filter(a => a[0] <= t + 1e-6).pop()[1];
+  $('stage').className = 'stage auto story';
+  SCENES.forEach(i => $(i).hidden = i !== st);
+  $('s-in').style.transform = ''; $('s-bg').style.transform = ''; $('flash').hidden = true;
+  document.querySelector('.brand').style.visibility = st === 's-md' || (st === 's-in' && t >= A.side) || (st === 's-bg' && t < A.spot) ? 'visible' : 'hidden';
+  const c = CAPS.filter(c => c[0] <= t + 1e-6).pop();
+  $('cap').hidden = false; $('cap').classList.toggle('off', c[1] === null);
+  if (c[1] !== null){ $('cap-p').textContent = c[1]; $('cap-p').className = 'ph ' + c[2]; $('cap-a').textContent = c[3]; $('cap-b').textContent = c[4]; }
+  if (st === 's-pl') pipeRender(t - A.pl);
+  else if (st === 's-in'){ if (t < A.hand) introRender(t - A.reveal, false); else introRender(9, true); }
+  else if (st === 's-er'){ const b = t >= A.err2; $('er1').hidden = b; $('er2').hidden = !b; marksRender($(b ? 'er2' : 'er1'), t - (b ? A.err2 : A.err), .3); }
+  else if (st === 's-bf') beforeRender(t - A.before);
+  else if (st === 's-bg') bagRender(t - A.bag);
+  else if (st === 's-fn') endRender(t - A.fin);
+  else if (st === 's-wl') wallRender(t - A.tot);
+  else if (st === 's-md') modelRender(t - A.model);
+  else if (st === 's-lm') limitRender(t - A.goal);
+}
+// 소리: [초, 종류, 크기]. make_sound.py가 이 표대로 만든다. 가장 큰 소리는 AI의 답이 다 찍히는 때(ans) 하나뿐이다
+const SOUNDS = (() => {
+  const s = [], A = AUTO;
+  s.push([.05, 'low', .7]); [3, 2, 1].forEach((n, i) => s.push([A.reveal - n * CD, 'tick', .6 + .15 * i]));
+  s.push([A.reveal, 'hit', .62]); for (let k = 1; k * BLINK < A.side - A.reveal; k++) s.push([A.reveal + k * BLINK, 'blip', k % 2 ? .6 : .4]);
+  s.push([A.side, 'swish', .4], [A.pl, 'swish', .4]);
+  let prev = null; for (let t = 0; t < PL.t1 + .1; t += 1 / 120){ const c = camAt(t) / PL.step; if (prev !== null && Math.floor(c) > Math.floor(prev) && c >= 0 && c < 4.9) s.push([A.pl + t, 'whoosh', .5 + .06 * Math.floor(c)]); prev = c; }
+  s.push([A.pl + 2.9, 'low', .7]);
+  s.push([A.err, 'swish', .4], [A.err + .3, 'pop', .6], [A.err + .55, 'pop', .7], [A.err2, 'swish', .4], [A.err2 + .3, 'pop', .6], [A.err2 + .55, 'pop', .7]);
+  s.push([A.before, 'scan', .6], [A.q + .2, 'pop', .7], [A.q + 1.4, 'pop', .7]);
+  s.push([A.ep, 'swish', .4], [A.ep + .55, 'pop', .7], [A.ep + .85, 'whoosh', .6], [A.ep + 1.9, 'pop', .6], [A.ep + 2.2, 'stamp', .4]);
+  s.push([A.lk, 'swish', .4], [A.lk + .5, 'links', .55]);
+  s.push([A.tot, 'rise', .7], [A.tot + 1.85, 'stamp', .5]);
+  s.push([A.model, 'swish', .4], [A.bag, 'swish', .4], [A.bag + .1, 'stamp', .42]);
+  [0, .4, .8].forEach(d => s.push([A.type + d, 'blip', .5])); s.push([A.type, 'riser', .8]);
+  s.push([A.ans, 'boom', .82], [A.ans + .45, 'pop', .6], [A.ans + .7, 'pop', .7], [A.spot, 'whoosh', .6], [A.spot + .2, 'low', .5]);
+  s.push([A.goal + .1, 'pop', .6], [A.goal + .8, 'pop', .7], [A.goal + 1.1, 'low', .6], [A.hand, 'swish', .4], [A.fin + .2, 'swell', .7], [A.fin + 1.1, 'chime', .8]);
+  return s;
+})();
+function autoStop(){ clearInterval(autoClock); autoClock = null; }
+function autoStart(){ autoStop(); epStop(); const t0 = Date.now(); autoRender(0);
+  autoClock = setInterval(() => { const t = (Date.now() - t0) / 1000; autoRender(Math.min(t, AUTO.end)); if (t >= AUTO.end) autoStop(); }, 33); }
+
+// 한글 입력 상태에서도 되도록 글자(e.key)가 아니라 자판 위치(e.code)로 받는다.
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const c = e.code;
+  if (c === 'KeyP'){ autoStart(); return; }
+  if (!$('cap').hidden){ autoStop(); storyOff(); }   // 자동 재생 중에 다른 키를 누르면 멈추고 직접 조작으로 돌아간다
+  if (scene === 'ep'){
+    if (c === 'Enter' || c === 'NumpadEnter' || c === 'Space'){ e.preventDefault(); epEnter(); }
+    else if (c === 'KeyR') epReset();
+    return;
+  }
+  if (c === 'ArrowDown' || c === 'ArrowRight'){ e.preventDefault(); move(1); }
+  else if (c === 'ArrowUp' || c === 'ArrowLeft'){ e.preventDefault(); move(-1); }
+  else if (c === 'Digit1' || c === 'Numpad1') judge('e');
+  else if (c === 'Digit2' || c === 'Numpad2') judge('n');
+  else if (c === 'Digit3' || c === 'Numpad3') judge('h');
+  else if (c === 'KeyA') setFilter(filter === 'all' ? 'cand' : 'all');
+  else if (c === 'Escape') show('ep');
+});
+addEventListener('resize', fit); fit();
+buildEp(); buildStory(); select(visible()[0]); show('ep'); epReset();
+const Q = new URLSearchParams(location.search);
+if (Q.has('t')) autoRender(Math.max(0, Math.min(AUTO.end, +Q.get('t') || 0)));
+else if (Q.has('auto')) autoStart();
+</script>
+</body>
+</html>

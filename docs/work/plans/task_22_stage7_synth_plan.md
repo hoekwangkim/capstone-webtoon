@@ -65,7 +65,7 @@
 ## 산출물
 
 - 조건·결과: `docs/work/working/task_22_stage7_*.md`
-- 코드: `task22/build_blind_bundle.py`(7-1 입력), `run_synth_train_var.py --real-only`, launch 생성기
+- 코드: `src/task22/build_blind_bundle.py`(7-1 입력), `run_synth_train_var.py --real-only`, launch 생성기
 - 답·채점: `O/stage7_*`
 
 ## 위험

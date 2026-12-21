@@ -21,7 +21,7 @@ import openpyxl
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[1]
 FOCUS = {"좌우", "생성소멸"}
 SEED = 20261126
 

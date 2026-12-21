@@ -100,7 +100,7 @@ train70(실제 70쌍만, update 360) 세 run을 train422 세 run과 같은 seed�
 - 93·94번은 이번에 10개 화면이 모두 「모르겠음·일부만」이고, 11/30에는 같은 줄의 답 5개가 「아님」이었습니다(s93a는 11/30의 r93a와 판단·근거가 같은 답). 「맞음」 수에는 영향이 없지만 두 날짜의 「아님」·「모르겠음」 수는 같은 기준이 아닙니다. (확인 필요)
 - 확인자 1명입니다.
 
-산출물: `O/stage7_a100_v1/rationale_check/`(페이지 `t44_rationale_check_stage7.html`, 모델 이름 대응 `rationale_check_stage7_key.json`, 답 `human_answers_2026-12-01.json`). 생성기 `task22/make_t44_rationale_check.py --stage7`.
+산출물: `O/stage7_a100_v1/rationale_check/`(페이지 `t44_rationale_check_stage7.html`, 모델 이름 대응 `rationale_check_stage7_key.json`, 답 `human_answers_2026-12-01.json`). 생성기 `src/task22/make_t44_rationale_check.py --stage7`.
 
 ### 놓친 쌍과 오탐 분류 (2026-12-01, 새 추론 없음, 참고)
 
@@ -141,10 +141,10 @@ train70(실제 70쌍만, update 360) 세 run을 train422 세 run과 같은 seed�
 
 ## 산출물
 
-- 입력 bundle: `O/stage7_blind_v1/bundle/`(124쌍, 생성기 `task22/build_blind_bundle.py`)
+- 입력 bundle: `O/stage7_blind_v1/bundle/`(124쌍, 생성기 `src/task22/build_blind_bundle.py`)
 - 답: `O/stage7_a100_v1/run/blind/{control,seed2,seed3}/`(Drive `runs/stage7_a100_v1/`)
-- 채점: `O/stage7_a100_v1/score/blind/`·`blind_t70/`(채점기 `task22/score_blind.py`)
+- 채점: `O/stage7_a100_v1/score/blind/`·`blind_t70/`(채점기 `src/task22/score_blind.py`)
 - 7-2 답: `O/stage7_a100_v1/run/t70_s{1,2,3}/`, `run/hk/t70_s*/`(Drive `runs/stage7_a100_v1/`)
 - 7-2 채점: `O/stage7_a100_v1/score/{t44,val,hk}/`(채점기 `score_t44_lora.py`·`score_val_v2.py`·`score_hk.py`, stage 6과 같음)
-- 학습기: `task22/run_synth_train_var.py --real-only`, launch 생성기 `task22/prepare_stage7_launch.py`
+- 학습기: `src/task22/run_synth_train_var.py --real-only`, launch 생성기 `src/task22/prepare_stage7_launch.py`
 - `O` = `/Users/a/Documents/Codex/2026-11-26/lo/outputs`

@@ -63,7 +63,7 @@
   - 재식별 CCIP `ccip-caformer-24-randaug-pruned`, 기본 기준값 0.178
 - 실행 횟수: 1회 (12컷, 오린 그림 30개)
 - 프롬프트: 없음 (글을 입력하지 않는 model)
-- 스크립트와 출력: `docs/work/working/person_smoke/`의 `detect_cluster.py`, `result.json`(상자 좌표, 점수, 거리 표). 이미지는 넣지 않았습니다.
+- 스크립트와 출력: `src/person_smoke/`의 `detect_cluster.py`, `result.json`(상자 좌표, 점수, 거리 표). 이미지는 넣지 않았습니다.
 - 이미지 출력: 맥북의 `~/Downloads/aihub_smoke/out/`에 있습니다. 레포에는 넣지 않습니다.
   - `boxes/`: 컷 위에 상자를 그린 그림 (빨강 인물, 파랑 머리, 초록 얼굴)
   - `crops_person/`, `crops_head/`: 오려 낸 그림
@@ -114,7 +114,7 @@
 - **달라진 점 찾기를 Qwen2.5-VL-7B(4bit)에 이 프롬프트로 맡기는 것은 쓸 수 없습니다.** 모든 쌍에서 차이를 보고하므로 오류와 정상을 가르지 못합니다.
 - 더 큰 model, 다른 프롬프트, 학습한 model에서는 다를 수 있습니다. 확인하지 않았습니다.
 
-- 스크립트와 출력: `docs/work/working/person_smoke/`의 `compare_pairs.py`, `compare.jsonl`. 프롬프트는 스크립트에 그대로 있습니다.
+- 스크립트와 출력: `src/person_smoke/`의 `compare_pairs.py`, `compare.jsonl`. 프롬프트는 스크립트에 그대로 있습니다.
 - model: `mlx-community/Qwen2.5-VL-7B-Instruct-4bit`, mlx-vlm 0.7.12, temperature 0, 실행 24회
 
 ## 추가 확인: 오린 그림의 색 분포로 Qwen의 옷 색 답 대조 (2026-11-12)
@@ -168,7 +168,7 @@ model을 바꾸면 달라지는지 보려고, Qwen2.5-VL-7B에 넣었던 인물 
 - 한계: 12쌍, 작품 1개입니다. 사람이 확인한 쌍은 2개뿐입니다. 성능 근거로 쓰지 않습니다.
 
 - model: `mlx-community/Qwen3-VL-8B-Instruct-4bit`, mlx-vlm 0.7.12, temperature 0, 실행 24회
-- 스크립트와 출력: `docs/work/working/person_smoke/`의 `compare_pairs_q3.py`, `compare_qwen3vl8b.jsonl`
+- 스크립트와 출력: `src/person_smoke/`의 `compare_pairs_q3.py`, `compare_qwen3vl8b.jsonl`
 
 ## 남은 문제·확인 필요
 

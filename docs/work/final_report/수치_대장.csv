@@ -1,166 +1,166 @@
 ﻿번호,항목,값,단위,측정 조건,출처 파일과 위치,구분,초안 반영 여부
-1,최종 평가 데이터 쌍 수,286,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.pairs,실측,반영
-2,최종 평가 데이터 컷 수,486,컷,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.images,실측,반영
-3,최종 평가 데이터 회차 수,169,회차,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.episodes,실측,반영
-4,작품 수,9,개,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.works,실측,반영
-5,오류 쌍,111,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.error,실측,반영
-6,정상 쌍,175,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.nodiff,실측,반영
-7,실제 오류 쌍,17,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.error_real,실측,반영
-8,합성 오류 쌍,94,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",docs/work/working/fold3/data_table.json → total.error_synth,실측,반영
-9,오류 종류별 쌍(좌우 / 생성·소멸),49 / 62,쌍,실제 10+합성 39 / 실제 7+합성 55,docs/work/working/fold3/data_table.json → error_kind,실측,반영
-10,실제 오류의 종류별 쌍(좌우 / 생성·소멸),10 / 7,쌍,실제 오류 17쌍,docs/work/working/fold3/data_table.json → error_kind,실측,미반영
-11,fold A 회차 / 쌍 / 오류(실제+합성) / 정상,60 / 89 / 33(3+30) / 56,회차·쌍,fold3_v3,docs/work/working/fold3/data_table.json → by_fold.A,실측,반영
-12,fold B 회차 / 쌍 / 오류(실제+합성) / 정상,52 / 96 / 47(12+35) / 49,회차·쌍,fold3_v3,docs/work/working/fold3/data_table.json → by_fold.B,실측,반영
-13,fold C 회차 / 쌍 / 오류(실제+합성) / 정상,57 / 101 / 31(2+29) / 70,회차·쌍,fold3_v3,docs/work/working/fold3/data_table.json → by_fold.C,실측,반영
-14,실제 오류 중 사신소년 비중,11 / 17,쌍,2부 10 + 1부 1. 채점 파일 rows에서 다시 셈,docs/work/working/fold3/s2_scores.json → rows,계산,반영
-15,처음 모은 데이터(오류:정상),513 (253 : 260),쌍,학습용 422 + 44교시 52 + 히어로킬러 39,docs/work/working/fold3/데이터_한장표.md 5절; docs/work/orders/20261209.md,실측,반영
-16,얼굴 안 보이는 쌍 제외 후,391 (181 : 210),쌍,2026-12-02,docs/work/working/fold3/data_table.json → stages.fold3_v1,실측,그림 6에 반영
-17,괴물 2쌍 제외 후,389 (179 : 210),쌍,2026-12-03,docs/work/working/fold3/data_table.json → stages.fold3_v2,실측,그림 6에 반영
-18,팀원 검토로 제외한 쌍,103,쌍,"2026-12-04, 팀원 1명 판정 채택",docs/work/working/fold3/review_drop.json → counts.drop,실측,반영
-19,제외 103쌍 중 사유 메모가 빈 쌍,76,쌍,"메모가 있는 것은 27쌍(안 보임·작음 계열 16, 픽셀 오류 6, 애매·어색 5)",docs/work/working/fold3/review_drop.json → drop,계산,불일치
-20,팀원 2명 겹친 검토의 일치,"150 / 191 (78.5%), kappa 0.20",쌍,갈린 41쌍. 최종은 한 명의 판정을 그대로 씀,docs/work/working/fold3/review/fold3_review_merged.json; docs/work/working/fold3/README.md,실측,미반영
-21,얼굴 보임 사람 확인 표본,135,쌍,H 59 + B 56 + F 표본 20,docs/work/working/hand_only/README.md; hand_only_result.jsonl,실측,반영
-22,AI 「얼굴 보임」 표본 중 사람이 「아님」,7 / 20 (35%),쌍,AI가 F로 분류한 것 중 무작위 20쌍,"docs/work/working/hand_only/hand_only_result.jsonl → judge=F, human=no",실측,미반영
-23,사람이 확인하지 않은 「얼굴 보임」 쌍,378,쌍,524쌍 중 F 미확인 389 - 가르마 11,docs/work/working/hand_only/hand_only_result.jsonl,계산,반영
-24,학습용 실제 오류 / 44교시 실제 오류,44 / 13 (합 57),쌍,,docs/work/working/fold3/데이터_한장표.md 5절; docs/work/report/task_22_report.md 「데이터」,실측,반영
-25,최종 모델 학습 쌍 수(fold A/B/C 시험용),267 / 260 / 255,쌍,fold3_v1(391쌍) 기준. 지금은 뺀 쌍이 모델마다 70쌍 포함,docs/work/working/fold3/README.md 「데이터와 fold」,실측,반영
-26,최종 모델 학습 오류 쌍 중 합성 비율,82% / 90% / 82%,%,"fold A 101/123, B 102/113, C 103/126. 채점 rows와 괴물 2쌍으로 계산",docs/work/working/fold3/fold3_scores.json → rows,계산,미반영
-27,7 epoch 모델 학습 쌍 수(fold A/B/C),197 / 190 / 185,쌍,fold3_v3 기준,docs/work/working/fold3/data_table.json → by_fold.*.train_pairs,실측,반영
-28,Zero-shot S2 precision,0.404,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s2_scores.json → rows(답 원문),계산,반영
-29,Zero-shot S2 recall,0.360,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s2_scores.json → rows(답 원문),계산,반영
-30,Zero-shot S2 F1,0.381,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s2_scores.json → rows(답 원문),계산,반영
-31,Zero-shot S2 정상 오탐률,0.337,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",docs/work/working/fold3/s2_scores.json → rows(답 원문),계산,반영
-32,Zero-shot S2 「있음」 답(오류+정상),40+59,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s2_scores.json → rows(답 원문),계산,일부 반영
-33,Zero-shot S2 근거 일치(엄격),11,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),docs/work/working/fold3/s2_scores.json → rows(답 원문),실측,반영
-34,Zero-shot S2 근거 일치(애매 포함),16,쌍,오류 111쌍 중. AI 판정,docs/work/working/fold3/s2_scores.json → rows(답 원문),실측,미반영
-35,Zero-shot S2 실제 오류 17쌍 「있음」/근거 일치,13/7,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s2_scores.json → rows(답 원문),계산,반영
-36,Zero-shot S2 F2,0.368,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",docs/work/working/fold3/s2_scores.json → rows(답 원문),계산,미반영
-37,최종 LoRA 20 epoch precision,0.478,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
-38,최종 LoRA 20 epoch recall,0.396,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
-39,최종 LoRA 20 epoch F1,0.433,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
-40,최종 LoRA 20 epoch 정상 오탐률,0.274,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
-41,최종 LoRA 20 epoch 「있음」 답(오류+정상),44+48,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),계산,미반영
-42,최종 LoRA 20 epoch 근거 일치(엄격),12,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),실측,반영
-43,최종 LoRA 20 epoch 근거 일치(애매 포함),17,쌍,오류 111쌍 중. AI 판정,docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),실측,미반영
-44,최종 LoRA 20 epoch 실제 오류 17쌍 「있음」/근거 일치,2/0,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
-45,최종 LoRA 20 epoch F2,0.410,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",docs/work/working/fold3/fold3_scores_v3.json → rows(답 원문),계산,미반영
-46,프롬프트 1 (S3) precision,0.458,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
-47,프롬프트 1 (S3) recall,0.243,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
-48,프롬프트 1 (S3) F1,0.318,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
-49,프롬프트 1 (S3) 정상 오탐률,0.183,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
-50,프롬프트 1 (S3) 「있음」 답(오류+정상),27+32,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),계산,미반영
-51,프롬프트 1 (S3) 근거 일치(엄격),7,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),실측,반영
-52,프롬프트 1 (S3) 근거 일치(애매 포함),11,쌍,오류 111쌍 중. AI 판정,docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),실측,미반영
-53,프롬프트 1 (S3) 실제 오류 17쌍 「있음」/근거 일치,9/3,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),계산,미반영
-54,프롬프트 1 (S3) F2,0.268,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",docs/work/working/fold3/s3_cand1_scores.json → rows(답 원문),계산,미반영
-55,프롬프트 2 (S3) precision,0.442,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
-56,프롬프트 2 (S3) recall,0.306,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
-57,프롬프트 2 (S3) F1,0.362,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
-58,프롬프트 2 (S3) 정상 오탐률,0.246,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
-59,프롬프트 2 (S3) 「있음」 답(오류+정상),34+43,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),계산,미반영
-60,프롬프트 2 (S3) 근거 일치(엄격),9,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),실측,반영
-61,프롬프트 2 (S3) 근거 일치(애매 포함),10,쌍,오류 111쌍 중. AI 판정,docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),실측,미반영
-62,프롬프트 2 (S3) 실제 오류 17쌍 「있음」/근거 일치,12/8,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),계산,미반영
-63,프롬프트 2 (S3) F2,0.326,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",docs/work/working/fold3/s3_cand2_scores.json → rows(답 원문),계산,미반영
-64,인물 crop (S7) precision,0.407,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s7_scores.json → rows(답 원문),계산,반영
-65,인물 crop (S7) recall,0.450,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s7_scores.json → rows(답 원문),계산,반영
-66,인물 crop (S7) F1,0.427,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s7_scores.json → rows(답 원문),계산,반영
-67,인물 crop (S7) 정상 오탐률,0.417,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",docs/work/working/fold3/s7_scores.json → rows(답 원문),계산,반영
-68,인물 crop (S7) 「있음」 답(오류+정상),50+73,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s7_scores.json → rows(답 원문),계산,미반영
-69,인물 crop (S7) 근거 일치(엄격),14,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),docs/work/working/fold3/s7_scores.json → rows(답 원문),실측,반영
-70,인물 crop (S7) 근거 일치(애매 포함),20,쌍,오류 111쌍 중. AI 판정,docs/work/working/fold3/s7_scores.json → rows(답 원문),실측,미반영
-71,인물 crop (S7) 실제 오류 17쌍 「있음」/근거 일치,12/8,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s7_scores.json → rows(답 원문),계산,미반영
-72,인물 crop (S7) F2,0.441,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",docs/work/working/fold3/s7_scores.json → rows(답 원문),계산,미반영
-73,LoRA 7 epoch (S9c) precision,0.354,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9c_scores.json → rows(답 원문),계산,반영
-74,LoRA 7 epoch (S9c) recall,0.153,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9c_scores.json → rows(답 원문),계산,반영
-75,LoRA 7 epoch (S9c) F1,0.214,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9c_scores.json → rows(답 원문),계산,반영
-76,LoRA 7 epoch (S9c) 정상 오탐률,0.177,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",docs/work/working/fold3/s9c_scores.json → rows(답 원문),계산,반영
-77,LoRA 7 epoch (S9c) 「있음」 답(오류+정상),17+31,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9c_scores.json → rows(답 원문),계산,미반영
-78,LoRA 7 epoch (S9c) 근거 일치(엄격),2,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),docs/work/working/fold3/s9c_scores.json → rows(답 원문),실측,반영
-79,LoRA 7 epoch (S9c) 근거 일치(애매 포함),3,쌍,오류 111쌍 중. AI 판정,docs/work/working/fold3/s9c_scores.json → rows(답 원문),실측,미반영
-80,LoRA 7 epoch (S9c) 실제 오류 17쌍 「있음」/근거 일치,1/0,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9c_scores.json → rows(답 원문),계산,미반영
-81,LoRA 7 epoch (S9c) F2,0.173,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",docs/work/working/fold3/s9c_scores.json → rows(답 원문),계산,미반영
-82,LoRA 7 epoch + vision (S9) precision,0.476,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9_scores.json → rows(답 원문),계산,반영
-83,LoRA 7 epoch + vision (S9) recall,0.180,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9_scores.json → rows(답 원문),계산,반영
-84,LoRA 7 epoch + vision (S9) F1,0.261,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9_scores.json → rows(답 원문),계산,반영
-85,LoRA 7 epoch + vision (S9) 정상 오탐률,0.126,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",docs/work/working/fold3/s9_scores.json → rows(답 원문),계산,반영
-86,LoRA 7 epoch + vision (S9) 「있음」 답(오류+정상),20+22,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9_scores.json → rows(답 원문),계산,미반영
-87,LoRA 7 epoch + vision (S9) 근거 일치(엄격),8,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),docs/work/working/fold3/s9_scores.json → rows(답 원문),실측,반영
-88,LoRA 7 epoch + vision (S9) 근거 일치(애매 포함),9,쌍,오류 111쌍 중. AI 판정,docs/work/working/fold3/s9_scores.json → rows(답 원문),실측,미반영
-89,LoRA 7 epoch + vision (S9) 실제 오류 17쌍 「있음」/근거 일치,0/0,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",docs/work/working/fold3/s9_scores.json → rows(답 원문),계산,미반영
-90,LoRA 7 epoch + vision (S9) F2,0.206,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",docs/work/working/fold3/s9_scores.json → rows(답 원문),계산,미반영
+1,최종 평가 데이터 쌍 수,286,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.pairs,실측,반영
+2,최종 평가 데이터 컷 수,486,컷,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.images,실측,반영
+3,최종 평가 데이터 회차 수,169,회차,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.episodes,실측,반영
+4,작품 수,9,개,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.works,실측,반영
+5,오류 쌍,111,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.error,실측,반영
+6,정상 쌍,175,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.nodiff,실측,반영
+7,실제 오류 쌍,17,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.error_real,실측,반영
+8,합성 오류 쌍,94,쌍,"fold3_v3, 중복 그림은 sha256으로 제거",src/fold3/data_table.json → total.error_synth,실측,반영
+9,오류 종류별 쌍(좌우 / 생성·소멸),49 / 62,쌍,실제 10+합성 39 / 실제 7+합성 55,src/fold3/data_table.json → error_kind,실측,반영
+10,실제 오류의 종류별 쌍(좌우 / 생성·소멸),10 / 7,쌍,실제 오류 17쌍,src/fold3/data_table.json → error_kind,실측,미반영
+11,fold A 회차 / 쌍 / 오류(실제+합성) / 정상,60 / 89 / 33(3+30) / 56,회차·쌍,fold3_v3,src/fold3/data_table.json → by_fold.A,실측,반영
+12,fold B 회차 / 쌍 / 오류(실제+합성) / 정상,52 / 96 / 47(12+35) / 49,회차·쌍,fold3_v3,src/fold3/data_table.json → by_fold.B,실측,반영
+13,fold C 회차 / 쌍 / 오류(실제+합성) / 정상,57 / 101 / 31(2+29) / 70,회차·쌍,fold3_v3,src/fold3/data_table.json → by_fold.C,실측,반영
+14,실제 오류 중 사신소년 비중,11 / 17,쌍,2부 10 + 1부 1. 채점 파일 rows에서 다시 셈,src/fold3/s2_scores.json → rows,계산,반영
+15,처음 모은 데이터(오류:정상),513 (253 : 260),쌍,학습용 422 + 44교시 52 + 히어로킬러 39,src/fold3/데이터_한장표.md 5절; docs/work/orders/20261209.md,실측,반영
+16,얼굴 안 보이는 쌍 제외 후,391 (181 : 210),쌍,2026-12-02,src/fold3/data_table.json → stages.fold3_v1,실측,그림 6에 반영
+17,괴물 2쌍 제외 후,389 (179 : 210),쌍,2026-12-03,src/fold3/data_table.json → stages.fold3_v2,실측,그림 6에 반영
+18,팀원 검토로 제외한 쌍,103,쌍,"2026-12-04, 팀원 1명 판정 채택",src/fold3/review_drop.json → counts.drop,실측,반영
+19,제외 103쌍 중 사유 메모가 빈 쌍,76,쌍,"메모가 있는 것은 27쌍(안 보임·작음 계열 16, 픽셀 오류 6, 애매·어색 5)",src/fold3/review_drop.json → drop,계산,불일치
+20,팀원 2명 겹친 검토의 일치,"150 / 191 (78.5%), kappa 0.20",쌍,갈린 41쌍. 최종은 한 명의 판정을 그대로 씀,src/fold3/review/fold3_review_merged.json; src/fold3/README.md,실측,미반영
+21,얼굴 보임 사람 확인 표본,135,쌍,H 59 + B 56 + F 표본 20,src/hand_only/README.md; hand_only_result.jsonl,실측,반영
+22,AI 「얼굴 보임」 표본 중 사람이 「아님」,7 / 20 (35%),쌍,AI가 F로 분류한 것 중 무작위 20쌍,"src/hand_only/hand_only_result.jsonl → judge=F, human=no",실측,미반영
+23,사람이 확인하지 않은 「얼굴 보임」 쌍,378,쌍,524쌍 중 F 미확인 389 - 가르마 11,src/hand_only/hand_only_result.jsonl,계산,반영
+24,학습용 실제 오류 / 44교시 실제 오류,44 / 13 (합 57),쌍,,src/fold3/데이터_한장표.md 5절; docs/work/report/task_22_report.md 「데이터」,실측,반영
+25,최종 모델 학습 쌍 수(fold A/B/C 시험용),267 / 260 / 255,쌍,fold3_v1(391쌍) 기준. 지금은 뺀 쌍이 모델마다 70쌍 포함,src/fold3/README.md 「데이터와 fold」,실측,반영
+26,최종 모델 학습 오류 쌍 중 합성 비율,82% / 90% / 82%,%,"fold A 101/123, B 102/113, C 103/126. 채점 rows와 괴물 2쌍으로 계산",src/fold3/fold3_scores.json → rows,계산,미반영
+27,7 epoch 모델 학습 쌍 수(fold A/B/C),197 / 190 / 185,쌍,fold3_v3 기준,src/fold3/data_table.json → by_fold.*.train_pairs,실측,반영
+28,Zero-shot S2 precision,0.404,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s2_scores.json → rows(답 원문),계산,반영
+29,Zero-shot S2 recall,0.360,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s2_scores.json → rows(답 원문),계산,반영
+30,Zero-shot S2 F1,0.381,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s2_scores.json → rows(답 원문),계산,반영
+31,Zero-shot S2 정상 오탐률,0.337,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",src/fold3/s2_scores.json → rows(답 원문),계산,반영
+32,Zero-shot S2 「있음」 답(오류+정상),40+59,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s2_scores.json → rows(답 원문),계산,일부 반영
+33,Zero-shot S2 근거 일치(엄격),11,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),src/fold3/s2_scores.json → rows(답 원문),실측,반영
+34,Zero-shot S2 근거 일치(애매 포함),16,쌍,오류 111쌍 중. AI 판정,src/fold3/s2_scores.json → rows(답 원문),실측,미반영
+35,Zero-shot S2 실제 오류 17쌍 「있음」/근거 일치,13/7,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s2_scores.json → rows(답 원문),계산,반영
+36,Zero-shot S2 F2,0.368,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",src/fold3/s2_scores.json → rows(답 원문),계산,미반영
+37,최종 LoRA 20 epoch precision,0.478,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
+38,최종 LoRA 20 epoch recall,0.396,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
+39,최종 LoRA 20 epoch F1,0.433,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
+40,최종 LoRA 20 epoch 정상 오탐률,0.274,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",src/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
+41,최종 LoRA 20 epoch 「있음」 답(오류+정상),44+48,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/fold3_scores_v3.json → rows(답 원문),계산,미반영
+42,최종 LoRA 20 epoch 근거 일치(엄격),12,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),src/fold3/fold3_scores_v3.json → rows(답 원문),실측,반영
+43,최종 LoRA 20 epoch 근거 일치(애매 포함),17,쌍,오류 111쌍 중. AI 판정,src/fold3/fold3_scores_v3.json → rows(답 원문),실측,미반영
+44,최종 LoRA 20 epoch 실제 오류 17쌍 「있음」/근거 일치,2/0,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/fold3_scores_v3.json → rows(답 원문),계산,반영
+45,최종 LoRA 20 epoch F2,0.410,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",src/fold3/fold3_scores_v3.json → rows(답 원문),계산,미반영
+46,프롬프트 1 (S3) precision,0.458,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
+47,프롬프트 1 (S3) recall,0.243,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
+48,프롬프트 1 (S3) F1,0.318,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
+49,프롬프트 1 (S3) 정상 오탐률,0.183,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",src/fold3/s3_cand1_scores.json → rows(답 원문),계산,반영
+50,프롬프트 1 (S3) 「있음」 답(오류+정상),27+32,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand1_scores.json → rows(답 원문),계산,미반영
+51,프롬프트 1 (S3) 근거 일치(엄격),7,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),src/fold3/s3_cand1_scores.json → rows(답 원문),실측,반영
+52,프롬프트 1 (S3) 근거 일치(애매 포함),11,쌍,오류 111쌍 중. AI 판정,src/fold3/s3_cand1_scores.json → rows(답 원문),실측,미반영
+53,프롬프트 1 (S3) 실제 오류 17쌍 「있음」/근거 일치,9/3,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand1_scores.json → rows(답 원문),계산,미반영
+54,프롬프트 1 (S3) F2,0.268,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",src/fold3/s3_cand1_scores.json → rows(답 원문),계산,미반영
+55,프롬프트 2 (S3) precision,0.442,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
+56,프롬프트 2 (S3) recall,0.306,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
+57,프롬프트 2 (S3) F1,0.362,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
+58,프롬프트 2 (S3) 정상 오탐률,0.246,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",src/fold3/s3_cand2_scores.json → rows(답 원문),계산,반영
+59,프롬프트 2 (S3) 「있음」 답(오류+정상),34+43,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand2_scores.json → rows(답 원문),계산,미반영
+60,프롬프트 2 (S3) 근거 일치(엄격),9,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),src/fold3/s3_cand2_scores.json → rows(답 원문),실측,반영
+61,프롬프트 2 (S3) 근거 일치(애매 포함),10,쌍,오류 111쌍 중. AI 판정,src/fold3/s3_cand2_scores.json → rows(답 원문),실측,미반영
+62,프롬프트 2 (S3) 실제 오류 17쌍 「있음」/근거 일치,12/8,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s3_cand2_scores.json → rows(답 원문),계산,미반영
+63,프롬프트 2 (S3) F2,0.326,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",src/fold3/s3_cand2_scores.json → rows(답 원문),계산,미반영
+64,인물 crop (S7) precision,0.407,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s7_scores.json → rows(답 원문),계산,반영
+65,인물 crop (S7) recall,0.450,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s7_scores.json → rows(답 원문),계산,반영
+66,인물 crop (S7) F1,0.427,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s7_scores.json → rows(답 원문),계산,반영
+67,인물 crop (S7) 정상 오탐률,0.417,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",src/fold3/s7_scores.json → rows(답 원문),계산,반영
+68,인물 crop (S7) 「있음」 답(오류+정상),50+73,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s7_scores.json → rows(답 원문),계산,미반영
+69,인물 crop (S7) 근거 일치(엄격),14,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),src/fold3/s7_scores.json → rows(답 원문),실측,반영
+70,인물 crop (S7) 근거 일치(애매 포함),20,쌍,오류 111쌍 중. AI 판정,src/fold3/s7_scores.json → rows(답 원문),실측,미반영
+71,인물 crop (S7) 실제 오류 17쌍 「있음」/근거 일치,12/8,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s7_scores.json → rows(답 원문),계산,미반영
+72,인물 crop (S7) F2,0.441,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",src/fold3/s7_scores.json → rows(답 원문),계산,미반영
+73,LoRA 7 epoch (S9c) precision,0.354,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9c_scores.json → rows(답 원문),계산,반영
+74,LoRA 7 epoch (S9c) recall,0.153,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9c_scores.json → rows(답 원문),계산,반영
+75,LoRA 7 epoch (S9c) F1,0.214,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9c_scores.json → rows(답 원문),계산,반영
+76,LoRA 7 epoch (S9c) 정상 오탐률,0.177,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",src/fold3/s9c_scores.json → rows(답 원문),계산,반영
+77,LoRA 7 epoch (S9c) 「있음」 답(오류+정상),17+31,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9c_scores.json → rows(답 원문),계산,미반영
+78,LoRA 7 epoch (S9c) 근거 일치(엄격),2,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),src/fold3/s9c_scores.json → rows(답 원문),실측,반영
+79,LoRA 7 epoch (S9c) 근거 일치(애매 포함),3,쌍,오류 111쌍 중. AI 판정,src/fold3/s9c_scores.json → rows(답 원문),실측,미반영
+80,LoRA 7 epoch (S9c) 실제 오류 17쌍 「있음」/근거 일치,1/0,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9c_scores.json → rows(답 원문),계산,미반영
+81,LoRA 7 epoch (S9c) F2,0.173,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",src/fold3/s9c_scores.json → rows(답 원문),계산,미반영
+82,LoRA 7 epoch + vision (S9) precision,0.476,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9_scores.json → rows(답 원문),계산,반영
+83,LoRA 7 epoch + vision (S9) recall,0.180,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9_scores.json → rows(답 원문),계산,반영
+84,LoRA 7 epoch + vision (S9) F1,0.261,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9_scores.json → rows(답 원문),계산,반영
+85,LoRA 7 epoch + vision (S9) 정상 오탐률,0.126,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점, 정상 175쌍 중",src/fold3/s9_scores.json → rows(답 원문),계산,반영
+86,LoRA 7 epoch + vision (S9) 「있음」 답(오류+정상),20+22,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9_scores.json → rows(답 원문),계산,미반영
+87,LoRA 7 epoch + vision (S9) 근거 일치(엄격),8,쌍,오류 111쌍 중. AI가 글만 비교한 판정(사람 확인 아님),src/fold3/s9_scores.json → rows(답 원문),실측,반영
+88,LoRA 7 epoch + vision (S9) 근거 일치(애매 포함),9,쌍,오류 111쌍 중. AI 판정,src/fold3/s9_scores.json → rows(답 원문),실측,미반영
+89,LoRA 7 epoch + vision (S9) 실제 오류 17쌍 「있음」/근거 일치,0/0,쌍,"286쌍, greedy 1회, A100. 답 원문에서 다시 채점",src/fold3/s9_scores.json → rows(답 원문),계산,미반영
+90,LoRA 7 epoch + vision (S9) F2,0.206,비율(0~1),"286쌍, greedy 1회, A100. 답 원문에서 다시 채점. F2=5PR/(4P+R)",src/fold3/s9_scores.json → rows(답 원문),계산,미반영
 91,「모두 있음」 기준선 precision / F1 / F2,0.388 / 0.559 / 0.760,비율(0~1),"286쌍, 오류 111쌍",111/286에서 계산,계산,일부 반영(F2 미반영)
-92,최종 모델 fold A P / R / F1,0.481 / 0.394 / 0.433,비율(0~1),286쌍,docs/work/working/fold3/fold3_scores_v3.json → rows,계산,F1만 반영
-93,Zero-shot fold A P / R / F1,0.378 / 0.424 / 0.400,비율(0~1),286쌍,docs/work/working/fold3/s2_scores.json → rows,계산,미반영
+92,최종 모델 fold A P / R / F1,0.481 / 0.394 / 0.433,비율(0~1),286쌍,src/fold3/fold3_scores_v3.json → rows,계산,F1만 반영
+93,Zero-shot fold A P / R / F1,0.378 / 0.424 / 0.400,비율(0~1),286쌍,src/fold3/s2_scores.json → rows,계산,미반영
 94,fold A 「모두 있음」 F1,0.541,비율(0~1),286쌍,data_table.json 쌍 수에서 계산,계산,반영
-95,최종 모델 fold B P / R / F1,0.568 / 0.447 / 0.500,비율(0~1),286쌍,docs/work/working/fold3/fold3_scores_v3.json → rows,계산,F1만 반영
-96,Zero-shot fold B P / R / F1,0.556 / 0.426 / 0.482,비율(0~1),286쌍,docs/work/working/fold3/s2_scores.json → rows,계산,미반영
+95,최종 모델 fold B P / R / F1,0.568 / 0.447 / 0.500,비율(0~1),286쌍,src/fold3/fold3_scores_v3.json → rows,계산,F1만 반영
+96,Zero-shot fold B P / R / F1,0.556 / 0.426 / 0.482,비율(0~1),286쌍,src/fold3/s2_scores.json → rows,계산,미반영
 97,fold B 「모두 있음」 F1,0.657,비율(0~1),286쌍,data_table.json 쌍 수에서 계산,계산,반영
-98,최종 모델 fold C P / R / F1,0.357 / 0.323 / 0.339,비율(0~1),286쌍,docs/work/working/fold3/fold3_scores_v3.json → rows,계산,F1만 반영
-99,Zero-shot fold C P / R / F1,0.231 / 0.194 / 0.211,비율(0~1),286쌍,docs/work/working/fold3/s2_scores.json → rows,계산,미반영
+98,최종 모델 fold C P / R / F1,0.357 / 0.323 / 0.339,비율(0~1),286쌍,src/fold3/fold3_scores_v3.json → rows,계산,F1만 반영
+99,Zero-shot fold C P / R / F1,0.231 / 0.194 / 0.211,비율(0~1),286쌍,src/fold3/s2_scores.json → rows,계산,미반영
 100,fold C 「모두 있음」 F1,0.470,비율(0~1),286쌍,data_table.json 쌍 수에서 계산,계산,반영
-101,최종 모델 종류별 「있음」(생성·소멸 / 좌우),25/62 (0.403) / 19/49 (0.388),쌍,286쌍. 근거 일치는 8 / 4,docs/work/working/fold3/fold3_scores_v3.json → rows,계산,미반영
-102,Zero-shot 종류별 「있음」(생성·소멸 / 좌우),20/62 (0.323) / 20/49 (0.408),쌍,286쌍. 근거 일치는 2 / 9,docs/work/working/fold3/s2_scores.json → rows,계산,미반영
-103,합성 오류 94쌍 「있음」(Zero-shot / 최종),27 / 42,쌍,286쌍. 근거 일치는 4 / 12,"docs/work/working/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,근거 일치만 반영
-104,최종 모델 오류 111쌍의 실패 분류,「차이 없음」 67 (60%) / 근거 틀림 32 (29%) / 근거 일치 12 (11%),쌍,AI 근거 판정,docs/work/working/fold3/fold3_scores_v3.json → rows,계산,미반영
-105,S2→최종 오류 「있음」 잃음 / 얻음 (p),23 / 27 (0.67),쌍,양측 정확 부호 검정 재계산 0.6718,"docs/work/working/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,반영
-106,S2→최종 근거 일치 잃음 / 얻음 (p),9 / 10 (1.00),쌍,재계산 1.0000,"docs/work/working/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,반영
-107,S2→최종 정상 오탐 없어짐 / 새로 (p),38 / 27 (0.21),쌍,재계산 0.2145. task_28 보고서와 초안은 0.22,"docs/work/working/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,불일치
-108,최종 모델 389쌍 P / R / F1,0.558 / 0.402 / 0.468,비율(0~1),팀원 검토 제외 전 389쌍. 재계산 일치,docs/work/working/fold3/fold3_scores.json → rows,계산,반영
-109,최종 모델 391쌍 P / R / F1,0.565 / 0.409 / 0.474,비율(0~1),괴물 2쌍을 빼기 전,docs/work/working/fold3/README.md 「결과」,실측,미반영
+101,최종 모델 종류별 「있음」(생성·소멸 / 좌우),25/62 (0.403) / 19/49 (0.388),쌍,286쌍. 근거 일치는 8 / 4,src/fold3/fold3_scores_v3.json → rows,계산,미반영
+102,Zero-shot 종류별 「있음」(생성·소멸 / 좌우),20/62 (0.323) / 20/49 (0.408),쌍,286쌍. 근거 일치는 2 / 9,src/fold3/s2_scores.json → rows,계산,미반영
+103,합성 오류 94쌍 「있음」(Zero-shot / 최종),27 / 42,쌍,286쌍. 근거 일치는 4 / 12,"src/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,근거 일치만 반영
+104,최종 모델 오류 111쌍의 실패 분류,「차이 없음」 67 (60%) / 근거 틀림 32 (29%) / 근거 일치 12 (11%),쌍,AI 근거 판정,src/fold3/fold3_scores_v3.json → rows,계산,미반영
+105,S2→최종 오류 「있음」 잃음 / 얻음 (p),23 / 27 (0.67),쌍,양측 정확 부호 검정 재계산 0.6718,"src/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,반영
+106,S2→최종 근거 일치 잃음 / 얻음 (p),9 / 10 (1.00),쌍,재계산 1.0000,"src/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,반영
+107,S2→최종 정상 오탐 없어짐 / 새로 (p),38 / 27 (0.21),쌍,재계산 0.2145. task_28 보고서와 초안은 0.22,"src/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,불일치
+108,최종 모델 389쌍 P / R / F1,0.558 / 0.402 / 0.468,비율(0~1),팀원 검토 제외 전 389쌍. 재계산 일치,src/fold3/fold3_scores.json → rows,계산,반영
+109,최종 모델 391쌍 P / R / F1,0.565 / 0.409 / 0.474,비율(0~1),괴물 2쌍을 빼기 전,src/fold3/README.md 「결과」,실측,미반영
 110,S2 재현,42 / 42,쌍,"같은 입력 재실행, 답 글자까지 같음",docs/work/working/task_28_판정개선_stage_S0S2.md,실측,반영
 111,S2 286쌍 실행 시간,약 36,분,"A100 40GB (C 12.4, A 10.6, B 12.4분)",docs/work/working/task_28_판정개선_stage_S0S2.md 「실험 기록」,실측,미반영
-112,위치 표시 실험 「있음」 (S2 / S7 / S6A / S6B),15 / 21 / 32 / 26,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
-113,위치 표시 실험 근거 일치 (S2 / S7 / S6A / S6B),4 / 5 / 12 / 10,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,S6B 10은 미반영
-114,위치 표시 실험 생성·소멸 20쌍 근거 일치 (S2 / S7 / S6A / S6B),0 / 1 / 8 / 7,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영(S6B는 그림만)
-115,위치 표시 실험 좌우 20쌍 근거 일치 (S2 / S7 / S6A / S6B),4 / 4 / 4 / 3,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영(S6B는 그림만)
-116,위치 표시 실험 근거 일치+애매 (S2 / S7 / S6A / S6B),6 / 10 / 22 / 15,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
-117,위치 표시 실험 실제 오류 8쌍 근거 일치 (S2 / S7 / S6A / S6B),2 / 2 / 3 / 4,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
-118,S7→S6A 근거 일치 얻음/잃음,8 / 1 (p=0.039),쌍,양측 정확 부호 검정 재계산,"docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영
-119,S2→S6A 근거 일치 얻음/잃음,9 / 1 (p=0.021),쌍,양측 정확 부호 검정 재계산,"docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영
-120,S2→S6B 근거 일치 얻음/잃음,8 / 2 (p=0.109),쌍,양측 정확 부호 검정 재계산,"docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
-121,오류 부위 크기별 근거 일치 <32 / 32~96 / ≥96px (S2→S6A),0→0 (4쌍) / 0→4 (12쌍) / 4→8 (24쌍),쌍,"ROI 긴 변, 두 그림 중 짧은 쪽",docs/work/working/fold3/s6_compare.json → 표,실측,<32px만 반영
-122,S2→S6A 순증 8건 중 합성 오류,7,건,"얻음 9(합성 7, 실제 2), 잃음 1(실제 1)","docs/work/working/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영
-123,회차 전체 비교 쌍(12/1),"1,486",쌍,"44교시 13회차, 인물 탐지기만",docs/work/working/end2end/pairs_summary.json,계산,반영
-124,회차 전체 인물 등장(12/1),"1,884",개,44교시 13회차,docs/work/working/end2end/pairs_summary.json,계산,미반영
-125,회차당 컷(자동 분할 조각) 수,101~137 (평균 117.5),조각,44교시 13회차. 규칙 기반 자동 분할이라 작가의 컷 수와 다를 수 있음,docs/work/working/end2end/pairs_summary.json → pieces_used,계산,불일치(「수십 컷」)
-126,회차당 컷(자동 분할 조각) 수,64~167 (중앙값 114.5),조각,보고용 38회차(복학왕·사신소년),docs/work/working/end2end/pairs_summary.json → pieces_used,계산,불일치(「수십 컷」)
+112,위치 표시 실험 「있음」 (S2 / S7 / S6A / S6B),15 / 21 / 32 / 26,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
+113,위치 표시 실험 근거 일치 (S2 / S7 / S6A / S6B),4 / 5 / 12 / 10,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,S6B 10은 미반영
+114,위치 표시 실험 생성·소멸 20쌍 근거 일치 (S2 / S7 / S6A / S6B),0 / 1 / 8 / 7,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영(S6B는 그림만)
+115,위치 표시 실험 좌우 20쌍 근거 일치 (S2 / S7 / S6A / S6B),4 / 4 / 4 / 3,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영(S6B는 그림만)
+116,위치 표시 실험 근거 일치+애매 (S2 / S7 / S6A / S6B),6 / 10 / 22 / 15,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
+117,위치 표시 실험 실제 오류 8쌍 근거 일치 (S2 / S7 / S6A / S6B),2 / 2 / 3 / 4,쌍,"오류 40쌍, 학습하지 않은 모델, greedy 1회","src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
+118,S7→S6A 근거 일치 얻음/잃음,8 / 1 (p=0.039),쌍,양측 정확 부호 검정 재계산,"src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영
+119,S2→S6A 근거 일치 얻음/잃음,9 / 1 (p=0.021),쌍,양측 정확 부호 검정 재계산,"src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영
+120,S2→S6B 근거 일치 얻음/잃음,8 / 2 (p=0.109),쌍,양측 정확 부호 검정 재계산,"src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,미반영
+121,오류 부위 크기별 근거 일치 <32 / 32~96 / ≥96px (S2→S6A),0→0 (4쌍) / 0→4 (12쌍) / 4→8 (24쌍),쌍,"ROI 긴 변, 두 그림 중 짧은 쪽",src/fold3/s6_compare.json → 표,실측,<32px만 반영
+122,S2→S6A 순증 8건 중 합성 오류,7,건,"얻음 9(합성 7, 실제 2), 잃음 1(실제 1)","src/fold3/{s2,s7,s6a,s6b}_scores.json → rows",계산,반영
+123,회차 전체 비교 쌍(12/1),"1,486",쌍,"44교시 13회차, 인물 탐지기만",src/end2end/pairs_summary.json,계산,반영
+124,회차 전체 인물 등장(12/1),"1,884",개,44교시 13회차,src/end2end/pairs_summary.json,계산,미반영
+125,회차당 컷(자동 분할 조각) 수,101~137 (평균 117.5),조각,44교시 13회차. 규칙 기반 자동 분할이라 작가의 컷 수와 다를 수 있음,src/end2end/pairs_summary.json → pieces_used,계산,불일치(「수십 컷」)
+126,회차당 컷(자동 분할 조각) 수,64~167 (중앙값 114.5),조각,보고용 38회차(복학왕·사신소년),src/end2end/pairs_summary.json → pieces_used,계산,불일치(「수십 컷」)
 127,회차 전체 「있음」 답(seed2),"335 (좌우 180, 생성·소멸 155)",쌍,"1,486쌍, 질문 v4, 1회","(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/judge_v4_{base,t70_s2,lora_seed2}.jsonl",계산,합계만 반영
 128,회차 전체 찾은 정답 줄 / recall / precision / F1 (seed2),3/13 / 0.231 / 0.009 / 0.017,줄,y 겹침 + 종류 일치,"(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/judge_v4_{base,t70_s2,lora_seed2}.jsonl",계산,반영
-129,회차 전체 무작위 기준(seed2),"1.79줄, 500번 중 126번이 3줄 이상",줄,"답을 쌍 사이에서 500번 섞음, seed 20261126. 그대로 재현","(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/judge_v4_{base,t70_s2,lora_seed2}.jsonl; docs/work/working/task22/score_e2e.py",계산,반영
+129,회차 전체 무작위 기준(seed2),"1.79줄, 500번 중 126번이 3줄 이상",줄,"답을 쌍 사이에서 500번 섞음, seed 20261126. 그대로 재현","(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/judge_v4_{base,t70_s2,lora_seed2}.jsonl; src/task22/score_e2e.py",계산,반영
 130,회차 전체 학습 전 모델 「있음」 / 찾은 줄 / 무작위,582 / 5 / 2.90,쌍·줄,"같은 1,486쌍, 같은 질문 v4, 1회. 재계산","(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/judge_v4_{base,t70_s2,lora_seed2}.jsonl",계산,미반영
 131,회차 전체 train70 모델 「있음」 / 찾은 줄 / 무작위,175 / 0 / 0.96,쌍·줄,"같은 1,486쌍, 같은 질문 v4, 1회. 재계산","(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/judge_v4_{base,t70_s2,lora_seed2}.jsonl",계산,미반영
 132,회차 전체 정답 줄 단계별 잔존,13 → 9 → 6 → 5 → 2,줄,정답 → 인물 탐지 → 오류 인물 box → 앞 컷 짝 → 「있음」. 사람 확인 1명,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/score_v4_lora_seed2.json → leak.funnel,실측,반영
 133,회차 전체 한 쌍 평균 판정 시간,7.41,초/쌍,"A100 80GB, seed2, 1,486쌍(약 3시간 10분)","(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/judge_v4_{base,t70_s2,lora_seed2}.jsonl → sec",계산,「약 7초」로 반영
-134,머리 탐지기 추가 후 비교 쌍 / 인물 등장,"1,614 / 2,066",쌍·개,"44교시 13회차, 머리로만 찾은 등장 182",docs/work/working/fold3/e2e_heads/pairs_summary.json,계산,쌍 수만 반영
+134,머리 탐지기 추가 후 비교 쌍 / 인물 등장,"1,614 / 2,066",쌍·개,"44교시 13회차, 머리로만 찾은 등장 182",src/fold3/e2e_heads/pairs_summary.json,계산,쌍 수만 반영
 135,12/3 회차 전체 「있음」 답,341 (회차당 26.2),쌍,"1,614쌍, fold C 모델, 1회",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_heads_foldC_v2/judge_foldC_heads.jsonl,계산,반영
-136,12/3 회차 전체 찾은 줄 / 무작위,3/13 (81·87·93) / 1.99,줄,셋 다 오류 인물에 대한 답이 아님,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_heads_foldC_v2/judge_foldC_heads.jsonl; docs/work/working/fold3/README.md,계산,미반영
-137,44교시 9화 컷 / 인물 / 쌍 / 「차이 있음」,133 / 148 / 118 / 41,개,「차이 있음」 41쌍은 서로 다른 컷 35개에 걸침,docs/work/working/fold3/e2e_heads/pairs_summary.json; (레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_heads_foldC_v2/judge_foldC_heads.jsonl,계산,반영
-138,오탐 40개 분류(없는 차이 / 각도·가림·조명 / 너무 작음 / 짝 틀림 / 자연스러운 변화),23 / 8 / 4 / 3 / 2,개,"341개 중 무작위 40개, AI 1명 분류",docs/work/working/fp_context_count/labels.json,실측,반영
-139,학습 없는 기준선 recall / precision / F1,0.127 (8/63) / 0.007 / 0.012,비율(0~1),"38회차 3,606쌍, T4 4bit, 질문 v3, 1회",docs/work/working/end2end/out/score_v3_report.json → main_wo_line3,실측,반영
+136,12/3 회차 전체 찾은 줄 / 무작위,3/13 (81·87·93) / 1.99,줄,셋 다 오류 인물에 대한 답이 아님,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_heads_foldC_v2/judge_foldC_heads.jsonl; src/fold3/README.md,계산,미반영
+137,44교시 9화 컷 / 인물 / 쌍 / 「차이 있음」,133 / 148 / 118 / 41,개,「차이 있음」 41쌍은 서로 다른 컷 35개에 걸침,src/fold3/e2e_heads/pairs_summary.json; (레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_heads_foldC_v2/judge_foldC_heads.jsonl,계산,반영
+138,오탐 40개 분류(없는 차이 / 각도·가림·조명 / 너무 작음 / 짝 틀림 / 자연스러운 변화),23 / 8 / 4 / 3 / 2,개,"341개 중 무작위 40개, AI 1명 분류",src/fp_context_count/labels.json,실측,반영
+139,학습 없는 기준선 recall / precision / F1,0.127 (8/63) / 0.007 / 0.012,비율(0~1),"38회차 3,606쌍, T4 4bit, 질문 v3, 1회",src/end2end/out/score_v3_report.json → main_wo_line3,실측,반영
 140,학습 없는 기준선 무작위 recall / precision / F1,0.052 / 0.003 / 0.005,비율(0~1),500번 섞은 평균. 문서 기재값(계산 스크립트가 레포에 없어 재현 못 함),docs/work/working/task_미정_end2end기준선_stage5.md 31행~,실측,반영
-141,기준선 「있음」 답 중 색 변화,"1,080 / 1,229 (87.9%)",개,질문 v3,docs/work/working/end2end/out/score_v3_report.json → kind,실측,반영
-142,기준선 판정 시간(T4),평균 9.5,초/쌍,"T4, 4bit, float16, 3,606쌍",docs/work/working/end2end/out/judge_v3_report_result.json,실측,미반영
-143,정답지에 없는 「있음」 표본 중 실제 오류,0 / 30,개,사람 1명 확인. 95% 상한은 양측 11.6%,docs/work/working/end2end/human_fp_check.json,실측,반영
+141,기준선 「있음」 답 중 색 변화,"1,080 / 1,229 (87.9%)",개,질문 v3,src/end2end/out/score_v3_report.json → kind,실측,반영
+142,기준선 판정 시간(T4),평균 9.5,초/쌍,"T4, 4bit, float16, 3,606쌍",src/end2end/out/judge_v3_report_result.json,실측,미반영
+143,정답지에 없는 「있음」 표본 중 실제 오류,0 / 30,개,사람 1명 확인. 95% 상한은 양측 11.6%,src/end2end/human_fp_check.json,실측,반영
 144,기준선 놓친 줄 중 판정 전에 빠진 줄,16 / 55 (29%),줄,탐지 8 + 처음 등장 8,docs/work/report/task_미정_end2end기준선_report.md,실측,반영
-145,기준선 종류별 F1(좌우 / 생성·소멸 / 색),0.054 / 0 / 0.006,비율(0~1),정답 45 / 12 / 6줄,docs/work/working/end2end/out/score_v3_report.json → breakdown_wo_line3.by_code,실측,미반영
-146,CCIP 시험 정확도(복학왕 263화 / 사신소년 2부 128화 / 합계),0.884 (76/86) / 0.946 (88/93) / 0.916 (164/179),비율(0~1),"AI 초벌 라벨, 조건 A, 1회",docs/work/working/ccip_eval/result_*.json → res.A,실측,반영
-147,CCIP 채점 규칙 변경 전 합계,0.905 (162/179),비율(0~1),MULTI 규칙 전,docs/work/working/ccip_eval/result_*_MULTI규칙전.json,실측,미반영
+145,기준선 종류별 F1(좌우 / 생성·소멸 / 색),0.054 / 0 / 0.006,비율(0~1),정답 45 / 12 / 6줄,src/end2end/out/score_v3_report.json → breakdown_wo_line3.by_code,실측,미반영
+146,CCIP 시험 정확도(복학왕 263화 / 사신소년 2부 128화 / 합계),0.884 (76/86) / 0.946 (88/93) / 0.916 (164/179),비율(0~1),"AI 초벌 라벨, 조건 A, 1회",src/ccip_eval/result_*.json → res.A,실측,반영
+147,CCIP 채점 규칙 변경 전 합계,0.905 (162/179),비율(0~1),MULTI 규칙 전,src/ccip_eval/result_*_MULTI규칙전.json,실측,미반영
 148,CCIP 무작위 기준,0.084 / 0.233,비율(0~1),복학왕 263화 / 사신소년 2부 128화,docs/work/report/task_미정_CCIP측정_report.md,실측,반영
-149,CCIP 거리 중앙값(같은 인물 / 다른 인물),0.078~0.139 / 0.161~0.320,거리,4회차 범위,docs/work/working/feature_viz/ccip_stats.json → episodes,실측,미반영
-150,CCIP 거리 AUC,0.843~0.960,AUC,4회차 범위,docs/work/working/feature_viz/ccip_stats.json → episodes,실측,미반영
-151,작품별 CCIP 기준값 tA,0.135 (복학왕) / 0.195 (사신소년 2부),거리,개발용 회차에서 쌍 판정 F1 최대,docs/work/working/ccip_eval/thresholds.json,실측,그림 3 안에만 있음
-152,오류 컷과 가장 가까운 정상 컷 사이 조각 수,"중앙값 3, 최대 101 (20조각 이상 14/59)",조각,위치를 찾은 59곳,docs/work/working/episode_size/cut_distance.jsonl → nearest.gap_pieces,계산,미반영
-153,44교시 실제 오류 부위 크기,5~45,화소,81·84·95번 3줄. 판정 입력 그림에서 눈으로 잰 값(±10px),docs/work/working/hand_only/남은_오류_5건_원인분석.md,실측,조건 불일치
-154,그림 2 오류 부위 크기,16×22,화소,사람이 그린 표시 영역의 크기. 같은 단추를 다른 문서는 약 5px로 적음,docs/work/working/fold3/s6_roi_labels.json → t44_error_95,실측,반영
+149,CCIP 거리 중앙값(같은 인물 / 다른 인물),0.078~0.139 / 0.161~0.320,거리,4회차 범위,src/feature_viz/ccip_stats.json → episodes,실측,미반영
+150,CCIP 거리 AUC,0.843~0.960,AUC,4회차 범위,src/feature_viz/ccip_stats.json → episodes,실측,미반영
+151,작품별 CCIP 기준값 tA,0.135 (복학왕) / 0.195 (사신소년 2부),거리,개발용 회차에서 쌍 판정 F1 최대,src/ccip_eval/thresholds.json,실측,그림 3 안에만 있음
+152,오류 컷과 가장 가까운 정상 컷 사이 조각 수,"중앙값 3, 최대 101 (20조각 이상 14/59)",조각,위치를 찾은 59곳,src/episode_size/cut_distance.jsonl → nearest.gap_pieces,계산,미반영
+153,44교시 실제 오류 부위 크기,5~45,화소,81·84·95번 3줄. 판정 입력 그림에서 눈으로 잰 값(±10px),src/hand_only/남은_오류_5건_원인분석.md,실측,조건 불일치
+154,그림 2 오류 부위 크기,16×22,화소,사람이 그린 표시 영역의 크기. 같은 단추를 다른 문서는 약 5px로 적음,src/fold3/s6_roi_labels.json → t44_error_95,실측,반영
 155,Qwen3-VL 공개 크기,2B ~ 235B,parameter,2B·4B·8B·32B + 30B-A3B·235B-A22B,arXiv:2511.21631(2026-12-18 검색 확인),외부 인용,반영
-156,한 회차에서 가장 많이 나온 인물의 등장 수,29 / 44 / 46 / 47,등장(box),"복학왕 263·111화, 사신소년 2부 128·58화. AI 초벌 라벨",docs/work/working/ccip_eval/labels_*.csv,계산,「수십 컷」(요약)과 일치
-157,실제 오류 17쌍 중 손·팔 좌우 / 그중 검·칼을 쥔 손,9 / 6,쌍,정답 문장에서 셈,docs/work/working/fold3/s2_scores.json → rows.gold,계산,「한 유형에 치우침」으로만 서술
-158,pipeline이 고른 앞 컷까지 20조각 이상 떨어진 쌍,40.7%,%,"44교시 13회차 1,486쌍",docs/work/working/end2end/pairs_44교시*.jsonl,계산,미반영
-159,44교시 짝짓기에 쓴 CCIP 기준값,0.1013 (복학왕 0.135 × 0.75),거리,44교시 고유 기준값을 재지 않고 복학왕 값을 빌려 씀,docs/work/working/end2end/make_pairs.py:30; pairs_summary.json,실측,조건 누락
-160,첫 LoRA 학습 시작,2026-11-27 01:38 KST,시각,run.json의 UTC 시각을 변환,docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/run.json,실측,날짜 표기 불일치
-161,최종 모델과 Zero-shot의 F1 차이 / 정상 오탐률 차이,+0.052 / -6.3%p,비율·%p,"286쌍. F1 0.4335-0.3810, 오탐률 27.4%-33.7%","docs/work/working/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,미반영
-162,데모 영상 길이,60,초,demo.mp4 프레임 수/fps,docs/work/working/demo_preview/demo.mp4,실측,「약 1분」으로 반영
+156,한 회차에서 가장 많이 나온 인물의 등장 수,29 / 44 / 46 / 47,등장(box),"복학왕 263·111화, 사신소년 2부 128·58화. AI 초벌 라벨",src/ccip_eval/labels_*.csv,계산,「수십 컷」(요약)과 일치
+157,실제 오류 17쌍 중 손·팔 좌우 / 그중 검·칼을 쥔 손,9 / 6,쌍,정답 문장에서 셈,src/fold3/s2_scores.json → rows.gold,계산,「한 유형에 치우침」으로만 서술
+158,pipeline이 고른 앞 컷까지 20조각 이상 떨어진 쌍,40.7%,%,"44교시 13회차 1,486쌍",src/end2end/pairs_44교시*.jsonl,계산,미반영
+159,44교시 짝짓기에 쓴 CCIP 기준값,0.1013 (복학왕 0.135 × 0.75),거리,44교시 고유 기준값을 재지 않고 복학왕 값을 빌려 씀,src/end2end/make_pairs.py:30; pairs_summary.json,실측,조건 누락
+160,첫 LoRA 학습 시작,2026-11-27 01:38 KST,시각,run.json의 UTC 시각을 변환,src/task22/experiments/sft_v1_a100_lora_r8_01/run.json,실측,날짜 표기 불일치
+161,최종 모델과 Zero-shot의 F1 차이 / 정상 오탐률 차이,+0.052 / -6.3%p,비율·%p,"286쌍. F1 0.4335-0.3810, 오탐률 27.4%-33.7%","src/fold3/{s2_scores,fold3_scores_v3}.json → rows",계산,미반영
+162,데모 영상 길이,60,초,demo.mp4 프레임 수/fps,src/demo_preview/demo.mp4,실측,「약 1분」으로 반영
 163,실제 오류 예시 수(학습 / validation / 44교시),44 / 12 / 13 (합 69),쌍,"학습 44쌍은 원본 파일 쌍 30개, validation 12쌍은 7개에서 나옴",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl,계산,불일치(57쌍으로 반영)
 164,44교시 비교 run의 학습 GPU,control·seed2·+A·+B·+A+B 40GB / seed3·train70 세 run 80GB,A100,각 run.json의 GPU 칸,"(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/{sheet_synth_train_a100_v1,var_runs_a100_v1,b_side_train_a100_v1,seed3_hk_a100_v1,stage7_a100_v1}",실측,조건 누락
 165,44교시 오류 「있음」(쌍 recall) — 학습 전(v4-json1),3/13 (0.231),쌍,"44교시 판정만(사람이 고른 두 컷+box), main 52쌍=오류 13+차이 없음 39; Qwen3-VL-8B 학습 전, v4-json1(max 1024 tokens), A100 80GB; answers.jsonl은 Drive에 있어 score json만 확인",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_기준선.json main_pair.tp·recall,실측,반영
@@ -249,7 +249,7 @@
 248,세 run 모두 「있음」인 44교시 오류,두 묶음 모두 5/13,쌍,"하나 이상이면 train422 10/13, train70 7/13; answers로 재계산 일치",docs/work/working/task_22_stage7_result.md:58,계산,미반영
 249,seed만 바꿨을 때 「있음/없음」이 바뀐 44교시 쌍,11 · 11 · 10 (/63),쌍,"control–seed2, control–seed3, seed2–seed3; answers로 재계산 일치",docs/work/working/task_22_stage6_result.md:48,계산,미반영
 250,44교시 쌍당 추론 시간,"7.0~7.4(시트·B 없음), 9.5~9.9(B)",초/쌍,"A100, run별 answers.jsonl sec 평균",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run/*/t44/answers.jsonl 등 sec,계산,미반영
-251,44교시 1차 기준선(v4) 오류 유무 P/R/F1,3/21 (14.29%) / 3/13 (23.08%) / 17.65%,비율,"v4, max 160 tokens, A100 40GB, 형식 오류 1건으로 valid_for_reporting=false, 오탐 18",docs/work/working/task22/results/t44_a100_bf16_v4_01/score.json binary,실측,미반영
+251,44교시 1차 기준선(v4) 오류 유무 P/R/F1,3/21 (14.29%) / 3/13 (23.08%) / 17.65%,비율,"v4, max 160 tokens, A100 40GB, 형식 오류 1건으로 valid_for_reporting=false, 오탐 18",src/task22/results/t44_a100_bf16_v4_01/score.json binary,실측,미반영
 252,44교시 1차 기준선(v4) 실행 시간,약 6분 33초,시간,"63쌍, A100 40GB, 2026-11-26",docs/work/working/task_22_stage1.md:47,실측,미반영
 253,답 순열 비교값(종류 F1 평균),"학습 전 0.1495, control 0.1439, +A 0.1205",F1,"500회, seed 20261126; 1차 v4는 0.1474",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/scores_local.json permutation_reference.mean_typed_f1,계산,미반영
 254,같은 그림 두 장 124쌍 「있음」 — control,0/124,쌍,"A 합성 오류 컷 36·B 원본 컷 36·C 실제 오류 컷 13·D 실제 정상 컷 39, A100 80GB, 정답은 모두 차이 없음",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/blind/control/t44_v4_nosheet/answers.jsonl에서 셈,실측,반영
@@ -277,10 +277,10 @@
 276,기본 seed,20261127,-,"train422·train70 최종 run 공통(control, seed2, seed3, +A, half_lr, t70_s1~3 run.json 동일)",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/train/run.json config.seed,실측,미반영
 277,생성 최대 token,1024,token,"train422·train70 최종 run 공통(control, seed2, seed3, +A, half_lr, t70_s1~3 run.json 동일)",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/train/run.json config.max_new_tokens,실측,미반영
 278,LoRA 적용 위치,decoder self-attention q·k·v·o projection,-,"vision encoder·base weight 동결, bf16, 양자화 없음",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/train/run.json config.target_modules,실측,반영
-279,학습 parameter 수,"7,667,712",개,rank 8 LoRA; 최종 control adapter tensor 원소 수로도 같음,docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/run.json trainable_parameters,실측,미반영
-280,전체 parameter 수,"8,774,791,408",개,Qwen3-VL-8B-Instruct + LoRA,docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/run.json total_parameters,실측,미반영
+279,학습 parameter 수,"7,667,712",개,rank 8 LoRA; 최종 control adapter tensor 원소 수로도 같음,src/task22/experiments/sft_v1_a100_lora_r8_01/run.json trainable_parameters,실측,미반영
+280,전체 parameter 수,"8,774,791,408",개,Qwen3-VL-8B-Instruct + LoRA,src/task22/experiments/sft_v1_a100_lora_r8_01/run.json total_parameters,실측,미반영
 281,학습 parameter 비율,0.0874 (0.08738),%,"7,667,712 ÷ 8,774,791,408",docs/work/working/task_22_stage3_result.md:18,계산,반영
-282,scheduler,"cosine, warmup 3 update, 전체 update 수까지 감쇠",-,run.json config.schedule 표기는 모두 over_360_updates지만 코드는 전체 update 수(total)를 넘김; train422 마지막 lr 5.51e-11,docs/work/working/task22/run_synth_train.py:53; (레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/control/training_steps.jsonl 마지막 줄 lr,실측,미반영
+282,scheduler,"cosine, warmup 3 update, 전체 update 수까지 감쇠",-,run.json config.schedule 표기는 모두 over_360_updates지만 코드는 전체 update 수(total)를 넘김; train422 마지막 lr 5.51e-11,src/task22/run_synth_train.py:53; (레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/control/training_steps.jsonl 마지막 줄 lr,실측,미반영
 283,update 수,"train422 2,120 / half_lr 2,040 / train70 360",update,"20 epoch, accumulation 4",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/*/run.json optimizer_updates,실측,미반영
 284,학습 시간 — train422 control,106.2,분,A100 40GB; run.json training_started_at~finished_at(validation 16쌍 생성 포함); update sec 합은 104.1분,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/control/run.json; training_steps.jsonl sec,계산,미반영
 285,학습 시간 — train422 +A,109.0,분,A100 40GB; run.json training_started_at~finished_at(validation 16쌍 생성 포함); update sec 합은 106.9분,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/sheet/run.json; training_steps.jsonl sec,계산,미반영
@@ -294,15 +294,15 @@
 293,학습 시간 — train70 s3,22.0,분,A100 80GB; run.json training_started_at~finished_at(validation 16쌍 생성 포함); update sec 합은 20.1분,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s3/train/run.json; training_steps.jsonl sec,계산,미반영
 294,학습 시간 — train422 control(G4),58.2,분,RTX PRO 6000; run.json training_started_at~finished_at(validation 16쌍 생성 포함); update sec 합은 57.6분,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/control/run.json; training_steps.jsonl sec,계산,미반영
 295,학습 시간 — train422 +A(G4),60.0,분,RTX PRO 6000; run.json training_started_at~finished_at(validation 16쌍 생성 포함); update sec 합은 59.4분,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/sheet/run.json; training_steps.jsonl sec,계산,미반영
-296,최대 GPU 메모리(최초 LoRA),22.0 (21.998),GiB,"train70, 3 epoch, 일반 loss, A100 80GB, 학습 중 peak",docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/training_steps.jsonl gpu_peak_gib 최댓값,실측,미반영
-297,최대 GPU 메모리(field×5),20.69,GiB,"train70, 3 epoch, 판단 칸 ×5, A100 80GB",docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/training_steps.jsonl gpu_peak_gib 최댓값,실측,미반영
+296,최대 GPU 메모리(최초 LoRA),22.0 (21.998),GiB,"train70, 3 epoch, 일반 loss, A100 80GB, 학습 중 peak",src/task22/experiments/sft_v1_a100_lora_r8_01/training_steps.jsonl gpu_peak_gib 최댓값,실측,미반영
+297,최대 GPU 메모리(field×5),20.69,GiB,"train70, 3 epoch, 판단 칸 ×5, A100 80GB",src/task22/experiments/sft_v1_a100_lora_w5_01/training_steps.jsonl gpu_peak_gib 최댓값,실측,미반영
 298,최대 GPU 메모리(20 epoch·train422 run),기록 없음,-,"training_steps.jsonl에 gpu_peak_gib 칸이 없음. 40GB 로그에 allocator OOM 경고가 남은 run(seed2, +A, +A+B)도 끝까지 완료",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2_train.log,실측,미반영
 299,학습 loss(epoch 1·10·20 평균) — train422 control,0.459 → 0.026 → 0.0010,가중 loss,판단 칸 ×5 정규화 목적함수의 epoch 평균; validation loss는 기록 없음,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/control/training_steps.jsonl weighted_objective,계산,미반영
 300,학습 loss(epoch 1·10·20 평균) — train422 seed2,0.465 → 0.031 → 0.0011,가중 loss,판단 칸 ×5 정규화 목적함수의 epoch 평균; validation loss는 기록 없음,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/train/training_steps.jsonl weighted_objective,계산,미반영
 301,학습 loss(epoch 1·10·20 평균) — train422 seed3,0.464 → 0.022 → 0.0010,가중 loss,판단 칸 ×5 정규화 목적함수의 epoch 평균; validation loss는 기록 없음,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/run/seed3/train/training_steps.jsonl weighted_objective,계산,미반영
 302,학습 loss(epoch 1·10·20 평균) — train70 s1,0.698 → 0.036 → 0.0021,가중 loss,판단 칸 ×5 정규화 목적함수의 epoch 평균; validation loss는 기록 없음,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s1/train/training_steps.jsonl weighted_objective,계산,미반영
-303,validation NLL — 최초 LoRA(3 epoch),1.028 → 0.264 → 0.191 → 0.185,token NLL,"학습 전·epoch 1·2·3, validation 16쌍",docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/epoch_metrics.json validation_token_nll; run.json validation_nll_before_training,실측,미반영
-304,train running NLL — 최초 LoRA(3 epoch),0.675 → 0.229 → 0.191,token NLL,epoch 1·2·3,docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/epoch_metrics.json train_token_nll,실측,미반영
+303,validation NLL — 최초 LoRA(3 epoch),1.028 → 0.264 → 0.191 → 0.185,token NLL,"학습 전·epoch 1·2·3, validation 16쌍",src/task22/experiments/sft_v1_a100_lora_r8_01/epoch_metrics.json validation_token_nll; run.json validation_nll_before_training,실측,미반영
+304,train running NLL — 최초 LoRA(3 epoch),0.675 → 0.229 → 0.191,token NLL,epoch 1·2·3,src/task22/experiments/sft_v1_a100_lora_r8_01/epoch_metrics.json train_token_nll,실측,미반영
 305,train70 20 epoch의 train·validation NLL,0.0042 · 0.1957,token NLL,"epoch 20, field×5, A100 80GB",docs/work/working/task_22_stage3_longtrain_result.md:100,실측,미반영
 306,train70 20 epoch의 validation NLL 최솟값,0.152 (epoch 7),token NLL,이후 epoch 20까지 0.196으로 상승,docs/work/working/task_22_stage3_longtrain_result.md:87,실측,미반영
 307,loss 감소분 중 근거 문구 비중,82.63,%,"최초 LoRA 학습 전→epoch 3, validation 16쌍",docs/work/working/task_22_stage3_bias_analysis.md:52,계산,미반영
@@ -335,7 +335,7 @@
 334,train422 회차 수,203,회차,"실제 34 + 합성 169, 겹침 0; leakage_keys의 episode를 셈",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl leakage_keys,계산,미반영
 335,실제 train70 작품·회차,4작품(1·2부를 합치면 3) · 34회차 · 32 group,-,"복학왕 14, 사신소년 1부 3, 2부 16, 공작님 1회차",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl work·leakage_keys·group_id,계산,미반영
 336,실제 train70 작품별 쌍,"복학왕 22, 사신소년 1부 5, 2부 41, 공작님 2",쌍,,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl work,계산,미반영
-337,실제 train70 종류,"좌우 35, 생성소멸 9, 오류 없음 26",쌍,오류 없음 = 같은 인물 정상 24 + 다른 인물 2,docs/work/working/task22/sft_v1/summary.json train,실측,일부 반영
+337,실제 train70 종류,"좌우 35, 생성소멸 9, 오류 없음 26",쌍,오류 없음 = 같은 인물 정상 24 + 다른 인물 2,src/task22/sft_v1/summary.json train,실측,일부 반영
 338,합성 train 작품·회차,4작품 · 169회차,-,"공작님 12, 하렘 38, 신의 탑 44, 소녀의 세계 75회차",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl work·leakage_keys,계산,미반영
 339,합성 train 작품별 쌍,"공작님 38, 하렘 76, 신의 탑 88, 소녀의 세계 150",쌍,오류와 정상이 1:1,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl work,계산,미반영
 340,합성 train 종류,"좌우 70, 생성소멸 106, 오류 없음 176",쌍,,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/summary.json new_by_work_kind,계산,일부 반영
@@ -344,16 +344,16 @@
 343,생성소멸 중 소품,"실제 6/9, 합성 89/106",쌍,,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl assistant_target.부위,계산,미반영
 344,실제 좌우·손·팔 중 무기 근거,20/29 (사신소년 23/29),쌍,근거에 검·칼·창이 나옴,docs/work/working/task_22_stage7_result.md:119,계산,반영
 345,validation 쌍,"16 (좌우 10, 생성소멸 2, 정상 3, 다른 인물 1)",쌍,"실제 오류만, 3작품 7회차 7 group, checkpoint·설정 개발에 반복 사용",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl split=validation,계산,미반영
-346,원본 정답지 행,121,행,"오류 검수 67, 보류 23, 제외 31",docs/work/working/task22/data_v1/summary.json sheet_rows,실측,미반영
-347,사람이 확인한 실제 오류 pair,39,쌍,"좌우만 29, 생성소멸만 6, 둘 다 4; annotation 61",docs/work/working/task22/data_v1/summary.json error_pairs,실측,미반영
-348,SFT 입력 예시,86 (train 70 + validation 16),건,"원본 67쌍에서 생성, 오류 annotation 3행 보류",docs/work/working/task22/sft_v1/summary.json all,실측,미반영
-349,train·validation 회차·파일·pixel 겹침,0,건,실제 69쌍 기준,docs/work/working/task22/data_v2/summary.json leakage_check,실측,미반영
+346,원본 정답지 행,121,행,"오류 검수 67, 보류 23, 제외 31",src/task22/data_v1/summary.json sheet_rows,실측,미반영
+347,사람이 확인한 실제 오류 pair,39,쌍,"좌우만 29, 생성소멸만 6, 둘 다 4; annotation 61",src/task22/data_v1/summary.json error_pairs,실측,미반영
+348,SFT 입력 예시,86 (train 70 + validation 16),건,"원본 67쌍에서 생성, 오류 annotation 3행 보류",src/task22/sft_v1/summary.json all,실측,미반영
+349,train·validation 회차·파일·pixel 겹침,0,건,실제 69쌍 기준,src/task22/data_v2/summary.json leakage_check,실측,미반영
 350,검증셋 v2,48 (기존 16 + 합성 추가 32),쌍,"추가분: 좌우 8·생성소멸 8·정상 16, 16사례",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/val_v2/bundle/summary.json,실측,미반영
 351,44교시 시험셋,"63 (오류 13, 차이 없음 39, 가르마 11)",쌍,"13회차, 오류는 좌우 6·생성소멸 7",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/bundle/summary.json,실측,반영
 352,캐릭터 시트 연결 쌍(train),"44/70 (오류 31/44, 오류 없음 13/26)",쌍,"시트 13장, 이 중 6장은 validation 출처 자산을 가림","docs/work/working/task_22_stage3_sheet_sft_preparation.md:15,46,63",실측,미반영
 353,입력 sequence 길이(train422+validation),"992~2,437",token,"438건, 이미지 876장, 잘림 없음",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2_token_check/summary.json,실측,미반영
-354,이미지 크기 상한,"800,000",pixel,"그림당, LANCZOS 축소 뒤 4px 빨간 box",docs/work/working/task22/sft_v1/summary.json rendering,실측,미반영
-355,B 쪽 라벨,438,쌍,train422+validation; 생성소멸·다른 인물은 해당 없음,docs/work/working/task22/b_side_targets_v2.json targets,실측,미반영
+354,이미지 크기 상한,"800,000",pixel,"그림당, LANCZOS 축소 뒤 4px 빨간 box",src/task22/sft_v1/summary.json rendering,실측,미반영
+355,B 쪽 라벨,438,쌍,train422+validation; 생성소멸·다른 인물은 해당 없음,src/task22/b_side_targets_v2.json targets,실측,미반영
 356,3-fold용 데이터 v3,"286 (A 89, B 96, C 101)",쌍,얼굴 보이는 391쌍에서 모호 2쌍·팀원 검토 X 103쌍 제외,(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/fold3_v3/train_bundle/fold3_manifest.json; folds.json,실측,반영
 357,개발 validation 16 — 학습 전,정상 오탐 3/3 · 좌우 6/10 · 생성소멸 0/2 · 구조 1/16 · F1 52.17%,쌍·%,"순서: 정상 오탐 · 좌우 recall · 생성소멸 recall · 구조 정답 · 종류 F1; train70, A100 80GB",docs/work/working/task_22_stage3_experiment_history.md:11,실측,미반영
 358,개발 validation 16 — 최초 LoRA 3 epoch,3/3 · 9/10 · 0/2 · 8/16 · 66.67%,쌍·%,"순서: 정상 오탐 · 좌우 recall · 생성소멸 recall · 구조 정답 · 종류 F1; train70, A100 80GB",docs/work/working/task_22_stage3_experiment_history.md:12,실측,미반영
@@ -397,36 +397,36 @@
 396,실제 좌우 16줄 적중,"control 9, seed2 8, seed3 7, half_lr 5, train70 8·7·7",줄,validation 좌우 10 + 44교시 좌우 6; answers로 재계산 일치,"docs/work/working/task_22_stage6_result.md:39,71; docs/work/working/task_22_stage7_result.md:33",실측,미반영
 397,회차 전체 쌍당 추론 시간 — train70 s2,7.21,초/쌍,"A100 40GB, answers.jsonl sec 평균",(레포 밖) ~/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/runs/t70_s2/*/ 아래 answers.jsonl sec,계산,미반영
 398,회차 전체 정답 줄 밖 「있음」 비율,"학습 전 39.0, train70 11.9, train422 22.5",%,"정답 줄과 겹치지 않는 1,469쌍",docs/work/working/task_22_stage8_result.md:95,계산,미반영
-399,두 이미지 차이 찾기 정확도(MuirBench),"사람 92.94, GPT-4o 60.29",%,"arXiv 2406.09411, 노트에 본문 확인으로 표기",docs/work/working/task22/reports/웹툰 작화 오류 검출 적용 연구.md:65,외부 인용,미반영
-400,사람 시점 상대 방향 정확도(ViewSpatial-Bench),"Qwen2.5-VL-7B 35.04, GPT-4o 40.86, 무작위 31.12",%,"arXiv 2505.21500, 노트에 본문 확인으로 표기",docs/work/working/task22/reports/웹툰 작화 오류 검출 적용 연구.md:23,외부 인용,미반영
-401,대상 기준 좌우 정확도(APC),Qwen2.5-VL 43.33 → 방향 추정을 넘기면 약 89,%,"arXiv 2504.17207, 노트에 본문 확인으로 표기",docs/work/working/task22/reports/웹툰 작화 오류 검출 적용 연구.md:61,외부 인용,미반영
-402,GPU 등 도구 차이로 뒤바뀌는 예측 비율,14.68 (seed 등 14.89),%,"ResNet-50/ImageNet, Zhuang et al. 2021",docs/work/working/task22/reports/웹툰 작화 오류 검출 적용 연구.md:21,외부 인용,미반영
-403,작은 task의 seed 간 예측 일치율,67.6~79.1,%,"RoBERTa-large, Zhou et al. 2025",docs/work/working/task22/reports/웹툰 작화 오류 검출 적용 연구.md:21,외부 인용,미반영
-404,seed 비교 권고 횟수,10 이상,seed,Lee & Kim 2026(짝지은 seed),docs/work/working/task22/research_notes/웹툰 작화 오류 검출 적용 연구/small_test_set_evaluation.md:45,외부 인용,미반영
-405,recall 0.45와 0.70을 구분할 power,0.08~0.11 (n=13); 80% power에는 40~65쌍 필요,-,"조사 보고서의 simulation 20,000회",docs/work/working/task22/reports/웹툰 작화 오류 검출 적용 연구.md:96,계산,미반영
-406,컷 분할: 빈 줄로 보는 밝기 차 상한,12,밝기(0~255),한 줄의 max-min ≤ 12. pipeline(make_pairs.py)이 실제로 부르는 pieces()의 상수. 설정값,"docs/work/working/episode_size/measure_cut_distance.py:22; 호출 docs/work/working/end2end/make_pairs.py:22,68",실측,반영
-407,컷 분할: 나누는 빈 줄 최소 길이,30,px,빈 줄이 30px 이상 이어질 때만 나눔. 설정값,"docs/work/working/episode_size/measure_cut_distance.py:22,65; 호출 docs/work/working/end2end/make_pairs.py:68",실측,반영
-408,컷 분할: 조각 최소 높이,80,px,80px 미만 조각은 버림. 설정값,"docs/work/working/episode_size/measure_cut_distance.py:22,68; 호출 docs/work/working/end2end/make_pairs.py:68",실측,반영
-409,컷 분할 예외: 좌우 제외 폭,40,px,"조각이 max(10, 세로/4000)개보다 적게 나오면 좌우 40px를 빼고 다시 나눔. 설정값",docs/work/working/end2end/make_pairs.py:69-70,실측,미반영
+399,두 이미지 차이 찾기 정확도(MuirBench),"사람 92.94, GPT-4o 60.29",%,"arXiv 2406.09411, 노트에 본문 확인으로 표기",src/task22/reports/웹툰 작화 오류 검출 적용 연구.md:65,외부 인용,미반영
+400,사람 시점 상대 방향 정확도(ViewSpatial-Bench),"Qwen2.5-VL-7B 35.04, GPT-4o 40.86, 무작위 31.12",%,"arXiv 2505.21500, 노트에 본문 확인으로 표기",src/task22/reports/웹툰 작화 오류 검출 적용 연구.md:23,외부 인용,미반영
+401,대상 기준 좌우 정확도(APC),Qwen2.5-VL 43.33 → 방향 추정을 넘기면 약 89,%,"arXiv 2504.17207, 노트에 본문 확인으로 표기",src/task22/reports/웹툰 작화 오류 검출 적용 연구.md:61,외부 인용,미반영
+402,GPU 등 도구 차이로 뒤바뀌는 예측 비율,14.68 (seed 등 14.89),%,"ResNet-50/ImageNet, Zhuang et al. 2021",src/task22/reports/웹툰 작화 오류 검출 적용 연구.md:21,외부 인용,미반영
+403,작은 task의 seed 간 예측 일치율,67.6~79.1,%,"RoBERTa-large, Zhou et al. 2025",src/task22/reports/웹툰 작화 오류 검출 적용 연구.md:21,외부 인용,미반영
+404,seed 비교 권고 횟수,10 이상,seed,Lee & Kim 2026(짝지은 seed),src/task22/research_notes/웹툰 작화 오류 검출 적용 연구/small_test_set_evaluation.md:45,외부 인용,미반영
+405,recall 0.45와 0.70을 구분할 power,0.08~0.11 (n=13); 80% power에는 40~65쌍 필요,-,"조사 보고서의 simulation 20,000회",src/task22/reports/웹툰 작화 오류 검출 적용 연구.md:96,계산,미반영
+406,컷 분할: 빈 줄로 보는 밝기 차 상한,12,밝기(0~255),한 줄의 max-min ≤ 12. pipeline(make_pairs.py)이 실제로 부르는 pieces()의 상수. 설정값,"src/episode_size/measure_cut_distance.py:22; 호출 src/end2end/make_pairs.py:22,68",실측,반영
+407,컷 분할: 나누는 빈 줄 최소 길이,30,px,빈 줄이 30px 이상 이어질 때만 나눔. 설정값,"src/episode_size/measure_cut_distance.py:22,65; 호출 src/end2end/make_pairs.py:68",실측,반영
+408,컷 분할: 조각 최소 높이,80,px,80px 미만 조각은 버림. 설정값,"src/episode_size/measure_cut_distance.py:22,68; 호출 src/end2end/make_pairs.py:68",실측,반영
+409,컷 분할 예외: 좌우 제외 폭,40,px,"조각이 max(10, 세로/4000)개보다 적게 나오면 좌우 40px를 빼고 다시 나눔. 설정값",src/end2end/make_pairs.py:69-70,실측,미반영
 410,인물 탐지 기준값(현재 pipeline),0.3,conf,"dghs-imgutils detect_person 기본값, level m v1.1, iou 0.5. 설정값",docs/work/plans/task_미정_탐지확대_plan.md:16,실측,미반영
-411,CCIP 짝짓기 기준값 배수,0.75,배,같은 회차 앞 조각 등장 중 거리 ≤ tA×0.75인 최근접. 설정값,docs/work/working/end2end/make_pairs.py:33,실측,반영
-412,CCIP 짝짓기 실제 기준값: 복학왕·44교시·히어로킬러,0.1013,CCIP 거리,0.135×0.75. 44교시·히어로킬러는 복학왕 값을 씀,docs/work/working/end2end/pairs_summary.json > 복학왕_ep003.ccip_threshold,계산,미반영
+411,CCIP 짝짓기 기준값 배수,0.75,배,같은 회차 앞 조각 등장 중 거리 ≤ tA×0.75인 최근접. 설정값,src/end2end/make_pairs.py:33,실측,반영
+412,CCIP 짝짓기 실제 기준값: 복학왕·44교시·히어로킬러,0.1013,CCIP 거리,0.135×0.75. 44교시·히어로킬러는 복학왕 값을 씀,src/end2end/pairs_summary.json > 복학왕_ep003.ccip_threshold,계산,미반영
 413,CCIP 짝짓기 실제 기준값: 사신소년 1·2부,0.1462,CCIP 거리,0.195×0.75,docs/work/working/task_미정_end2end기준선_stage2.md:76,계산,미반영
-414,판정 모델 입력 그림 상한,800000,화소/그림,T4 시험(단계 1)에서 정함. 설정값,docs/work/working/end2end/make_judge_notebook.py:80,실측,반영
+414,판정 모델 입력 그림 상한,800000,화소/그림,T4 시험(단계 1)에서 정함. 설정값,src/end2end/make_judge_notebook.py:80,실측,반영
 415,회차 그림 세로(최소/중간/최대),"125,288 / 206,856 / 306,442",px,"Drive 회차 파일 49개 PNG 헤더, 2026-11-18. 복학왕 일부는 같은 내용이 두 번 이어져 부풀어 있음(CCIP 보고서:104-105)",docs/tech/ADR_정답지_형식.md:94,실측,미반영
 416,회차 그림 가로,828 또는 1080,px,"회차 파일 49개, 2026-11-18(44교시·129~155화는 690px로 별도)",docs/tech/ADR_정답지_형식.md:93,실측,미반영
 417,회차를 줄이지 않고 넣을 때 입력 길이(중간),"184,000",tokens,"32×32px당 1 token으로 계산, 최대 약 266,000. 복학왕 중복 포함 값",docs/tech/ADR_정답지_형식.md:97,계산,미반영
-418,회차당 조각 수(60회차 전체): 중앙값,112.5,조각/회차,"복학왕 19·사신소년 25·44교시 13·히어로킬러 3회차. 최소 56, 최대 167, 합계 6,723",docs/work/working/end2end/pairs_summary.json > 전체 pieces_used 집계,계산,미반영
-419,회차당 인물 등장 수(44교시 13회차): 중앙값,133,등장(box)/회차,"detect_person 0.3. 최소 84, 최대 229, 합계 1,884. 서로 다른 인물 수가 아님",docs/work/working/end2end/pairs_summary.json > 44교시 appearances 집계,계산,미반영
-420,회차당 비교 쌍 수(44교시 13회차): 중앙값,106,쌍/회차,"최소 62, 최대 188, 합계 1,486",docs/work/working/end2end/pairs_summary.json > 44교시 pairs 집계,계산,미반영
-421,회차당 비교 쌍 수(보고용 38회차): 중앙값,94,쌍/회차,"최소 22, 최대 184, 합계 3,606",docs/work/working/end2end/pairs_summary.json > 보고용 pairs 집계,계산,미반영
-422,회차당 서로 다른 인물 수: 복학왕_ep111,6,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,docs/work/working/feature_viz/ccip_stats.json > episodes.복학왕_ep111.n_chars,실측,미반영
-423,회차당 서로 다른 인물 수: 복학왕_ep263,25,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,docs/work/working/feature_viz/ccip_stats.json > episodes.복학왕_ep263.n_chars,실측,미반영
-424,회차당 서로 다른 인물 수: 사신소년_2부_ep058,5,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,docs/work/working/feature_viz/ccip_stats.json > episodes.사신소년_2부_ep058.n_chars,실측,미반영
-425,회차당 서로 다른 인물 수: 사신소년_2부_ep128,18,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,docs/work/working/feature_viz/ccip_stats.json > episodes.사신소년_2부_ep128.n_chars,실측,미반영
+418,회차당 조각 수(60회차 전체): 중앙값,112.5,조각/회차,"복학왕 19·사신소년 25·44교시 13·히어로킬러 3회차. 최소 56, 최대 167, 합계 6,723",src/end2end/pairs_summary.json > 전체 pieces_used 집계,계산,미반영
+419,회차당 인물 등장 수(44교시 13회차): 중앙값,133,등장(box)/회차,"detect_person 0.3. 최소 84, 최대 229, 합계 1,884. 서로 다른 인물 수가 아님",src/end2end/pairs_summary.json > 44교시 appearances 집계,계산,미반영
+420,회차당 비교 쌍 수(44교시 13회차): 중앙값,106,쌍/회차,"최소 62, 최대 188, 합계 1,486",src/end2end/pairs_summary.json > 44교시 pairs 집계,계산,미반영
+421,회차당 비교 쌍 수(보고용 38회차): 중앙값,94,쌍/회차,"최소 22, 최대 184, 합계 3,606",src/end2end/pairs_summary.json > 보고용 pairs 집계,계산,미반영
+422,회차당 서로 다른 인물 수: 복학왕_ep111,6,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,src/feature_viz/ccip_stats.json > episodes.복학왕_ep111.n_chars,실측,미반영
+423,회차당 서로 다른 인물 수: 복학왕_ep263,25,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,src/feature_viz/ccip_stats.json > episodes.복학왕_ep263.n_chars,실측,미반영
+424,회차당 서로 다른 인물 수: 사신소년_2부_ep058,5,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,src/feature_viz/ccip_stats.json > episodes.사신소년_2부_ep058.n_chars,실측,미반영
+425,회차당 서로 다른 인물 수: 사신소년_2부_ep128,18,명,CCIP 측정용 인물 ID 수. 라벨은 AI 초벌이고 사람 확인 아님,src/feature_viz/ccip_stats.json > episodes.사신소년_2부_ep128.n_chars,실측,미반영
 426,조각 108개를 눈으로 본 결과: 컷 2개 이상 붙은 조각,6~8,개,"회차 1개(828×159,108px), 줄인 그림으로 센 대략의 수. 글·효과음만 있는 조각 약 7개",docs/tech/ADR_정답지_형식.md:109,실측,미반영
-427,정답 ROI 긴 변(S6 40쌍): 중앙값,102,px,"사람이 표시한 ROI, S2 렌더 그림 px, 두 그림 중 짧은 쪽. 최소 22, 최대 425. 위 5~45px와 좌표계가 다름",docs/work/working/fold3/s6_roi_labels.json > labels[].roi 집계,계산,미반영
-428,오류 조각과 가장 가까운 정상 조각 사이 조각 수: 평균,12.56,조각,위와 같은 59개,docs/work/working/episode_size/cut_distance.jsonl > nearest[].gap_pieces 집계,계산,미반영
+427,정답 ROI 긴 변(S6 40쌍): 중앙값,102,px,"사람이 표시한 ROI, S2 렌더 그림 px, 두 그림 중 짧은 쪽. 최소 22, 최대 425. 위 5~45px와 좌표계가 다름",src/fold3/s6_roi_labels.json > labels[].roi 집계,계산,미반영
+428,오류 조각과 가장 가까운 정상 조각 사이 조각 수: 평균,12.56,조각,위와 같은 59개,src/episode_size/cut_distance.jsonl > nearest[].gap_pieces 집계,계산,미반영
 429,오류-정상 조각 거리 분포: 0개(바로 옆),19,건,59건 중 32%. 원자료로 다시 세어 일치,docs/tech/ADR_정답지_형식.md:167,실측,미반영
 430,오류-정상 조각 거리 분포: 1~2개,9,건,59건 중 15%. 원자료로 다시 세어 일치,docs/tech/ADR_정답지_형식.md:168,실측,미반영
 431,오류-정상 조각 거리 분포: 3~10개,14,건,59건 중 24%. 원자료로 다시 세어 일치,docs/tech/ADR_정답지_형식.md:169,실측,미반영
@@ -434,67 +434,67 @@
 433,오류-정상 조각 거리 분포: 31개 이상,8,건,59건 중 14%. 원자료로 다시 세어 일치,docs/tech/ADR_정답지_형식.md:171,실측,미반영
 434,정상 조각이 오류 조각보다 먼저 나온 비율,40/59,건,68%,docs/tech/ADR_정답지_형식.md:180,실측,미반영
 435,정상 컷이 바로 앞 조각인 비율,13,건,"59건 중, 22%",docs/tech/ADR_정답지_형식.md:181,실측,미반영
-436,pipeline이 고른 앞 등장까지의 조각 거리(44교시): 중앙값,13,조각,"1,486쌍, query.piece - prev.piece(바로 앞이 1). 평균 21.9, 최대 122. 직접 계산한 값으로 문서에는 없음","docs/work/working/end2end/pairs_44교시*.jsonl > query.piece, prev.piece 집계",계산,미반영
-437,pipeline이 고른 앞 등장까지의 조각 거리(복학왕·사신소년): 중앙값,15,조각,"44회차 4,334쌍, 바로 앞이 1. 평균 26.1, 최대 143. 직접 계산한 값으로 문서에는 없음","docs/work/working/end2end/pairs_복학왕*.jsonl, pairs_사신소년*.jsonl 집계",계산,미반영
+436,pipeline이 고른 앞 등장까지의 조각 거리(44교시): 중앙값,13,조각,"1,486쌍, query.piece - prev.piece(바로 앞이 1). 평균 21.9, 최대 122. 직접 계산한 값으로 문서에는 없음","src/end2end/pairs_44교시*.jsonl > query.piece, prev.piece 집계",계산,미반영
+437,pipeline이 고른 앞 등장까지의 조각 거리(복학왕·사신소년): 중앙값,15,조각,"44회차 4,334쌍, 바로 앞이 1. 평균 26.1, 최대 143. 직접 계산한 값으로 문서에는 없음","src/end2end/pairs_복학왕*.jsonl, pairs_사신소년*.jsonl 집계",계산,미반영
 438,CCIP 측정에 쓴 인물 그림,577,장,4회차(129+132+196+120),docs/work/report/task_미정_CCIP측정_report.md:18,실측,미반영
 439,CCIP 측정 오류 유형: 비슷한 인물 혼동,11,건,시험용 조건 A의 17건 중,docs/work/report/task_미정_CCIP측정_report.md:59,실측,반영
 440,CCIP 개발용 정확도: 복학왕 111화 / 사신소년_2부 58화,0.864 / 0.903,비율,"조건 A, 묻는 그림 59 / 103. 기준값을 정한 회차라 유리",docs/work/report/task_미정_CCIP측정_report.md:49-50,실측,미반영
 441,개발용 비교 쌍,728,쌍,"6회차, 조각 658, 등장 824, 처음 등장 96",docs/work/working/task_미정_end2end기준선_stage2.md:22,실측,미반영
-442,보고용 비교 쌍,3606,쌍,"38회차, 처음 등장 662",docs/work/working/end2end/out/score_v3_report.json > answers,실측,반영
+442,보고용 비교 쌍,3606,쌍,"38회차, 처음 등장 662",src/end2end/out/score_v3_report.json > answers,실측,반영
 443,판정 질문 v1 개발용 F1,0.032,F1,"728쌍, 정답 9줄(3번 줄 뺌). recall 0.778, precision 0.017. Qwen3-VL-8B 4bit, T4",docs/work/working/task_미정_end2end기준선_stage3.md:32,실측,미반영
 444,판정 질문 v2 개발용 F1,0.009,F1,"728쌍, 정답 9줄(3번 줄 뺌). recall 0.111, precision 0.005. Qwen3-VL-8B 4bit, T4",docs/work/working/task_미정_end2end기준선_stage3.md:32,실측,미반영
 445,판정 질문 v3 개발용 F1,0.021,F1,"728쌍, 정답 9줄(3번 줄 뺌). recall 0.333, precision 0.011. Qwen3-VL-8B 4bit, T4",docs/work/working/task_미정_end2end기준선_stage3.md:32,실측,미반영
 446,기준선에서 근거까지 맞은 줄,2,줄,"63줄 중(29·67번), recall 0.032",docs/work/working/task_미정_end2end기준선_stage5.md:83,실측,반영
 447,기준선에서 놓친 줄: 판정이 틀림,39,줄,"55줄 중(다른 종류 20, 모두 없음 17, 같은인물 아니오 2)",docs/work/meeting/20261125_진행상황.md:81,계산,미반영
-448,44교시 학습 전 pipeline: 「있음」 답,479,개,"13회차 1,486쌍, 질문 v3 4bit T4. 이 중 색속성 436. 종류까지 맞은 줄 0/13",docs/work/working/end2end/out/score_v3_t44.json > main_wo_line3.yes_answers,실측,미반영
-449,44교시 학습 전 판정만 F1(v3),0.333,F1,"오류 13 + 차이 없음 39쌍. tp 5, fp 12, recall 0.385, precision 0.294. 종류까지 맞은 것은 0. 4bit T4",docs/work/working/end2end/out/score_v3_t44only.json > main_pair.f1,실측,미반영
+448,44교시 학습 전 pipeline: 「있음」 답,479,개,"13회차 1,486쌍, 질문 v3 4bit T4. 이 중 색속성 436. 종류까지 맞은 줄 0/13",src/end2end/out/score_v3_t44.json > main_wo_line3.yes_answers,실측,미반영
+449,44교시 학습 전 판정만 F1(v3),0.333,F1,"오류 13 + 차이 없음 39쌍. tp 5, fp 12, recall 0.385, precision 0.294. 종류까지 맞은 것은 0. 4bit T4",src/end2end/out/score_v3_t44only.json > main_pair.f1,실측,미반영
 450,비교 쌍 무작위 20쌍 중 같은 인물,11,쌍,"55%. 다른 인물 7, 모르겠음 2. 개발용 6회차, 담당자 1명",docs/work/working/task_미정_end2end기준선_stage2.md:33,실측,미반영
 451,라벨 회차에서 짝이 같은 인물인 비율,85% / 84%,비율,"사신소년_2부 58화 92쌍 / 복학왕 111화 49쌍, AI 라벨과 비교",docs/work/working/task_미정_end2end기준선_stage2.md:74,실측,미반영
 452,정답지 밖 「있음」 30개 중 같은 인물,27,개,다른 인물 3,docs/work/working/task_미정_end2end기준선_stage5.md:124,실측,미반영
-453,"인물 탐지 비교 C0 (person 0.3, 현재): 1단계 통과 줄",63/69,줄,"조정용 44회차. 등장 5,092개(C0의 1.00배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C0].passed,실측,미반영
-454,인물 탐지 비교 C1 p0.2: 1단계 통과 줄,64/69,줄,"조정용 44회차. 등장 5,478개(C0의 1.08배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C1 p0.2].passed,실측,미반영
-455,인물 탐지 비교 C1 p0.1: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 6,153개(C0의 1.21배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C1 p0.1].passed,실측,미반영
-456,인물 탐지 비교 C1 p0.05: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 6,898개(C0의 1.35배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C1 p0.05].passed,실측,미반영
-457,인물 탐지 비교 C2 p0.2 h0.5: 1단계 통과 줄,67/69,줄,"조정용 44회차. 등장 6,396개(C0의 1.26배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.2 h0.5].passed,실측,미반영
-458,인물 탐지 비교 C2 p0.2 h0.3: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 6,817개(C0의 1.34배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.2 h0.3].passed,실측,미반영
-459,인물 탐지 비교 C2 p0.2 h0.1: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 8,099개(C0의 1.59배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.2 h0.1].passed,실측,미반영
-460,인물 탐지 비교 C2 p0.1 h0.5 (고름): 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 7,015개(C0의 1.38배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.1 h0.5].passed,실측,미반영
-461,인물 탐지 비교 C2 p0.1 h0.3: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 7,408개(C0의 1.45배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.1 h0.3].passed,실측,미반영
-462,인물 탐지 비교 C2 p0.1 h0.1: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 8,644개(C0의 1.70배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.1 h0.1].passed,실측,미반영
-463,인물 탐지 비교 C2 p0.05 h0.5: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 7,711개(C0의 1.51배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.05 h0.5].passed,실측,미반영
-464,인물 탐지 비교 C2 p0.05 h0.3: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 8,084개(C0의 1.59배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.05 h0.3].passed,실측,미반영
-465,인물 탐지 비교 C2 p0.05 h0.1: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 9,276개(C0의 1.82배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C2 p0.05 h0.1].passed,실측,미반영
-466,인물 탐지 비교 C3 p0.2 h0.5: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 10,771개(C0의 2.12배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C3 p0.2 h0.5].passed,실측,미반영
-467,인물 탐지 비교 C3 p0.1 h0.5: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 11,346개(C0의 2.23배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C3 p0.1 h0.5].passed,실측,미반영
-468,인물 탐지 비교 C3 p0.05 h0.1: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 13,494개(C0의 2.65배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",docs/work/working/detect_sweep/result_tune.json > conditions[name=C3 p0.05 h0.1].passed,실측,미반영
-469,인물 탐지 비교: 등장 수 상한,7638,등장,"C0 5,092의 1.5배, 실행 전에 정함",docs/work/working/detect_sweep/result_tune.json > cap_appearances,목표,미반영
-470,얼굴만 남긴 회차 전체 시험 recall: train422 seed2,0,recall,정답 13줄 → 5줄. 전체 0.231(3/13),docs/work/working/hand_only/face_only_e2e_scores.json > models.train422 seed2.얼굴만.recall,실측,미반영
-471,회차 넘어 짝짓기: 짝이 있는 등장,2061,등장,"2,066 중, 기준값 0.135, 608초. 다른 회차 1,307, 같은 회차 뒤 컷 380. 판정은 실행하지 않음",docs/work/working/fold3/README.md:166,실측,미반영
-472,학습 데이터(train422),422,쌍,오류 220 : 정상 202. 실제 오류 44쌍 포함,"docs/work/working/hand_only/README.md:23,52,55",실측,반영
-473,얼굴 기준으로 뺀 쌍,122,쌍,"524쌍(가르마 11 포함) 중. H 59, B 56, 사람이 아님으로 본 F 7",docs/work/working/hand_only/README.md:37,실측,미반영
-474,인물 box 가로 중앙값: 원본 / 모델 입력,379 / 366,px,391쌍 782장,docs/work/working/fold3/README.md:71,실측,미반영
-475,원본 box 가로 200px 미만이 든 쌍,86/391,쌍,22%,docs/work/working/fold3/README.md:72,실측,미반영
+453,"인물 탐지 비교 C0 (person 0.3, 현재): 1단계 통과 줄",63/69,줄,"조정용 44회차. 등장 5,092개(C0의 1.00배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C0].passed,실측,미반영
+454,인물 탐지 비교 C1 p0.2: 1단계 통과 줄,64/69,줄,"조정용 44회차. 등장 5,478개(C0의 1.08배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C1 p0.2].passed,실측,미반영
+455,인물 탐지 비교 C1 p0.1: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 6,153개(C0의 1.21배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C1 p0.1].passed,실측,미반영
+456,인물 탐지 비교 C1 p0.05: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 6,898개(C0의 1.35배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C1 p0.05].passed,실측,미반영
+457,인물 탐지 비교 C2 p0.2 h0.5: 1단계 통과 줄,67/69,줄,"조정용 44회차. 등장 6,396개(C0의 1.26배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.2 h0.5].passed,실측,미반영
+458,인물 탐지 비교 C2 p0.2 h0.3: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 6,817개(C0의 1.34배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.2 h0.3].passed,실측,미반영
+459,인물 탐지 비교 C2 p0.2 h0.1: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 8,099개(C0의 1.59배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.2 h0.1].passed,실측,미반영
+460,인물 탐지 비교 C2 p0.1 h0.5 (고름): 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 7,015개(C0의 1.38배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.1 h0.5].passed,실측,미반영
+461,인물 탐지 비교 C2 p0.1 h0.3: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 7,408개(C0의 1.45배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.1 h0.3].passed,실측,미반영
+462,인물 탐지 비교 C2 p0.1 h0.1: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 8,644개(C0의 1.70배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.1 h0.1].passed,실측,미반영
+463,인물 탐지 비교 C2 p0.05 h0.5: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 7,711개(C0의 1.51배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.05 h0.5].passed,실측,미반영
+464,인물 탐지 비교 C2 p0.05 h0.3: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 8,084개(C0의 1.59배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.05 h0.3].passed,실측,미반영
+465,인물 탐지 비교 C2 p0.05 h0.1: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 9,276개(C0의 1.82배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C2 p0.05 h0.1].passed,실측,미반영
+466,인물 탐지 비교 C3 p0.2 h0.5: 1단계 통과 줄,68/69,줄,"조정용 44회차. 등장 10,771개(C0의 2.12배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C3 p0.2 h0.5].passed,실측,미반영
+467,인물 탐지 비교 C3 p0.1 h0.5: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 11,346개(C0의 2.23배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C3 p0.1 h0.5].passed,실측,미반영
+468,인물 탐지 비교 C3 p0.05 h0.1: 1단계 통과 줄,69/69,줄,"조정용 44회차. 등장 13,494개(C0의 2.65배, 상한 1.5배). p=person, h=halfbody 기준값, C3은 머리 추가. box가 오류 인물인지는 확인 전",src/detect_sweep/result_tune.json > conditions[name=C3 p0.05 h0.1].passed,실측,미반영
+469,인물 탐지 비교: 등장 수 상한,7638,등장,"C0 5,092의 1.5배, 실행 전에 정함",src/detect_sweep/result_tune.json > cap_appearances,목표,미반영
+470,얼굴만 남긴 회차 전체 시험 recall: train422 seed2,0,recall,정답 13줄 → 5줄. 전체 0.231(3/13),src/hand_only/face_only_e2e_scores.json > models.train422 seed2.얼굴만.recall,실측,미반영
+471,회차 넘어 짝짓기: 짝이 있는 등장,2061,등장,"2,066 중, 기준값 0.135, 608초. 다른 회차 1,307, 같은 회차 뒤 컷 380. 판정은 실행하지 않음",src/fold3/README.md:166,실측,미반영
+472,학습 데이터(train422),422,쌍,오류 220 : 정상 202. 실제 오류 44쌍 포함,"src/hand_only/README.md:23,52,55",실측,반영
+473,얼굴 기준으로 뺀 쌍,122,쌍,"524쌍(가르마 11 포함) 중. H 59, B 56, 사람이 아님으로 본 F 7",src/hand_only/README.md:37,실측,미반영
+474,인물 box 가로 중앙값: 원본 / 모델 입력,379 / 366,px,391쌍 782장,src/fold3/README.md:71,실측,미반영
+475,원본 box 가로 200px 미만이 든 쌍,86/391,쌍,22%,src/fold3/README.md:72,실측,미반영
 476,최종 모델 LoRA 설정: rank,r8,-,"Qwen3-VL-8B-Instruct, alpha 16, dropout 0.05, 20 epoch, lr 1e-4, 판단 칸 loss ×5, A100 40GB bf16. 설정값",docs/work/report/task_28_report.md:62,실측,반영
 477,답 최대 길이,1024,tokens,"greedy, JSON 제약. 설정값",docs/work/report/task_28_report.md:58,실측,미반영
-478,LoRA 20 epoch(389쌍): 근거 맞음(엄격),18,쌍,"389쌍 기준, 2026-12-03, 3-fold 합계. 오류 179쌍 중. AI가 글만 보고 판정, 사람 확인 아님",docs/work/working/fold3/fold3_scores.json > 합계.근거.tp,실측,미반영
-479,LoRA 20 epoch(389쌍): 정상 오탐,57/210,쌍,"389쌍 기준, 2026-12-03, 3-fold 합계",docs/work/working/fold3/fold3_scores.json > 합계.nodiff_false_positive,실측,미반영
-480,LoRA 20 epoch(389쌍): 실제 오류 「있음」 / 근거,4 / 0,쌍,"389쌍 기준, 2026-12-03, 3-fold 합계. 실제 오류 26쌍 중",docs/work/working/fold3/fold3_scores.json > 합계_실제오류만,실측,미반영
+478,LoRA 20 epoch(389쌍): 근거 맞음(엄격),18,쌍,"389쌍 기준, 2026-12-03, 3-fold 합계. 오류 179쌍 중. AI가 글만 보고 판정, 사람 확인 아님",src/fold3/fold3_scores.json > 합계.근거.tp,실측,미반영
+479,LoRA 20 epoch(389쌍): 정상 오탐,57/210,쌍,"389쌍 기준, 2026-12-03, 3-fold 합계",src/fold3/fold3_scores.json > 합계.nodiff_false_positive,실측,미반영
+480,LoRA 20 epoch(389쌍): 실제 오류 「있음」 / 근거,4 / 0,쌍,"389쌍 기준, 2026-12-03, 3-fold 합계. 실제 오류 26쌍 중",src/fold3/fold3_scores.json > 합계_실제오류만,실측,미반영
 481,S2 대비 근거 맞음 잃음 / 얻음: S3 cand1,8 / 4,쌍,"286쌍, 부호 검정 p 0.39",docs/work/report/task_28_report.md:92,계산,미반영
 482,S2 대비 근거 맞음 잃음 / 얻음: S3 cand2,4 / 2,쌍,"286쌍, 부호 검정 p 0.69",docs/work/report/task_28_report.md:93,계산,미반영
 483,S2 대비 근거 맞음 잃음 / 얻음: S7,1 / 4,쌍,"286쌍, 부호 검정 p 0.375",docs/work/report/task_28_report.md:94,계산,미반영
 484,S9c → S9 근거 맞음 잃음 / 얻음,1 / 7,쌍,p 0.070. 경계 판정 2쌍을 빼면 p 0.22,docs/work/report/task_28_report.md:119,계산,미반영
-485,확대 시험 「있음」: 기존 / 인물 확대 / 부위 확대,1/18 / 8/18 / 13/18,답,"81·84·95줄 × LoRA 6개, A100, 2026-12-03",docs/work/working/hand_only/남은_오류_5건_원인분석.md:54,실측,미반영
-486,확대 시험 대조(정상 4쌍) 「있음」: 기존 → 인물 확대,1/24 → 9/24,답,LoRA 6개,docs/work/working/hand_only/남은_오류_5건_원인분석.md:55,실측,미반영
-487,44교시 판정만 F1(전체 → 얼굴만): 학습 전,0.171 → 0.095,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,docs/work/working/hand_only/README.md:108,실측,미반영
-488,44교시 판정만 F1(전체 → 얼굴만): train422 control,0.621 → 0.462,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,docs/work/working/hand_only/README.md:109,실측,미반영
-489,44교시 판정만 F1(전체 → 얼굴만): train422 seed2,0.417 → 0.333,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,docs/work/working/hand_only/README.md:110,실측,미반영
-490,44교시 판정만 F1(전체 → 얼굴만): train422 seed3,0.480 → 0.400,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,docs/work/working/hand_only/README.md:111,실측,미반영
-491,얼굴 확인: AI H 판정과 사람 일치,59/59,쌍,"H = 머리 없음, 팀원 1명, 2026-12-02",docs/work/working/hand_only/README.md:63,실측,미반영
+485,확대 시험 「있음」: 기존 / 인물 확대 / 부위 확대,1/18 / 8/18 / 13/18,답,"81·84·95줄 × LoRA 6개, A100, 2026-12-03",src/hand_only/남은_오류_5건_원인분석.md:54,실측,미반영
+486,확대 시험 대조(정상 4쌍) 「있음」: 기존 → 인물 확대,1/24 → 9/24,답,LoRA 6개,src/hand_only/남은_오류_5건_원인분석.md:55,실측,미반영
+487,44교시 판정만 F1(전체 → 얼굴만): 학습 전,0.171 → 0.095,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,src/hand_only/README.md:108,실측,미반영
+488,44교시 판정만 F1(전체 → 얼굴만): train422 control,0.621 → 0.462,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,src/hand_only/README.md:109,실측,미반영
+489,44교시 판정만 F1(전체 → 얼굴만): train422 seed2,0.417 → 0.333,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,src/hand_only/README.md:110,실측,미반영
+490,44교시 판정만 F1(전체 → 얼굴만): train422 seed3,0.480 → 0.400,F1,오류 13·정상 39쌍 → 오류 5·정상 32쌍. 다시 학습하지 않음,src/hand_only/README.md:111,실측,미반영
+491,얼굴 확인: AI H 판정과 사람 일치,59/59,쌍,"H = 머리 없음, 팀원 1명, 2026-12-02",src/hand_only/README.md:63,실측,미반영
 492,손 라벨 확정(왼손·오른손),197,장,"목표 300장. 279장 확인, 오른손 115, 왼손 82, 사람 1명",docs/work/working/task_13_손라벨시험셋_stage2.md:100,실측,미반영
 493,손 라벨 다른 날 다시 보기 일치,28/40,장,70%. 왼손·오른손 30장 중 26장(87%) 같음,docs/work/working/task_13_손라벨시험셋_stage2.md:67,실측,미반영
 494,손 라벨 AI 2개 합의와 사람 일치,158,장,184장 중 86%. 반대 손 15,docs/work/working/task_13_손라벨시험셋_stage2.md:39,실측,미반영
 495,44교시 실제 오류 확인 뒤 줄 수,13,줄,"15줄에서 1줄 오류 아님, 1줄 중복. 좌우 6, 생성소멸 7, 1명 확인",docs/tech/ADR_데이터_분할.md:78,실측,미반영
-496,44교시 차이 없음 후보 중 통과,40,쌍,60쌍 중 오류 없음 + 같은 인물. 앞 39쌍을 씀. 팀원 1명,docs/work/working/testset/human_nodiff_44.json > ans 집계(두 질문 모두 통과),계산,미반영
+496,44교시 차이 없음 후보 중 통과,40,쌍,60쌍 중 오류 없음 + 같은 인물. 앞 39쌍을 씀. 팀원 1명,src/testset/human_nodiff_44.json > ans 집계(두 질문 모두 통과),계산,미반영
 497,학습용 실제 오류 확인,67,줄,"69줄 중 오류 맞음. 2줄은 수집 범위 밖이라 오류 없음으로 바꿈, 1명",docs/tech/ADR_데이터_분할.md:32,실측,미반영
 498,정답지 줄 수 / 회차,"97줄, 61회차","줄, 회차","2026-11-24 판, 6개 작품",docs/work/meeting/20261125_진행상황.md:31,실측,미반영
 499,실제 오류 줄,91,줄,"2026-11-24 판. 좌우 60, 생성소멸 19, 색속성 11, 개수 1. 11/18 메일 때 78건",docs/work/meeting/20261125_진행상황.md:41,실측,미반영
@@ -510,13 +510,13 @@
 509,좌우 질문(처음 채점): 바로 / 나눠 묻기,23/46 / 34/46,컷,0.500 / 0.739. 정답을 고치기 전,docs/work/working/task_미정_좌우분해질문_stage4.md:25,실측,미반영
 510,T4 판정 1번: bfloat16 / float16,89.26 / 8.49,초,"80만 화소, 4bit, 1쌍 1회, 답 120 tokens","docs/work/working/task_미정_end2end기준선_stage1.md:22,25",실측,미반영
 511,T4 판정 시간 합(보고용),9.5,시간,"38회차 3,606쌍. 답 파일 sec 합 9.51시간",docs/work/working/task_미정_end2end기준선_stage5.md:139,실측,미반영
-512,T4 회차당 판정 시간(보고용): 중앙값,14.9,분/회차,"최소 3.4, 평균 15.0, 최대 29.3",docs/work/working/end2end/out/judge_v3_report.jsonl > sec 회차별 합,계산,미반영
-513,T4 회차당 판정 시간(44교시): 중앙값,16.6,분/회차,"13회차 1,486쌍 합계 3.83시간, 쌍당 9.28초",docs/work/working/end2end/out/judge_v3_t44.jsonl > sec 회차별 합,계산,미반영
+512,T4 회차당 판정 시간(보고용): 중앙값,14.9,분/회차,"최소 3.4, 평균 15.0, 최대 29.3",src/end2end/out/judge_v3_report.jsonl > sec 회차별 합,계산,미반영
+513,T4 회차당 판정 시간(44교시): 중앙값,16.6,분/회차,"13회차 1,486쌍 합계 3.83시간, 쌍당 9.28초",src/end2end/out/judge_v3_t44.jsonl > sec 회차별 합,계산,미반영
 514,쌍 만들기 시간(44교시),811,초,"13회차, 컷 분할·탐지·짝짓기, Mac CPU. 회차 중앙값 57초",docs/work/plans/task_미정_탐지확대_plan.md:27,실측,미반영
 515,쌍 만들기 시간(보고용),"9,509",초,"38회차, Mac CPU",docs/work/plans/task_미정_탐지확대_plan.md:27,실측,미반영
-516,A100 fold당 학습 시간,약 75,분,"LoRA 20 epoch, 255~267쌍. 추론 시간은 따로",docs/work/working/fold3/README.md:25,실측,미반영
-517,3-fold 학습·추론 시각,12-03 05:19 ~ 09:47,KST,"fold 3개, A100","docs/work/working/fold3/README.md:25,42",실측,미반영
-518,회차 전체 시험 실행 시각,12-03 14:4x ~ 18:0x,KST,"13회차 1,614쌍, A100. 분 단위는 기록되지 않음","docs/work/working/fold3/README.md:138,140",실측,미반영
+516,A100 fold당 학습 시간,약 75,분,"LoRA 20 epoch, 255~267쌍. 추론 시간은 따로",src/fold3/README.md:25,실측,미반영
+517,3-fold 학습·추론 시각,12-03 05:19 ~ 09:47,KST,"fold 3개, A100","src/fold3/README.md:25,42",실측,미반영
+518,회차 전체 시험 실행 시각,12-03 14:4x ~ 18:0x,KST,"13회차 1,614쌍, A100. 분 단위는 기록되지 않음","src/fold3/README.md:138,140",실측,미반영
 519,S3 A100 사용 시간,약 78,분,"2후보 × 286쌍, 12-05 05:02~06:20 KST",docs/work/working/task_28_판정개선_stage_S3.md:91,실측,미반영
 520,S7 실행 시간,36,분,"286쌍, A100, 12-05 19:42~20:18 KST",docs/work/working/task_28_판정개선_stage_S7.md:15,실측,미반영
 521,S9c·S9 실행 시간,약 4,시간,"3 fold × 2조건 학습·평가, 12-05 20:39 ~ 12-06 00:37 KST",docs/work/working/task_28_판정개선_stage_S9.md:13,실측,미반영
@@ -554,4 +554,4 @@
 553,학습 데이터 늘리기 단계,100 → 200 → 300 → 400,개,"선배 멘토링 조언, 실행 기록은 이 범위에 없음",docs/work/feedback/20261116_선배_멘토링.md:28,목표,미반영
 554,교수님 의견: 의미 있는 검출,1%,비율,이미 연재된 작품에서 1%만 찾아내도 의미가 있다는 의견,docs/work/orders/20261118.md:34,목표,미반영
 555,만화 인물 묶기 Magi v2,0.91,1순위 정확도,원문 대조 전이라고 적혀 있음,docs/work/plans/task_미정_CCIP측정_plan.md:54,외부 인용,미반영
-556,손 라벨용 회차 인물 그림(146~155화),"1,180",장,사신소년_2부 10회. 이후 단계는 기록 없음,docs/work/working/hand_test/detect_ep*.jsonl > persons(146~155화) 집계,계산,미반영
+556,손 라벨용 회차 인물 그림(146~155화),"1,180",장,사신소년_2부 10회. 이후 단계는 기록 없음,src/hand_test/detect_ep*.jsonl > persons(146~155화) 집계,계산,미반영

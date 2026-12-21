@@ -45,7 +45,7 @@
 | 데이터·검수 출처 확인 | `outputs/sft_v1/`, `outputs/sft_sheet_v1/connections.json`, `sheet_provenance.json`, `protocol.json` |
 | 학습 모델·재현 조건 | `outputs/sheet_train70_v1/{control,sheet}/adapter_epoch20/` 및 각 arm의 `run.json`, `training_steps.jsonl`, `validation/answers.jsonl` |
 | 최신 판정 근거 | `outputs/sheet70_threshold_v1/decisions.json`, `likelihoods.jsonl`, `result.json`, `report.md` |
-| 구현 | 레포 `docs/work/working/task22/`의 `sheet_sft_core.py`, `run_sheet_train70.py`, `run_sheet70_threshold.py`, `apply_class_threshold.py` |
+| 구현 | 레포 `src/task22/`의 `sheet_sft_core.py`, `run_sheet_train70.py`, `run_sheet70_threshold.py`, `apply_class_threshold.py` |
 | Drive·Colab | Colab mount 기준 `/content/drive/MyDrive/capstone_colab/task22_lora_sft_v1/runs/` 아래 `sft_sheet_train70_v1`, `sheet70_threshold_v1`. [실험 notebook](https://colab.research.google.com/drive/1g6HmXaGZCH355lPY6xeShFJB0MvZYMxA) |
 | 오래된 실패·복구 기록 | 레포 루트 `handoff.md` 후반의 시점별 기록. 당시의 “다음 작업”이 최신 완료 결과와 겹치면 최신 결과를 우선합니다. |
 

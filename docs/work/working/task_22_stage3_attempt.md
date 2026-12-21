@@ -68,9 +68,9 @@ exec(open("/content/drive/MyDrive/capstone_colab/task22_lora_sft_v1/launch_exper
 
 프로젝트 `/Users/a/capstone-webtoon`에서 작업했습니다. 기존 다른 작업의 변경은 유지했고 commit/push는 하지 않았습니다.
 
-- `docs/work/working/task22/run_lora_experiment.py`
-- `docs/work/working/task22/lora_experiment_core.py`
-- `docs/work/working/task22/test_lora_experiment.py`
+- `src/task22/run_lora_experiment.py`
+- `src/task22/lora_experiment_core.py`
+- `src/task22/test_lora_experiment.py`
 - `docs/adr/2026-11-27-first-lora-validation.md`
 - `docs/work/plans/task_22_plan.md`
 

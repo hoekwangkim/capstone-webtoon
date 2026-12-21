@@ -3,7 +3,7 @@
 작성일: 2026-11-26. 프로젝트: `/Users/a/capstone-webtoon`.
 이 문서는 이 시점의 실행 보고서입니다. 구현 동작이 문서와 다르면 코드를 믿고 source snapshot을 다시 확인합니다.
 
-> **2026-11-27 후속 변경:** 사용자가 정상 30쌍의 전체 범위 검수 완료를 확인해 재검수 없이 v2에 반영했습니다. 현재 상태는 `task_22_stage2_v2.md`와 `task22/data_v2/`를 봅니다. 아래의 정상 0쌍·재검수 필요 표시는 v1 당시 기록입니다.
+> **2026-11-27 후속 변경:** 사용자가 정상 30쌍의 전체 범위 검수 완료를 확인해 재검수 없이 v2에 반영했습니다. 현재 상태는 `task_22_stage2_v2.md`와 `src/task22/data_v2/`를 봅니다. 아래의 정상 0쌍·재검수 필요 표시는 v1 당시 기록입니다.
 
 **데이터 감사와 준비용 train/validation 분리를 완료했습니다. 학습용 최종 manifest 확정은 정상 재검수와 target box 지정 전까지 보류합니다.** baseline 재측정과 LoRA 학습은 실행하지 않았습니다. (소스 확인)
 
@@ -35,7 +35,7 @@
 | 공작님의 아이만 필요합니다 | 3 | 2 | 1 |
 | **합계** | **39** | **31** | **8** |
 
-- `docs/work/working/task22/data_v1/train.provisional.jsonl`: 오류 pair 31쌍의 준비용 배정입니다.
+- `src/task22/data_v1/train.provisional.jsonl`: 오류 pair 31쌍의 준비용 배정입니다.
 - `validation.provisional.jsonl`: 오류 pair 8쌍의 준비용 배정입니다. 8/39 = 약 20.5%이며 회차 group을 깨서 20%에 맞추지 않았습니다.
 - `pair_inventory.jsonl`: 오류 39쌍 + 정상 재검수 후보 30쌍 = 69쌍의 근거와 blocker입니다.
 - `normal_review_queue.jsonl`: 정상 재검수 후보 30쌍입니다. 기존 group에 연결해 train 26 / validation 4로 자리를 예약했을 뿐 label이나 학습 입력으로 채택하지 않았습니다.
@@ -83,7 +83,7 @@ AI Hub 원본 전체의 이미지 hash, 다른 이름으로 저장한 작품, �
 로컬 실행 환경은 Python 3.14, Pillow 13.0.0, openpyxl 3.1.5입니다. 실행에는 다음과 같이 실제 동기화 경로를 넘기며, 출력 폴더가 비어 있지 않으면 덮어쓰지 않고 실패합니다.
 
 ```sh
-python docs/work/working/task22/build_training_manifest.py \
+python src/task22/build_training_manifest.py \
   --xlsx '/실제 경로/오류사례_목록_44교시추가2.xlsx' \
   --data '/실제 경로/webtoon_data' \
   --out '/새 snapshot 출력 폴더' \

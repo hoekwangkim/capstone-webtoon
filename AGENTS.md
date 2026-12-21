@@ -28,6 +28,7 @@
 - 최종 보고서 `docs/work/report/task_{issue}_report.md`
 - 양식은 `docs/manual/templates/`에 있습니다.
 - 기술 작업(모델 학습, 데이터 수집 등)의 방법과 주의사항은 `docs/tech/`에 남깁니다.
+- 실험 코드와 그 결과 파일은 `src/{실험 이름}/`에 둡니다.
 
 ## 근거 표기
 

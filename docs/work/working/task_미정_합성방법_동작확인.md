@@ -178,7 +178,7 @@
 
 ## 남긴 파일
 
-- 레포: `mask_smoke/acc_candidates.py`, `mask_smoke/remove_paste_prep.py`
+- 레포: `src/mask_smoke/acc_candidates.py`, `src/mask_smoke/remove_paste_prep.py`
 - Mac 로컬(레포 밖, commit 대상 아님): `~/Downloads/aihub_smoke/inpaint_env/.venv`, `out/acc_cand/`, `out/grid/`, `out/inpaint/`(img, mask, out_anime-lama, out_lama, img2, mask2, out2, paste, zoom*.jpg), `edit_env/`(.venv, hf_cache 15GB, run_edit.py, run.log), `out/edit_model/`(출력 12장, 비교 그림, stats.json), `edit_env/run_edit_vest.py`와 `run_vest.log`, `out/edit_model_vest/`(출력 4장, 비교 그림, stats.json), `edit_env/run_edit_narrow.py`와 `run_narrow.log`, `out/edit_model_narrow/`(출력 8장, sheet 8장, stats.json)
 
 ## 한눈에

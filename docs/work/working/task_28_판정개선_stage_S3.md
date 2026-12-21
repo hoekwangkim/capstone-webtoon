@@ -18,13 +18,13 @@
 
 - 끝난 뒤 A100 런타임을 해제함(06:20 KST, 담당자 지시 「그렇게 진행해」에 포함).
 - 채점은 `score_fold3.py`로 함. 기존 판정이 없는 오류 쌍 「있음」 답은 새로 판정함:
-  - cand1 27개 → `fold3/judge_s3_cand1_v1.json`
-  - cand2 34개 → `fold3/judge_s3_cand2_v1.json`
+  - cand1 27개 → `src/fold3/judge_s3_cand1_v1.json`
+  - cand2 34개 → `src/fold3/judge_s3_cand2_v1.json`
   - 판정 기준은 `judge_s2_v1.json`과 같음. 같은 쌍의 S2 판정과 기준을 맞춤(손 위치 서술 → 정답이 손이면 맞음, 정답이 물건이면 틀림).
 - 결과 파일:
-  - 채점: `fold3/s3_cand1_scores.json`, `fold3/s3_cand2_scores.json`
-  - S2 대비 비교: `fold3/s3_compare.json`(`fold3/compare_s3.py`)
-  - 실패 분류: `fold3/s1_failure/s1_summary_s3c1.json`, `s1_summary_s3c2.json`
+  - 채점: `src/fold3/s3_cand1_scores.json`, `src/fold3/s3_cand2_scores.json`
+  - S2 대비 비교: `src/fold3/s3_compare.json`(`src/fold3/compare_s3.py`)
+  - 실패 분류: `src/fold3/s1_failure/s1_summary_s3c1.json`, `s1_summary_s3c2.json`
 
 ## 검증 결과
 

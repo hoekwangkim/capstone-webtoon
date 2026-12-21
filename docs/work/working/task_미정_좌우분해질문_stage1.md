@@ -7,7 +7,7 @@
 
 ## 한 일
 
-- Drive 원본 `오류사례_목록.xlsx`에서 대상 줄을 뽑았습니다(`lr_decompose/prepare.py`, 1회 실행). 전체 80줄, 좌우 54줄, 손·팔 45줄, 한 손 38줄입니다.
+- Drive 원본 `오류사례_목록.xlsx`에서 대상 줄을 뽑았습니다(`src/lr_decompose/prepare.py`, 1회 실행). 전체 80줄, 좌우 54줄, 손·팔 45줄, 한 손 38줄입니다.
 - 38줄 중 3줄(38·59·60번 줄)을 뺐습니다. 메모에 조각 번호가 둘 적혀 있어("위에서 2,3번째") 컷 하나를 고를 수 없습니다. **쓰는 줄은 35줄입니다.**
 - 계획서에 없던 처리를 하나 넣었습니다. 컷 그림(`normal_cut.png`, `error_cut.png`)은 컷 하나가 아니라 조각 여러 개를 위아래로 이어 붙인 그림입니다. 메모의 "정상컷 위에서 N번째 / 오류컷 위에서 M번째"로 조각 하나를 오렸습니다. 한 색 줄이 20px 이상 이어진 곳을 간격으로 봤습니다.
   - 처음에는 메모의 "보통 24px 흰 간격"을 믿고 흰 줄 20~28px만 간격으로 봤더니 14줄에서 조각 수가 모자랐습니다. 실제 간격은 24px 흰 줄부터 흰·검은 여백 수백 px까지 다양했습니다(확인).
@@ -35,7 +35,7 @@
 
 - 모델과 버전: `Qwen/Qwen3-VL-8B-Instruct`, 4bit(nf4, double quant), bf16. torch 2.11.0+cu128, transformers 5.22.2. 빌린 PC(RTX 5070 Ti 16GB).
 - 그림 크기: 줄이지 않았습니다. 컷은 중간 1,222 tokens, 최대 3,068 tokens이고 processor 기본 상한보다 작습니다.
-- 출력 위치: `docs/work/working/lr_decompose/targets.csv`(줄, 정답, 질문 재료. 그림 없음). 오린 그림은 레포 밖 `~/Downloads/lr_decompose/crops/`.
+- 출력 위치: `src/lr_decompose/targets.csv`(줄, 정답, 질문 재료. 그림 없음). 오린 그림은 레포 밖 `~/Downloads/lr_decompose/crops/`.
 
 ## 남은 문제·확인 필요
 

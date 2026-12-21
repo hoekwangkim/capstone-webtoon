@@ -12,7 +12,7 @@
 
 - package: `anime_seg` 0.3.8 (PyPI), model `suzukimain/AnimeSeg`의 `anime_seg_mask2former_v4.safetensors` (base: `facebook/mask2former-swin-large-ade-semantic`) (확인)
 - 환경: `~/Downloads/aihub_smoke/seg_env/.venv`, Python 3.12, torch 2.15.0, MPS
-- script: `mask_smoke/seg_animeseg.py`
+- script: `src/mask_smoke/seg_animeseg.py`
 - 실행: `PYTORCH_ENABLE_MPS_FALLBACK=1 seg_env/.venv/bin/python -u seg_animeseg.py out/crops_person out/seg_animeseg`
 - 결과: 15장 모두 mask 출력. 첫 장 2.1초, 이후 장당 0.7~0.8초 (확인)
 - 출력: `~/Downloads/aihub_smoke/out/seg_animeseg/` (`contact_sheet.jpg`, `*_overlay.jpg`, `*_ids.npy`, `stats.json`)
@@ -61,7 +61,7 @@ mask 색: 빨강 머리, 보라 옷, 올리브 액세서리, 파랑 얼굴, 살�
 
 방법이 되는지만 본 것입니다. 만든 그림은 학습 data로 쓰지 않습니다(ADR 결정 1: AI Hub는 최종 시험용).
 
-- script: `mask_smoke/recolor.py` (OpenCV, GPU 불필요)
+- script: `src/mask_smoke/recolor.py` (OpenCV, GPU 불필요)
 - 실행: `seg_env/.venv/bin/python recolor.py out/crops_person out/seg_animeseg out/recolor`
 - 출력: `~/Downloads/aihub_smoke/out/recolor/` (`*_recolor.jpg`는 원본 | 머리 바꿈 | 옷 바꿈)
 - 규칙

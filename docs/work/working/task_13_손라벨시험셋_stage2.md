@@ -9,11 +9,11 @@
 
 - 단계 1에서 남긴 387장에 가린 이름(h001~h387)을 붙였습니다. 대응표(가린 이름 → `e{회차}_{조각}_{인물}`)는 레포 밖 `~/Downloads/hand_test/key.json`에 둡니다. 두 번째 사람이 표본을 볼 때 회차를 알 수 없게 하려고 2026-11-21에 레포에서 뺐습니다(커밋 기록 9a8594b에는 남아 있음).
 - 에이전트 A·B가 따로 초벌 라벨을 붙였습니다(쥐었는가, 물건, 손, 근거, 확신, 컷 유형). 결과는 `hand_test/labels/labels_A_1~4.json`, `labels_B_1~4.json`입니다.
-- 사람 1명(담당자)이 검수 화면에서 279장을 확인했습니다. 화면에는 A·B의 답과 회차를 넣지 않았습니다. 화면 생성기는 `hand_test/make_hand_review.py`입니다.
+- 사람 1명(담당자)이 검수 화면에서 279장을 확인했습니다. 화면에는 A·B의 답과 회차를 넣지 않았습니다. 화면 생성기는 `src/hand_test/make_hand_review.py`입니다.
   - 처음 164장: A·B가 갈린 그림, 손만 크게 나온 그림, 겹친 그림 전부, A·B가 같은 답을 낸 그림의 표본 49장입니다. 이 묶음의 메모에는 "Codex AI 초벌"이 붙어 있습니다. 담당자는 직접 봤다고 답했습니다.
   - 추가 115장: A·B가 같은 손(왼손·오른손)으로 답한 그림 중 남은 것 전부입니다. 메모는 없습니다.
 - 표본 49장은 기준을 맞추려고 같은 날 다시 봤습니다. 이전 답과 메모를 숨기고 처음부터 봤습니다.
-- 사람 답: 처음 확인 `hand_test/labels/human_279.json`, 표본 다시 보기 `human_sample_recheck_49.json`, 둘을 합친 최종 `human_final.json`(표본은 다시 본 답으로 바꿈). 처음 164장의 메모는 `human_memo_164.json`.
+- 사람 답: 처음 확인 `src/hand_test/labels/human_279.json`, 표본 다시 보기 `human_sample_recheck_49.json`, 둘을 합친 최종 `human_final.json`(표본은 다시 본 답으로 바꿈). 처음 164장의 메모는 `human_memo_164.json`.
 
 ## 결과
 
@@ -59,8 +59,8 @@ A·B 초벌(387장)
 
 사람 확인을 1명으로 정해서(계획서 「정한 것」 3번), 같은 사람이 하루 뒤 다시 본 표본으로 흔들림을 쟀습니다.
 
-- 표본: 첫 확인 최종 답(`human_final.json`) 기준 층별 무작위 40장. 오른손 17, 왼손 13, 알 수 없음 6, 양손 4(seed 20261121, `hand_test/labels/recheck_day2_sample.json`). 순서는 섞었고, 이전 답·에이전트 답·회차는 보여 주지 않았습니다. 페이지 생성기 `hand_test/make_recheck_day2.py`. 같은 날 다시 본 49장과 겹치는 그림은 9장입니다.
-- 답: `hand_test/labels/human_recheck_day2_40.json`(메모 5개 포함). 처음 답은 2026-11-20, 다시 본 답은 2026-11-21입니다.
+- 표본: 첫 확인 최종 답(`human_final.json`) 기준 층별 무작위 40장. 오른손 17, 왼손 13, 알 수 없음 6, 양손 4(seed 20261121, `src/hand_test/labels/recheck_day2_sample.json`). 순서는 섞었고, 이전 답·에이전트 답·회차는 보여 주지 않았습니다. 페이지 생성기 `src/hand_test/make_recheck_day2.py`. 같은 날 다시 본 49장과 겹치는 그림은 9장입니다.
+- 답: `src/hand_test/labels/human_recheck_day2_40.json`(메모 5개 포함). 처음 답은 2026-11-20, 다시 본 답은 2026-11-21입니다.
 
 | 첫 최종 답 → 다시 본 답 | 수 |
 | --- | --- |
@@ -83,7 +83,7 @@ A·B 초벌(387장)
 
 계획서 「정한 것」 7번(대상 인물 지정)에 따라, 사람이 본 279장을 다시 훑었습니다. 원본 조각 위에 대상 탐지 상자(빨강)와 같은 조각의 다른 인물 상자(회색)를 그려 보여 주고, 물건을 쥔 사람이 한 명인지, 여러 명이면 빨간 테두리가 누구인지 알 수 있는지 물었습니다. 여러 명이고 대상을 알 수 있으면 그 인물의 손을 새로 골랐습니다. 이전 답은 보여 주지 않았습니다.
 
-- 페이지 생성기: `hand_test/make_target_review.py`, `target_review_page.html`. 답: `hand_test/labels/human_target_279.json`. 반영한 정답: `hand_test/labels/human_final_target.json`(한 명 → 이전 답 그대로, 여러 명 → 새 손, 대상 불명 → `excluded`). `human_final.json`은 그대로 둡니다.
+- 페이지 생성기: `src/hand_test/make_target_review.py`, `target_review_page.html`. 답: `src/hand_test/labels/human_target_279.json`. 반영한 정답: `src/hand_test/labels/human_final_target.json`(한 명 → 이전 답 그대로, 여러 명 → 새 손, 대상 불명 → `excluded`). `human_final.json`은 그대로 둡니다.
 
 | 답 | 수 |
 | --- | --- |

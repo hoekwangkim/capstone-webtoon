@@ -128,7 +128,7 @@
 | 실행 시각 | 2026-11-30 02:12~02:35 KST. validation 확인 → control 63쌍(02:19~02:27) → sheet 63쌍(02:27~02:35) |
 | 실행기 확인 | 개발 validation 16쌍을 같은 실행기로 다시 생성 → 두 모델 모두 저장된 답과 **근거 문장까지 16/16 일치**(`run/gate.json`) |
 | 답 파일 sha256 | control `f0b96477…`, sheet `de3b7657…`(run.json 기록과 일치) |
-| 채점기 | `testset/score_judge_only.py` 그대로 + `task22/evaluate.py`(순열 비교값). 같은 채점기로 기준선을 다시 채점해 기존 값(TP 3, FP 19)과 같음을 확인 |
+| 채점기 | `src/testset/score_judge_only.py` 그대로 + `src/task22/evaluate.py`(순열 비교값). 같은 채점기로 기준선을 다시 채점해 기존 값(TP 3, FP 19)과 같음을 확인 |
 
 ## 한계
 
@@ -160,5 +160,5 @@
 - 답·실행 기록: `O/t44_lora_eval_v1/run/{control,sheet}/t44/answers.jsonl`, `run.json`, validation 확인 `run/gate.json`, 로그 `run/*.log`(Drive `runs/t44_lora_eval_v1/` 사본)
 - 점수: `O/t44_lora_eval_v1/score_{기준선,control,sheet}.json`, `scores_local.json`, `score_table.md`
 - 입력 bundle: `O/t44_lora_eval_v1/bundle/`
-- 코드: `task22/build_t44_eval_bundle.py`, `run_t44_lora_eval.py`, `prepare_t44_eval_launch.py`, `score_t44_lora.py`
+- 코드: `src/task22/build_t44_eval_bundle.py`, `run_t44_lora_eval.py`, `prepare_t44_eval_launch.py`, `score_t44_lora.py`
 - 기준선 답: Drive `capstone_colab/task22_baseline_v4_json1/runs/t44_a100_bf16_v4_json1_01/answers.jsonl`(2026-11-26, A100 bf16 + v4-json1)

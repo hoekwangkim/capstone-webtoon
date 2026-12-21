@@ -50,7 +50,7 @@ manifest = {"tag": TAG, "sources": sources, "t44_zip": z.name, "t44_zip_sha256":
             "train_tag": TRAIN_TAG, "train_zip": train_manifest["zip"], "train_zip_sha256": train_manifest["zip_sha256"],
             "train_bundle": train_manifest["bundle"], "arms": arms,
             "plan": "docs/work/working/task_22_stage4_t44_test_plan.md",
-            "plan_sha256": sha(T22.parent / "task_22_stage4_t44_test_plan.md"),
+            "plan_sha256": sha(T22.parents[1] / "docs/work/working/task_22_stage4_t44_test_plan.md"),
             "threshold": None, "training": False,
             "gpu_policy": "A100만 허용, 종료 뒤에도 런타임 유지(담당자 지시 2026-11-29)",
             "approval_note": "팀원 PR approve 전 실행(담당자 결정). 결과는 approve 전까지 잠정치."}

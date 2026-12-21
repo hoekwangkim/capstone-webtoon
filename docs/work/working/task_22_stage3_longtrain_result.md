@@ -140,6 +140,6 @@ Train running NLL은 학습 중 dropout이 켜진 token 평균입니다. Train e
 - 사용자용 보고서: `outputs/lora_longtrain_comparison_2026-11-27.md`.
 - 프로젝트 보고서: `docs/work/working/task_22_stage3_longtrain_result.md`.
 - 원시 답·checkpoint3개·processor·code snapshot·verification·비교 JSON/CSV: `outputs/lora_longtrain_v1/` 및 ZIP.
-- 프로젝트 작은 기록: `docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/`.
+- 프로젝트 작은 기록: `src/task22/experiments/sft_v1_a100_lora_w5_e20_01/`.
 - 최종 adapter: `adapter_epoch20`. Launcher는 기존 runtime의 data·dependency 준비 파일을 사용하며 fresh-runtime 독립 bootstrap이 아닙니다.
 - Aside notebook: https://colab.research.google.com/drive/1g40LQ89uGJaCS-Jp7E5U34EApisTjJBZ 의 cell15.

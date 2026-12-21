@@ -2,7 +2,7 @@
 
 - Issue: #28
 - 계획서: `docs/work/plans/task_28_판정개선_plan.md` (S2b: GPU 없이 S3 전에 확인)
-- 승인: 팀원 approve 전 잠정치. 근거 hit 판정은 Claude가 글만 보고 한 것이고 사람 확인이 아닙니다(`fold3/judge_base_v1.json`, `fold3/judge_s2_v1.json`).
+- 승인: 팀원 approve 전 잠정치. 근거 hit 판정은 Claude가 글만 보고 한 것이고 사람 확인이 아닙니다(`src/fold3/judge_base_v1.json`, `src/fold3/judge_s2_v1.json`).
 - 앞 단계: `task_28_판정개선_stage_S0S2.md`
 
 ## 한 일
@@ -12,8 +12,8 @@
   `python3 s1_failure/analyze_s1.py --scores s2_scores.json --out s1_failure/s1_summary_s2.json --expect-error 111 --expect-nodiff 175`.
   같은 286쌍의 LoRA 분석(`s1_failure/s1_summary_v3.json`, fold3_base_v1)과 나란히 비교함.
 - ③ zero-shot은 「있음」으로 틀리는 모양이 LoRA와 달랐음. 그래서 S3 후보 2를 고쳐 v2를 만듦. 후보 1은 겨냥을 그대로 두되 Codex 반대 검토 #1에 따라 문장 하나를 고침(아래 「Codex 반대 검토」).
-  - 후보 파일: `fold3/s3_prompts/` (`make_s3_prompts.py`로 생성)
-  - v1 보관: `fold3/s3_prompts/v1/`
+  - 후보 파일: `src/fold3/s3_prompts/` (`make_s3_prompts.py`로 생성)
+  - v1 보관: `src/fold3/s3_prompts/v1/`
 - 시작 전에 Colab A100 런타임을 해제함(02:11 KST, 담당자 지시). S2b는 GPU를 쓰지 않습니다.
 
 ## 검증 결과
@@ -85,8 +85,8 @@
 | cand1_order | 대조 순서 문장 끝을 「그 항목이 있어야 할 신체 부위가 두 그림에서 모두 보일 때만 비교, 부위가 보이는데 물건·특징이 한쪽에만 있으면 생성소멸 기준으로 판단」으로 고침 | v1 `f8412782…` → **v2 `dc4ef6a8…`** | `c94cd9fc…` |
 | cand2_same_spot | 좌우 문장 보강, 생성소멸 문장 뺌, 근거 형식 유지 | v1 `4e988aa4…` → **v2 `2774bf68…`** | `0cd5fd41…` |
 
-- v2 diff: `fold3/s3_prompts/cand1_order.diff`, `fold3/s3_prompts/cand2_same_spot.diff`
-- 고친 이유: `fold3/s3_prompts/edits.json`의 `v1_to_v2`
+- v2 diff: `src/fold3/s3_prompts/cand1_order.diff`, `src/fold3/s3_prompts/cand2_same_spot.diff`
+- 고친 이유: `src/fold3/s3_prompts/edits.json`의 `v1_to_v2`
 
 ### Codex 반대 검토 (2026-12-05, 1라운드)
 
@@ -100,11 +100,11 @@
 
 ## 실험 기록
 
-- GPU 실행 없음. 입력은 S2 채점 결과 `fold3/s2_scores.json`이고, 판정은 `judge_base_v1.json`과 `judge_s2_v1.json`입니다.
+- GPU 실행 없음. 입력은 S2 채점 결과 `src/fold3/s2_scores.json`이고, 판정은 `judge_base_v1.json`과 `judge_s2_v1.json`입니다.
 - 출력:
-  - zero-shot 분석: `fold3/s1_failure/s1_summary_s2.json`
+  - zero-shot 분석: `src/fold3/s1_failure/s1_summary_s2.json`
   - S3 후보: `fold3/s3_prompts/{edits.json, manifest.json, cand1_order.*, cand2_same_spot.*}`
-  - v1 보관: `fold3/s3_prompts/v1/`
+  - v1 보관: `src/fold3/s3_prompts/v1/`
 
 ## 남은 문제·확인 필요
 

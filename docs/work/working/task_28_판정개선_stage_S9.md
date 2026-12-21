@@ -8,18 +8,18 @@
 
 ## 한 일
 
-- 실행 패키지는 Drive `diagnostics/t28_s9_v1`(`fold3/prepare_task28_s9.py`)입니다. launch sha256 `7453935193118abc…`.
+- 실행 패키지는 Drive `diagnostics/t28_s9_v1`(`src/fold3/prepare_task28_s9.py`)입니다. launch sha256 `7453935193118abc…`.
 - **Colab A100(`NVIDIA A100-SXM4-40GB`)에서 실행했습니다.** 결과는 Drive `runs/t28_s9_v1`이고 완료 표시는 `LAUNCH_DONE`(`{"S9c": 286, "S9": 286}`)입니다.
   - fold마다 S9c 학습·평가 → S9 학습·평가 순서로 C·A·B를 돌았습니다. 12-05 20:39 ~ 12-06 00:37 KST(약 4시간) 걸렸습니다.
   - 학습 인자: `--arm control --lora-scope lang_visual --schedule-epochs 20 --stop-epoch 7 --save-epochs 7`. S9c만 `--visual-lr 0`입니다.
   - 답은 fold마다 101·89·96개이고 모두 형식에 맞습니다. 질문 hash는 `59e0ea131136…`로 S2 정본과 같습니다(확인).
 - 채점은 `score_fold3.py`로 했습니다. 판정 파일 base·s2·s3 cand1·cand2·s7을 함께 넣었습니다(같은 답이면 같은 판정을 씀).
-  - S9c의 새 「있음」 답 17개 → `fold3/judge_s9c_v1.json`(맞음 2, 애매 1)
-  - S9의 새 「있음」 답 19개 → `fold3/judge_s9_v1.json`(맞음 7, 애매 1)
+  - S9c의 새 「있음」 답 17개 → `src/fold3/judge_s9c_v1.json`(맞음 2, 애매 1)
+  - S9의 새 「있음」 답 19개 → `src/fold3/judge_s9_v1.json`(맞음 7, 애매 1)
 - 결과 파일:
-  - 채점: `fold3/s9c_scores.json`, `fold3/s9_scores.json`
-  - 비교: `fold3/s9_vs_s9c.json`(본 비교), `fold3/s9_vs_s2.json`(S9·S9c 각각 S2 대비)
-  - 실패 분류: `fold3/s1_failure/s1_summary_s9c.json`, `s1_summary_s9.json`
+  - 채점: `src/fold3/s9c_scores.json`, `src/fold3/s9_scores.json`
+  - 비교: `src/fold3/s9_vs_s9c.json`(본 비교), `src/fold3/s9_vs_s2.json`(S9·S9c 각각 S2 대비)
+  - 실패 분류: `src/fold3/s1_failure/s1_summary_s9c.json`, `s1_summary_s9.json`
 
 ## 두 조건이 vision 학습만 다른지 확인 (확인)
 

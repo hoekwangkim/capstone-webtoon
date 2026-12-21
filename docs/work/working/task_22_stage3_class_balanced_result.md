@@ -154,7 +154,7 @@ Binary 점수가 높아도 오류 종류를 맞혔다고 해석하지 않습니�
 - 사용자용 보고서: `outputs/lora_class_balanced_comparison_2026-11-27.md`.
 - 프로젝트 보고서: `docs/work/working/task_22_stage3_class_balanced_result.md`.
 - 전체 결과·3개 adapter·processor·code snapshot·비교 원시 답: `outputs/lora_balanced_v1/` 및 ZIP. 선택 adapter는 run.json의 selected_checkpoint를 따릅니다.
-- 프로젝트 작은 기록: `docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/`.
+- 프로젝트 작은 기록: `src/task22/experiments/sft_v1_a100_lora_w5_cb_01/`.
 - ADR: `docs/adr/2026-11-27-class-balanced-loss.md`.
 - Aside 실행 notebook: https://colab.research.google.com/drive/1g40LQ89uGJaCS-Jp7E5U34EApisTjJBZ 의 cell13. Launcher는 같은 runtime의 이전 준비 파일을 재사용하므로 독립 fresh-runtime bootstrap은 아닙니다.
 - 기존 data·두 LoRA 실험과 기존 tracked 변경6개를 보존했습니다. Commit/push 없음. 사용자의 연결 runtime을 삭제하지 않았습니다.

@@ -20,7 +20,7 @@
   - `LKH_sheet.png`: 모음 그림 (model 입력)
   - `LKH_*.jpg`: 낱장 6장
   - `사신소년_캐릭터시트.xlsx`: 양식대로 채운 표 (인물 1, 그림 7, 색 7, 특징 5, 의상 세트 3, 변경 이력 1줄)
-- 레포: `docs/work/working/sheet_make/sheet_사신소년_이경호.json`(고른 그림·색 상자·글 항목), `make_sheet.py`, 54·116화 탐지 좌표
+- 레포: `src/sheet_make/sheet_사신소년_이경호.json`(고른 그림·색 상자·글 항목), `make_sheet.py`, 54·116화 탐지 좌표
 
 | 항목 | 내용 |
 | --- | --- |

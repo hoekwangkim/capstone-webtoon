@@ -36,8 +36,8 @@
 
 - 모델과 버전: `Qwen/Qwen3-VL-8B-Instruct`, 4bit(nf4, double quant), bf16, sampling 없음, 답 최대 12 tokens. torch 2.11.0+cu128, transformers 5.22.2. 빌린 PC.
 - 실행 횟수: v1 2회, v2 2회. 한 번에 72개 질문, 약 35초, 최대 메모리 7.5GB.
-- 실제로 넣은 프롬프트: `lr_decompose/prompts_v1.json`, `prompts_v2.json`. `{desc}`에 인물 겉모습, `{action}`에 동작("검을 잡은 손")이 들어갑니다. 질문 목록은 `make_jobs.py`가 만듭니다.
-- 출력 위치: `lr_decompose/out/dev_v1_run1.jsonl`, `dev_v1_run2.jsonl`, `dev_v2_run1.jsonl`, `dev_v2_run2.jsonl`(질문 id, 그림 파일 이름, tokens, 답). 채점 결과는 `scored_dev_v1.csv`, `scored_dev_v2.csv`. 채점은 `score.py`.
+- 실제로 넣은 프롬프트: `src/lr_decompose/prompts_v1.json`, `prompts_v2.json`. `{desc}`에 인물 겉모습, `{action}`에 동작("검을 잡은 손")이 들어갑니다. 질문 목록은 `make_jobs.py`가 만듭니다.
+- 출력 위치: `src/lr_decompose/out/dev_v1_run1.jsonl`, `dev_v1_run2.jsonl`, `dev_v2_run1.jsonl`, `dev_v2_run2.jsonl`(질문 id, 그림 파일 이름, tokens, 답). 채점 결과는 `scored_dev_v1.csv`, `scored_dev_v2.csv`. 채점은 `score.py`.
 
 ## 남은 문제·확인 필요
 

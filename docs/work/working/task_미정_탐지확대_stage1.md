@@ -14,14 +14,14 @@
 
 ## 한 일
 
-- `detect_sweep/detect_sweep.py`: 조정용 44회차의 조각마다 탐지기 4개(`person`, `halfbody`, `heads`, `hands`)를 conf 0.05로 한 번 돌려 box와 점수를 남겼습니다. 조각 나누기는 `make_pairs.py`의 함수를 그대로 썼습니다.
-- `detect_sweep/analyze.py`: 계획서의 조건 22개로 잘라 1단계 통과 줄 수와 등장 수를 셌고, 실행 전에 정한 규칙으로 조건 하나를 골랐습니다.
+- `src/detect_sweep/detect_sweep.py`: 조정용 44회차의 조각마다 탐지기 4개(`person`, `halfbody`, `heads`, `hands`)를 conf 0.05로 한 번 돌려 box와 점수를 남겼습니다. 조각 나누기는 `make_pairs.py`의 함수를 그대로 썼습니다.
+- `src/detect_sweep/analyze.py`: 계획서의 조건 22개로 잘라 1단계 통과 줄 수와 등장 수를 셌고, 실행 전에 정한 규칙으로 조건 하나를 골랐습니다.
 - 새로 통과한 6줄의 조각에 box를 그려 직접 열어 봤습니다(그림은 scratchpad, 레포 밖).
 
 ## 검증 결과
 
 - 완료 기준을 충족했는가: 단계 1(44회차 저장, C0 일치)과 단계 2(표와 고른 조건)는 충족했습니다.
-- C0 대조: 복학왕 3화에서 conf 0.3 이상 `person` box 138개의 조각·좌표가 기존 `end2end/pairs_복학왕_ep003.jsonl`과 모두 같습니다. 조정용 전체의 C0 통과 줄 수(63/69)도 계획서 작성 때 기존 쌍 파일로 센 값(개발용 7/7 + 보고용 56/62)과 같습니다. 빠진 줄 번호까지는 대조하지 않았습니다. (확인)
+- C0 대조: 복학왕 3화에서 conf 0.3 이상 `person` box 138개의 조각·좌표가 기존 `src/end2end/pairs_복학왕_ep003.jsonl`과 모두 같습니다. 조정용 전체의 C0 통과 줄 수(63/69)도 계획서 작성 때 기존 쌍 파일로 센 값(개발용 7/7 + 보고용 56/62)과 같습니다. 빠진 줄 번호까지는 대조하지 않았습니다. (확인)
 
 ### 조건별 결과 (상한 = C0 등장의 1.5배 = 7,638)
 
@@ -56,7 +56,7 @@
 
 - 모델과 버전: dghs-imgutils 0.19.0 기본 모델(`detect_person` level m v1.1, `detect_halfbody` level s v1.0, `detect_heads` head_detect_v2.0_s, `detect_hands` level s v1.0), conf 0.05, iou는 각 기본값. Mac CPU(`~/Downloads/ccip_eval/venv`).
 - 실행 횟수: 1회(회차당 80~115초, 한 회차는 1,465초 — 원인 미확인).
-- 출력 위치: `detect_sweep/detect_<회차>.jsonl`(box·점수), `detect_sweep/result_tune.json`(조건별 표), `detect_sweep/run_tune.log`.
+- 출력 위치: `detect_sweep/detect_<회차>.jsonl`(box·점수), `src/detect_sweep/result_tune.json`(조건별 표), `src/detect_sweep/run_tune.log`.
 
 ## 남은 문제·확인 필요
 

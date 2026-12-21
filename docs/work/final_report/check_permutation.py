@@ -1,7 +1,7 @@
 """4.6절의 무작위 비교값 계산 (2026-12-18).
 
 44교시 13회차 1,486쌍의 답을 쌍 사이에서 섞어, 관찰한 줄 수 이상을 찾는 비율을 셉니다.
-채점은 working/end2end/score_dev.py의 score()를 그대로 씁니다.
+채점은 src/end2end/score_dev.py의 score()를 그대로 씁니다.
 
 사용: /opt/anaconda3/bin/python check_permutation.py <judge_v4_*.jsonl이 있는 폴더> [시행 수]
 """
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "working/end2end"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src/end2end"))
 import score_dev as S  # noqa: E402
 
 folder, n = Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 10000

@@ -70,7 +70,7 @@ fp_c24보다 margin이 낮은 좌우 정답은 r62_63(1.50), r45(2.37), r37(2.87
 - 실행 횟수: GPU 0회. 로컬 CPU 재채점 1회입니다.
 - 입력: `sheet_train70_v1/sheet/validation/answers.jsonl`(raw 16답), `sft_sheet_v1/base/examples.metadata.jsonl`(validation 16건 정답·허용 정답), `sheet70_threshold_v1/{likelihoods.jsonl, decisions.json, result.json}`. 모두 outputs 루트 `/Users/a/Documents/Codex/2026-11-26/lo/outputs` 기준입니다.
 - 검증: 16쌍의 ID 순서가 metadata·answers·decisions에서 일치합니다. decisions.json의 margin 12개가 likelihoods.jsonl 값과 같습니다. 기존 `apply_class_threshold`·`score_predictions`로 ①②를 다시 계산한 결과가 저장된 `result.json`의 before·after와 완전히 같습니다. (확인)
-- 스크립트: `docs/work/working/task22/analysis/sheet70_lr_threshold_check.py`
+- 스크립트: `src/task22/analysis/sheet70_lr_threshold_check.py`
 - 출력: `outputs/sheet70_lr_threshold_check_v1/`의 `result.json`, `score_condition3.json`, `decisions_condition3.json`. 기존 원시 결과, adapter, 모델 설정은 수정하지 않았습니다.
 
 ## 남은 문제·확인 필요

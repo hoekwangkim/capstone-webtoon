@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as td:
         zips[nm] = {"zip": nm + ".zip", "zip_sha256": sha(D / (nm + ".zip")), "checksums_sha256": sha(src / "checksums.json")}
 manifest = {"tag": TAG, "sources": sources, "zips": zips, "train_bundle": "fold3_train_bundle", "jobs": jobs,
             "control": "runs/sheet_synth_train_a100_v1/control",
-            "plan": "docs/tech/ADR_데이터_분할.md 결정 8(작품 단위 3-fold), docs/work/working/fold3/",
+            "plan": "docs/tech/ADR_데이터_분할.md 결정 8(작품 단위 3-fold), src/fold3/",
             "gpu_policy": "A100만, 런타임 유지·unmount 안 함", "approval_note": "담당자 지시(2026-12-03)로 실행. 팀원 approve 전 잠정치."}
 (D / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 launch = f'''from pathlib import Path

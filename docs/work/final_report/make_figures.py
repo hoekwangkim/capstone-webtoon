@@ -3,7 +3,7 @@
 수치는 아래 출처의 값을 그대로 옮겼습니다. 출처와 다르면 출처를 믿습니다.
 - 286쌍 조건 비교·S6: docs/work/report/task_28_report.md
 - 44교시 학습 전후·구성 비교·회차 전체: docs/work/report/task_22_report.md
-- 데이터 감소: docs/work/working/fold3/데이터_한장표.md
+- 데이터 감소: src/fold3/데이터_한장표.md
 
 원고 그림이 들어간 fig01~03, fig12는 레포 밖 bundle(fold3_v3)과 데모 영상에서 만듭니다.
 
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 FIG = HERE / "fig"
 REPO = HERE.parents[2]
-ROI = REPO / "docs/work/working/fold3/s6_roi_labels.json"
+ROI = REPO / "src/fold3/s6_roi_labels.json"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FONT_PATH = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
 
@@ -147,7 +147,7 @@ def demo_frame(demo):
 
 def fig_pipeline():
     """12/2 구조도(gen4.py)를 문구만 고쳐 다시 렌더합니다. 원본 파일은 고치지 않습니다."""
-    src = REPO / "docs/work/working/end2end/pipeline_diagram_src"
+    src = REPO / "src/end2end/pipeline_diagram_src"
     code = (src / "gen4.py").read_text(encoding="utf-8")
     old = "놓친 오류 13개 중 7개가 여기서 빠짐"
     assert code.count(old) == 1

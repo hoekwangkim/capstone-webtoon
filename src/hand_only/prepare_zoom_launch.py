@@ -43,7 +43,7 @@ for _, tr, chk, _ in jobs:
     assert json.loads((DR / chk).read_text())["passed"], chk
 manifest = {"tag": TAG, "sources": sm["sources"], "zip": NAME + ".zip", "zip_sha256": sha(D / (NAME + ".zip")), "bundle": NAME,
             "checksums_sha256": sha(BUNDLE / "checksums.json"), "expect_groups": groups, "jobs": jobs,
-            "plan": "docs/work/working/hand_only/남은_오류_5건_원인분석.md 원인 1 확인", "gpu_policy": "A100만, 런타임 유지·unmount 안 함",
+            "plan": "src/hand_only/남은_오류_5건_원인분석.md 원인 1 확인", "gpu_policy": "A100만, 런타임 유지·unmount 안 함",
             "approval_note": "담당자 지시(2026-12-03)로 실행. 결과는 잠정치."}
 (D / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 launch = f'''from pathlib import Path

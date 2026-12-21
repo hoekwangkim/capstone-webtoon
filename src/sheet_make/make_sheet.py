@@ -22,7 +22,7 @@ from openpyxl import load_workbook
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 DRIVE = os.path.expanduser("~/Google Drive/My Drive/캡디_웹툰 테스트")
 OUT = os.path.join(DRIVE, "sheet")
 ANSWER = "오류사례_목록_44교시추가2.xlsx"

@@ -88,4 +88,4 @@
 
 - 제작물: Drive(학습 데이터 폴더, 레포에 원본 그림 없음)
 - 검수·판정: `docs/work/working/task_22_stage7_4_*.md`
-- 코드: 차이 pixel 확인 스크립트, bundle 생성기(`task22/`)
+- 코드: 차이 pixel 확인 스크립트, bundle 생성기(`src/task22/`)

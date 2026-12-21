@@ -96,7 +96,7 @@
 - 재식별: CCIP `ccip-caformer-24-randaug-pruned`. 같은 그림을 다시 뽑으면 값이 완전히 같았습니다(최대 차이 0, 회차마다 5개 확인).
 - 조각 기준: 12/30px/80px. 복학왕 263화는 가장자리 줄 때문에 그대로는 6조각만 나와, 조각을 나눌 때만 좌우 40px을 빼고 167조각으로 나눴습니다(오릴 때는 전체 폭).
 - 프롬프트: 없음(글을 입력하지 않는 model).
-- 스크립트와 숫자 결과(그림 없음): `docs/work/working/ccip_eval/`의 `detect_crop.py`, `features.py`, `evaluate.py`, `detect_*.jsonl`, `labels_*.csv`, `ids_*.csv`, `piece_range.json`, `thresholds.json`, `result_*.json`.
+- 스크립트와 숫자 결과(그림 없음): `src/ccip_eval/`의 `detect_crop.py`, `features.py`, `evaluate.py`, `detect_*.jsonl`, `labels_*.csv`, `ids_*.csv`, `piece_range.json`, `thresholds.json`, `result_*.json`.
 - 그림 출력: 레포 밖 `~/Downloads/ccip_eval/out/`(crops, boxes, sheets, feat).
 
 ## 남은 문제

@@ -8,7 +8,7 @@
 
 - Drive `diagnostics/t28_s0s2_v3` launcher를 Colab A100에서 실행(2026-12-05 00:37~01:30 KST). A100은 15번째 시도에 잡힘(앞 14번은 L4·T4 대체 연결 → 삭제).
 - S0 smoke 4개, S2 zero-shot 286쌍, 재현 42쌍(fold별 14).
-- S2 채점: `score_fold3.py --judge judge_base_v1.json --judge judge_s2_v1.json --expect-n 286 --out s2_scores.json`. 새 「있음」 답 40개는 `fold3/judge_s2_v1.json`에 판정(judge_base_v1과 같은 rule).
+- S2 채점: `score_fold3.py --judge judge_base_v1.json --judge judge_s2_v1.json --expect-n 286 --out s2_scores.json`. 새 「있음」 답 40개는 `src/fold3/judge_s2_v1.json`에 판정(judge_base_v1과 같은 rule).
 - 같은 286쌍의 LoRA 결과(`fold3_scores_v3.json`, fold3_base_v1 r8·20 epoch)와 쌍별 비교.
 - S0에서 찾은 버그를 소스에서 고침(아래 「남은 문제」 1).
 - 고친 평가기로 S0 평가 smoke 3개만 다시 돌림: Drive `diagnostics/t28_s0_v4`(2026-12-05 02:07~02:11 KST, 같은 A100 세션). 학습은 다시 하지 않고 v3에서 만든 smoke adapter를 그대로 씀.
@@ -33,7 +33,7 @@ v4 평가 smoke 세부 (`runs/t28_s0_v4/s0_eval_smoke_<scope>/attempt1/run.json`
 | lang_visual (visual LR 1e-4) | 통과 | 같음 `7503a1a9…` | 1쌍, 같음 | 1/1 ok | `195a9c6f…` |
 | lang_visual_vlr0 (visual LR 0) | 통과 | 같음 `7503a1a9…` | 1쌍, 같음 | 1/1 ok | `195a9c6f…` |
 
-- runner sha `195a9c6f…`는 레포 `fold3/run_fold_eval.py`(고친 판)와 같습니다. 세 run 모두 학습 run.json sha도 기록과 같고, prompt hash는 정본 `59e0ea13…`입니다.
+- runner sha `195a9c6f…`는 레포 `src/fold3/run_fold_eval.py`(고친 판)와 같습니다. 세 run 모두 학습 run.json sha도 기록과 같고, prompt hash는 정본 `59e0ea13…`입니다.
 | S2 답 수 | A 89 · B 96 · C 101 = 286, key 집합 = 평가 metadata, invalid 0 |
 | S2 재현 42쌍 | 판정 5개 필드 42/42 같음, 답 글자까지 42/42 같음 |
 | prompt hash | 세 fold 모두 정본 `59e0ea13…` |
@@ -73,15 +73,15 @@ v4 평가 smoke 세부 (`runs/t28_s0_v4/s0_eval_smoke_<scope>/attempt1/run.json`
 - 모델과 버전: Qwen/Qwen3-VL-8B-Instruct rev `0c351dd01ed8`, adapter 없음, bf16, greedy + JSON 제약(lm-format-enforcer 0.11.3 @817f944), max_new_tokens 1024
 - 환경: torch 2.14.1+cu130, transformers 5.22.2, peft 0.22.0, accelerate 1.15.0. GPU `NVIDIA A100-SXM4-40GB`
 - 실행 횟수: 286쌍 1회 + 재현 42쌍 1회. S2 소요 약 36분(C 12.4분, A 10.6분, B 12.4분)
-- 실제로 넣은 프롬프트: 정본 `task22/judge_v4.txt` + ROLE_NOTE(bundle control 입력 그대로), prompt_sha256 `59e0ea131136ea196f3155ca4a15e86bb21eb6eeb5d94c48131e4883935fb9b0`
+- 실제로 넣은 프롬프트: 정본 `src/task22/judge_v4.txt` + ROLE_NOTE(bundle control 입력 그대로), prompt_sha256 `59e0ea131136ea196f3155ca4a15e86bb21eb6eeb5d94c48131e4883935fb9b0`
 - 출력 위치: Drive `capstone_colab/task22_lora_sft_v1/runs/t28_s0s2_v3/` (`S2_zeroshot/<F>/t44_v4_nosheet/answers.jsonl`, `LAUNCH_STATUS.json`). 답 sha256 A `3c53446e…` · B `50d2eb07…` · C `125868a5…`
-- 채점: `fold3/s2_scores.json`, 판정 `fold3/judge_s2_v1.json`(40개: hit 11, ambiguous 5, 나머지 false)
-- v4 평가 smoke: 패키지 `fold3/prepare_task28_smoke_v4.py`로 만듦(manifest sha `f437eefb…`, launch sha `8af3468e…`). 같은 모델·환경·GPU, smoke 1쌍(`smoke_ids_C.json`)을 scope마다 1회. 각 약 1분. 출력 `runs/t28_s0_v4/`
+- 채점: `src/fold3/s2_scores.json`, 판정 `src/fold3/judge_s2_v1.json`(40개: hit 11, ambiguous 5, 나머지 false)
+- v4 평가 smoke: 패키지 `src/fold3/prepare_task28_smoke_v4.py`로 만듦(manifest sha `f437eefb…`, launch sha `8af3468e…`). 같은 모델·환경·GPU, smoke 1쌍(`smoke_ids_C.json`)을 scope마다 1회. 각 약 1분. 출력 `runs/t28_s0_v4/`
 
 ## 남은 문제·확인 필요
 
-1. **v3 패키지 버그(고침, A100에서 확인).** `run_fold_eval.py`의 `VARIABLE_KEYS`에 `visual_learning_rate`가 빠져, trainer v3가 lang_visual config에 넣는 이 키 때문에 config 비교(115행 assert)에서 adapter를 거부했습니다. `fold3/run_fold_eval.py`에 키를 넣어 고쳤고, v4에서 lang_visual·vlr0 adapter가 config 비교·digest·validation 재현을 모두 통과했습니다(확인). v3 패키지 파일은 그대로 둠. **S6·S9에서는 v3 패키지가 아니라 고친 평가기를 써야 합니다.**
-   - **이 smoke가 확인하지 못한 것:** lang_visual과 vlr0 smoke adapter는 파일 sha(`bf1d3e04…`)와 digest가 같습니다. warmup 첫 update의 LR이 0이라 1 step smoke에서는 weight가 안 바뀌기 때문입니다. 그래서 **vision LoRA가 visual LR 0에서 실제로 얼어 있는지(S9c의 핵심)는 이 smoke로 확인되지 않았습니다.** 세 scope의 답이 글자까지 같은 것도 같은 이유입니다(추론). 학습기에는 visual LR 0일 때 vision LoRA digest가 처음과 같은지 보는 assert가 있습니다(`fold3/run_fold_train.py` 240·258행). 이 검사가 실제로 의미 있게 도는 것은 첫 update 뒤 weight가 바뀌는 실제 S9c 학습 run에서입니다.
+1. **v3 패키지 버그(고침, A100에서 확인).** `run_fold_eval.py`의 `VARIABLE_KEYS`에 `visual_learning_rate`가 빠져, trainer v3가 lang_visual config에 넣는 이 키 때문에 config 비교(115행 assert)에서 adapter를 거부했습니다. `src/fold3/run_fold_eval.py`에 키를 넣어 고쳤고, v4에서 lang_visual·vlr0 adapter가 config 비교·digest·validation 재현을 모두 통과했습니다(확인). v3 패키지 파일은 그대로 둠. **S6·S9에서는 v3 패키지가 아니라 고친 평가기를 써야 합니다.**
+   - **이 smoke가 확인하지 못한 것:** lang_visual과 vlr0 smoke adapter는 파일 sha(`bf1d3e04…`)와 digest가 같습니다. warmup 첫 update의 LR이 0이라 1 step smoke에서는 weight가 안 바뀌기 때문입니다. 그래서 **vision LoRA가 visual LR 0에서 실제로 얼어 있는지(S9c의 핵심)는 이 smoke로 확인되지 않았습니다.** 세 scope의 답이 글자까지 같은 것도 같은 이유입니다(추론). 학습기에는 visual LR 0일 때 vision LoRA digest가 처음과 같은지 보는 assert가 있습니다(`src/fold3/run_fold_train.py` 240·258행). 이 검사가 실제로 의미 있게 도는 것은 첫 update 뒤 weight가 바뀌는 실제 S9c 학습 run에서입니다.
 2. 이번 A100은 40GB입니다. LoRA 결과(fold3_base_v1)가 어떤 A100에서 나왔는지는 이 보고서에서 확인하지 않았습니다(확인 필요). zero-shot과 LoRA 비교는 조건 차이가 크므로 GPU 차이가 결론을 바꿀 가능성은 낮다고 봅니다(추론).
 3. 판정 40개는 Claude가 글만 보고 한 것입니다. ambiguous 5개(`judge_s2_v1.json`의 note)는 사람이 그림으로 확인하면 hit가 바뀔 수 있습니다.
 4. S2b ②·③(S2 답에 S1 분석 다시 돌리기, S3 후보 고치기)은 하지 않았습니다. ①(재현 비교)은 위 표로 끝났습니다.

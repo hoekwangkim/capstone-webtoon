@@ -80,6 +80,6 @@
 - 프로젝트 보고서: `docs/work/working/task_22_stage3_overfit12_result.md`.
 - 원시 출력·manifest·평가 시점별 adapter·processor·code snapshot: `outputs/lora_overfit12_v1/` 및 ZIP.
 - 선택 adapter는 run.json의 selected_checkpoint.adapter를 따릅니다.
-- 프로젝트의 작은 기록: `docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/`.
+- 프로젝트의 작은 기록: `src/task22/experiments/sft_v1_a100_overfit12_01/`.
 - Aside notebook: https://colab.research.google.com/drive/1g40LQ89uGJaCS-Jp7E5U34EApisTjJBZ 의 cell14. Launcher는 기존 준비 파일을 재사용하므로 fresh-runtime 독립 bootstrap 파일은 아닙니다.
 - 기존 data·세 LoRA 실험·tracked 변경6개를 보존했습니다. Commit/push 없음. 사용자의 runtime은 삭제하지 않았습니다.

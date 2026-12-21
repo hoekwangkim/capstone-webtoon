@@ -2,7 +2,7 @@
 
 - Issue: #22
 - 담당자 지시: 2026-12-01 「계획서 작성」. 담당자 승인 뒤 실행합니다. 팀원 PR approve 전 실행이면 결과는 잠정치입니다.
-- 조건과 읽는 법은 이 문서에 실행 전에 고정합니다. 44교시는 고정 시험셋이므로 결과를 본 뒤 설정을 바꿔 다시 돌리지 않습니다(`testset/real_44_testset.json` note).
+- 조건과 읽는 법은 이 문서에 실행 전에 고정합니다. 44교시는 고정 시험셋이므로 결과를 본 뒤 설정을 바꿔 다시 돌리지 않습니다(`src/testset/real_44_testset.json` note).
 
 ## 알아낼 질문
 
@@ -13,8 +13,8 @@
 
 ## 이미 확인된 것 (실행 전, 2026-12-01)
 
-- **자동 비교 쌍:** 44교시 13회차에서 1,486쌍입니다(`end2end/pairs_summary.json`, 커밋 `70bd88c`). (확인)
-- **학습 전 기준선이 이미 있습니다.** 같은 1,486쌍에 학습 전 Qwen3-VL-8B와 질문 v3를 돌린 결과입니다(`end2end/out/score_v3_t44.json`). (확인)
+- **자동 비교 쌍:** 44교시 13회차에서 1,486쌍입니다(`src/end2end/pairs_summary.json`, 커밋 `70bd88c`). (확인)
+- **학습 전 기준선이 이미 있습니다.** 같은 1,486쌍에 학습 전 Qwen3-VL-8B와 질문 v3를 돌린 결과입니다(`src/end2end/out/score_v3_t44.json`). (확인)
 
 | 학습 전, 질문 v3, 1,486쌍 | 값 |
 |---|---:|
@@ -49,7 +49,7 @@
 | 질문 | v4, 시트 없음 (stage 4~7 「판정만」과 같음) |
 | 생성 | greedy, 다른 설정은 `run_t44_lora_eval.py`와 같음 |
 | 실행 횟수 | 1회. 재실행 없음 |
-| 채점 | `end2end/score_dev.py`의 t44 모드. 정답 줄은 `real_44_testset.json` 13줄 |
+| 채점 | `src/end2end/score_dev.py`의 t44 모드. 정답 줄은 `real_44_testset.json` 13줄 |
 | GPU | A100 (지금 잡힌 것을 이어서 씀) |
 
 ### 모델 고르기
@@ -96,9 +96,9 @@
 
 ## 새로 만들 코드
 
-- `end2end/make_t44_answer_pair_check.py`: 단계 1 확인 페이지 생성기.
-- `task22/build_e2e_bundle.py`: `end2end/pairs_44교시*.jsonl` → v4 질문 추론 bundle. 정답은 넣지 않습니다. 회차마다 bundle을 따로 만듭니다(13개).
-- `task22/prepare_stage8_launch.py`: launch 생성기. 회차 단위로 돌리고, 끝난 회차는 건너뜁니다.
+- `src/end2end/make_t44_answer_pair_check.py`: 단계 1 확인 페이지 생성기.
+- `src/task22/build_e2e_bundle.py`: `end2end/pairs_44교시*.jsonl` → v4 질문 추론 bundle. 정답은 넣지 않습니다. 회차마다 bundle을 따로 만듭니다(13개).
+- `src/task22/prepare_stage8_launch.py`: launch 생성기. 회차 단위로 돌리고, 끝난 회차는 건너뜁니다.
 - 실행기는 고치지 않습니다. stage 7에서 쓴 `run_t44_eval_v2.py`를 hash 확인 뒤 그대로 씁니다(`--expect-groups`로 쌍 수를 넘김). 2026-12-01 준비하면서 정함: 처음에는 `run_t44_lora_eval.py`를 고칠 계획이었으나, 검증된 실행기를 그대로 쓰는 편이 안전하고 회차 단위로 나누면 이어 돌리기도 됩니다.
 
 ## 단계 2 준비 결과 (2026-12-01, 추론 전)

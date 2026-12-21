@@ -17,8 +17,8 @@
 ## 한 일
 
 - train422 seed2(seed 20261201) LoRA로 44교시 13회차 자동 쌍 1,486개를 1회 추론했습니다(A100, 02:36~05:46, 쌍당 평균 7.41초).
-- 정답 줄과 겹치는 등장 22개(자동 쌍 17개 + 앞 컷 짝이 없는 등장 5개)를 담당자가 그림으로 확인했습니다(`end2end/human_t44_answer_pair_check.json`).
-- `task22/score_e2e.py`로 답을 합치고 채점했습니다. 채점기는 `end2end/score_dev.py`의 t44 모드를 그대로 불렀습니다.
+- 정답 줄과 겹치는 등장 22개(자동 쌍 17개 + 앞 컷 짝이 없는 등장 5개)를 담당자가 그림으로 확인했습니다(`src/end2end/human_t44_answer_pair_check.json`).
+- `src/task22/score_e2e.py`로 답을 합치고 채점했습니다. 채점기는 `src/end2end/score_dev.py`의 t44 모드를 그대로 불렀습니다.
 
 ## 검증 결과
 
@@ -135,7 +135,7 @@
   - 근거 확인 페이지(원고 그림 포함, 레포 밖): `O/e2e_t44_v1/rationale_check/e2e_rationale_check.html`
   - `O` = `/Users/a/Documents/Codex/2026-11-26/lo/outputs`
 - 추가 비교 실행
-  - launch 패키지 `diagnostics/stage8b_e2e_a100_v1`(`task22/prepare_stage8b_launch.py`로 생성). 같은 e2e bundle, 같은 질문 v4. 학습 전은 adapter 없이 `run_e2e_base.py`, train70은 `runs/stage7_a100_v1/t70_s2/train`(adapter 파일 sha256 `5bbaae50…`)으로 `run_t44_eval_v2.py`.
+  - launch 패키지 `diagnostics/stage8b_e2e_a100_v1`(`src/task22/prepare_stage8b_launch.py`로 생성). 같은 e2e bundle, 같은 질문 v4. 학습 전은 adapter 없이 `run_e2e_base.py`, train70은 `runs/stage7_a100_v1/t70_s2/train`(adapter 파일 sha256 `5bbaae50…`)으로 `run_t44_eval_v2.py`.
   - A100-SXM4-40GB, 학습 전 14:05~17:08, train70 17:08~20:12, 각 1회.
   - 답 원본: Drive `runs/stage8b_e2e_a100_v1/{base,t70_s2}/<회차>/t44_v4_nosheet/`
   - hash 확인한 사본·합친 답·채점·비교: `O/e2e_t44_v1/runs/{base,t70_s2}/`, `judge_v4_{base,t70_s2}.jsonl`, `score_v4_{base,t70_s2}.json`, `compare_seed2_vs_{base,t70_s2}.json`, `compare_base_vs_t70_s2.json`

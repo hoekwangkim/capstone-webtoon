@@ -70,13 +70,15 @@ https://github.com/user-attachments/assets/136b1874-903f-4661-be08-e40db3898fc0
 
 ------
 ## 레포 구조
-실험 단위로 폴더를 나눴고, 코드는 실험 기록과 같은 폴더에 있습니다. 각 스크립트의 사용법은 파일 맨 위 주석에 있습니다.
+코드는 `src/`에, 문서는 `docs/`에 있습니다. `src/`는 실험 단위로 폴더를 나눴고, 폴더마다 코드와 그 실험의 결과 파일이 함께 있습니다. 대부분의 스크립트는 파일 맨 위 주석에 하는 일과 사용법이 있습니다.
 
-| 경로 | 내용 |
-| --- | --- |
-| `docs/work/working/episode_size/` | 컷 분할 |
-| `docs/work/working/ccip_eval/` | 인물 탐지와 CCIP 짝짓기 평가 |
-| `docs/work/working/end2end/` | 회차 전체 pipeline(`make_pairs.py`), 판정 프롬프트, 채점 |
-| `docs/work/working/task22/` · `fold3/` | LoRA 학습·평가 코드, 3-fold 채점과 최종 모델 결과 |
-| `docs/work/working/demo_preview/` | 데모 페이지와 영상을 만드는 코드 |
-| `docs/work/report/` · `docs/adr/` · `docs/tech/` | 최종 보고서, 기술 결정 기록, 지난 실험의 함정 |
+| 단계 | 경로 | 대표 스크립트 |
+| --- | --- | --- |
+| ① 컷 나누기 | [`src/episode_size/`](src/episode_size/) | `split_pieces.py`(자르는 기준은 `measure_cut_distance.py`의 `pieces()`) |
+| ② 인물 찾기 | [`src/ccip_eval/`](src/ccip_eval/) · [`src/fold3/`](src/fold3/) | 몸 `detect_crop.py`, 머리 `make_pairs_heads.py` |
+| ③ 같은 인물 짝짓기 | [`src/ccip_eval/`](src/ccip_eval/) | `features.py`(CCIP 특징값), `evaluate.py`(같은 인물로 볼 기준값) |
+| ①~③ 회차 전체 | [`src/end2end/`](src/end2end/) | `make_pairs.py`(회차 한 편에서 비교할 두 컷 쌍을 만듦) |
+| ④ 두 컷 비교 학습·평가 | [`src/fold3/`](src/fold3/) | `run_fold_train.py`(LoRA 학습), `run_fold_eval.py`(판정), `score_fold3.py`(3-fold 채점) |
+| ④ 이전 학습 실험 | [`src/task22/`](src/task22/) | `fold3/`의 학습기가 가져다 쓴 학습·평가 코드 |
+| 데모 | [`src/demo_preview/`](src/demo_preview/) | `make_demo.py`(데모 페이지), `make_video.py`(데모 영상) |
+| 문서 | [`docs/work/report/`](docs/work/report/) · [`docs/adr/`](docs/adr/) · [`docs/tech/`](docs/tech/) | 최종 보고서, 기술 결정 기록, 지난 실험의 함정 |

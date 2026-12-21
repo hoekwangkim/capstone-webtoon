@@ -58,8 +58,8 @@
 
 - 모델과 버전: `Qwen/Qwen3-VL-8B-Instruct`, 4bit(nf4, double quant), bf16, sampling 없음. torch 2.11.0+cu128, transformers 5.22.2. 빌린 PC.
 - 실행 횟수: 인물 상자 묻기 1회(66개, 81초), 컷 전체 1회(198개, 96초), 인물 그림 1회(198개, 59초).
-- 실제로 넣은 프롬프트: 질문은 `lr_decompose/prompts_v2.json`. 인물 상자는 "Locate this person in the image: {인물 겉모습}. Output the bounding box of the whole person in JSON format like [{"bbox_2d": [x1, y1, x2, y2], "label": "person"}]. Output only one box."
-- 출력 위치: `lr_decompose/out/ground_run1.jsonl`, `out/prob_data_run1.jsonl`(컷 전체), `out/prob_data_person_run1.jsonl`(인물 그림). 상자 `ground_boxes.json`, 오린 범위 `person_crops.json`, 컷별 채점 `scored_pc.csv`, 채점 스크립트 `score_pc.py`. 오린 그림은 레포 밖 `~/Downloads/lr_decompose/crops_person/`과 빌린 PC `~/capstone/lr/data_person/`.
+- 실제로 넣은 프롬프트: 질문은 `src/lr_decompose/prompts_v2.json`. 인물 상자는 "Locate this person in the image: {인물 겉모습}. Output the bounding box of the whole person in JSON format like [{"bbox_2d": [x1, y1, x2, y2], "label": "person"}]. Output only one box."
+- 출력 위치: `src/lr_decompose/out/ground_run1.jsonl`, `out/prob_data_run1.jsonl`(컷 전체), `out/prob_data_person_run1.jsonl`(인물 그림). 상자 `ground_boxes.json`, 오린 범위 `person_crops.json`, 컷별 채점 `scored_pc.csv`, 채점 스크립트 `score_pc.py`. 오린 그림은 레포 밖 `~/Downloads/lr_decompose/crops_person/`과 빌린 PC `~/capstone/lr/data_person/`.
 
 ## 남은 문제·확인 필요
 

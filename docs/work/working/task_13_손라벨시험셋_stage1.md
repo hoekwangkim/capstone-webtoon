@@ -9,7 +9,7 @@
 
 - 사신소년 2부 129~145화 17회를 NWebtoon_Downloader로 받았습니다(담당자가 자기 PC에서 실행). 다운로더의 병합 기능은 쓰지 않고, 회차마다 이미지를 줄이지 않고 받은 순서대로 세로로 이어 붙여 `webtoon_data/_no_error/사신소년_2부/ep{회차}/episode.png`에 두었습니다. 폭은 17회 모두 690px입니다. Drive의 기존 사신소년 회차(828px)와 폭이 다릅니다.
 - `오류사례_목록.xlsx`에 「오류 없는 회차」 시트를 만들어 17줄을 적었습니다(작품, 회차, 폴더, 출처 URL, 받은 사람, 받은 날짜, 받은 방법, 용도, 메모). 받은 사람 칸은 "확인 필요"입니다. 바꾸기 전마다 `~/Downloads/오류사례_목록_백업_20261120_*.xlsx`로 백업했고, 「목록」 시트 줄 수는 그대로입니다.
-- 인물 탐지와 오리기: `docs/work/working/ccip_eval/detect_crop.py`(dghs-imgutils 0.19.0, `detect_person` 기본값)를 회차마다 1회. 좌표는 `docs/work/working/hand_test/detect_ep{회차}.jsonl`, 오린 그림은 레포 밖 `~/Downloads/hand_test/crops/`.
+- 인물 탐지와 오리기: `src/ccip_eval/detect_crop.py`(dghs-imgutils 0.19.0, `detect_person` 기본값)를 회차마다 1회. 좌표는 `src/hand_test/detect_ep{회차}.jsonl`, 오린 그림은 레포 밖 `~/Downloads/hand_test/crops/`.
 - 손에 쥔 그림 고르기: 오린 그림마다 Qwen3-VL-8B(4bit, 빌린 PC)에게 물었습니다. 질문: "그림 속 인물이 손에 물건을 쥐고 있습니까? 쥐고 있으면 그 물건 이름을 한두 단어로 답하고, 쥐고 있지 않거나 손이 보이지 않으면 '없음'이라고만 답하세요." 답에 '없'이 들어 있으면 버렸습니다. 출력은 `~/Downloads/hand_test/hold_run1~3.jsonl`.
 
 ## 결과

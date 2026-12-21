@@ -127,7 +127,7 @@ pair 정의(아래 「pair 정의」 참고): 오류 pair = 독립 기준컷 ↔
 ## 실행 기록
 
 - 입력: Drive `webtoon_data/합성오류_목록.xlsx`(SHA-256은 `summary.json`), `{공작님의 아이만 필요합니다,하렘의 남자들,신의 탑_2부}_합성/` PNG 494개, 기존 SFT `sft_sheet_v1/base/{examples.metadata,held_targets}.jsonl`·`protocol.json`, Drive의 다른 원고 PNG.
-- 스크립트: `docs/work/working/task22/audit_synth_v1.py`. 읽기 전용이며 새 파일은 `--out` 아래에만 씁니다.
+- 스크립트: `src/task22/audit_synth_v1.py`. 읽기 전용이며 새 파일은 `--out` 아래에만 씁니다.
 - 실행 이력: 3회 실행했습니다. 앞의 2회 결과는 보고에 쓰지 않았습니다.
   - 1회차: Drive 경로의 Unicode 정규화(NFD) 차이로 원본보관을 찾지 못했습니다. 합성 폴더가 자기 자신과 누수로 잡혀 전부 '제외'로 나왔습니다.
   - 2회차: '2줄→1줄' 개수 표기를 검사식이 놓쳐 S064가 잘못 보류됐습니다.
@@ -164,7 +164,7 @@ pair 정의(아래 「pair 정의」 참고): 오류 pair = 독립 기준컷 ↔
 신규 원본 group은 88개입니다.
 
 **box (assistant 지정, 사람 검수 아님)**
-- 방식: 서브에이전트 4개가 사례 93개를 나눠, 0..1000 격자를 겹친 기준컷·검사 컷 이미지를 보고 대상 인물 box를 지정했습니다. 기존 SFT 오류 box와 같은 방식입니다(`human_box_reviewed: false`). 좌표는 `task22/synth_box_assignments_v1.json`에 있습니다.
+- 방식: 서브에이전트 4개가 사례 93개를 나눠, 0..1000 격자를 겹친 기준컷·검사 컷 이미지를 보고 대상 인물 box를 지정했습니다. 기존 SFT 오류 box와 같은 방식입니다(`human_box_reviewed: false`). 좌표는 `src/task22/synth_box_assignments_v1.json`에 있습니다.
 - 공유 규칙: 정상 pair는 같은 사례 오류 pair의 box를 그대로 씁니다.
 - 검사 box가 변경 영역을 포함하지 않은 2건은 변경 영역까지 넓혔습니다.
 - 기계 검증: 범위 오류 0건. 컷 대부분을 덮는 box는 3건(S033·S039·S118)인데, 직접 보니 인물이 컷을 채운 경우였습니다.
@@ -202,7 +202,7 @@ pair 정의(아래 「pair 정의」 참고): 오류 pair = 독립 기준컷 ↔
 
 **산출물**
 - `outputs/sft_synth_v1/`: train/validation(.inference).jsonl, images 536장, `examples.metadata.jsonl`, `held_targets.jsonl`, `summary.json`, `checksums.json`
-- 스크립트: `task22/build_synth_sft.py`
+- 스크립트: `src/task22/build_synth_sft.py`
 
 ## 소녀의세계 추가 자료 감사 — 2026-11-28 04:56 확인 (학습 제외)
 
@@ -284,7 +284,7 @@ xlsx가 세 벌이고, 작품별로 최신 기록이 다른 파일에 있습니�
 - **확인:** 합성 좌우 70사례 전부를 팀원 2명이 쪽 라벨 페이지로 봤습니다(소녀의 세계 34, 3작품 36). 질문 「오류 컷이 원본과 반대쪽으로 바뀌었나」에서 7사례가 「맞음」이 아니었습니다(확인).
   - 「아님」: S149, S157, S173(소녀의 세계)
   - 「판단 불가」: S180, S194, S198(소녀의 세계), S028(3작품)
-  - 원본 답: `task22/synth_side_labels_girl_2026-11-30.json`, `task22/synth_side_labels_others_2026-11-30.json`
+  - 원본 답: `src/task22/synth_side_labels_girl_2026-11-30.json`, `src/task22/synth_side_labels_others_2026-11-30.json`
 - **결정(담당자, 2026-11-30): 위 7사례를 다음 bundle에서 오류 쌍·정상 쌍 모두 뺍니다(14쌍).**
   - 대안: 팀원에게 수정 요청 — 12/2까지 히어로킬러 합성 20건과 겹쳐 시간이 없어서 기각했습니다.
   - 이유: 「좌우」 정답인데 반전이 사람 확인되지 않은 쌍은 틀린 정답일 수 있습니다. 빼도 합성 좌우 63사례가 남습니다.
@@ -294,5 +294,5 @@ xlsx가 세 벌이고, 작품별로 최신 기록이 다른 파일에 있습니�
 
 ## 동일 인물 불확실 5사례 회신 — 2026-11-30
 
-- 확인 페이지 `outputs/drive_watch/run2/identity_check_5cases.html`로 받은 답: S004·S007·S099·S121 「같음」, **S114 「다름/없음」**. 원본 `task22/identity_5cases_human_2026-11-30.json`(답한 팀원 이름 확인 필요).
+- 확인 페이지 `outputs/drive_watch/run2/identity_check_5cases.html`로 받은 답: S004·S007·S099·S121 「같음」, **S114 「다름/없음」**. 원본 `src/task22/identity_5cases_human_2026-11-30.json`(답한 팀원 이름 확인 필요).
 - 다음 bundle에서 S004·S007·S099·S121은 학습 가능 후보로 넣고(다른 감사 조건도 통과해야 함), S114는 뺍니다. 같은 인물 불확실 나머지 5사례(S148·S159·S161·S171·S188)는 팀원이 기준 컷을 바꿨다는 회신을 받았고, 재감사 때 확인합니다.

@@ -14,9 +14,9 @@
 |---|---|---:|---:|
 | control (기존) | — | 422 | 2120 |
 | seed2 | LoRA 초기화 뒤 torch·데이터 순서 seed를 20261127 → 20261201로 바꿈(초기 adapter는 같음) | 422 | 2120 |
-| half_lr | 실제 좌우·손·팔 train 29쌍 중 14쌍을 뺌(작품별 절반 내림, seed 20261130 무작위, `task22/half_lr_drop_ids.json`). 채우지 않음 | 408 | 2040 |
+| half_lr | 실제 좌우·손·팔 train 29쌍 중 14쌍을 뺌(작품별 절반 내림, seed 20261130 무작위, `src/task22/half_lr_drop_ids.json`). 채우지 않음 | 408 | 2040 |
 
-- 학습기: `task22/run_synth_train_var.py`(run_synth_train.py 복사본, `--order-seed`, `--drop-ids`만 추가). 두 모델 모두 기존 control run.json과 initial adapter·base sample·GPU·CONFIG가 같은지 확인한 뒤 학습합니다.
+- 학습기: `src/task22/run_synth_train_var.py`(run_synth_train.py 복사본, `--order-seed`, `--drop-ids`만 추가). 두 모델 모두 기존 control run.json과 initial adapter·base sample·GPU·CONFIG가 같은지 확인한 뒤 학습합니다.
 - half_lr에서 뺀 14쌍: 사신소년_2부 11, 복학왕 3. 남는 실제 좌우·손·팔은 15쌍입니다.
 
 ## 추론 (모델마다 1번)

@@ -54,8 +54,8 @@
 - 모델과 버전: `mlx-community/Qwen2.5-VL-7B-Instruct-4bit` (2026-11-11 내려받음), mlx-vlm 0.7.12, mlx 0.32.4, Python 3.12
 - 설정: temperature 0. 이미지는 줄이지 않고 원본 크기로 넣었습니다. 입력 순서는 이미지 먼저, 글 나중입니다.
 - 실행 횟수: 컷 1장 설명 1회, 시트 만들기 3회, 2장 입력 22회, 1장+글 시트 22회, 4장 입력 9회, 재실행 12회. 합계 69회.
-- 실제로 넣은 프롬프트: `docs/work/working/sheet_smoke/smoke.py`에 그대로 있습니다.
-- 출력 위치: `docs/work/working/sheet_smoke/`의 `t1.jsonl`, `main.jsonl`, `rerun.jsonl`. 입력 파일 번호, 프롬프트, 답, 시간, tokens, 메모리가 한 줄씩 들어 있습니다. 이미지는 넣지 않았습니다.
+- 실제로 넣은 프롬프트: `src/sheet_smoke/smoke.py`에 그대로 있습니다.
+- 출력 위치: `src/sheet_smoke/`의 `t1.jsonl`, `main.jsonl`, `rerun.jsonl`. 입력 파일 번호, 프롬프트, 답, 시간, tokens, 메모리가 한 줄씩 들어 있습니다. 이미지는 넣지 않았습니다.
 - 모델 파일과 가상환경은 세션 임시 폴더에 있어 사라질 수 있습니다. 다시 받는 데 15분쯤 걸립니다.
 
 ## 남은 문제·확인 필요

@@ -6,7 +6,7 @@
 
 ## 찾은 자료
 
-- `docs/work/working/lr_decompose/targets.csv`: 38줄, 현재 use=yes 33줄. `normal_side`, `error_side`, 인물·동작·원본 경로가 있습니다.
+- `src/lr_decompose/targets.csv`: 38줄, 현재 use=yes 33줄. `normal_side`, `error_side`, 인물·동작·원본 경로가 있습니다.
 - `checks/reviewer_1.json`: 이경하의70컷 검수 기록. 일부 flip 답을 원래 목록과 함께 확인해야 합니다.
 - `checks/reviewer_2_recheck.json`: 담당자가15컷의 손을 다시 판단한 기록.
 - `checks/row_check_18_33_65.json`: 제외/유지 결정을 추가 확인한 기록.
@@ -45,11 +45,11 @@
 
 ## 쪽 라벨 확정 — 2026-11-29
 
-- **사람 확인:** 위 36쌍을 팀원(이경하)이 단독 확인 페이지(`outputs/side_label_review_v1/b_side_label_page.html`)로 답했습니다. 원본 답 `docs/work/working/task22/b_side_labels_human_2026-11-29.json`.
+- **사람 확인:** 위 36쌍을 팀원(이경하)이 단독 확인 페이지(`outputs/side_label_review_v1/b_side_label_page.html`)로 답했습니다. 원본 답 `src/task22/b_side_labels_human_2026-11-29.json`.
   - 좌우 오류 9쌍 중 8쌍은 앞 컷·검사 컷이 반대쪽(정답과 일치). r71은 「오류 아님」이라는 의견이어서 정답을 바꿨습니다(`docs/tech/ADR_데이터_분할.md` 결과).
   - 정상 27쌍 중 양쪽 다 왼/오가 나온 쌍 7, 한쪽만 10, 둘 다 해당 없음·판단 불가 10.
   - 따로 볼 쌍: fp_c12(정상인데 왼→오), fp_c18·fp_c23(앞·검사 컷의 비교 대상이 다름).
 - **정답 형식 결정(담당자, A안):** 「판단 불가」와 「해당 없음」은 모두 「해당 없음」, 한쪽만 나온 쌍은 나온 쪽만 채웁니다. 생성소멸·다른 인물 쌍은 「해당 없음」.
   - 대안 B안(양쪽 다 나온 쌍만 쪽을 쓰고 나머지는 해당 없음): 정상 쌍의 쪽 정보가 7쌍뿐이라 기각했습니다.
-- **결과 파일:** `docs/work/working/task22/b_side_targets_v1.json` — train70 + validation16 = 86쌍. 출처: 이번 사람 확인 36, 기존 사람 검수 문장에서 추출 36, 정책상 해당 없음 14. 좌우 오류인데 양쪽이 같은 쪽인 쌍은 0건(검사).
+- **결과 파일:** `src/task22/b_side_targets_v1.json` — train70 + validation16 = 86쌍. 출처: 이번 사람 확인 36, 기존 사람 검수 문장에서 추출 36, 정책상 해당 없음 14. 좌우 오류인데 양쪽이 같은 쪽인 쌍은 0건(검사).
 - 아직 B SFT bundle에는 넣지 않았습니다. B를 train70으로 할지 train422로 할지는 정하지 않았습니다(train422면 합성 352쌍의 쪽 라벨이 따로 필요).

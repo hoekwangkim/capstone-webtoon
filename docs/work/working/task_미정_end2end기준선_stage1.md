@@ -7,7 +7,7 @@
 ## 한 일
 
 - 무료 Colab(Tesla T4, 15,360 MiB)에서 Qwen3-VL-8B-Instruct를 4bit로 올리고, 비교 쌍 1개로 판정을 돌려 시간, 입력 tokens, GPU 메모리를 쟀습니다.
-- 비교 쌍: 정답지 30번 줄(사신소년_2부 34화, 칠점사, 검을 잡은 손 오른손 → 왼손). 앞 컷은 `normal_cut.png`의 y 14~1726, 검사 컷은 `error_cut.png`의 y 0~1121입니다(`lr_decompose/prepare.py`의 `panels()`로 잰 조각). 대상 인물 빨간 테두리는 아직 붙이지 않았습니다(단계 2).
+- 비교 쌍: 정답지 30번 줄(사신소년_2부 34화, 칠점사, 검을 잡은 손 오른손 → 왼손). 앞 컷은 `normal_cut.png`의 y 14~1726, 검사 컷은 `error_cut.png`의 y 0~1121입니다(`src/lr_decompose/prepare.py`의 `panels()`로 잰 조각). 대상 인물 빨간 테두리는 아직 붙이지 않았습니다(단계 2).
 - 그림 크기 세 가지: 원본, 그림당 80만 화소, 40만 화소.
 - 두 번 돌렸습니다.
   - 1차: 담당자가 직접 실행. 노트북은 T4면 float16을 쓰도록 짰으나 `torch.cuda.is_bf16_supported()`가 True를 돌려 **bfloat16으로 돌았습니다**(확인, 결과의 dtype).
@@ -25,7 +25,7 @@
 | 2차 | float16 | 80만 | 1,855 | 8.49 | 2.07 | 7.09 | 있음·좌우·손·팔 |
 | 2차 | float16 | 40만 | 1,110 | 6.39 | 1.16 | 6.85 | 있음·좌우·손·팔 |
 
-(확인, `docs/work/working/end2end/stage1_result_run1.json`, `stage1_result_run2_fp16.json`. 각 줄 1회 실행. "판정 1번"은 답 최대 120 tokens를 끝까지 뽑은 시간이며 prefill을 포함합니다. 2차 원본의 prefill 6.90초는 첫 실행이라 준비 시간이 섞였을 수 있습니다(추론).)
+(확인, `src/end2end/stage1_result_run1.json`, `stage1_result_run2_fp16.json`. 각 줄 1회 실행. "판정 1번"은 답 최대 120 tokens를 끝까지 뽑은 시간이며 prefill을 포함합니다. 2차 원본의 prefill 6.90초는 첫 실행이라 준비 시간이 섞였을 수 있습니다(추론).)
 
 - **float16으로 바꾸자 판정 1번이 약 10~15배 빨라졌습니다.** T4는 bfloat16을 하드웨어로 처리하지 못해 느렸던 것으로 봅니다(추론). 모델 올리기는 1차 368초, 2차 493초였습니다.
 - 답 길이는 71~74 tokens이고, 대부분 "근거" 문장입니다. 2차에서 prefill을 뺀 답 쓰기 시간은 2.5~6.4초입니다.
@@ -58,8 +58,8 @@
 
 - 모델과 버전: `Qwen/Qwen3-VL-8B-Instruct`, 4bit(nf4, double quant). 1차 bfloat16, 2차 float16. torch 2.14.1+cu130, transformers 5.22.2, Tesla T4(Colab 무료). sampling 없음, 답 최대 120 tokens.
 - 실행 횟수: 1차 4번(원본 2, 80만 1, 40만 1), 2차 3번(각 1). 2차는 같은 입력을 prefill 측정용으로 한 번 더 넣었습니다(답 1 token).
-- 실제로 넣은 프롬프트: 노트북 `docs/work/working/end2end/stage1_colab.ipynb`의 `PROMPT`(질문 v0). 2차 노트북 `stage1b_colab_fp16.ipynb`도 같은 질문입니다.
-- 출력 위치: `docs/work/working/end2end/stage1_result_run1.json`, `stage1_result_run2_fp16.json`.
+- 실제로 넣은 프롬프트: 노트북 `src/end2end/stage1_colab.ipynb`의 `PROMPT`(질문 v0). 2차 노트북 `stage1b_colab_fp16.ipynb`도 같은 질문입니다.
+- 출력 위치: `src/end2end/stage1_result_run1.json`, `stage1_result_run2_fp16.json`.
 
 ## 남은 문제·확인 필요
 

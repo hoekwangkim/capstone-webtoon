@@ -8,21 +8,21 @@
 
 ## 한 일
 
-- crop bundle 생성기 `fold3/build_s7_crop_bundle.py`를 새로 씀 → `outputs/fold3_v3_s7crop_matched/`(원고 그림이 들어가 git 밖).
-- 실행 패키지 생성기 `fold3/prepare_task28_s7.py`를 새로 씀 → Drive `diagnostics/t28_s7_v1/`.
+- crop bundle 생성기 `src/fold3/build_s7_crop_bundle.py`를 새로 씀 → `outputs/fold3_v3_s7crop_matched/`(원고 그림이 들어가 git 밖).
+- 실행 패키지 생성기 `src/fold3/prepare_task28_s7.py`를 새로 씀 → Drive `diagnostics/t28_s7_v1/`.
 - 패키지를 GPU 없이 흉내 실행함(세션 임시 파일 `sim_s7.py`, 실제 `run_fold_eval.load_bundle`·`prompt_hash` 사용. S3 흉내 실행과 같은 방식).
 - **Colab A100(`NVIDIA A100-SXM4-40GB`)에서 실행함.** 결과는 Drive `runs/t28_s7_v1`이고 완료 표시는 `LAUNCH_DONE`입니다.
   - 순서는 fold C·A·B였고, 19:42 ~ 20:18 KST(36분) 걸렸습니다.
   - 답은 101·89·96개이고 모두 형식에 맞습니다. 질문 hash는 `59e0ea131136…`로 S2 정본과 같습니다(확인).
   - A100은 약 3시간 동안 잡히지 않았습니다. T4·L4로 대신 잡힌 것은 바로 지웠습니다. 그 뒤 12-05 19시 반쯤 잡혔습니다.
 - 채점은 `score_fold3.py`로 했습니다. 판정 파일 base·s2·s3 cand1·cand2를 함께 넣었습니다(같은 답이면 같은 판정을 씀).
-  - 기존 판정이 없는 오류 쌍 「있음」 답 44개는 새로 판정함 → `fold3/judge_s7_v1.json`. 결과는 맞음 11, 애매 4입니다.
+  - 기존 판정이 없는 오류 쌍 「있음」 답 44개는 새로 판정함 → `src/fold3/judge_s7_v1.json`. 결과는 맞음 11, 애매 4입니다.
   - 기준은 `judge_s2_v1.json`과 같습니다. 같은 쌍의 앞 판정과 맞췄습니다.
 - 결과 파일:
-  - 채점: `fold3/s7_scores.json`
-  - S2 대비 비교: `fold3/s7_compare.json`
-  - 실패 분류: `fold3/s1_failure/s1_summary_s7.json`
-  - 배율 구간별: `fold3/s7_zoom_bins.json`(`fold3/s7_zoom_bins.py`)
+  - 채점: `src/fold3/s7_scores.json`
+  - S2 대비 비교: `src/fold3/s7_compare.json`
+  - 실패 분류: `src/fold3/s1_failure/s1_summary_s7.json`
+  - 배율 구간별: `src/fold3/s7_zoom_bins.json`(`src/fold3/s7_zoom_bins.py`)
 
 ## 결과 (286쌍, 오류 111·정상 175)
 
@@ -114,7 +114,7 @@
 | 쌍·fold·질문 | 286쌍, 정본 질문 | 같음. 질문 파일(`v4_nosheet/t44.inference.jsonl`)을 바이트 그대로 복사, prompt hash `59e0ea13…` 같음(확인) |
 | 실행 코드·인자 | v3 `run_fold_eval.py`(258eaabd) | 같음. `--bundle`만 crop bundle(확인) |
 | 인물 box | S2 그림에 그린 빨간 box | 같은 box(정답을 쓰지 않음) |
-| 그림 범위 | 컷 전체(view)를 80만 화소 이하로 줄임 | 인물 box + 변마다 여백 25%만 자름(`task22/input_crop.py` `crop_window`, view 밖으로 안 나감) |
+| 그림 범위 | 컷 전체(view)를 80만 화소 이하로 줄임 | 인물 box + 변마다 여백 25%만 자름(`src/task22/input_crop.py` `crop_window`, view 밖으로 안 나감) |
 | 그림 크기 | 컷마다 다름(중앙값 57만 화소) | **그림마다 S2와 같은 화소 수로 늘리거나 줄임**(아래 1번) |
 | 빨간 테두리 | (255,40,30), 4px | 같음. 크기를 맞춘 뒤 다시 그림 |
 

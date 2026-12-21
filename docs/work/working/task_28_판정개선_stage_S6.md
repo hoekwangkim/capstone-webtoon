@@ -3,23 +3,23 @@
 - Issue: #28
 - 계획서: `docs/work/plans/task_28_판정개선_plan.md` (S6: 오류 111쌍 중 40쌍에 사람이 양쪽 ROI 표시 → 판정. 「오류 recall 상한, 정상 오탐·진입 판단에는 안 씀」)
 - 승인: 팀원 approve 전 잠정치. 실행은 담당자 「둘 다 돌려」(2026-12-05, 입력 방식 A·B 둘 다). 근거 판정은 Claude가 그림 없이 글만 보고 한 것이고 사람 확인이 아닙니다.
-- ROI 표시: **팀원**이 표시 페이지(`fold3/make_s6_roi_page.py`)에서 40쌍 모두 양쪽 그림에 표시했습니다(`fold3/s6_roi_labels.json`, exported_at 2026-12-05 13:01 UTC, 「표시 불가」 0쌍).
+- ROI 표시: **팀원**이 표시 페이지(`src/fold3/make_s6_roi_page.py`)에서 40쌍 모두 양쪽 그림에 표시했습니다(`src/fold3/s6_roi_labels.json`, exported_at 2026-12-05 13:01 UTC, 「표시 불가」 0쌍).
 - 앞 단계: `task_28_판정개선_stage_S9.md`
 
 ## 한 일
 
-- 입력 bundle 생성기 `fold3/build_s6_roi_bundle.py`를 새로 썼습니다(원고 그림이 들어가 출력은 git 밖).
+- 입력 bundle 생성기 `src/fold3/build_s6_roi_bundle.py`를 새로 썼습니다(원고 그림이 들어가 출력은 git 밖).
   - A `mark`: S7 crop 그림 그대로에, 정답 ROI 자리에 파란 box (0,110,255) 4px를 더 그림 → `outputs/fold3_v3_s6_mark/`
   - B `roi`: ROI + 변마다 여백 25%만 잘라 S2와 같은 화소 수로 확대. 인물 box의 0.5배보다 작으면 넓힘. 빨간 테두리 = 인물 box ∩ 자른 창 → `outputs/fold3_v3_s6_roi/`
   - 둘 다 질문은 S2 정본 그대로입니다(질문 파일 바이트 복사, prompt hash `59e0ea13…`).
-- 실행 패키지 `fold3/prepare_task28_s6.py` → Drive `diagnostics/t28_s6_v1`(launch sha256 `6d78afe91533a1b8…`). GPU 없이 흉내 실행이 통과했습니다.
+- 실행 패키지 `src/fold3/prepare_task28_s6.py` → Drive `diagnostics/t28_s6_v1`(launch sha256 `6d78afe91533a1b8…`). GPU 없이 흉내 실행이 통과했습니다.
 - **Colab A100(`NVIDIA A100-SXM4-40GB`)에서 12-06 01:04 ~ 01:15 KST(11분) 실행했습니다.** 순서는 A의 C·A·B → B의 C·A·B입니다.
   - `LAUNCH_DONE`이 나왔고, 두 조건 모두 40쌍(fold C 12 · A 11 · B 17)입니다.
   - S6와 GPU 해제를 한 셀에 넣어, 끝난 뒤 런타임이 스스로 해제됐습니다. 03:48에 Colab 「Active sessions」가 비어 있었습니다(확인).
 - 채점은 `score_fold3.py`(bundle 폴더를 데이터로, `--expect-n 40`)로 했습니다. 기존 판정 파일을 모두 함께 넣었습니다.
-  - A의 새 「있음」 답 31개 → `fold3/judge_s6a_v1.json`(맞음 11, 애매 10)
-  - B의 새 「있음」 답 26개 → `fold3/judge_s6b_v1.json`(맞음 10, 애매 5)
-- 같은 40쌍의 S2·S7과 비교하는 `fold3/s6_compare.py`를 새로 썼습니다 → `fold3/s6_compare.json`.
+  - A의 새 「있음」 답 31개 → `src/fold3/judge_s6a_v1.json`(맞음 11, 애매 10)
+  - B의 새 「있음」 답 26개 → `src/fold3/judge_s6b_v1.json`(맞음 10, 애매 5)
+- 같은 40쌍의 S2·S7과 비교하는 `src/fold3/s6_compare.py`를 새로 썼습니다 → `src/fold3/s6_compare.json`.
 
 ## 결과 (오류 40쌍만, 정상 쌍 없음)
 

@@ -8,7 +8,7 @@
 
 ## 한 일
 
-- 질문 5개를 새로 썼습니다(`lr_decompose/prompts_v3.json`). 한 번에 쓴 초안이고 다듬지 않았습니다.
+- 질문 5개를 새로 썼습니다(`src/lr_decompose/prompts_v3.json`). 한 번에 쓴 초안이고 다듬지 않았습니다.
   - V: 그 손이 그림에 실제로 보이는가 (보임 / 안보임 / 판단불가)
   - B1u: 몸통의 앞이 보이나 뒤가 보이나 (앞 / 뒤 / 판단불가)
   - B2u: 손이 머리보다 화면의 어느 쪽인가 (왼쪽 / 오른쪽 / 가운데 / 판단불가)
@@ -58,8 +58,8 @@
 
 - 모델과 버전: `Qwen/Qwen3-VL-8B-Instruct`, 4bit(nf4, double quant), bf16, sampling 없음, 답 최대 12 tokens. torch 2.11.0+cu128, transformers 5.22.2. 빌린 PC.
 - 실행 횟수: 1회(질문 330개, 163초, 최대 메모리 7.55GB).
-- 실제로 넣은 프롬프트: `lr_decompose/prompts_v3.json`. 질문 목록은 `make_jobs.py all prompts_v3.json`으로 만듭니다.
-- 출력 위치: `lr_decompose/out/all_v3_run1.jsonl`, 컷별 채점 `scored_v3.csv`.
+- 실제로 넣은 프롬프트: `src/lr_decompose/prompts_v3.json`. 질문 목록은 `make_jobs.py all prompts_v3.json`으로 만듭니다.
+- 출력 위치: `src/lr_decompose/out/all_v3_run1.jsonl`, 컷별 채점 `scored_v3.csv`.
 
 ## 남은 문제·확인 필요
 

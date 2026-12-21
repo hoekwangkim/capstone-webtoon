@@ -65,7 +65,7 @@
 - 직접 다운로드한 63개를 재채점한 결과가 Colab의 `score.json` 전체와 정확히 일치했습니다.
 - Drive flush·unmount 완료를 확인했습니다. GPU 종료 여부는 아래 정리 기록을 따릅니다.
 
-실행 기록은 별도 worktree의 `docs/work/working/task22/results/`에 보존했습니다. 결과 사본에 이미지 원본은 포함하지 않았습니다. [Colab notebook](https://colab.research.google.com/drive/1Dq54SRj5NCaq4YWXnM7FXlW1qHSD3HvS)에도 실행 기록을 남겼습니다.
+실행 기록은 별도 worktree의 `src/task22/results/`에 보존했습니다. 결과 사본에 이미지 원본은 포함하지 않았습니다. [Colab notebook](https://colab.research.google.com/drive/1Dq54SRj5NCaq4YWXnM7FXlW1qHSD3HvS)에도 실행 기록을 남겼습니다.
 
 ## 해석과 다음 작업
 

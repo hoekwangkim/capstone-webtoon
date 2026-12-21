@@ -32,7 +32,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 데이터 | 286쌍 `fold3_v3`: 오류 111(합성 94, 실제 17) · 정상 175 (`docs/work/working/fold3/README.md`) |
+| 데이터 | 286쌍 `fold3_v3`: 오류 111(합성 94, 실제 17) · 정상 175 (`src/fold3/README.md`) |
 | 비교 대상 | 최종 모델 `fold3_base_v1`(Drive `runs/fold3_base_v1/<F>/t44_v4_nosheet/answers.jsonl`), S2 zero-shot, 「모두 있음」 기준선 |
 | 채점 | `score_fold3.py` 기준(있음/종류/종류·부위/근거). 근거는 `judge_v2` 형식 판정 파일(`judge_base_v1.json`, `judge_s2_v1.json`) |
 | 근거 판정의 한계 | Claude가 그림 없이 정답 근거 글과 답 근거 글만 비교한 것입니다. 사람 확인이 아닙니다(`task_28_report.md`) |
@@ -43,8 +43,8 @@
 **저장돼 있지 않습니다.** (확인)
 
 - `fold3_base_v1` 세 fold의 답 파일(Drive `capstone_colab/task22_lora_sft_v1/runs/fold3_base_v1/{A,B,C}/t44_v4_nosheet/answers.jsonl`, 124·131·136줄)에 있는 칸은 `answer, at, finish_token_id, group, image_sha256, key, out_tokens, output_validation, sec, sheet_person, tokens`뿐입니다. likelihood·logprob 칸이 없습니다.
-- 생성 코드도 저장하지 않습니다. `fold3/run_fold_eval.py`가 쓰는 `task22/run_t44_eval_v2.py`의 `generate_rows`는 `model.generate(do_sample=False, …)`로 답 글자만 디코드합니다. `output_scores`·`return_dict_in_generate`가 없습니다.
-- 11/27 ADR 방식(`task22/run_threshold.py`·`threshold_diagnostic.py`)은 「차이 있음 / 없음」 두 후보 글에 대해 forward pass를 따로 돌려 token log-likelihood 합 차이를 잽니다. 그래서 GPU 재추론 없이는 값을 만들 수 없습니다(확인: `run_threshold.py`의 `score_row`).
+- 생성 코드도 저장하지 않습니다. `src/fold3/run_fold_eval.py`가 쓰는 `src/task22/run_t44_eval_v2.py`의 `generate_rows`는 `model.generate(do_sample=False, …)`로 답 글자만 디코드합니다. `output_scores`·`return_dict_in_generate`가 없습니다.
+- 11/27 ADR 방식(`src/task22/run_threshold.py`·`threshold_diagnostic.py`)은 「차이 있음 / 없음」 두 후보 글에 대해 forward pass를 따로 돌려 token log-likelihood 합 차이를 잽니다. 그래서 GPU 재추론 없이는 값을 만들 수 없습니다(확인: `run_threshold.py`의 `score_row`).
 - 따라서 사용자 결정에 따라 **실험 2는 「방법과 계획만 제시」**로 합니다.
 
 ## 실험 설계
@@ -58,7 +58,7 @@
 - 단계마다 F2 = 5PR/(4P+R), P, R, **오탐 수**(정상 쌍 「있음」 수 + 오류 쌍에서 단계를 통과 못 한 「있음」 수)를 한 표에 적습니다.
 - 「모두 있음」 기준선은 「있음」 단계에서만 바로 정의됩니다. 종류 단계 이후는 1안 「모두 있음 + 가장 많은 종류」로 하고, 부위·근거 단계는 정의하지 않음(—)으로 둡니다(질문 2).
 - 미리 계산한 값(기존 P·R에서 산술, 실행 때 다시 계산): 286쌍 「있음」 단계 F2는 「모두 있음」 약 0.760, 최종 모델 약 0.410, S2 약 0.368입니다(추론). **두 모델 모두 기준선보다 낮을 것으로 보입니다.** 44교시 52쌍에서 확인한 함정(`f2_t44_2026-12-01.md`)이 286쌍에서도 반복된다는 뜻이므로, 보고할 때 F2를 혼자 쓰지 않고 기준선·오탐 수와 함께 적습니다.
-- 방법: `task22/f2_from_scores.py`를 참고해 `score_fold3.py` 출력(`fold3_scores_v3.json`, `s2_scores.json`)에서 계산하는 새 스크립트 1개. 기존 파일은 고치지 않습니다.
+- 방법: `src/task22/f2_from_scores.py`를 참고해 `score_fold3.py` 출력(`fold3_scores_v3.json`, `s2_scores.json`)에서 계산하는 새 스크립트 1개. 기존 파일은 고치지 않습니다.
 
 ### 실험 2. Threshold (방법과 계획만)
 
@@ -88,10 +88,10 @@
 - **이번 계획서 단계에서는 API 호출, API key 조회, runner 코드 작성을 하지 않습니다.** approve 뒤 runner를 만들고, 외부 전송은 사용자 확인 카드 뒤에만 합니다.
 - 표본:
   - 1안: **S6 표본 40쌍 재사용**(`s6_roi_sample.json`, 작품×종류 16칸 층화, 생성소멸 20 · 좌우 20, 실제 오류 8). 같은 쌍의 S2·S7·S6A·S6B 결과가 있어 바로 비교할 수 있습니다.
-  - AI Hub 데이터 제외: 40쌍은 9작품(44교시, 공작님의 아이만 필요합니다, 복학왕, 사신소년 1·2부, 소녀의 세계, 신의 탑, 하렘의 남자들, 히어로킬러) 출신입니다. `fold3_v3`는 학습 422쌍·44교시·히어로킬러로 만들었고, AI Hub는 최종 시험 전용이라 들어 있지 않습니다(추론, `fold3/README.md` 「데이터와 fold」). 실행 전에 40쌍 metadata `src`에 AI Hub가 없는지 한 번 더 확인합니다.
+  - AI Hub 데이터 제외: 40쌍은 9작품(44교시, 공작님의 아이만 필요합니다, 복학왕, 사신소년 1·2부, 소녀의 세계, 신의 탑, 하렘의 남자들, 히어로킬러) 출신입니다. `fold3_v3`는 학습 422쌍·44교시·히어로킬러로 만들었고, AI Hub는 최종 시험 전용이라 들어 있지 않습니다(추론, `src/fold3/README.md` 「데이터와 fold」). 실행 전에 40쌍 metadata `src`에 AI Hub가 없는지 한 번 더 확인합니다.
   - **정상 쌍 문제:** S6 표본은 오류 쌍만 있어 오탐을 재지 못하고, 「있음」만 답해도 recall이 1이 됩니다. 제안은 **정상 20쌍 추가(총 60쌍)**입니다. 정상 175쌍에서 같은 작품 비율로, 칸 안 `sha256(fold|id)` 순서로 뽑습니다(결과 보기 전에 정함). 대안은 정상 40쌍(총 80쌍, 오류:정상 1:1)입니다. 정할 것은 질문 3입니다.
 - 같은 조건:
-  - 질문: 정본 `task22/judge_v4.txt` + ROLE_NOTE(S2와 같은 bundle 입력 글, prompt hash `59e0ea13…`). 바꾸지 않습니다.
+  - 질문: 정본 `src/task22/judge_v4.txt` + ROLE_NOTE(S2와 같은 bundle 입력 글, prompt hash `59e0ea13…`). 바꾸지 않습니다.
   - 출력: `answer_schema.json`과 같은 JSON 칸(같은인물·차이·종류·부위·소품·근거). Qwen은 lm-format-enforcer로 형식을 강제했지만 API는 각사의 구조화 출력 기능을 씁니다. 형식 실패 수를 따로 셉니다. 구조화 출력이 지원되는지는 확인 필요입니다.
   - 그림: S2와 같은 렌더 그림(`fold3_v3` bundle `images/`, 쌍당 2장, 예시 690×924~667×1198px, 확인). API 쪽에서 다시 줄이는지는 확인 필요입니다.
   - 생성: temperature 0(또는 최저), 쌍당 1회.

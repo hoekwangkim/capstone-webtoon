@@ -128,7 +128,7 @@ F1 차이는 +4.76 percentage points입니다. 구조 일치는 같은인물·�
 - 선택 adapter: `adapter_epoch3/`. 기존 LoRA 파일과 기존 SFT bundle을 보존했습니다.
 - 사용자용 보고서: `outputs/lora_weighted_comparison_2026-11-27.md`.
 - 프로젝트 보고서: `docs/work/working/task_22_stage3_weighted_result.md`.
-- 프로젝트의 작은 실행 기록: `docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/`.
+- 프로젝트의 작은 실행 기록: `src/task22/experiments/sft_v1_a100_lora_w5_01/`.
 - ADR: `docs/adr/2026-11-27-decision-weighted-loss.md`.
 - 실행 notebook: https://colab.research.google.com/drive/1g40LQ89uGJaCS-Jp7E5U34EApisTjJBZ 의 추가 cell12. `launch_weighted.py`는 같은 runtime의 기존 준비 파일을 재사용하므로 새 runtime의 독립 bootstrap 파일은 아닙니다.
 - 기존 tracked 변경6개를 보존했습니다. Commit/push 및 fixed-test 재평가는 하지 않았습니다.

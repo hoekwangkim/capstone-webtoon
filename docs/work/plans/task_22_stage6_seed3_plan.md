@@ -33,7 +33,7 @@ seed2와 control의 차이가 아래 중 **하나라도** 해당하면 seed3를 
 | **seed3 (이번)** | 데이터 순서 seed **20261202** | 422 | 2120 |
 
 - 나머지는 seed2와 전부 같습니다.
-  - 학습기 `task22/run_synth_train_var.py --order-seed 20261202`
+  - 학습기 `src/task22/run_synth_train_var.py --order-seed 20261202`
   - bundle `sft_sheet_synth_v2` control arm, 초기 adapter `7cec0bd9…`, CONFIG 그대로
   - A100, bf16, 20 epoch
 - 학습 시작 때 기존 control `run.json`과 initial adapter·base sample·GPU·CONFIG가 같은지 확인합니다.

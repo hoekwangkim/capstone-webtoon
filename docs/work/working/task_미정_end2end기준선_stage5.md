@@ -6,7 +6,7 @@
 
 ## 한 일
 
-1. **보고용 회차를 정했습니다.** 38회차입니다(`end2end/report_episodes.json`).
+1. **보고용 회차를 정했습니다.** 38회차입니다(`src/end2end/report_episodes.json`).
    - 계획서는 40회차라고 적었습니다. 옛 정답지 47회차에서 개발용 6개를 빼면 41개입니다.
    - 그중 아래 3개는 뺐습니다.
      - (예시) 가상작품 12화, 신의탑_3부 65화: `episode.png`가 없습니다.
@@ -39,7 +39,7 @@
 | 찾은 줄 가운데 부위도 맞음 | 4 (29, 62, 65, 67번) | |
 | 종류를 안 따진 recall | 0.429 (27줄) | |
 
-(확인, `end2end/out/score_v3_report.json`. 무작위는 500번 평균)
+(확인, `src/end2end/out/score_v3_report.json`. 무작위는 500번 평균)
 
 - 같은인물 「아니오」를 「없음」으로 보는 규칙을 빼고 세도 숫자가 같습니다. 「차이 있음」이라고 답하면서 같은인물 「아니오」라고 한 답이 없었습니다(확인).
 - 개발용(9줄)에서는 recall 0.333, F1 0.021이었습니다(단계 3). 보고용에서 둘 다 낮아졌습니다.
@@ -112,11 +112,11 @@
 ### 정답지에 없는 후보 30개 (계획서 「정한 것」 3번)
 
 - 후보: 보고용 「있음」 답 중 그 회차의 어느 정답 줄(오류코드 상관없이)과도 y가 겹치지 않는 1,195개입니다. 여기서 30개를 무작위로 뽑았습니다(seed 20261124).
-- 페이지: `end2end/fp_check_page.html` (4.4MB, 그림 내장). 표본 목록은 `end2end/fp_check_sample.json`, 만드는 스크립트는 `end2end/make_fp_check.py`입니다.
+- 페이지: `end2end/fp_check_page.html` (4.4MB, 그림 내장). 표본 목록은 `src/end2end/fp_check_sample.json`, 만드는 스크립트는 `src/end2end/make_fp_check.py`입니다.
 - 묻는 것:
   1. 모델이 말한 차이가 실제 작화 오류인가
   2. 두 빨간 테두리가 같은 인물인가
-- 확인: 담당자 1명, 2026-11-24. 답은 `end2end/human_fp_check.json`입니다.
+- 확인: 담당자 1명, 2026-11-24. 답은 `src/end2end/human_fp_check.json`입니다.
 
 | 질문 | 결과 |
 | --- | --- |
@@ -137,12 +137,12 @@
   - 환경: Colab Pro+ T4, torch 2.14.1+cu130, transformers 5.22.2
   - 생성: greedy, 답 최대 160 token, 그림 한 장당 80만 픽셀 이하
 - 실행 횟수: 보고용 1회입니다. 11-24 02:40에 시작해 40쌍 뒤 03:02에 셀 5를 다시 시작했고, 끝난 답을 건너뛰고 이어 돌렸습니다. 12:40 전후에 끝났습니다. 쌍당 평균 9.5초, 판정 시간 합은 9.5시간입니다.
-- 실제로 넣은 프롬프트: `end2end/prompts/judge_v3.txt` (단계 3과 같은 파일, 고치지 않음)
+- 실제로 넣은 프롬프트: `src/end2end/prompts/judge_v3.txt` (단계 3과 같은 파일, 고치지 않음)
 - 출력 위치:
-  - 답: `end2end/out/judge_v3_report.jsonl` (Drive `capstone_colab/end2end/out_judge_v3_report.jsonl`의 사본)
-  - 실행 요약: `end2end/out/judge_v3_report_result.json`. 노트북 마지막 셀을 돌리기 전에 런타임이 끊겨서, 같은 식을 답 파일에 로컬로 적용해 만들었습니다.
-  - 채점: `end2end/out/score_v3_report.json`
-  - 노트북: `end2end/stage5_judge_v3.ipynb` (`make_judge_notebook.py v3 160 5`로 만듦)
+  - 답: `src/end2end/out/judge_v3_report.jsonl` (Drive `capstone_colab/end2end/out_judge_v3_report.jsonl`의 사본)
+  - 실행 요약: `src/end2end/out/judge_v3_report_result.json`. 노트북 마지막 셀을 돌리기 전에 런타임이 끊겨서, 같은 식을 답 파일에 로컬로 적용해 만들었습니다.
+  - 채점: `src/end2end/out/score_v3_report.json`
+  - 노트북: `src/end2end/stage5_judge_v3.ipynb` (`make_judge_notebook.py v3 160 5`로 만듦)
 
 ## 남은 문제·확인 필요
 

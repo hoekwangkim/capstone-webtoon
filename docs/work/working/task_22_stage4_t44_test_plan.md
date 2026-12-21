@@ -22,12 +22,12 @@
 
 ## 입력 63쌍
 
-- 파일: `docs/work/working/testset/t44_judge_only.jsonl`(sha256 `eb27e3ba…343543`). 학습 전 기준선이 쓴 입력과 같은 파일입니다 (확인: 기준선 `run.json`의 `input_sha256`).
+- 파일: `src/testset/t44_judge_only.jsonl`(sha256 `eb27e3ba…343543`). 학습 전 기준선이 쓴 입력과 같은 파일입니다 (확인: 기준선 `run.json`의 `input_sha256`).
 - 묶음: **error 13**(좌우 6, 생성소멸 7) + **nodiff 39** + **parting 11**(가르마 좌우).
 - 위치 단위(`지난_실험_함정.md` 4번)
   - `error|<정답지 줄 번호>`: 정답지의 `normal_cut.png`(기준 컷), `error_cut.png`(검사 컷) 그림 전체. box는 그림 안 xyxy pixel(0부터).
   - `nodiff|n##`, `parting|n##`: 회차 `episode.png`를 세로 `y0`~`y1`(pixel, 0부터)로 자른 조각. box는 조각 안 xyxy pixel.
-- 변환 결과: `O/t44_lora_eval_v1/bundle/`(그림 126장, `control/t44.inference.jsonl`, `sheet/t44.inference.jsonl`, `t44.metadata.jsonl`, `summary.json`, `checksums.json`). 생성기 `task22/build_t44_eval_bundle.py`.
+- 변환 결과: `O/t44_lora_eval_v1/bundle/`(그림 126장, `control/t44.inference.jsonl`, `sheet/t44.inference.jsonl`, `t44.metadata.jsonl`, `summary.json`, `checksums.json`). 생성기 `src/task22/build_t44_eval_bundle.py`.
 
 ### 그림과 질문
 
@@ -64,7 +64,7 @@
 
 ## 지표
 
-채점기는 `docs/work/working/testset/score_judge_only.py`를 고치지 않고 그대로 씁니다. 기준선도 같은 채점기로 다시 채점해 나란히 적습니다(기준선 재채점: 쌍 단위 TP 3, FP 19, 확인).
+채점기는 `src/testset/score_judge_only.py`를 고치지 않고 그대로 씁니다. 기준선도 같은 채점기로 다시 채점해 나란히 적습니다(기준선 재채점: 쌍 단위 TP 3, FP 19, 확인).
 
 - **「있음」의 정의:** 같은인물이 「아니오」가 아니고, 차이가 「있음」이고, 종류가 「없음」이 아닌 답.
 - **main = error 13 + nodiff 39 (52쌍)**
@@ -74,7 +74,7 @@
 - **parting 11쌍은 따로** 적습니다. 「있음」 수와 좌우로 답한 수(recall만). 학습 데이터에 없는 하위 유형입니다(`지난_실험_함정.md` 13번).
 - **무작위 기준선** 두 가지를 함께 적습니다.
   - 쌍 단위 precision의 우연 수준: 13/52 = 0.25(아무 쌍에나 「있음」이라고 답했을 때 그 쌍이 오류 쌍일 비율).
-  - 답 순열 비교값: main 52쌍의 답을 쌍과 무관하게 500번 섞었을 때(seed 20261126) 종류 일치 F1의 평균. `task22/evaluate.py`의 계산이고 기준선 보고서와 같은 방식입니다(기준선 0.1495).
+  - 답 순열 비교값: main 52쌍의 답을 쌍과 무관하게 500번 섞었을 때(seed 20261126) 종류 일치 F1의 평균. `src/task22/evaluate.py`의 계산이고 기준선 보고서와 같은 방식입니다(기준선 0.1495).
 - **형식이 깨진 답:** JSON으로 읽히지 않으면 「있음」이 아닌 것으로 세고 그 수를 따로 적습니다. 다시 돌리지 않습니다.
 - 숫자마다 쌍 수와 분자/분모를 붙이고, 오류 13줄은 줄별 답을 표로 냅니다. 13건 중 1건은 recall 약 7.7%p입니다.
 
@@ -104,7 +104,7 @@
 
 - launch 패키지: Drive `capstone_colab/task22_lora_sft_v1/diagnostics/t44_lora_eval_v1/`
 - 실행 결과: Drive `capstone_colab/task22_lora_sft_v1/runs/t44_lora_eval_v1/` → 로컬 `O/t44_lora_eval_v1/`
-- 코드: `docs/work/working/task22/build_t44_eval_bundle.py`, `run_t44_lora_eval.py`, `prepare_t44_eval_launch.py`, `score_t44_lora.py`
+- 코드: `src/task22/build_t44_eval_bundle.py`, `run_t44_lora_eval.py`, `prepare_t44_eval_launch.py`, `score_t44_lora.py`
 - 결과 문서: `docs/work/working/task_22_stage4_t44_result.md`
 
 `O` = `/Users/a/Documents/Codex/2026-11-26/lo/outputs`

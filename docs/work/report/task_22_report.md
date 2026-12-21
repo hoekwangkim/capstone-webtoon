@@ -88,7 +88,7 @@
 - **학습 초기에 좌우로 쏠렸습니다.** 최초 LoRA는 같은 그림 두 장을 넣어도 6쌍 중 4쌍을 오류라고 답했습니다(학습 전 0/6). (확인)
 - **loss 감소의 대부분은 판단이 아니라 근거 문장에서 왔습니다.** 최초 LoRA에서 validation token NLL은 1.028 → 0.185였고, 감소분의 82.63%가 근거 문구였습니다. 종류 field NLL은 0.111 → 0.149로 올랐습니다(`task_22_stage3_bias_analysis.md`). (확인)
 - **학습 데이터는 외울 수 있습니다.** train12 overfit 진단은 update 60에서 12/12, train70 20 epoch는 train 70/70이었습니다. 같은 모델의 validation은 9/16, 정상 오탐 3/3입니다. (확인)
-- **validation loss는 epoch 7에서 가장 낮았습니다.** 20 epoch 실행에서 validation token NLL은 epoch 7의 0.152 이후 epoch 20의 0.196으로 올랐고, train은 0.004까지 내려갔습니다(`task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch_metrics.json`). epoch 7의 판단 성능은 재지 않았습니다. (확인)
+- **validation loss는 epoch 7에서 가장 낮았습니다.** 20 epoch 실행에서 validation token NLL은 epoch 7의 0.152 이후 epoch 20의 0.196으로 올랐고, train은 0.004까지 내려갔습니다(`src/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch_metrics.json`). epoch 7의 판단 성능은 재지 않았습니다. (확인)
 - **threshold와 좌우 2차 검증은 채택하지 않았습니다.** threshold는 개발 validation에서 고른 값이라 독립 검증이 없고, 좌우 2차 검증은 좌우 recall을 0으로 만들었습니다. (확인)
 - **GPU만 바꿔도 validation 16쌍에서 1~2건이 달라졌습니다**(A100 ↔ G4, `task_22_stage3_synth_train_a100_result.md`). 이후 설정 비교는 run 여러 개로 편차를 재기로 했습니다. (확인)
 
@@ -229,10 +229,10 @@ seed2를 44교시 13회차 자동 쌍 1,486개에 1회 추론했습니다.
 
 - 모델과 버전: 위 「공통 조건」. adapter hash는 각 run의 `run.json`에 있습니다.
 - 실행 횟수: 학습 전 기준선 1회, train422 3 run, train70 3 run, +A·+B·+A+B·half_lr 각 1회, stage 8 회차 전체 1회. 모든 추론은 greedy 1회이며, 재현 검사로 validation 16쌍을 다시 돌려 저장된 답과 비교했습니다.
-- 실제로 넣은 프롬프트: `docs/work/working/task22/judge_v4.txt`(학습 전), 같은 파일 + 시트 안내 문단(LoRA, bundle의 `v4_nosheet/*.inference.jsonl`), +B는 `task22/judge_v4_b.txt`.
+- 실제로 넣은 프롬프트: `src/task22/judge_v4.txt`(학습 전), 같은 파일 + 시트 안내 문단(LoRA, bundle의 `v4_nosheet/*.inference.jsonl`), +B는 `src/task22/judge_v4_b.txt`.
 - 출력 위치(`O` = `/Users/a/Documents/Codex/2026-11-26/lo/outputs`, Drive = `capstone_colab/task22_lora_sft_v1/`)
   - 학습 run: Drive `runs/{sheet_synth_train_a100_v1, var_runs_a100_v1, seed3_hk_a100_v1, stage7_a100_v1, b_side_train_a100_v1}/`(`run.json`, `training_steps.jsonl`, `adapter_epoch20/`)
-  - stage 3 실험: `docs/work/working/task22/experiments/`, Drive `runs/sft_v1_*`
+  - stage 3 실험: `src/task22/experiments/`, Drive `runs/sft_v1_*`
   - 44교시 채점: `O/t44_lora_eval_v1/`, `O/seed3_hk_a100_v1/score/`, `O/stage7_a100_v1/score/`
   - 회차 전체: `O/e2e_t44_v1/`
 - 함정: Mac의 Drive 사본이 낡을 수 있습니다. stage 8에서 `answers.jsonl` 두 개가 Mac에서 잘려 있었고, `run.json`의 sha256과 대조해 발견했습니다. 답 파일은 hash를 대조한 뒤에 씁니다.

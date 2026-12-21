@@ -7,12 +7,12 @@
 
 - 팀원 합성: Drive `webtoon_data/히어로킬러_합성오류/epNNN/{normal_cut,error_cut}.png` 20회차
 - 수정 내역: `히어로킬러_생성소멸_수정내용_최종.xlsx` — 담당자가 준 링크와 Drive 파일 ID가 같고(`1UXmQcIF…`), Sheets 기준 마지막 수정이 약 1시간 전으로 로컬 사본(16:53)과 일치합니다.
-- 대상 쌍 선택: `testset/hk_selection_v2.json`(seed 규칙, 2026-11-29)
-- 인물 이름 확인: `testset/human_hk_names_2026-11-30.json`(이경하)
+- 대상 쌍 선택: `src/testset/hk_selection_v2.json`(seed 규칙, 2026-11-29)
+- 인물 이름 확인: `src/testset/human_hk_names_2026-11-30.json`(이경하)
 
 ## 쌍 구성 — 39쌍 (오류 20 + 차이 없음 19)
 
-생성기: `task22/build_hk_bundle.py`. 결과 bundle: `O/hk_eval_v1/bundle/`.
+생성기: `src/task22/build_hk_bundle.py`. 결과 bundle: `O/hk_eval_v1/bundle/`.
 
 | 묶음 | 쌍 | 비교 컷 | 검사 컷 |
 |---|---:|---|---|
@@ -20,9 +20,9 @@
 | 좌우 오류 | 10 | 자동 쌍 후보의 짝 컷 5 + assistant가 고른 앞컷 5 | 팀원 error_cut |
 | 차이 없음 | 19 | seed 규칙 nodiff 쌍 | seed 규칙 nodiff 쌍 |
 
-- **좌우 10회차는 팀원이 컷을 직접 골랐습니다(「사용자 지정」).** seed 규칙 컷과 다릅니다. 그래서 normal_cut을 회차 원본에서 찾아 위치를 확인하고, 자동 쌍 후보(`task22/hk_pairs/`, end2end make_pairs 출력) 중 변경 영역을 덮고 짝 컷이 있는 인물 box를 골랐습니다.
+- **좌우 10회차는 팀원이 컷을 직접 골랐습니다(「사용자 지정」).** seed 규칙 컷과 다릅니다. 그래서 normal_cut을 회차 원본에서 찾아 위치를 확인하고, 자동 쌍 후보(`src/task22/hk_pairs/`, end2end make_pairs 출력) 중 변경 영역을 덮고 짝 컷이 있는 인물 box를 골랐습니다.
   - 들어간 5회차: ep027, ep132, ep156, ep192, ep216. 두 box가 같은 인물인지 assistant가 그림으로 확인했습니다(사람 검수 아님).
-  - 나머지 5회차(ep056·ep120·ep180·ep204·ep228)는 자동 후보에 짝이 없어, **assistant가 회차를 보고 같은 인물의 다른 컷을 앞컷으로 골랐습니다**(담당자 지시 2026-11-30 「1번으로 진행해」, 사람 검수 아님). 기록: `task22/hk_lr_manual_picks.json`.
+  - 나머지 5회차(ep056·ep120·ep180·ep204·ep228)는 자동 후보에 짝이 없어, **assistant가 회차를 보고 같은 인물의 다른 컷을 앞컷으로 골랐습니다**(담당자 지시 2026-11-30 「1번으로 진행해」, 사람 검수 아님). 기록: `src/task22/hk_lr_manual_picks.json`.
     - 검사컷 앞쪽 컷을 우선했습니다. ep180은 앞쪽에 그 인물이 없어 뒤쪽 컷(조각 50)을 썼습니다.
     - ep056은 인물 탐지 결과가 없어 앞컷 box를 컷 전체로 그렸습니다.
     - 검사컷 box: 인물이 하나면 컷 전체(5px 안쪽), 둘 이상(ep228)이면 변경 영역 + 15px.

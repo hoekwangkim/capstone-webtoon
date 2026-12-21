@@ -1,0 +1,169 @@
+{
+ "stem": {
+  "n": 64,
+  "norm_min": 0.15304334461688995,
+  "norm_max": 0.5330437421798706,
+  "channel_corr_gt_0_8": 4,
+  "channel_corr_lt_0_3": 32
+ },
+ "episodes": {
+  "복학왕_ep111": {
+   "n": 64,
+   "n_labeled": 60,
+   "n_chars": 6,
+   "auc_ccip_diff": 0.843,
+   "auc_cosine": 0.843,
+   "same_median": 0.098,
+   "diff_median": 0.191,
+   "same_le_default_thr": 0.896,
+   "diff_le_default_thr": 0.42,
+   "n_singleton": 1,
+   "nn1_acc_ccip": 0.864,
+   "nn1_acc_cosine": 0.864,
+   "diff_vs_cos_fit": [
+    0.5,
+    0.0
+   ],
+   "min_nn_diff_lt_0_01": 4,
+   "pca_dims_90pct_in_sample": 18
+  },
+  "복학왕_ep263": {
+   "n": 109,
+   "n_labeled": 99,
+   "n_chars": 25,
+   "auc_ccip_diff": 0.905,
+   "auc_cosine": 0.905,
+   "same_median": 0.078,
+   "diff_median": 0.161,
+   "same_le_default_thr": 0.994,
+   "diff_le_default_thr": 0.608,
+   "n_singleton": 11,
+   "nn1_acc_ccip": 0.886,
+   "nn1_acc_cosine": 0.886,
+   "diff_vs_cos_fit": [
+    0.5,
+    0.0
+   ],
+   "min_nn_diff_lt_0_01": 4,
+   "pca_dims_90pct_in_sample": 23
+  },
+  "사신소년_2부_ep058": {
+   "n": 132,
+   "n_labeled": 101,
+   "n_chars": 5,
+   "auc_ccip_diff": 0.877,
+   "auc_cosine": 0.877,
+   "same_median": 0.139,
+   "diff_median": 0.261,
+   "same_le_default_thr": 0.685,
+   "diff_le_default_thr": 0.108,
+   "n_singleton": 0,
+   "nn1_acc_ccip": 0.97,
+   "nn1_acc_cosine": 0.97,
+   "diff_vs_cos_fit": [
+    0.5,
+    0.0
+   ],
+   "min_nn_diff_lt_0_01": 2,
+   "pca_dims_90pct_in_sample": 22
+  },
+  "사신소년_2부_ep128": {
+   "n": 120,
+   "n_labeled": 102,
+   "n_chars": 18,
+   "auc_ccip_diff": 0.96,
+   "auc_cosine": 0.96,
+   "same_median": 0.124,
+   "diff_median": 0.32,
+   "same_le_default_thr": 0.761,
+   "diff_le_default_thr": 0.059,
+   "n_singleton": 9,
+   "nn1_acc_ccip": 0.946,
+   "nn1_acc_cosine": 0.946,
+   "diff_vs_cos_fit": [
+    0.5,
+    0.0
+   ],
+   "min_nn_diff_lt_0_01": 0,
+   "pca_dims_90pct_in_sample": 22
+  }
+ },
+ "visibility_by_work": {
+  "복학왕": {
+   "norm_median": {
+    "얼굴 보임": [
+     142,
+     153.0
+    ],
+    "얼굴 안 보임": [
+     31,
+     124.0
+    ],
+    "뒷모습": [
+     10,
+     122.3
+    ],
+    "MULTI": [
+     2,
+     138.8
+    ],
+    "NOT_PERSON": [
+     3,
+     90.9
+    ]
+   },
+   "nearest_same_median": {
+    "얼굴 보임": [
+     128,
+     0.039
+    ],
+    "얼굴 안 보임": [
+     19,
+     0.094
+    ],
+    "뒷모습": [
+     10,
+     0.069
+    ]
+   }
+  },
+  "사신소년_2부": {
+   "norm_median": {
+    "얼굴 보임": [
+     177,
+     156.2
+    ],
+    "얼굴 안 보임": [
+     75,
+     108.4
+    ],
+    "뒷모습": [
+     43,
+     126.4
+    ],
+    "MULTI": [
+     17,
+     142.1
+    ],
+    "NOT_PERSON": [
+     10,
+     73.8
+    ]
+   },
+   "nearest_same_median": {
+    "얼굴 보임": [
+     150,
+     0.048
+    ],
+    "얼굴 안 보임": [
+     44,
+     0.081
+    ],
+    "뒷모습": [
+     38,
+     0.076
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1064 @@
+[
+{
+"set": "train",
+"id": "err_64ef2a17eec4a936_r4",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_922ad79147e6e210_r10",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_437bc670bc4375b8_r14",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_6b28a5a43fdc09b0_r27",
+"why": [
+[
+1,
+"smallhead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_56ab3b7c903a9a7b_r29",
+"why": [
+[
+0,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_70bae0ba845c01a9_r30_31_32",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_70bae0ba845c01a9_r33",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_1bc8df81615aec41_r35",
+"why": [
+[
+0,
+"smallhead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_1bc8df81615aec41_r36",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_118f48be1401fe98_r41",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_4972997b2bf5aa4a_r42",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_6625680611d49559_r50",
+"why": [
+[
+0,
+"smallhead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_6625680611d49559_r52",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_6625680611d49559_r55",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_bfc78829580b2acb_r56",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_ff36b12a8e43969c_r65",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_ff36b12a8e43969c_r66",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_ff36b12a8e43969c_r67",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_d6b57683fec98850_r68",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_f9e2052504a9013f_r73_74",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_d75966ee681869dc_r76",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_bf123a068e30d18e_r77",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "err_bf123a068e30d18e_r78",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "fp_c05",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "fp_c16",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "fp_c19",
+"why": [
+[
+0,
+"smallhead"
+],
+[
+1,
+"smallhead"
+]
+]
+},
+{
+"set": "train",
+"id": "fp_c26",
+"why": [
+[
+1,
+"smallhead"
+]
+]
+},
+{
+"set": "train",
+"id": "fp_c30",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S001_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S001_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S006_E",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S006_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S014_E",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S014_N",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S041_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S041_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S046_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S046_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S063_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S063_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S094_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S094_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S105_E",
+"why": [
+[
+1,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S105_N",
+"why": [
+[
+1,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S123_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S126_E",
+"why": [
+[
+1,
+"smallhead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S126_N",
+"why": [
+[
+1,
+"smallhead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S128_E",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S128_N",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S130_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S130_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S133_E",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S133_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S149_E",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S149_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S151_E",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S151_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S152_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S153_E",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S153_N",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S154_E",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S154_N",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S165_E",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S165_N",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S170_E",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S170_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S174_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S174_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S189_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S189_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S190_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S190_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S195_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S195_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S200_E",
+"why": [
+[
+0,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S200_N",
+"why": [
+[
+0,
+"edgehead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S203_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S203_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S205_E",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S205_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S207_E",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S207_N",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S210_E",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "train",
+"id": "synth_S210_N",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "error|84",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "error|85",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "error|87",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "error|88",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "error|91",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "error|92",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "error|93",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "t44",
+"id": "nodiff|n14",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "hk",
+"id": "hk_ep015_syn",
+"why": [
+[
+0,
+"edgehead"
+]
+]
+},
+{
+"set": "hk",
+"id": "hk_ep040_nod",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "hk",
+"id": "hk_ep120_syn",
+"why": [
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "hk",
+"id": "hk_ep132_nod",
+"why": [
+[
+1,
+"smallhead"
+]
+]
+},
+{
+"set": "hk",
+"id": "hk_ep168_nod",
+"why": [
+[
+0,
+"nohead"
+],
+[
+1,
+"nohead"
+]
+]
+},
+{
+"set": "hk",
+"id": "hk_ep180_nod",
+"why": [
+[
+0,
+"nohead"
+]
+]
+},
+{
+"set": "hk",
+"id": "hk_ep204_syn",
+"why": [
+[
+0,
+"nohead"
+]
+]
+}
+]

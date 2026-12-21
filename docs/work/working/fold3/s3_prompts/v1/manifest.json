@@ -1,0 +1,29 @@
+{
+ "bundle": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3",
+ "canonical": {
+  "file": "canonical.txt",
+  "text_sha256": "1b5970dcab02423f4b31eb967d812d178c645c4a1672c303a199b67bb611fdbe",
+  "prompt_sha256": "59e0ea131136ea196f3155ca4a15e86bb21eb6eeb5d94c48131e4883935fb9b0"
+ },
+ "edits_sha256": "a9dcb126d178aea16e90a6bfbafc3e5b4adfd7763a9c3b08f5cbebb42b0ed362",
+ "candidates": {
+  "cand1_order": {
+   "file": "cand1_order.txt",
+   "aim": "「차이 없음」 60%를 겨냥: 「없음」 쪽으로 미는 문장을 중립으로, 부위별로 차례로 대조",
+   "edits": 2,
+   "text_sha256": "f84127822d7317f7043482e6ef5bf2bae3626f13592c4c2731a8fd6568bafde2",
+   "prompt_sha256": "38b91384747365d0c176eee181ea399b0efd278458df3bad68a1eebb9c6166e6",
+   "diff": "cand1_order.diff",
+   "chars_added": 167
+  },
+  "cand2_same_spot": {
+   "file": "cand2_same_spot.txt",
+   "aim": "부위 틀림·정상 오탐(가려진 것을 사라졌다고 봄)을 겨냥: 양쪽에서 같은 자리를 짚을 때만 오류",
+   "edits": 3,
+   "text_sha256": "4e988aa412a53a8bd764513c0aa4e0cfbb13f4ff19f507f438eea566690ff56c",
+   "prompt_sha256": "197c6b018d52586ddbf3c26c84eefd817fe922c72fe0709db1f9d06653988122",
+   "diff": "cand2_same_spot.diff",
+   "chars_added": 274
+  }
+ }
+}

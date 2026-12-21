@@ -1,5 +1,6 @@
 """run_sheet_train70.py와 같은 설정(20 epoch, accumulation 4, lr 1e-4, 판단 field ×5, 같은 seed·초기화)으로
-train 수가 다른 bundle(기존 70 + 신규 합성)을 학습합니다. 바뀐 것은 train 수와 그에 따른 update 수뿐입니다."""
+train 수가 다른 bundle(기존 70 + 신규 합성)을 학습합니다. 바뀐 것은 train 수와 그에 따른 update 수뿐입니다.
+train 70 bundle(sft_sheet_v1)도 받습니다. 이때 update 360으로 run_sheet_train70.py와 같은 계산이며, GPU 비교(A100 → G4)에 씁니다."""
 import argparse, json, math, random, time
 from collections import Counter
 from pathlib import Path
@@ -24,9 +25,9 @@ def main():
     args=parser.parse_args()
     n_train=sum(1 for x in (args.dataset/'base/train.jsonl').read_text().splitlines() if x.strip())
     rows=load_sheet_bundle(args.dataset,args.arm,(n_train,16))
-    assert len(rows['train'])==n_train>70 and len(rows['validation'])==16
+    assert len(rows['train'])==n_train>=70 and len(rows['validation'])==16
     total=20*math.ceil(n_train/4)
-    assert torch.cuda.is_available() and any(g in torch.cuda.get_device_name() for g in ['A100','H100'])
+    assert torch.cuda.is_available() and any(g in torch.cuda.get_device_name() for g in ['A100','H100','RTX PRO 6000'])
     args.run.mkdir(parents=True,exist_ok=False)
     state=dict(arm=args.arm, status='loading', gpu=torch.cuda.get_device_name(), started_at=now(), config=CONFIG, train_examples=n_train, planned_updates=total)
     save(args.run/'run.json',state)

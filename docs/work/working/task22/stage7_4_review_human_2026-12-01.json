@@ -1,0 +1,17 @@
+{
+ "version": "review74_v1",
+ "reviewer": "담당자",
+ "reviewed_at": "2026-12-01",
+ "page": "O/t44_lora_eval_v1/rationale_check/stage7_4_review.html",
+ "results": {
+  "lr01": {"verdict": "통과", "note": ""},
+  "lr02": {"verdict": "기타 불통과", "note": "손을 반대쪽 손에서 들어야지, 손목을 꺾어버리는 일이 발생함"},
+  "lr03": {"verdict": "통과", "note": ""},
+  "lr04": {"verdict": "기타 불통과", "note": "이것도 똑같이 반대쪽 손을 올려야지, 그냥 손목을 꺾어버림"},
+  "gs01": {"verdict": "통과", "note": ""},
+  "gs02": {"verdict": "통과", "note": ""},
+  "gs03": {"verdict": "통과", "note": ""},
+  "gs04": {"verdict": "통과", "note": ""},
+  "gs05": {"verdict": "통과", "note": ""}
+ }
+}

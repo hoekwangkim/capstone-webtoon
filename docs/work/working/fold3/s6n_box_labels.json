@@ -1,0 +1,3727 @@
+{
+ "task": "task_28 S6 후속 정상 쌍 box",
+ "made": "2026-12-06",
+ "coord": "S2 렌더 그림 px [x0,y0,x1,y1]",
+ "method": "s6_roi_labels.json 40쌍 중 sha256(fold|id)%40번째 틀의 기준 컷 ROI 인물 box 상대 좌표를 정상 쌍 두 그림의 인물 box에 똑같이 얹음",
+ "template_labels_sha256": "e038c13499b1dc8153dff303e8ce1c8fb57cea0dc4ae6f78f0b1ed4043c98257",
+ "min_px": 4,
+ "template_use": {
+  "C|t44_error_95": 6,
+  "C|t44_error_81": 10,
+  "B|synth_S008_E": 2,
+  "B|synth_S005_E": 6,
+  "B|synth_S002_E": 7,
+  "B|synth_S015_E": 4,
+  "A|err_57740104cd3f58bb_r13": 6,
+  "B|err_6b28a5a43fdc09b0_r27": 2,
+  "B|err_6625680611d49559_r53_54": 5,
+  "B|err_abf9b438669b20f6_r39": 2,
+  "B|err_92846e30a78d4fde_r61": 3,
+  "B|err_56ab3b7c903a9a7b_r28": 0,
+  "A|synth_S134_E": 4,
+  "A|synth_S178_E": 4,
+  "A|synth_S181_E": 4,
+  "A|synth_S167_E": 6,
+  "A|synth_S135_E": 4,
+  "A|synth_S155_E": 5,
+  "A|synth_S187_E": 7,
+  "A|synth_S164_E": 3,
+  "A|synth_S157_E": 5,
+  "A|synth_S186_E": 8,
+  "B|synth_S098_E": 4,
+  "B|synth_S115_E": 5,
+  "B|synth_S108_E": 7,
+  "B|synth_S089_E": 3,
+  "B|synth_S122_E": 5,
+  "B|synth_S113_E": 2,
+  "B|synth_S119_E": 6,
+  "B|synth_S088_E": 5,
+  "C|synth_S069_E": 2,
+  "C|synth_S056_E": 2,
+  "C|synth_S060_E": 5,
+  "C|synth_S055_E": 4,
+  "C|synth_S065_E": 3,
+  "C|synth_S035_E": 3,
+  "C|synth_S071_E": 4,
+  "C|hk_ep040_syn": 2,
+  "C|hk_ep180_syn": 6,
+  "C|hk_ep216_syn": 4
+ },
+ "labels": [
+  {
+   "fold": "C",
+   "id": "synth_S032_N",
+   "roi": [
+    [
+     114,
+     858,
+     503,
+     920
+    ],
+    [
+     135,
+     650,
+     472,
+     688
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S108_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S034_N",
+   "roi": [
+    [
+     353,
+     713,
+     455,
+     885
+    ],
+    [
+     384,
+     524,
+     484,
+     703
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S060_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S035_N",
+   "roi": [
+    [
+     370,
+     443,
+     497,
+     528
+    ],
+    [
+     155,
+     175,
+     433,
+     249
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S187_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S037_N",
+   "roi": [
+    [
+     395,
+     488,
+     426,
+     522
+    ],
+    [
+     409,
+     406,
+     443,
+     449
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S015_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S038_N",
+   "roi": [
+    [
+     223,
+     639,
+     456,
+     858
+    ],
+    [
+     199,
+     538,
+     389,
+     768
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S178_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S040_N",
+   "roi": [
+    [
+     443,
+     141,
+     566,
+     338
+    ],
+    [
+     254,
+     478,
+     509,
+     1036
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S035_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S043_N",
+   "roi": [
+    [
+     361,
+     576,
+     628,
+     639
+    ],
+    [
+     264,
+     527,
+     506,
+     625
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep180_syn"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S045_N",
+   "roi": [
+    [
+     401,
+     394,
+     522,
+     591
+    ],
+    [
+     305,
+     298,
+     544,
+     560
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S089_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S048_N",
+   "roi": [
+    [
+     420,
+     495,
+     440,
+     520
+    ],
+    [
+     250,
+     529,
+     295,
+     547
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|err_57740104cd3f58bb_r13"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S050_N",
+   "roi": [
+    [
+     419,
+     417,
+     620,
+     625
+    ],
+    [
+     263,
+     580,
+     530,
+     946
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S055_N",
+   "roi": [
+    [
+     101,
+     1095,
+     230,
+     1242
+    ],
+    [
+     451,
+     619,
+     517,
+     720
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S115_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S056_N",
+   "roi": [
+    [
+     323,
+     417,
+     387,
+     510
+    ],
+    [
+     458,
+     502,
+     537,
+     575
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S155_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S057_N",
+   "roi": [
+    [
+     212,
+     351,
+     248,
+     444
+    ],
+    [
+     429,
+     497,
+     467,
+     584
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep216_syn"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S058_N",
+   "roi": [
+    [
+     282,
+     241,
+     482,
+     292
+    ],
+    [
+     236,
+     172,
+     458,
+     232
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S113_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S059_N",
+   "roi": [
+    [
+     235,
+     704,
+     344,
+     803
+    ],
+    [
+     143,
+     676,
+     280,
+     771
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S115_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S060_N",
+   "roi": [
+    [
+     128,
+     323,
+     418,
+     398
+    ],
+    [
+     149,
+     277,
+     372,
+     352
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S088_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S061_N",
+   "roi": [
+    [
+     5,
+     612,
+     532,
+     688
+    ],
+    [
+     6,
+     614,
+     606,
+     712
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S181_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S064_N",
+   "roi": [
+    [
+     373,
+     696,
+     447,
+     826
+    ],
+    [
+     409,
+     658,
+     489,
+     772
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S155_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S065_N",
+   "roi": [
+    [
+     208,
+     609,
+     253,
+     672
+    ],
+    [
+     376,
+     1007,
+     472,
+     1121
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S067_N",
+   "roi": [
+    [
+     177,
+     815,
+     271,
+     897
+    ],
+    [
+     106,
+     477,
+     241,
+     610
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S115_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S068_N",
+   "roi": [
+    [
+     426,
+     815,
+     502,
+     899
+    ],
+    [
+     459,
+     444,
+     544,
+     519
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S069_N",
+   "roi": [
+    [
+     160,
+     379,
+     304,
+     433
+    ],
+    [
+     81,
+     594,
+     404,
+     841
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S122_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S070_N",
+   "roi": [
+    [
+     228,
+     543,
+     280,
+     579
+    ],
+    [
+     234,
+     592,
+     281,
+     622
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|err_57740104cd3f58bb_r13"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S071_N",
+   "roi": [
+    [
+     269,
+     455,
+     413,
+     531
+    ],
+    [
+     67,
+     246,
+     141,
+     336
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S098_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S072_N",
+   "roi": [
+    [
+     223,
+     552,
+     392,
+     619
+    ],
+    [
+     77,
+     609,
+     195,
+     660
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S187_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S073_N",
+   "roi": [
+    [
+     184,
+     636,
+     228,
+     688
+    ],
+    [
+     347,
+     495,
+     389,
+     553
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S015_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S074_N",
+   "roi": [
+    [
+     267,
+     349,
+     399,
+     418
+    ],
+    [
+     342,
+     475,
+     577,
+     597
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_6625680611d49559_r53_54"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S077_N",
+   "roi": [
+    [
+     81,
+     517,
+     113,
+     541
+    ],
+    [
+     56,
+     314,
+     93,
+     343
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|err_57740104cd3f58bb_r13"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S078_N",
+   "roi": [
+    [
+     429,
+     436,
+     495,
+     508
+    ],
+    [
+     527,
+     335,
+     629,
+     431
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S056_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S079_N",
+   "roi": [
+    [
+     450,
+     634,
+     507,
+     698
+    ],
+    [
+     357,
+     487,
+     417,
+     534
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S155_E"
+  },
+  {
+   "fold": "C",
+   "id": "synth_S081_N",
+   "roi": [
+    [
+     524,
+     672,
+     642,
+     794
+    ],
+    [
+     424,
+     821,
+     533,
+     960
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n02",
+   "roi": [
+    [
+     407,
+     509,
+     481,
+     546
+    ],
+    [
+     175,
+     216,
+     306,
+     271
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S167_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n04",
+   "roi": [
+    [
+     195,
+     438,
+     247,
+     509
+    ],
+    [
+     222,
+     581,
+     282,
+     655
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S134_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n05",
+   "roi": [
+    [
+     257,
+     257,
+     322,
+     310
+    ],
+    [
+     173,
+     357,
+     291,
+     431
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S167_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n09",
+   "roi": [
+    [
+     370,
+     246,
+     554,
+     311
+    ],
+    [
+     388,
+     210,
+     553,
+     265
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S187_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n12",
+   "roi": [
+    [
+     295,
+     301,
+     367,
+     359
+    ],
+    [
+     272,
+     689,
+     373,
+     749
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S135_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n17",
+   "roi": [
+    [
+     318,
+     692,
+     414,
+     833
+    ],
+    [
+     338,
+     1141,
+     441,
+     1267
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_95"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n19",
+   "roi": [
+    [
+     377,
+     390,
+     494,
+     445
+    ],
+    [
+     395,
+     475,
+     546,
+     545
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_6625680611d49559_r53_54"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n20",
+   "roi": [
+    [
+     323,
+     355,
+     407,
+     367
+    ],
+    [
+     462,
+     1238,
+     554,
+     1247
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S108_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n21",
+   "roi": [
+    [
+     432,
+     480,
+     529,
+     583
+    ],
+    [
+     200,
+     1150,
+     239,
+     1185
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S098_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n27",
+   "roi": [
+    [
+     116,
+     631,
+     292,
+     762
+    ],
+    [
+     120,
+     787,
+     301,
+     918
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S071_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n28",
+   "roi": [
+    [
+     535,
+     1115,
+     598,
+     1181
+    ],
+    [
+     580,
+     271,
+     652,
+     348
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n32",
+   "roi": [
+    [
+     124,
+     894,
+     273,
+     951
+    ],
+    [
+     129,
+     242,
+     389,
+     322
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S187_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n33",
+   "roi": [
+    [
+     200,
+     157,
+     335,
+     235
+    ],
+    [
+     90,
+     175,
+     218,
+     257
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S167_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n34",
+   "roi": [
+    [
+     559,
+     660,
+     659,
+     909
+    ],
+    [
+     317,
+     300,
+     399,
+     436
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S055_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n37",
+   "roi": [
+    [
+     117,
+     254,
+     459,
+     285
+    ],
+    [
+     166,
+     301,
+     662,
+     333
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S108_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n41",
+   "roi": [
+    [
+     436,
+     333,
+     673,
+     422
+    ],
+    [
+     539,
+     286,
+     669,
+     411
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_6625680611d49559_r53_54"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n42",
+   "roi": [
+    [
+     496,
+     486,
+     585,
+     517
+    ],
+    [
+     469,
+     894,
+     520,
+     918
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S157_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n44",
+   "roi": [
+    [
+     138,
+     663,
+     156,
+     710
+    ],
+    [
+     196,
+     643,
+     245,
+     741
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S134_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n45",
+   "roi": [
+    [
+     305,
+     378,
+     562,
+     502
+    ],
+    [
+     144,
+     523,
+     494,
+     660
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S122_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n46",
+   "roi": [
+    [
+     284,
+     13,
+     469,
+     152
+    ],
+    [
+     263,
+     371,
+     389,
+     481
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S119_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n49",
+   "roi": [
+    [
+     204,
+     611,
+     297,
+     721
+    ],
+    [
+     481,
+     949,
+     535,
+     992
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S005_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n50",
+   "roi": [
+    [
+     185,
+     176,
+     333,
+     255
+    ],
+    [
+     158,
+     406,
+     307,
+     502
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S098_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n52",
+   "roi": [
+    [
+     128,
+     328,
+     520,
+     457
+    ],
+    [
+     125,
+     415,
+     518,
+     541
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S088_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n54",
+   "roi": [
+    [
+     413,
+     319,
+     486,
+     460
+    ],
+    [
+     114,
+     332,
+     303,
+     504
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S060_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n55",
+   "roi": [
+    [
+     252,
+     1167,
+     287,
+     1235
+    ],
+    [
+     448,
+     334,
+     488,
+     411
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S055_E"
+  },
+  {
+   "fold": "C",
+   "id": "t44_nodiff_n56",
+   "roi": [
+    [
+     549,
+     375,
+     611,
+     421
+    ],
+    [
+     484,
+     257,
+     528,
+     289
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S071_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep005_nod",
+   "roi": [
+    [
+     501,
+     541,
+     595,
+     660
+    ],
+    [
+     490,
+     670,
+     608,
+     818
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep015_nod",
+   "roi": [
+    [
+     521,
+     603,
+     645,
+     754
+    ],
+    [
+     519,
+     636,
+     642,
+     775
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep027_nod",
+   "roi": [
+    [
+     325,
+     370,
+     655,
+     776
+    ],
+    [
+     173,
+     742,
+     348,
+     1074
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep040_nod",
+   "roi": [
+    [
+     120,
+     623,
+     524,
+     699
+    ],
+    [
+     473,
+     488,
+     624,
+     512
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S108_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep068_nod",
+   "roi": [
+    [
+     225,
+     261,
+     343,
+     447
+    ],
+    [
+     165,
+     491,
+     331,
+     598
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S119_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep080_nod",
+   "roi": [
+    [
+     382,
+     487,
+     539,
+     717
+    ],
+    [
+     486,
+     299,
+     595,
+     466
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S002_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep093_nod",
+   "roi": [
+    [
+     369,
+     787,
+     481,
+     955
+    ],
+    [
+     359,
+     885,
+     468,
+     1147
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_95"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep108_nod",
+   "roi": [
+    [
+     313,
+     155,
+     621,
+     515
+    ],
+    [
+     370,
+     58,
+     675,
+     388
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S089_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep156_nod",
+   "roi": [
+    [
+     461,
+     743,
+     647,
+     1093
+    ],
+    [
+     425,
+     619,
+     591,
+     952
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S055_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep192_nod",
+   "roi": [
+    [
+     264,
+     679,
+     378,
+     809
+    ],
+    [
+     226,
+     702,
+     323,
+     831
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S135_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep204_nod",
+   "roi": [
+    [
+     450,
+     500,
+     536,
+     552
+    ],
+    [
+     499,
+     635,
+     594,
+     680
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S157_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep228_nod",
+   "roi": [
+    [
+     72,
+     376,
+     319,
+     474
+    ],
+    [
+     517,
+     446,
+     641,
+     515
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S088_E"
+  },
+  {
+   "fold": "C",
+   "id": "hk_ep240_nod",
+   "roi": [
+    [
+     97,
+     251,
+     122,
+     275
+    ],
+    [
+     195,
+     330,
+     245,
+     353
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep040_syn"
+  },
+  {
+   "fold": "A",
+   "id": "fp_c01",
+   "roi": [
+    [
+     420,
+     82,
+     536,
+     208
+    ],
+    [
+     651,
+     129,
+     818,
+     331
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S002_E"
+  },
+  {
+   "fold": "A",
+   "id": "fp_c02",
+   "roi": [
+    [
+     786,
+     525,
+     893,
+     625
+    ],
+    [
+     614,
+     492,
+     721,
+     588
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S134_E"
+  },
+  {
+   "fold": "A",
+   "id": "fp_c04",
+   "roi": [
+    [
+     266,
+     257,
+     856,
+     353
+    ],
+    [
+     560,
+     262,
+     949,
+     353
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S181_E"
+  },
+  {
+   "fold": "A",
+   "id": "fp_c07",
+   "roi": [
+    [
+     389,
+     173,
+     586,
+     233
+    ],
+    [
+     309,
+     382,
+     591,
+     426
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S113_E"
+  },
+  {
+   "fold": "A",
+   "id": "fp_c09",
+   "roi": [
+    [
+     600,
+     613,
+     831,
+     768
+    ],
+    [
+     147,
+     524,
+     766,
+     739
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S065_E"
+  },
+  {
+   "fold": "A",
+   "id": "fp_c13",
+   "roi": [
+    [
+     576,
+     550,
+     748,
+     722
+    ],
+    [
+     404,
+     236,
+     631,
+     457
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S089_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S132_N",
+   "roi": [
+    [
+     34,
+     66,
+     47,
+     75
+    ],
+    [
+     403,
+     227,
+     432,
+     250
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|err_57740104cd3f58bb_r13"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S134_N",
+   "roi": [
+    [
+     239,
+     102,
+     286,
+     144
+    ],
+    [
+     331,
+     247,
+     396,
+     290
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S155_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S135_N",
+   "roi": [
+    [
+     141,
+     54,
+     264,
+     110
+    ],
+    [
+     269,
+     225,
+     406,
+     306
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S178_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S136_N",
+   "roi": [
+    [
+     176,
+     102,
+     240,
+     196
+    ],
+    [
+     292,
+     224,
+     355,
+     295
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S002_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S137_N",
+   "roi": [
+    [
+     36,
+     90,
+     178,
+     143
+    ],
+    [
+     280,
+     212,
+     495,
+     296
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S122_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S138_N",
+   "roi": [
+    [
+     139,
+     130,
+     166,
+     148
+    ],
+    [
+     478,
+     237,
+     534,
+     260
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S157_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S139_N",
+   "roi": [
+    [
+     62,
+     22,
+     204,
+     99
+    ],
+    [
+     185,
+     43,
+     390,
+     134
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S088_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S140_N",
+   "roi": [
+    [
+     66,
+     122,
+     264,
+     140
+    ],
+    [
+     333,
+     204,
+     580,
+     229
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S108_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S141_N",
+   "roi": [
+    [
+     306,
+     192,
+     386,
+     374
+    ],
+    [
+     154,
+     204,
+     318,
+     460
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_abf9b438669b20f6_r39"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S142_N",
+   "roi": [
+    [
+     79,
+     89,
+     242,
+     128
+    ],
+    [
+     147,
+     182,
+     437,
+     234
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep180_syn"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S143_N",
+   "roi": [
+    [
+     196,
+     45,
+     395,
+     212
+    ],
+    [
+     260,
+     66,
+     353,
+     204
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S144_N",
+   "roi": [
+    [
+     130,
+     209,
+     259,
+     282
+    ],
+    [
+     125,
+     182,
+     246,
+     245
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S071_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S145_N",
+   "roi": [
+    [
+     4,
+     156,
+     43,
+     360
+    ],
+    [
+     3,
+     288,
+     32,
+     493
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_6b28a5a43fdc09b0_r27"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S147_N",
+   "roi": [
+    [
+     285,
+     53,
+     364,
+     136
+    ],
+    [
+     256,
+     64,
+     360,
+     164
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S002_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S150_N",
+   "roi": [
+    [
+     65,
+     63,
+     82,
+     79
+    ],
+    [
+     162,
+     108,
+     194,
+     131
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S015_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S155_N",
+   "roi": [
+    [
+     5,
+     114,
+     123,
+     281
+    ],
+    [
+     209,
+     192,
+     363,
+     371
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_abf9b438669b20f6_r39"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S156_N",
+   "roi": [
+    [
+     81,
+     10,
+     243,
+     58
+    ],
+    [
+     107,
+     100,
+     302,
+     139
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S187_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S157_N",
+   "roi": [
+    [
+     154,
+     212,
+     179,
+     244
+    ],
+    [
+     452,
+     321,
+     512,
+     364
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S069_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S158_N",
+   "roi": [
+    [
+     44,
+     53,
+     107,
+     95
+    ],
+    [
+     61,
+     111,
+     133,
+     150
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S167_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S162_N",
+   "roi": [
+    [
+     34,
+     115,
+     82,
+     179
+    ],
+    [
+     177,
+     267,
+     292,
+     362
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S060_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S164_N",
+   "roi": [
+    [
+     76,
+     147,
+     163,
+     215
+    ],
+    [
+     150,
+     319,
+     252,
+     424
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S060_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S166_N",
+   "roi": [
+    [
+     224,
+     214,
+     271,
+     282
+    ],
+    [
+     434,
+     254,
+     515,
+     301
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S167_N",
+   "roi": [
+    [
+     214,
+     67,
+     238,
+     143
+    ],
+    [
+     327,
+     97,
+     374,
+     232
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S002_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S168_N",
+   "roi": [
+    [
+     119,
+     74,
+     195,
+     128
+    ],
+    [
+     305,
+     100,
+     392,
+     158
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S178_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S169_N",
+   "roi": [
+    [
+     101,
+     74,
+     196,
+     262
+    ],
+    [
+     406,
+     171,
+     573,
+     410
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S035_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S173_N",
+   "roi": [
+    [
+     53,
+     61,
+     124,
+     89
+    ],
+    [
+     114,
+     96,
+     305,
+     138
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep180_syn"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S177_N",
+   "roi": [
+    [
+     64,
+     54,
+     105,
+     73
+    ],
+    [
+     206,
+     180,
+     282,
+     227
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_6625680611d49559_r53_54"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S178_N",
+   "roi": [
+    [
+     110,
+     70,
+     225,
+     142
+    ],
+    [
+     172,
+     91,
+     341,
+     156
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S178_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S179_N",
+   "roi": [
+    [
+     325,
+     39,
+     347,
+     96
+    ],
+    [
+     302,
+     91,
+     338,
+     153
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep216_syn"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S180_N",
+   "roi": [
+    [
+     126,
+     128,
+     165,
+     146
+    ],
+    [
+     153,
+     128,
+     192,
+     146
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|err_57740104cd3f58bb_r13"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S181_N",
+   "roi": [
+    [
+     243,
+     58,
+     279,
+     95
+    ],
+    [
+     330,
+     51,
+     405,
+     100
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S119_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S183_N",
+   "roi": [
+    [
+     96,
+     78,
+     192,
+     247
+    ],
+    [
+     376,
+     139,
+     467,
+     399
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S035_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S185_N",
+   "roi": [
+    [
+     23,
+     247,
+     229,
+     348
+    ],
+    [
+     199,
+     280,
+     421,
+     363
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S065_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S186_N",
+   "roi": [
+    [
+     92,
+     164,
+     120,
+     213
+    ],
+    [
+     337,
+     281,
+     395,
+     343
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_95"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S187_N",
+   "roi": [
+    [
+     101,
+     118,
+     141,
+     162
+    ],
+    [
+     302,
+     207,
+     359,
+     260
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S005_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S189_N",
+   "roi": [
+    [
+     72,
+     134,
+     93,
+     153
+    ],
+    [
+     290,
+     779,
+     349,
+     812
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S167_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S190_N",
+   "roi": [
+    [
+     52,
+     193,
+     62,
+     223
+    ],
+    [
+     401,
+     428,
+     438,
+     468
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S069_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S191_N",
+   "roi": [
+    [
+     140,
+     73,
+     198,
+     127
+    ],
+    [
+     205,
+     135,
+     323,
+     209
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S119_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S192_N",
+   "roi": [
+    [
+     89,
+     31,
+     124,
+     78
+    ],
+    [
+     474,
+     186,
+     502,
+     266
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S002_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S196_N",
+   "roi": [
+    [
+     117,
+     32,
+     224,
+     147
+    ],
+    [
+     155,
+     41,
+     311,
+     184
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S197_N",
+   "roi": [
+    [
+     102,
+     82,
+     149,
+     162
+    ],
+    [
+     129,
+     229,
+     190,
+     399
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S164_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S198_N",
+   "roi": [
+    [
+     157,
+     126,
+     188,
+     157
+    ],
+    [
+     205,
+     178,
+     257,
+     226
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S199_N",
+   "roi": [
+    [
+     155,
+     248,
+     195,
+     305
+    ],
+    [
+     269,
+     353,
+     310,
+     422
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_95"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S201_N",
+   "roi": [
+    [
+     36,
+     115,
+     161,
+     132
+    ],
+    [
+     70,
+     209,
+     310,
+     239
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S108_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S204_N",
+   "roi": [
+    [
+     5,
+     203,
+     282,
+     296
+    ],
+    [
+     82,
+     312,
+     306,
+     408
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S065_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S206_N",
+   "roi": [
+    [
+     73,
+     123,
+     102,
+     228
+    ],
+    [
+     403,
+     177,
+     508,
+     333
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S164_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S208_N",
+   "roi": [
+    [
+     93,
+     32,
+     144,
+     146
+    ],
+    [
+     280,
+     203,
+     361,
+     325
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S209_N",
+   "roi": [
+    [
+     139,
+     138,
+     235,
+     182
+    ],
+    [
+     262,
+     162,
+     344,
+     206
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_6625680611d49559_r53_54"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S212_N",
+   "roi": [
+    [
+     100,
+     84,
+     291,
+     198
+    ],
+    [
+     60,
+     156,
+     137,
+     257
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_92846e30a78d4fde_r61"
+  },
+  {
+   "fold": "A",
+   "id": "synth_S213_N",
+   "roi": [
+    [
+     36,
+     147,
+     90,
+     229
+    ],
+    [
+     291,
+     223,
+     367,
+     315
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S060_E"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c14",
+   "roi": [
+    [
+     453,
+     605,
+     591,
+     785
+    ],
+    [
+     358,
+     900,
+     467,
+     1079
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_95"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c15",
+   "roi": [
+    [
+     201,
+     335,
+     405,
+     672
+    ],
+    [
+     338,
+     419,
+     667,
+     614
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c16",
+   "roi": [
+    [
+     411,
+     351,
+     545,
+     506
+    ],
+    [
+     497,
+     302,
+     666,
+     470
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S002_E"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c17",
+   "roi": [
+    [
+     480,
+     357,
+     574,
+     492
+    ],
+    [
+     573,
+     327,
+     687,
+     460
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S155_E"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c18",
+   "roi": [
+    [
+     157,
+     604,
+     393,
+     775
+    ],
+    [
+     7,
+     280,
+     327,
+     672
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_92846e30a78d4fde_r61"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c21",
+   "roi": [
+    [
+     501,
+     276,
+     647,
+     377
+    ],
+    [
+     205,
+     1184,
+     296,
+     1245
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S088_E"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c25",
+   "roi": [
+    [
+     384,
+     502,
+     538,
+     887
+    ],
+    [
+     554,
+     422,
+     776,
+     804
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S055_E"
+  },
+  {
+   "fold": "B",
+   "id": "fp_c27",
+   "roi": [
+    [
+     233,
+     25,
+     467,
+     207
+    ],
+    [
+     213,
+     26,
+     428,
+     226
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S119_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S002_N",
+   "roi": [
+    [
+     198,
+     144,
+     228,
+     172
+    ],
+    [
+     198,
+     529,
+     243,
+     554
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep040_syn"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S003_N",
+   "roi": [
+    [
+     230,
+     910,
+     350,
+     1100
+    ],
+    [
+     144,
+     839,
+     302,
+     1002
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S098_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S005_N",
+   "roi": [
+    [
+     183,
+     951,
+     231,
+     1027
+    ],
+    [
+     200,
+     873,
+     298,
+     1016
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S005_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S008_N",
+   "roi": [
+    [
+     408,
+     958,
+     512,
+     1135
+    ],
+    [
+     491,
+     620,
+     617,
+     765
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S009_N",
+   "roi": [
+    [
+     414,
+     1274,
+     467,
+     1352
+    ],
+    [
+     416,
+     852,
+     511,
+     952
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S010_N",
+   "roi": [
+    [
+     470,
+     453,
+     537,
+     491
+    ],
+    [
+     502,
+     439,
+     598,
+     501
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S157_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S012_N",
+   "roi": [
+    [
+     100,
+     622,
+     357,
+     757
+    ],
+    [
+     133,
+     565,
+     454,
+     706
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S122_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S015_N",
+   "roi": [
+    [
+     134,
+     692,
+     410,
+     800
+    ],
+    [
+     187,
+     381,
+     570,
+     460
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep180_syn"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S016_N",
+   "roi": [
+    [
+     342,
+     631,
+     386,
+     663
+    ],
+    [
+     269,
+     1160,
+     354,
+     1285
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S008_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S017_N",
+   "roi": [
+    [
+     342,
+     631,
+     386,
+     663
+    ],
+    [
+     295,
+     566,
+     420,
+     650
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S008_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S019_N",
+   "roi": [
+    [
+     154,
+     496,
+     247,
+     1001
+    ],
+    [
+     9,
+     919,
+     96,
+     1431
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_6b28a5a43fdc09b0_r27"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S020_N",
+   "roi": [
+    [
+     218,
+     544,
+     305,
+     661
+    ],
+    [
+     104,
+     557,
+     252,
+     615
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S167_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S021_N",
+   "roi": [
+    [
+     418,
+     792,
+     465,
+     832
+    ],
+    [
+     226,
+     827,
+     328,
+     944
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S005_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S082_N",
+   "roi": [
+    [
+     314,
+     317,
+     586,
+     345
+    ],
+    [
+     107,
+     291,
+     258,
+     321
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S108_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S083_N",
+   "roi": [
+    [
+     412,
+     349,
+     471,
+     378
+    ],
+    [
+     581,
+     350,
+     638,
+     386
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S157_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S086_N",
+   "roi": [
+    [
+     155,
+     351,
+     318,
+     441
+    ],
+    [
+     147,
+     348,
+     286,
+     434
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S115_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S087_N",
+   "roi": [
+    [
+     342,
+     332,
+     415,
+     403
+    ],
+    [
+     317,
+     324,
+     425,
+     393
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S005_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S088_N",
+   "roi": [
+    [
+     215,
+     526,
+     258,
+     602
+    ],
+    [
+     373,
+     534,
+     408,
+     604
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S134_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S089_N",
+   "roi": [
+    [
+     413,
+     481,
+     531,
+     614
+    ],
+    [
+     461,
+     485,
+     557,
+     617
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S071_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S090_N",
+   "roi": [
+    [
+     205,
+     385,
+     264,
+     418
+    ],
+    [
+     349,
+     339,
+     390,
+     368
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|err_57740104cd3f58bb_r13"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S091_N",
+   "roi": [
+    [
+     416,
+     417,
+     490,
+     620
+    ],
+    [
+     466,
+     328,
+     597,
+     539
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S164_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S092_N",
+   "roi": [
+    [
+     80,
+     105,
+     243,
+     162
+    ],
+    [
+     381,
+     142,
+     523,
+     211
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S187_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S093_N",
+   "roi": [
+    [
+     221,
+     188,
+     274,
+     283
+    ],
+    [
+     307,
+     222,
+     350,
+     312
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep216_syn"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S095_N",
+   "roi": [
+    [
+     130,
+     398,
+     163,
+     452
+    ],
+    [
+     147,
+     396,
+     187,
+     451
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S135_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S098_N",
+   "roi": [
+    [
+     478,
+     546,
+     655,
+     827
+    ],
+    [
+     301,
+     169,
+     545,
+     374
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S186_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S101_N",
+   "roi": [
+    [
+     534,
+     320,
+     667,
+     429
+    ],
+    [
+     569,
+     264,
+     672,
+     351
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|synth_S056_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S102_N",
+   "roi": [
+    [
+     47,
+     426,
+     69,
+     481
+    ],
+    [
+     152,
+     186,
+     207,
+     255
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S005_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S103_N",
+   "roi": [
+    [
+     328,
+     455,
+     421,
+     528
+    ],
+    [
+     183,
+     484,
+     232,
+     552
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S135_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S104_N",
+   "roi": [
+    [
+     534,
+     440,
+     587,
+     488
+    ],
+    [
+     416,
+     380,
+     470,
+     452
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_81"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S106_N",
+   "roi": [
+    [
+     36,
+     269,
+     119,
+     449
+    ],
+    [
+     55,
+     269,
+     211,
+     416
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|err_92846e30a78d4fde_r61"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S107_N",
+   "roi": [
+    [
+     290,
+     558,
+     448,
+     666
+    ],
+    [
+     181,
+     114,
+     285,
+     229
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S119_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S108_N",
+   "roi": [
+    [
+     629,
+     259,
+     645,
+     331
+    ],
+    [
+     480,
+     122,
+     506,
+     191
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep216_syn"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S110_N",
+   "roi": [
+    [
+     218,
+     234,
+     295,
+     292
+    ],
+    [
+     151,
+     243,
+     204,
+     285
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S015_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S112_N",
+   "roi": [
+    [
+     75,
+     123,
+     228,
+     198
+    ],
+    [
+     166,
+     104,
+     357,
+     174
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S187_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S113_N",
+   "roi": [
+    [
+     150,
+     365,
+     218,
+     451
+    ],
+    [
+     158,
+     280,
+     259,
+     358
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S115_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S115_N",
+   "roi": [
+    [
+     83,
+     423,
+     210,
+     470
+    ],
+    [
+     256,
+     267,
+     442,
+     317
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep180_syn"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S118_N",
+   "roi": [
+    [
+     272,
+     354,
+     337,
+     433
+    ],
+    [
+     217,
+     450,
+     283,
+     586
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|t44_error_95"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S119_N",
+   "roi": [
+    [
+     255,
+     171,
+     448,
+     236
+    ],
+    [
+     170,
+     271,
+     352,
+     365
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "B|synth_S122_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S122_N",
+   "roi": [
+    [
+     72,
+     274,
+     220,
+     351
+    ],
+    [
+     267,
+     256,
+     461,
+     330
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "C|hk_ep180_syn"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S129_N",
+   "roi": [
+    [
+     53,
+     458,
+     185,
+     509
+    ],
+    [
+     299,
+     395,
+     530,
+     494
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S181_E"
+  },
+  {
+   "fold": "B",
+   "id": "synth_S131_N",
+   "roi": [
+    [
+     297,
+     405,
+     655,
+     513
+    ],
+    [
+     30,
+     93,
+     211,
+     133
+    ]
+   ],
+   "cannot": false,
+   "confirmed": true,
+   "template": "A|synth_S181_E"
+  }
+ ]
+}

@@ -1,0 +1,2336 @@
+[
+{
+"n": 1001,
+"set": "hk",
+"id": "hk_ep005_nod",
+"kind": "A"
+},
+{
+"n": 1002,
+"set": "hk",
+"id": "hk_ep005_syn",
+"kind": "A"
+},
+{
+"n": 1003,
+"set": "hk",
+"id": "hk_ep015_nod",
+"kind": "A"
+},
+{
+"n": 1004,
+"set": "hk",
+"id": "hk_ep027_nod",
+"kind": "A"
+},
+{
+"n": 1005,
+"set": "hk",
+"id": "hk_ep056_nod",
+"kind": "A"
+},
+{
+"n": 1006,
+"set": "hk",
+"id": "hk_ep056_syn",
+"kind": "A"
+},
+{
+"n": 1007,
+"set": "hk",
+"id": "hk_ep068_nod",
+"kind": "A"
+},
+{
+"n": 1008,
+"set": "hk",
+"id": "hk_ep068_syn",
+"kind": "A"
+},
+{
+"n": 1009,
+"set": "hk",
+"id": "hk_ep080_nod",
+"kind": "A"
+},
+{
+"n": 1010,
+"set": "hk",
+"id": "hk_ep080_syn",
+"kind": "A"
+},
+{
+"n": 1011,
+"set": "hk",
+"id": "hk_ep093_nod",
+"kind": "A"
+},
+{
+"n": 1012,
+"set": "hk",
+"id": "hk_ep093_syn",
+"kind": "A"
+},
+{
+"n": 1013,
+"set": "hk",
+"id": "hk_ep108_nod",
+"kind": "A"
+},
+{
+"n": 1014,
+"set": "hk",
+"id": "hk_ep108_syn",
+"kind": "A"
+},
+{
+"n": 1015,
+"set": "hk",
+"id": "hk_ep132_syn",
+"kind": "A"
+},
+{
+"n": 1016,
+"set": "hk",
+"id": "hk_ep144_nod",
+"kind": "A"
+},
+{
+"n": 1017,
+"set": "hk",
+"id": "hk_ep156_nod",
+"kind": "A"
+},
+{
+"n": 1018,
+"set": "hk",
+"id": "hk_ep156_syn",
+"kind": "A"
+},
+{
+"n": 1019,
+"set": "hk",
+"id": "hk_ep168_syn",
+"kind": "A"
+},
+{
+"n": 1020,
+"set": "hk",
+"id": "hk_ep180_syn",
+"kind": "A"
+},
+{
+"n": 1021,
+"set": "hk",
+"id": "hk_ep192_nod",
+"kind": "A"
+},
+{
+"n": 1022,
+"set": "hk",
+"id": "hk_ep192_syn",
+"kind": "A"
+},
+{
+"n": 1023,
+"set": "hk",
+"id": "hk_ep204_nod",
+"kind": "A"
+},
+{
+"n": 1024,
+"set": "hk",
+"id": "hk_ep216_nod",
+"kind": "A"
+},
+{
+"n": 1025,
+"set": "hk",
+"id": "hk_ep216_syn",
+"kind": "A"
+},
+{
+"n": 1026,
+"set": "hk",
+"id": "hk_ep228_nod",
+"kind": "A"
+},
+{
+"n": 1027,
+"set": "hk",
+"id": "hk_ep228_syn",
+"kind": "A"
+},
+{
+"n": 1028,
+"set": "hk",
+"id": "hk_ep240_nod",
+"kind": "A"
+},
+{
+"n": 1029,
+"set": "hk",
+"id": "hk_ep240_syn",
+"kind": "A"
+},
+{
+"n": 1030,
+"set": "t44",
+"id": "error|81",
+"kind": "A"
+},
+{
+"n": 1031,
+"set": "t44",
+"id": "error|83",
+"kind": "A"
+},
+{
+"n": 1032,
+"set": "t44",
+"id": "error|89",
+"kind": "A"
+},
+{
+"n": 1033,
+"set": "t44",
+"id": "error|94",
+"kind": "A"
+},
+{
+"n": 1034,
+"set": "t44",
+"id": "error|95",
+"kind": "A"
+},
+{
+"n": 1035,
+"set": "t44",
+"id": "nodiff|n02",
+"kind": "A"
+},
+{
+"n": 1036,
+"set": "t44",
+"id": "nodiff|n04",
+"kind": "A"
+},
+{
+"n": 1037,
+"set": "t44",
+"id": "nodiff|n05",
+"kind": "A"
+},
+{
+"n": 1038,
+"set": "t44",
+"id": "nodiff|n06",
+"kind": "A"
+},
+{
+"n": 1039,
+"set": "t44",
+"id": "nodiff|n09",
+"kind": "A"
+},
+{
+"n": 1040,
+"set": "t44",
+"id": "nodiff|n12",
+"kind": "A"
+},
+{
+"n": 1041,
+"set": "t44",
+"id": "nodiff|n15",
+"kind": "A"
+},
+{
+"n": 1042,
+"set": "t44",
+"id": "nodiff|n17",
+"kind": "A"
+},
+{
+"n": 1043,
+"set": "t44",
+"id": "nodiff|n19",
+"kind": "A"
+},
+{
+"n": 1044,
+"set": "t44",
+"id": "nodiff|n20",
+"kind": "A"
+},
+{
+"n": 1045,
+"set": "t44",
+"id": "nodiff|n21",
+"kind": "A"
+},
+{
+"n": 1046,
+"set": "t44",
+"id": "nodiff|n22",
+"kind": "A"
+},
+{
+"n": 1047,
+"set": "t44",
+"id": "nodiff|n24",
+"kind": "A"
+},
+{
+"n": 1048,
+"set": "t44",
+"id": "nodiff|n27",
+"kind": "A"
+},
+{
+"n": 1049,
+"set": "t44",
+"id": "nodiff|n28",
+"kind": "A"
+},
+{
+"n": 1050,
+"set": "t44",
+"id": "nodiff|n31",
+"kind": "A"
+},
+{
+"n": 1051,
+"set": "t44",
+"id": "nodiff|n32",
+"kind": "A"
+},
+{
+"n": 1052,
+"set": "t44",
+"id": "nodiff|n33",
+"kind": "A"
+},
+{
+"n": 1053,
+"set": "t44",
+"id": "nodiff|n35",
+"kind": "A"
+},
+{
+"n": 1054,
+"set": "t44",
+"id": "nodiff|n37",
+"kind": "A"
+},
+{
+"n": 1055,
+"set": "t44",
+"id": "nodiff|n38",
+"kind": "A"
+},
+{
+"n": 1056,
+"set": "t44",
+"id": "nodiff|n39",
+"kind": "A"
+},
+{
+"n": 1057,
+"set": "t44",
+"id": "nodiff|n40",
+"kind": "A"
+},
+{
+"n": 1058,
+"set": "t44",
+"id": "nodiff|n41",
+"kind": "A"
+},
+{
+"n": 1059,
+"set": "t44",
+"id": "nodiff|n42",
+"kind": "A"
+},
+{
+"n": 1060,
+"set": "t44",
+"id": "nodiff|n44",
+"kind": "A"
+},
+{
+"n": 1061,
+"set": "t44",
+"id": "nodiff|n45",
+"kind": "A"
+},
+{
+"n": 1062,
+"set": "t44",
+"id": "nodiff|n49",
+"kind": "A"
+},
+{
+"n": 1063,
+"set": "t44",
+"id": "nodiff|n50",
+"kind": "A"
+},
+{
+"n": 1064,
+"set": "t44",
+"id": "nodiff|n51",
+"kind": "A"
+},
+{
+"n": 1065,
+"set": "t44",
+"id": "nodiff|n52",
+"kind": "A"
+},
+{
+"n": 1066,
+"set": "t44",
+"id": "nodiff|n54",
+"kind": "A"
+},
+{
+"n": 1067,
+"set": "t44",
+"id": "nodiff|n55",
+"kind": "A"
+},
+{
+"n": 1068,
+"set": "t44",
+"id": "nodiff|n56",
+"kind": "A"
+},
+{
+"n": 1069,
+"set": "t44",
+"id": "nodiff|n58",
+"kind": "A"
+},
+{
+"n": 1070,
+"set": "t44",
+"id": "parting|n03",
+"kind": "A"
+},
+{
+"n": 1071,
+"set": "t44",
+"id": "parting|n11",
+"kind": "A"
+},
+{
+"n": 1072,
+"set": "t44",
+"id": "parting|n18",
+"kind": "A"
+},
+{
+"n": 1073,
+"set": "t44",
+"id": "parting|n23",
+"kind": "A"
+},
+{
+"n": 1074,
+"set": "t44",
+"id": "parting|n25",
+"kind": "A"
+},
+{
+"n": 1075,
+"set": "t44",
+"id": "parting|n36",
+"kind": "A"
+},
+{
+"n": 1076,
+"set": "t44",
+"id": "parting|n43",
+"kind": "A"
+},
+{
+"n": 1077,
+"set": "t44",
+"id": "parting|n53",
+"kind": "A"
+},
+{
+"n": 1078,
+"set": "train",
+"id": "err_118f48be1401fe98_r40",
+"kind": "A"
+},
+{
+"n": 1079,
+"set": "train",
+"id": "err_24a77f36a9cea2e5_r34",
+"kind": "A"
+},
+{
+"n": 1080,
+"set": "train",
+"id": "err_31ce0bef965b54fc_r114",
+"kind": "A"
+},
+{
+"n": 1081,
+"set": "train",
+"id": "err_3442f64b7ff9a32e_r25",
+"kind": "A"
+},
+{
+"n": 1082,
+"set": "train",
+"id": "err_3adddc4f41574e49_r12",
+"kind": "A"
+},
+{
+"n": 1083,
+"set": "train",
+"id": "err_56ab3b7c903a9a7b_r28",
+"kind": "A"
+},
+{
+"n": 1084,
+"set": "train",
+"id": "err_57740104cd3f58bb_r13",
+"kind": "A"
+},
+{
+"n": 1085,
+"set": "train",
+"id": "err_6625680611d49559_r51",
+"kind": "A"
+},
+{
+"n": 1086,
+"set": "train",
+"id": "err_6625680611d49559_r53_54",
+"kind": "A"
+},
+{
+"n": 1087,
+"set": "train",
+"id": "err_87df59bb2ab7d6f8_r15",
+"kind": "A"
+},
+{
+"n": 1088,
+"set": "train",
+"id": "err_92846e30a78d4fde_r60",
+"kind": "A"
+},
+{
+"n": 1089,
+"set": "train",
+"id": "err_92846e30a78d4fde_r61",
+"kind": "A"
+},
+{
+"n": 1090,
+"set": "train",
+"id": "err_9378aaa606117284_r113",
+"kind": "A"
+},
+{
+"n": 1091,
+"set": "train",
+"id": "err_a144b23eb9a6cf25_r17",
+"kind": "A"
+},
+{
+"n": 1092,
+"set": "train",
+"id": "err_abf9b438669b20f6_r38",
+"kind": "A"
+},
+{
+"n": 1093,
+"set": "train",
+"id": "err_abf9b438669b20f6_r39",
+"kind": "A"
+},
+{
+"n": 1094,
+"set": "train",
+"id": "err_bb4147c92307690c_r20",
+"kind": "A"
+},
+{
+"n": 1095,
+"set": "train",
+"id": "err_c87d11a5dcae9c7b_r71",
+"kind": "A"
+},
+{
+"n": 1096,
+"set": "train",
+"id": "err_c87d11a5dcae9c7b_r72",
+"kind": "A"
+},
+{
+"n": 1097,
+"set": "train",
+"id": "err_dacd22d62be9d106_r18_19",
+"kind": "A"
+},
+{
+"n": 1098,
+"set": "train",
+"id": "err_eb5fc837d3ae3d68_r16",
+"kind": "A"
+},
+{
+"n": 1099,
+"set": "train",
+"id": "fp_c01",
+"kind": "A"
+},
+{
+"n": 1100,
+"set": "train",
+"id": "fp_c02",
+"kind": "A"
+},
+{
+"n": 1101,
+"set": "train",
+"id": "fp_c04",
+"kind": "A"
+},
+{
+"n": 1102,
+"set": "train",
+"id": "fp_c06",
+"kind": "A"
+},
+{
+"n": 1103,
+"set": "train",
+"id": "fp_c07",
+"kind": "A"
+},
+{
+"n": 1104,
+"set": "train",
+"id": "fp_c08",
+"kind": "A"
+},
+{
+"n": 1105,
+"set": "train",
+"id": "fp_c10",
+"kind": "A"
+},
+{
+"n": 1106,
+"set": "train",
+"id": "fp_c11",
+"kind": "A"
+},
+{
+"n": 1107,
+"set": "train",
+"id": "fp_c12",
+"kind": "A"
+},
+{
+"n": 1108,
+"set": "train",
+"id": "fp_c13",
+"kind": "A"
+},
+{
+"n": 1109,
+"set": "train",
+"id": "fp_c14",
+"kind": "A"
+},
+{
+"n": 1110,
+"set": "train",
+"id": "fp_c18",
+"kind": "A"
+},
+{
+"n": 1111,
+"set": "train",
+"id": "fp_c21",
+"kind": "A"
+},
+{
+"n": 1112,
+"set": "train",
+"id": "fp_c22",
+"kind": "A"
+},
+{
+"n": 1113,
+"set": "train",
+"id": "fp_c25",
+"kind": "A"
+},
+{
+"n": 1114,
+"set": "train",
+"id": "fp_c27",
+"kind": "A"
+},
+{
+"n": 1115,
+"set": "train",
+"id": "fp_c28",
+"kind": "A"
+},
+{
+"n": 1116,
+"set": "train",
+"id": "fp_c29",
+"kind": "A"
+},
+{
+"n": 1117,
+"set": "train",
+"id": "synth_S002_E",
+"kind": "A"
+},
+{
+"n": 1118,
+"set": "train",
+"id": "synth_S002_N",
+"kind": "A"
+},
+{
+"n": 1119,
+"set": "train",
+"id": "synth_S003_E",
+"kind": "A"
+},
+{
+"n": 1120,
+"set": "train",
+"id": "synth_S003_N",
+"kind": "A"
+},
+{
+"n": 1121,
+"set": "train",
+"id": "synth_S005_E",
+"kind": "A"
+},
+{
+"n": 1122,
+"set": "train",
+"id": "synth_S005_N",
+"kind": "A"
+},
+{
+"n": 1123,
+"set": "train",
+"id": "synth_S008_E",
+"kind": "A"
+},
+{
+"n": 1124,
+"set": "train",
+"id": "synth_S008_N",
+"kind": "A"
+},
+{
+"n": 1125,
+"set": "train",
+"id": "synth_S009_E",
+"kind": "A"
+},
+{
+"n": 1126,
+"set": "train",
+"id": "synth_S009_N",
+"kind": "A"
+},
+{
+"n": 1127,
+"set": "train",
+"id": "synth_S010_E",
+"kind": "A"
+},
+{
+"n": 1128,
+"set": "train",
+"id": "synth_S010_N",
+"kind": "A"
+},
+{
+"n": 1129,
+"set": "train",
+"id": "synth_S012_E",
+"kind": "A"
+},
+{
+"n": 1130,
+"set": "train",
+"id": "synth_S012_N",
+"kind": "A"
+},
+{
+"n": 1131,
+"set": "train",
+"id": "synth_S015_E",
+"kind": "A"
+},
+{
+"n": 1132,
+"set": "train",
+"id": "synth_S015_N",
+"kind": "A"
+},
+{
+"n": 1133,
+"set": "train",
+"id": "synth_S016_E",
+"kind": "A"
+},
+{
+"n": 1134,
+"set": "train",
+"id": "synth_S016_N",
+"kind": "A"
+},
+{
+"n": 1135,
+"set": "train",
+"id": "synth_S017_E",
+"kind": "A"
+},
+{
+"n": 1136,
+"set": "train",
+"id": "synth_S018_E",
+"kind": "A"
+},
+{
+"n": 1137,
+"set": "train",
+"id": "synth_S018_N",
+"kind": "A"
+},
+{
+"n": 1138,
+"set": "train",
+"id": "synth_S019_E",
+"kind": "A"
+},
+{
+"n": 1139,
+"set": "train",
+"id": "synth_S019_N",
+"kind": "A"
+},
+{
+"n": 1140,
+"set": "train",
+"id": "synth_S020_E",
+"kind": "A"
+},
+{
+"n": 1141,
+"set": "train",
+"id": "synth_S021_E",
+"kind": "A"
+},
+{
+"n": 1142,
+"set": "train",
+"id": "synth_S021_N",
+"kind": "A"
+},
+{
+"n": 1143,
+"set": "train",
+"id": "synth_S026_E",
+"kind": "A"
+},
+{
+"n": 1144,
+"set": "train",
+"id": "synth_S028_N",
+"kind": "A"
+},
+{
+"n": 1145,
+"set": "train",
+"id": "synth_S032_E",
+"kind": "A"
+},
+{
+"n": 1146,
+"set": "train",
+"id": "synth_S032_N",
+"kind": "A"
+},
+{
+"n": 1147,
+"set": "train",
+"id": "synth_S033_E",
+"kind": "A"
+},
+{
+"n": 1148,
+"set": "train",
+"id": "synth_S033_N",
+"kind": "A"
+},
+{
+"n": 1149,
+"set": "train",
+"id": "synth_S034_E",
+"kind": "A"
+},
+{
+"n": 1150,
+"set": "train",
+"id": "synth_S034_N",
+"kind": "A"
+},
+{
+"n": 1151,
+"set": "train",
+"id": "synth_S035_E",
+"kind": "A"
+},
+{
+"n": 1152,
+"set": "train",
+"id": "synth_S035_N",
+"kind": "A"
+},
+{
+"n": 1153,
+"set": "train",
+"id": "synth_S037_E",
+"kind": "A"
+},
+{
+"n": 1154,
+"set": "train",
+"id": "synth_S038_E",
+"kind": "A"
+},
+{
+"n": 1155,
+"set": "train",
+"id": "synth_S038_N",
+"kind": "A"
+},
+{
+"n": 1156,
+"set": "train",
+"id": "synth_S039_E",
+"kind": "A"
+},
+{
+"n": 1157,
+"set": "train",
+"id": "synth_S039_N",
+"kind": "A"
+},
+{
+"n": 1158,
+"set": "train",
+"id": "synth_S040_E",
+"kind": "A"
+},
+{
+"n": 1159,
+"set": "train",
+"id": "synth_S040_N",
+"kind": "A"
+},
+{
+"n": 1160,
+"set": "train",
+"id": "synth_S042_E",
+"kind": "A"
+},
+{
+"n": 1161,
+"set": "train",
+"id": "synth_S042_N",
+"kind": "A"
+},
+{
+"n": 1162,
+"set": "train",
+"id": "synth_S043_E",
+"kind": "A"
+},
+{
+"n": 1163,
+"set": "train",
+"id": "synth_S043_N",
+"kind": "A"
+},
+{
+"n": 1164,
+"set": "train",
+"id": "synth_S045_E",
+"kind": "A"
+},
+{
+"n": 1165,
+"set": "train",
+"id": "synth_S045_N",
+"kind": "A"
+},
+{
+"n": 1166,
+"set": "train",
+"id": "synth_S048_E",
+"kind": "A"
+},
+{
+"n": 1167,
+"set": "train",
+"id": "synth_S048_N",
+"kind": "A"
+},
+{
+"n": 1168,
+"set": "train",
+"id": "synth_S049_E",
+"kind": "A"
+},
+{
+"n": 1169,
+"set": "train",
+"id": "synth_S049_N",
+"kind": "A"
+},
+{
+"n": 1170,
+"set": "train",
+"id": "synth_S050_E",
+"kind": "A"
+},
+{
+"n": 1171,
+"set": "train",
+"id": "synth_S050_N",
+"kind": "A"
+},
+{
+"n": 1172,
+"set": "train",
+"id": "synth_S055_E",
+"kind": "A"
+},
+{
+"n": 1173,
+"set": "train",
+"id": "synth_S056_E",
+"kind": "A"
+},
+{
+"n": 1174,
+"set": "train",
+"id": "synth_S056_N",
+"kind": "A"
+},
+{
+"n": 1175,
+"set": "train",
+"id": "synth_S057_E",
+"kind": "A"
+},
+{
+"n": 1176,
+"set": "train",
+"id": "synth_S057_N",
+"kind": "A"
+},
+{
+"n": 1177,
+"set": "train",
+"id": "synth_S058_E",
+"kind": "A"
+},
+{
+"n": 1178,
+"set": "train",
+"id": "synth_S058_N",
+"kind": "A"
+},
+{
+"n": 1179,
+"set": "train",
+"id": "synth_S059_E",
+"kind": "A"
+},
+{
+"n": 1180,
+"set": "train",
+"id": "synth_S059_N",
+"kind": "A"
+},
+{
+"n": 1181,
+"set": "train",
+"id": "synth_S060_E",
+"kind": "A"
+},
+{
+"n": 1182,
+"set": "train",
+"id": "synth_S060_N",
+"kind": "A"
+},
+{
+"n": 1183,
+"set": "train",
+"id": "synth_S061_E",
+"kind": "A"
+},
+{
+"n": 1184,
+"set": "train",
+"id": "synth_S061_N",
+"kind": "A"
+},
+{
+"n": 1185,
+"set": "train",
+"id": "synth_S064_E",
+"kind": "A"
+},
+{
+"n": 1186,
+"set": "train",
+"id": "synth_S064_N",
+"kind": "A"
+},
+{
+"n": 1187,
+"set": "train",
+"id": "synth_S065_E",
+"kind": "A"
+},
+{
+"n": 1188,
+"set": "train",
+"id": "synth_S065_N",
+"kind": "A"
+},
+{
+"n": 1189,
+"set": "train",
+"id": "synth_S067_E",
+"kind": "A"
+},
+{
+"n": 1190,
+"set": "train",
+"id": "synth_S067_N",
+"kind": "A"
+},
+{
+"n": 1191,
+"set": "train",
+"id": "synth_S068_E",
+"kind": "A"
+},
+{
+"n": 1192,
+"set": "train",
+"id": "synth_S068_N",
+"kind": "A"
+},
+{
+"n": 1193,
+"set": "train",
+"id": "synth_S069_N",
+"kind": "A"
+},
+{
+"n": 1194,
+"set": "train",
+"id": "synth_S070_E",
+"kind": "A"
+},
+{
+"n": 1195,
+"set": "train",
+"id": "synth_S070_N",
+"kind": "A"
+},
+{
+"n": 1196,
+"set": "train",
+"id": "synth_S071_E",
+"kind": "A"
+},
+{
+"n": 1197,
+"set": "train",
+"id": "synth_S071_N",
+"kind": "A"
+},
+{
+"n": 1198,
+"set": "train",
+"id": "synth_S072_E",
+"kind": "A"
+},
+{
+"n": 1199,
+"set": "train",
+"id": "synth_S073_E",
+"kind": "A"
+},
+{
+"n": 1200,
+"set": "train",
+"id": "synth_S073_N",
+"kind": "A"
+},
+{
+"n": 1201,
+"set": "train",
+"id": "synth_S074_E",
+"kind": "A"
+},
+{
+"n": 1202,
+"set": "train",
+"id": "synth_S074_N",
+"kind": "A"
+},
+{
+"n": 1203,
+"set": "train",
+"id": "synth_S077_E",
+"kind": "A"
+},
+{
+"n": 1204,
+"set": "train",
+"id": "synth_S077_N",
+"kind": "A"
+},
+{
+"n": 1205,
+"set": "train",
+"id": "synth_S078_E",
+"kind": "A"
+},
+{
+"n": 1206,
+"set": "train",
+"id": "synth_S079_E",
+"kind": "A"
+},
+{
+"n": 1207,
+"set": "train",
+"id": "synth_S079_N",
+"kind": "A"
+},
+{
+"n": 1208,
+"set": "train",
+"id": "synth_S081_E",
+"kind": "A"
+},
+{
+"n": 1209,
+"set": "train",
+"id": "synth_S081_N",
+"kind": "A"
+},
+{
+"n": 1210,
+"set": "train",
+"id": "synth_S082_E",
+"kind": "A"
+},
+{
+"n": 1211,
+"set": "train",
+"id": "synth_S082_N",
+"kind": "A"
+},
+{
+"n": 1212,
+"set": "train",
+"id": "synth_S083_E",
+"kind": "A"
+},
+{
+"n": 1213,
+"set": "train",
+"id": "synth_S083_N",
+"kind": "A"
+},
+{
+"n": 1214,
+"set": "train",
+"id": "synth_S084_E",
+"kind": "A"
+},
+{
+"n": 1215,
+"set": "train",
+"id": "synth_S084_N",
+"kind": "A"
+},
+{
+"n": 1216,
+"set": "train",
+"id": "synth_S086_E",
+"kind": "A"
+},
+{
+"n": 1217,
+"set": "train",
+"id": "synth_S086_N",
+"kind": "A"
+},
+{
+"n": 1218,
+"set": "train",
+"id": "synth_S087_E",
+"kind": "A"
+},
+{
+"n": 1219,
+"set": "train",
+"id": "synth_S087_N",
+"kind": "A"
+},
+{
+"n": 1220,
+"set": "train",
+"id": "synth_S088_E",
+"kind": "A"
+},
+{
+"n": 1221,
+"set": "train",
+"id": "synth_S089_E",
+"kind": "A"
+},
+{
+"n": 1222,
+"set": "train",
+"id": "synth_S089_N",
+"kind": "A"
+},
+{
+"n": 1223,
+"set": "train",
+"id": "synth_S090_E",
+"kind": "A"
+},
+{
+"n": 1224,
+"set": "train",
+"id": "synth_S090_N",
+"kind": "A"
+},
+{
+"n": 1225,
+"set": "train",
+"id": "synth_S091_E",
+"kind": "A"
+},
+{
+"n": 1226,
+"set": "train",
+"id": "synth_S091_N",
+"kind": "A"
+},
+{
+"n": 1227,
+"set": "train",
+"id": "synth_S092_E",
+"kind": "A"
+},
+{
+"n": 1228,
+"set": "train",
+"id": "synth_S092_N",
+"kind": "A"
+},
+{
+"n": 1229,
+"set": "train",
+"id": "synth_S093_E",
+"kind": "A"
+},
+{
+"n": 1230,
+"set": "train",
+"id": "synth_S093_N",
+"kind": "A"
+},
+{
+"n": 1231,
+"set": "train",
+"id": "synth_S095_E",
+"kind": "A"
+},
+{
+"n": 1232,
+"set": "train",
+"id": "synth_S095_N",
+"kind": "A"
+},
+{
+"n": 1233,
+"set": "train",
+"id": "synth_S096_N",
+"kind": "A"
+},
+{
+"n": 1234,
+"set": "train",
+"id": "synth_S097_E",
+"kind": "A"
+},
+{
+"n": 1235,
+"set": "train",
+"id": "synth_S097_N",
+"kind": "A"
+},
+{
+"n": 1236,
+"set": "train",
+"id": "synth_S098_N",
+"kind": "A"
+},
+{
+"n": 1237,
+"set": "train",
+"id": "synth_S100_E",
+"kind": "A"
+},
+{
+"n": 1238,
+"set": "train",
+"id": "synth_S100_N",
+"kind": "A"
+},
+{
+"n": 1239,
+"set": "train",
+"id": "synth_S101_E",
+"kind": "A"
+},
+{
+"n": 1240,
+"set": "train",
+"id": "synth_S101_N",
+"kind": "A"
+},
+{
+"n": 1241,
+"set": "train",
+"id": "synth_S102_E",
+"kind": "A"
+},
+{
+"n": 1242,
+"set": "train",
+"id": "synth_S102_N",
+"kind": "A"
+},
+{
+"n": 1243,
+"set": "train",
+"id": "synth_S103_E",
+"kind": "A"
+},
+{
+"n": 1244,
+"set": "train",
+"id": "synth_S103_N",
+"kind": "A"
+},
+{
+"n": 1245,
+"set": "train",
+"id": "synth_S104_E",
+"kind": "A"
+},
+{
+"n": 1246,
+"set": "train",
+"id": "synth_S104_N",
+"kind": "A"
+},
+{
+"n": 1247,
+"set": "train",
+"id": "synth_S106_E",
+"kind": "A"
+},
+{
+"n": 1248,
+"set": "train",
+"id": "synth_S107_E",
+"kind": "A"
+},
+{
+"n": 1249,
+"set": "train",
+"id": "synth_S107_N",
+"kind": "A"
+},
+{
+"n": 1250,
+"set": "train",
+"id": "synth_S108_E",
+"kind": "A"
+},
+{
+"n": 1251,
+"set": "train",
+"id": "synth_S108_N",
+"kind": "A"
+},
+{
+"n": 1252,
+"set": "train",
+"id": "synth_S110_E",
+"kind": "A"
+},
+{
+"n": 1253,
+"set": "train",
+"id": "synth_S110_N",
+"kind": "A"
+},
+{
+"n": 1254,
+"set": "train",
+"id": "synth_S111_N",
+"kind": "A"
+},
+{
+"n": 1255,
+"set": "train",
+"id": "synth_S112_E",
+"kind": "A"
+},
+{
+"n": 1256,
+"set": "train",
+"id": "synth_S112_N",
+"kind": "A"
+},
+{
+"n": 1257,
+"set": "train",
+"id": "synth_S113_E",
+"kind": "A"
+},
+{
+"n": 1258,
+"set": "train",
+"id": "synth_S113_N",
+"kind": "A"
+},
+{
+"n": 1259,
+"set": "train",
+"id": "synth_S115_N",
+"kind": "A"
+},
+{
+"n": 1260,
+"set": "train",
+"id": "synth_S116_N",
+"kind": "A"
+},
+{
+"n": 1261,
+"set": "train",
+"id": "synth_S117_E",
+"kind": "A"
+},
+{
+"n": 1262,
+"set": "train",
+"id": "synth_S117_N",
+"kind": "A"
+},
+{
+"n": 1263,
+"set": "train",
+"id": "synth_S118_E",
+"kind": "A"
+},
+{
+"n": 1264,
+"set": "train",
+"id": "synth_S118_N",
+"kind": "A"
+},
+{
+"n": 1265,
+"set": "train",
+"id": "synth_S119_E",
+"kind": "A"
+},
+{
+"n": 1266,
+"set": "train",
+"id": "synth_S119_N",
+"kind": "A"
+},
+{
+"n": 1267,
+"set": "train",
+"id": "synth_S120_E",
+"kind": "A"
+},
+{
+"n": 1268,
+"set": "train",
+"id": "synth_S120_N",
+"kind": "A"
+},
+{
+"n": 1269,
+"set": "train",
+"id": "synth_S122_E",
+"kind": "A"
+},
+{
+"n": 1270,
+"set": "train",
+"id": "synth_S122_N",
+"kind": "A"
+},
+{
+"n": 1271,
+"set": "train",
+"id": "synth_S123_E",
+"kind": "A"
+},
+{
+"n": 1272,
+"set": "train",
+"id": "synth_S124_E",
+"kind": "A"
+},
+{
+"n": 1273,
+"set": "train",
+"id": "synth_S124_N",
+"kind": "A"
+},
+{
+"n": 1274,
+"set": "train",
+"id": "synth_S125_E",
+"kind": "A"
+},
+{
+"n": 1275,
+"set": "train",
+"id": "synth_S125_N",
+"kind": "A"
+},
+{
+"n": 1276,
+"set": "train",
+"id": "synth_S129_E",
+"kind": "A"
+},
+{
+"n": 1277,
+"set": "train",
+"id": "synth_S129_N",
+"kind": "A"
+},
+{
+"n": 1278,
+"set": "train",
+"id": "synth_S131_E",
+"kind": "A"
+},
+{
+"n": 1279,
+"set": "train",
+"id": "synth_S131_N",
+"kind": "A"
+},
+{
+"n": 1280,
+"set": "train",
+"id": "synth_S132_E",
+"kind": "A"
+},
+{
+"n": 1281,
+"set": "train",
+"id": "synth_S132_N",
+"kind": "A"
+},
+{
+"n": 1282,
+"set": "train",
+"id": "synth_S134_E",
+"kind": "A"
+},
+{
+"n": 1283,
+"set": "train",
+"id": "synth_S134_N",
+"kind": "A"
+},
+{
+"n": 1284,
+"set": "train",
+"id": "synth_S135_N",
+"kind": "A"
+},
+{
+"n": 1285,
+"set": "train",
+"id": "synth_S136_E",
+"kind": "A"
+},
+{
+"n": 1286,
+"set": "train",
+"id": "synth_S136_N",
+"kind": "A"
+},
+{
+"n": 1287,
+"set": "train",
+"id": "synth_S137_E",
+"kind": "A"
+},
+{
+"n": 1288,
+"set": "train",
+"id": "synth_S137_N",
+"kind": "A"
+},
+{
+"n": 1289,
+"set": "train",
+"id": "synth_S138_E",
+"kind": "A"
+},
+{
+"n": 1290,
+"set": "train",
+"id": "synth_S138_N",
+"kind": "A"
+},
+{
+"n": 1291,
+"set": "train",
+"id": "synth_S139_E",
+"kind": "A"
+},
+{
+"n": 1292,
+"set": "train",
+"id": "synth_S139_N",
+"kind": "A"
+},
+{
+"n": 1293,
+"set": "train",
+"id": "synth_S140_E",
+"kind": "A"
+},
+{
+"n": 1294,
+"set": "train",
+"id": "synth_S140_N",
+"kind": "A"
+},
+{
+"n": 1295,
+"set": "train",
+"id": "synth_S141_E",
+"kind": "A"
+},
+{
+"n": 1296,
+"set": "train",
+"id": "synth_S141_N",
+"kind": "A"
+},
+{
+"n": 1297,
+"set": "train",
+"id": "synth_S142_E",
+"kind": "A"
+},
+{
+"n": 1298,
+"set": "train",
+"id": "synth_S142_N",
+"kind": "A"
+},
+{
+"n": 1299,
+"set": "train",
+"id": "synth_S143_E",
+"kind": "A"
+},
+{
+"n": 1300,
+"set": "train",
+"id": "synth_S143_N",
+"kind": "A"
+},
+{
+"n": 1301,
+"set": "train",
+"id": "synth_S144_E",
+"kind": "A"
+},
+{
+"n": 1302,
+"set": "train",
+"id": "synth_S144_N",
+"kind": "A"
+},
+{
+"n": 1303,
+"set": "train",
+"id": "synth_S145_E",
+"kind": "A"
+},
+{
+"n": 1304,
+"set": "train",
+"id": "synth_S145_N",
+"kind": "A"
+},
+{
+"n": 1305,
+"set": "train",
+"id": "synth_S146_N",
+"kind": "A"
+},
+{
+"n": 1306,
+"set": "train",
+"id": "synth_S147_E",
+"kind": "A"
+},
+{
+"n": 1307,
+"set": "train",
+"id": "synth_S147_N",
+"kind": "A"
+},
+{
+"n": 1308,
+"set": "train",
+"id": "synth_S150_E",
+"kind": "A"
+},
+{
+"n": 1309,
+"set": "train",
+"id": "synth_S150_N",
+"kind": "A"
+},
+{
+"n": 1310,
+"set": "train",
+"id": "synth_S155_E",
+"kind": "A"
+},
+{
+"n": 1311,
+"set": "train",
+"id": "synth_S155_N",
+"kind": "A"
+},
+{
+"n": 1312,
+"set": "train",
+"id": "synth_S156_E",
+"kind": "A"
+},
+{
+"n": 1313,
+"set": "train",
+"id": "synth_S156_N",
+"kind": "A"
+},
+{
+"n": 1314,
+"set": "train",
+"id": "synth_S158_E",
+"kind": "A"
+},
+{
+"n": 1315,
+"set": "train",
+"id": "synth_S158_N",
+"kind": "A"
+},
+{
+"n": 1316,
+"set": "train",
+"id": "synth_S160_E",
+"kind": "A"
+},
+{
+"n": 1317,
+"set": "train",
+"id": "synth_S160_N",
+"kind": "A"
+},
+{
+"n": 1318,
+"set": "train",
+"id": "synth_S162_N",
+"kind": "A"
+},
+{
+"n": 1319,
+"set": "train",
+"id": "synth_S163_E",
+"kind": "A"
+},
+{
+"n": 1320,
+"set": "train",
+"id": "synth_S163_N",
+"kind": "A"
+},
+{
+"n": 1321,
+"set": "train",
+"id": "synth_S164_E",
+"kind": "A"
+},
+{
+"n": 1322,
+"set": "train",
+"id": "synth_S164_N",
+"kind": "A"
+},
+{
+"n": 1323,
+"set": "train",
+"id": "synth_S166_E",
+"kind": "A"
+},
+{
+"n": 1324,
+"set": "train",
+"id": "synth_S166_N",
+"kind": "A"
+},
+{
+"n": 1325,
+"set": "train",
+"id": "synth_S167_E",
+"kind": "A"
+},
+{
+"n": 1326,
+"set": "train",
+"id": "synth_S167_N",
+"kind": "A"
+},
+{
+"n": 1327,
+"set": "train",
+"id": "synth_S168_E",
+"kind": "A"
+},
+{
+"n": 1328,
+"set": "train",
+"id": "synth_S168_N",
+"kind": "A"
+},
+{
+"n": 1329,
+"set": "train",
+"id": "synth_S169_E",
+"kind": "A"
+},
+{
+"n": 1330,
+"set": "train",
+"id": "synth_S169_N",
+"kind": "A"
+},
+{
+"n": 1331,
+"set": "train",
+"id": "synth_S172_E",
+"kind": "A"
+},
+{
+"n": 1332,
+"set": "train",
+"id": "synth_S172_N",
+"kind": "A"
+},
+{
+"n": 1333,
+"set": "train",
+"id": "synth_S173_E",
+"kind": "A"
+},
+{
+"n": 1334,
+"set": "train",
+"id": "synth_S173_N",
+"kind": "A"
+},
+{
+"n": 1335,
+"set": "train",
+"id": "synth_S175_E",
+"kind": "A"
+},
+{
+"n": 1336,
+"set": "train",
+"id": "synth_S175_N",
+"kind": "A"
+},
+{
+"n": 1337,
+"set": "train",
+"id": "synth_S176_E",
+"kind": "A"
+},
+{
+"n": 1338,
+"set": "train",
+"id": "synth_S176_N",
+"kind": "A"
+},
+{
+"n": 1339,
+"set": "train",
+"id": "synth_S177_N",
+"kind": "A"
+},
+{
+"n": 1340,
+"set": "train",
+"id": "synth_S178_E",
+"kind": "A"
+},
+{
+"n": 1341,
+"set": "train",
+"id": "synth_S178_N",
+"kind": "A"
+},
+{
+"n": 1342,
+"set": "train",
+"id": "synth_S179_E",
+"kind": "A"
+},
+{
+"n": 1343,
+"set": "train",
+"id": "synth_S179_N",
+"kind": "A"
+},
+{
+"n": 1344,
+"set": "train",
+"id": "synth_S180_E",
+"kind": "A"
+},
+{
+"n": 1345,
+"set": "train",
+"id": "synth_S180_N",
+"kind": "A"
+},
+{
+"n": 1346,
+"set": "train",
+"id": "synth_S181_E",
+"kind": "A"
+},
+{
+"n": 1347,
+"set": "train",
+"id": "synth_S181_N",
+"kind": "A"
+},
+{
+"n": 1348,
+"set": "train",
+"id": "synth_S182_E",
+"kind": "A"
+},
+{
+"n": 1349,
+"set": "train",
+"id": "synth_S182_N",
+"kind": "A"
+},
+{
+"n": 1350,
+"set": "train",
+"id": "synth_S183_E",
+"kind": "A"
+},
+{
+"n": 1351,
+"set": "train",
+"id": "synth_S183_N",
+"kind": "A"
+},
+{
+"n": 1352,
+"set": "train",
+"id": "synth_S185_E",
+"kind": "A"
+},
+{
+"n": 1353,
+"set": "train",
+"id": "synth_S185_N",
+"kind": "A"
+},
+{
+"n": 1354,
+"set": "train",
+"id": "synth_S186_E",
+"kind": "A"
+},
+{
+"n": 1355,
+"set": "train",
+"id": "synth_S186_N",
+"kind": "A"
+},
+{
+"n": 1356,
+"set": "train",
+"id": "synth_S187_E",
+"kind": "A"
+},
+{
+"n": 1357,
+"set": "train",
+"id": "synth_S187_N",
+"kind": "A"
+},
+{
+"n": 1358,
+"set": "train",
+"id": "synth_S191_E",
+"kind": "A"
+},
+{
+"n": 1359,
+"set": "train",
+"id": "synth_S191_N",
+"kind": "A"
+},
+{
+"n": 1360,
+"set": "train",
+"id": "synth_S192_E",
+"kind": "A"
+},
+{
+"n": 1361,
+"set": "train",
+"id": "synth_S192_N",
+"kind": "A"
+},
+{
+"n": 1362,
+"set": "train",
+"id": "synth_S193_E",
+"kind": "A"
+},
+{
+"n": 1363,
+"set": "train",
+"id": "synth_S193_N",
+"kind": "A"
+},
+{
+"n": 1364,
+"set": "train",
+"id": "synth_S194_E",
+"kind": "A"
+},
+{
+"n": 1365,
+"set": "train",
+"id": "synth_S194_N",
+"kind": "A"
+},
+{
+"n": 1366,
+"set": "train",
+"id": "synth_S196_E",
+"kind": "A"
+},
+{
+"n": 1367,
+"set": "train",
+"id": "synth_S196_N",
+"kind": "A"
+},
+{
+"n": 1368,
+"set": "train",
+"id": "synth_S197_E",
+"kind": "A"
+},
+{
+"n": 1369,
+"set": "train",
+"id": "synth_S197_N",
+"kind": "A"
+},
+{
+"n": 1370,
+"set": "train",
+"id": "synth_S198_E",
+"kind": "A"
+},
+{
+"n": 1371,
+"set": "train",
+"id": "synth_S198_N",
+"kind": "A"
+},
+{
+"n": 1372,
+"set": "train",
+"id": "synth_S199_E",
+"kind": "A"
+},
+{
+"n": 1373,
+"set": "train",
+"id": "synth_S199_N",
+"kind": "A"
+},
+{
+"n": 1374,
+"set": "train",
+"id": "synth_S201_E",
+"kind": "A"
+},
+{
+"n": 1375,
+"set": "train",
+"id": "synth_S201_N",
+"kind": "A"
+},
+{
+"n": 1376,
+"set": "train",
+"id": "synth_S204_E",
+"kind": "A"
+},
+{
+"n": 1377,
+"set": "train",
+"id": "synth_S204_N",
+"kind": "A"
+},
+{
+"n": 1378,
+"set": "train",
+"id": "synth_S206_E",
+"kind": "A"
+},
+{
+"n": 1379,
+"set": "train",
+"id": "synth_S206_N",
+"kind": "A"
+},
+{
+"n": 1380,
+"set": "train",
+"id": "synth_S208_E",
+"kind": "A"
+},
+{
+"n": 1381,
+"set": "train",
+"id": "synth_S208_N",
+"kind": "A"
+},
+{
+"n": 1382,
+"set": "train",
+"id": "synth_S209_E",
+"kind": "A"
+},
+{
+"n": 1383,
+"set": "train",
+"id": "synth_S209_N",
+"kind": "A"
+},
+{
+"n": 1384,
+"set": "train",
+"id": "synth_S211_E",
+"kind": "A"
+},
+{
+"n": 1385,
+"set": "train",
+"id": "synth_S211_N",
+"kind": "A"
+},
+{
+"n": 1386,
+"set": "train",
+"id": "synth_S212_E",
+"kind": "A"
+},
+{
+"n": 1387,
+"set": "train",
+"id": "synth_S212_N",
+"kind": "A"
+},
+{
+"n": 1388,
+"set": "train",
+"id": "synth_S213_E",
+"kind": "A"
+},
+{
+"n": 1389,
+"set": "train",
+"id": "synth_S213_N",
+"kind": "A"
+}
+]

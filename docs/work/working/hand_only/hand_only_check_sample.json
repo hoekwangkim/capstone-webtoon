@@ -1,0 +1,817 @@
+{
+ "seed": 20261202,
+ "question": "두 빨간 테두리 모두에서 대상 인물의 얼굴이 보이는가 (뒷모습·손만·몸만이면 「아님」)",
+ "n": 135,
+ "pairs": [
+  {
+   "id": "h001",
+   "set": "train",
+   "pair_id": "synth_S151_E",
+   "claude": "H"
+  },
+  {
+   "id": "h002",
+   "set": "train",
+   "pair_id": "synth_S200_E",
+   "claude": "H"
+  },
+  {
+   "id": "h003",
+   "set": "t44",
+   "pair_id": "error|89",
+   "claude": "H"
+  },
+  {
+   "id": "h004",
+   "set": "train",
+   "pair_id": "synth_S128_N",
+   "claude": "H"
+  },
+  {
+   "id": "h005",
+   "set": "train",
+   "pair_id": "fp_c28",
+   "claude": "B"
+  },
+  {
+   "id": "h006",
+   "set": "train",
+   "pair_id": "synth_S195_N",
+   "claude": "B"
+  },
+  {
+   "id": "h007",
+   "set": "hk",
+   "pair_id": "hk_ep144_nod",
+   "claude": "B"
+  },
+  {
+   "id": "h008",
+   "set": "t44",
+   "pair_id": "nodiff|n06",
+   "claude": "B"
+  },
+  {
+   "id": "h009",
+   "set": "train",
+   "pair_id": "synth_S207_E",
+   "claude": "H"
+  },
+  {
+   "id": "h010",
+   "set": "train",
+   "pair_id": "synth_S153_E",
+   "claude": "H"
+  },
+  {
+   "id": "h011",
+   "set": "train",
+   "pair_id": "synth_S210_N",
+   "claude": "H"
+  },
+  {
+   "id": "h012",
+   "set": "train",
+   "pair_id": "err_31ce0bef965b54fc_r114",
+   "claude": "F"
+  },
+  {
+   "id": "h013",
+   "set": "train",
+   "pair_id": "synth_S026_N",
+   "claude": "H"
+  },
+  {
+   "id": "h014",
+   "set": "train",
+   "pair_id": "err_bf123a068e30d18e_r78",
+   "claude": "B"
+  },
+  {
+   "id": "h015",
+   "set": "t44",
+   "pair_id": "nodiff|n12",
+   "claude": "F"
+  },
+  {
+   "id": "h016",
+   "set": "train",
+   "pair_id": "synth_S124_N",
+   "claude": "B"
+  },
+  {
+   "id": "h017",
+   "set": "train",
+   "pair_id": "synth_S182_N",
+   "claude": "B"
+  },
+  {
+   "id": "h018",
+   "set": "t44",
+   "pair_id": "error|94",
+   "claude": "F"
+  },
+  {
+   "id": "h019",
+   "set": "t44",
+   "pair_id": "error|91",
+   "claude": "H"
+  },
+  {
+   "id": "h020",
+   "set": "t44",
+   "pair_id": "nodiff|n15",
+   "claude": "B"
+  },
+  {
+   "id": "h021",
+   "set": "train",
+   "pair_id": "fp_c22",
+   "claude": "B"
+  },
+  {
+   "id": "h022",
+   "set": "train",
+   "pair_id": "synth_S091_N",
+   "claude": "F"
+  },
+  {
+   "id": "h023",
+   "set": "train",
+   "pair_id": "synth_S170_E",
+   "claude": "H"
+  },
+  {
+   "id": "h024",
+   "set": "t44",
+   "pair_id": "error|93",
+   "claude": "F"
+  },
+  {
+   "id": "h025",
+   "set": "t44",
+   "pair_id": "error|88",
+   "claude": "H"
+  },
+  {
+   "id": "h026",
+   "set": "train",
+   "pair_id": "synth_S063_N",
+   "claude": "H"
+  },
+  {
+   "id": "h027",
+   "set": "train",
+   "pair_id": "synth_S147_N",
+   "claude": "F"
+  },
+  {
+   "id": "h028",
+   "set": "train",
+   "pair_id": "synth_S128_E",
+   "claude": "H"
+  },
+  {
+   "id": "h029",
+   "set": "train",
+   "pair_id": "err_118f48be1401fe98_r40",
+   "claude": "B"
+  },
+  {
+   "id": "h030",
+   "set": "train",
+   "pair_id": "synth_S123_N",
+   "claude": "B"
+  },
+  {
+   "id": "h031",
+   "set": "t44",
+   "pair_id": "error|85",
+   "claude": "B"
+  },
+  {
+   "id": "h032",
+   "set": "hk",
+   "pair_id": "hk_ep132_nod",
+   "claude": "B"
+  },
+  {
+   "id": "h033",
+   "set": "train",
+   "pair_id": "synth_S116_N",
+   "claude": "B"
+  },
+  {
+   "id": "h034",
+   "set": "train",
+   "pair_id": "synth_S205_E",
+   "claude": "H"
+  },
+  {
+   "id": "h035",
+   "set": "train",
+   "pair_id": "synth_S006_N",
+   "claude": "H"
+  },
+  {
+   "id": "h036",
+   "set": "hk",
+   "pair_id": "hk_ep168_nod",
+   "claude": "B"
+  },
+  {
+   "id": "h037",
+   "set": "hk",
+   "pair_id": "hk_ep240_nod",
+   "claude": "F"
+  },
+  {
+   "id": "h038",
+   "set": "train",
+   "pair_id": "synth_S182_E",
+   "claude": "B"
+  },
+  {
+   "id": "h039",
+   "set": "train",
+   "pair_id": "err_64ef2a17eec4a936_r4",
+   "claude": "H"
+  },
+  {
+   "id": "h040",
+   "set": "train",
+   "pair_id": "synth_S207_N",
+   "claude": "H"
+  },
+  {
+   "id": "h041",
+   "set": "train",
+   "pair_id": "err_6625680611d49559_r55",
+   "claude": "B"
+  },
+  {
+   "id": "h042",
+   "set": "train",
+   "pair_id": "err_70bae0ba845c01a9_r33",
+   "claude": "B"
+  },
+  {
+   "id": "h043",
+   "set": "train",
+   "pair_id": "synth_S046_N",
+   "claude": "B"
+  },
+  {
+   "id": "h044",
+   "set": "t44",
+   "pair_id": "error|92",
+   "claude": "H"
+  },
+  {
+   "id": "h045",
+   "set": "train",
+   "pair_id": "synth_S170_N",
+   "claude": "H"
+  },
+  {
+   "id": "h046",
+   "set": "train",
+   "pair_id": "synth_S014_N",
+   "claude": "H"
+  },
+  {
+   "id": "h047",
+   "set": "hk",
+   "pair_id": "hk_ep068_syn",
+   "claude": "B"
+  },
+  {
+   "id": "h048",
+   "set": "train",
+   "pair_id": "synth_S174_N",
+   "claude": "H"
+  },
+  {
+   "id": "h049",
+   "set": "train",
+   "pair_id": "synth_S151_N",
+   "claude": "H"
+  },
+  {
+   "id": "h050",
+   "set": "train",
+   "pair_id": "synth_S152_E",
+   "claude": "H"
+  },
+  {
+   "id": "h051",
+   "set": "train",
+   "pair_id": "err_f9e2052504a9013f_r73_74",
+   "claude": "H"
+  },
+  {
+   "id": "h052",
+   "set": "t44",
+   "pair_id": "error|87",
+   "claude": "H"
+  },
+  {
+   "id": "h053",
+   "set": "train",
+   "pair_id": "synth_S008_E",
+   "claude": "F"
+  },
+  {
+   "id": "h054",
+   "set": "train",
+   "pair_id": "err_ff36b12a8e43969c_r67",
+   "claude": "H"
+  },
+  {
+   "id": "h055",
+   "set": "train",
+   "pair_id": "synth_S136_E",
+   "claude": "F"
+  },
+  {
+   "id": "h056",
+   "set": "t44",
+   "pair_id": "nodiff|n24",
+   "claude": "B"
+  },
+  {
+   "id": "h057",
+   "set": "train",
+   "pair_id": "synth_S174_E",
+   "claude": "H"
+  },
+  {
+   "id": "h058",
+   "set": "train",
+   "pair_id": "synth_S117_E",
+   "claude": "B"
+  },
+  {
+   "id": "h059",
+   "set": "train",
+   "pair_id": "synth_S094_N",
+   "claude": "B"
+  },
+  {
+   "id": "h060",
+   "set": "train",
+   "pair_id": "fp_c05",
+   "claude": "H"
+  },
+  {
+   "id": "h061",
+   "set": "train",
+   "pair_id": "synth_S153_N",
+   "claude": "H"
+  },
+  {
+   "id": "h062",
+   "set": "train",
+   "pair_id": "synth_S210_E",
+   "claude": "H"
+  },
+  {
+   "id": "h063",
+   "set": "train",
+   "pair_id": "synth_S195_E",
+   "claude": "B"
+  },
+  {
+   "id": "h064",
+   "set": "train",
+   "pair_id": "err_437bc670bc4375b8_r14",
+   "claude": "H"
+  },
+  {
+   "id": "h065",
+   "set": "train",
+   "pair_id": "synth_S117_N",
+   "claude": "B"
+  },
+  {
+   "id": "h066",
+   "set": "train",
+   "pair_id": "synth_S149_N",
+   "claude": "H"
+  },
+  {
+   "id": "h067",
+   "set": "train",
+   "pair_id": "synth_S006_E",
+   "claude": "H"
+  },
+  {
+   "id": "h068",
+   "set": "train",
+   "pair_id": "synth_S014_E",
+   "claude": "H"
+  },
+  {
+   "id": "h069",
+   "set": "train",
+   "pair_id": "synth_S110_E",
+   "claude": "F"
+  },
+  {
+   "id": "h070",
+   "set": "train",
+   "pair_id": "err_1bc8df81615aec41_r35",
+   "claude": "B"
+  },
+  {
+   "id": "h071",
+   "set": "train",
+   "pair_id": "synth_S203_N",
+   "claude": "B"
+  },
+  {
+   "id": "h072",
+   "set": "train",
+   "pair_id": "synth_S116_E",
+   "claude": "B"
+  },
+  {
+   "id": "h073",
+   "set": "train",
+   "pair_id": "err_bf123a068e30d18e_r77",
+   "claude": "H"
+  },
+  {
+   "id": "h074",
+   "set": "train",
+   "pair_id": "synth_S105_E",
+   "claude": "B"
+  },
+  {
+   "id": "h075",
+   "set": "hk",
+   "pair_id": "hk_ep156_syn",
+   "claude": "F"
+  },
+  {
+   "id": "h076",
+   "set": "t44",
+   "pair_id": "nodiff|n14",
+   "claude": "B"
+  },
+  {
+   "id": "h077",
+   "set": "train",
+   "pair_id": "err_3442f64b7ff9a32e_r25",
+   "claude": "F"
+  },
+  {
+   "id": "h078",
+   "set": "train",
+   "pair_id": "err_6625680611d49559_r52",
+   "claude": "B"
+  },
+  {
+   "id": "h079",
+   "set": "t44",
+   "pair_id": "error|84",
+   "claude": "F"
+  },
+  {
+   "id": "h080",
+   "set": "train",
+   "pair_id": "err_a144b23eb9a6cf25_r17",
+   "claude": "H"
+  },
+  {
+   "id": "h081",
+   "set": "train",
+   "pair_id": "err_d6b57683fec98850_r68",
+   "claude": "H"
+  },
+  {
+   "id": "h082",
+   "set": "train",
+   "pair_id": "synth_S094_E",
+   "claude": "B"
+  },
+  {
+   "id": "h083",
+   "set": "train",
+   "pair_id": "synth_S185_E",
+   "claude": "F"
+  },
+  {
+   "id": "h084",
+   "set": "train",
+   "pair_id": "synth_S189_E",
+   "claude": "F"
+  },
+  {
+   "id": "h085",
+   "set": "train",
+   "pair_id": "synth_S149_E",
+   "claude": "H"
+  },
+  {
+   "id": "h086",
+   "set": "hk",
+   "pair_id": "hk_ep120_syn",
+   "claude": "H"
+  },
+  {
+   "id": "h087",
+   "set": "train",
+   "pair_id": "synth_S165_E",
+   "claude": "H"
+  },
+  {
+   "id": "h088",
+   "set": "train",
+   "pair_id": "synth_S039_E",
+   "claude": "B"
+  },
+  {
+   "id": "h089",
+   "set": "train",
+   "pair_id": "err_922ad79147e6e210_r10",
+   "claude": "B"
+  },
+  {
+   "id": "h090",
+   "set": "t44",
+   "pair_id": "nodiff|n51",
+   "claude": "B"
+  },
+  {
+   "id": "h091",
+   "set": "train",
+   "pair_id": "synth_S041_E",
+   "claude": "H"
+  },
+  {
+   "id": "h092",
+   "set": "train",
+   "pair_id": "synth_S026_E",
+   "claude": "H"
+  },
+  {
+   "id": "h093",
+   "set": "train",
+   "pair_id": "synth_S154_N",
+   "claude": "H"
+  },
+  {
+   "id": "h094",
+   "set": "t44",
+   "pair_id": "nodiff|n01",
+   "claude": "B"
+  },
+  {
+   "id": "h095",
+   "set": "train",
+   "pair_id": "synth_S211_N",
+   "claude": "H"
+  },
+  {
+   "id": "h096",
+   "set": "train",
+   "pair_id": "synth_S126_N",
+   "claude": "B"
+  },
+  {
+   "id": "h097",
+   "set": "train",
+   "pair_id": "synth_S123_E",
+   "claude": "B"
+  },
+  {
+   "id": "h098",
+   "set": "train",
+   "pair_id": "synth_S041_N",
+   "claude": "H"
+  },
+  {
+   "id": "h099",
+   "set": "train",
+   "pair_id": "synth_S176_E",
+   "claude": "B"
+  },
+  {
+   "id": "h100",
+   "set": "t44",
+   "pair_id": "nodiff|n40",
+   "claude": "B"
+  },
+  {
+   "id": "h101",
+   "set": "train",
+   "pair_id": "err_4972997b2bf5aa4a_r42",
+   "claude": "H"
+  },
+  {
+   "id": "h102",
+   "set": "train",
+   "pair_id": "err_1bc8df81615aec41_r36",
+   "claude": "B"
+  },
+  {
+   "id": "h103",
+   "set": "train",
+   "pair_id": "fp_c30",
+   "claude": "B"
+  },
+  {
+   "id": "h104",
+   "set": "train",
+   "pair_id": "synth_S105_N",
+   "claude": "B"
+  },
+  {
+   "id": "h105",
+   "set": "train",
+   "pair_id": "synth_S104_N",
+   "claude": "F"
+  },
+  {
+   "id": "h106",
+   "set": "train",
+   "pair_id": "synth_S176_N",
+   "claude": "B"
+  },
+  {
+   "id": "h107",
+   "set": "train",
+   "pair_id": "synth_S163_E",
+   "claude": "H"
+  },
+  {
+   "id": "h108",
+   "set": "train",
+   "pair_id": "synth_S016_N",
+   "claude": "F"
+  },
+  {
+   "id": "h109",
+   "set": "train",
+   "pair_id": "synth_S039_N",
+   "claude": "B"
+  },
+  {
+   "id": "h110",
+   "set": "train",
+   "pair_id": "synth_S046_E",
+   "claude": "B"
+  },
+  {
+   "id": "h111",
+   "set": "train",
+   "pair_id": "err_ff36b12a8e43969c_r66",
+   "claude": "B"
+  },
+  {
+   "id": "h112",
+   "set": "train",
+   "pair_id": "synth_S126_E",
+   "claude": "B"
+  },
+  {
+   "id": "h113",
+   "set": "train",
+   "pair_id": "err_bfc78829580b2acb_r56",
+   "claude": "H"
+  },
+  {
+   "id": "h114",
+   "set": "train",
+   "pair_id": "synth_S165_N",
+   "claude": "H"
+  },
+  {
+   "id": "h115",
+   "set": "train",
+   "pair_id": "synth_S133_E",
+   "claude": "H"
+  },
+  {
+   "id": "h116",
+   "set": "train",
+   "pair_id": "synth_S146_E",
+   "claude": "F"
+  },
+  {
+   "id": "h117",
+   "set": "train",
+   "pair_id": "synth_S163_N",
+   "claude": "H"
+  },
+  {
+   "id": "h118",
+   "set": "train",
+   "pair_id": "synth_S205_N",
+   "claude": "H"
+  },
+  {
+   "id": "h119",
+   "set": "hk",
+   "pair_id": "hk_ep056_nod",
+   "claude": "B"
+  },
+  {
+   "id": "h120",
+   "set": "train",
+   "pair_id": "synth_S002_N",
+   "claude": "F"
+  },
+  {
+   "id": "h121",
+   "set": "train",
+   "pair_id": "synth_S203_E",
+   "claude": "B"
+  },
+  {
+   "id": "h122",
+   "set": "train",
+   "pair_id": "synth_S133_N",
+   "claude": "H"
+  },
+  {
+   "id": "h123",
+   "set": "train",
+   "pair_id": "err_6625680611d49559_r50",
+   "claude": "B"
+  },
+  {
+   "id": "h124",
+   "set": "train",
+   "pair_id": "synth_S152_N",
+   "claude": "H"
+  },
+  {
+   "id": "h125",
+   "set": "train",
+   "pair_id": "synth_S063_E",
+   "claude": "H"
+  },
+  {
+   "id": "h126",
+   "set": "train",
+   "pair_id": "synth_S200_N",
+   "claude": "H"
+  },
+  {
+   "id": "h127",
+   "set": "t44",
+   "pair_id": "error|83",
+   "claude": "B"
+  },
+  {
+   "id": "h128",
+   "set": "train",
+   "pair_id": "synth_S211_E",
+   "claude": "H"
+  },
+  {
+   "id": "h129",
+   "set": "train",
+   "pair_id": "synth_S154_E",
+   "claude": "H"
+  },
+  {
+   "id": "h130",
+   "set": "train",
+   "pair_id": "synth_S124_E",
+   "claude": "B"
+  },
+  {
+   "id": "h131",
+   "set": "train",
+   "pair_id": "synth_S081_N",
+   "claude": "F"
+  },
+  {
+   "id": "h132",
+   "set": "train",
+   "pair_id": "fp_c10",
+   "claude": "B"
+  },
+  {
+   "id": "h133",
+   "set": "t44",
+   "pair_id": "error|86",
+   "claude": "H"
+  },
+  {
+   "id": "h134",
+   "set": "hk",
+   "pair_id": "hk_ep240_syn",
+   "claude": "B"
+  },
+  {
+   "id": "h135",
+   "set": "train",
+   "pair_id": "err_70bae0ba845c01a9_r30_31_32",
+   "claude": "B"
+  }
+ ]
+}

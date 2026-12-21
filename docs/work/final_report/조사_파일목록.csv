@@ -1,0 +1,854 @@
+﻿파일,상태,비고
+docs/work/working/task_22_claude_handoff_2026-11-28.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_claude_handoff_2026-11-29.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_claude_prompt.txt,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_claude_prompt_2026-11-29.txt,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage1.md,전문 읽음,일부는 뒤에서 줄 번호로 다시 확인
+docs/work/working/task_22_stage1_json1.md,전문 읽음,일부는 뒤에서 줄 번호로 다시 확인
+docs/work/working/task_22_stage2.md,전문 읽음,일부는 뒤에서 줄 번호로 다시 확인
+docs/work/working/task_22_stage2_sft_v1.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(SHA-256 줄 제외)
+docs/work/working/task_22_stage2_v2.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(SHA-256 줄 제외)
+docs/work/working/task_22_stage3_attempt.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(SHA-256 줄 제외)
+docs/work/working/task_22_stage3_bias_analysis.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(SHA-256 줄 제외)
+docs/work/working/task_22_stage3_candidate_review.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_class_balanced_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_class_threshold_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_data_brief.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_experiment_history.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_input_crop_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_longtrain_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_lr_verifier_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_overfit12_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(SHA-256 줄 제외)
+docs/work/working/task_22_stage3_sheet70_lr_threshold_check.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet70_threshold.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet_context_cause_analysis.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet_context_preparation.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet_context_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet_overfit12_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet_prompt_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet_sft_preparation.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_sheet_train70_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_side_label_search.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_synth_data_audit.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_synth_train_a100_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_synth_train_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_threshold_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_validation_fp_analysis.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage3_weighted_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage4_t44_result.md,전문 읽음,일부는 뒤에서 줄 번호로 다시 확인
+docs/work/working/task_22_stage4_t44_sheet_candidates.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage4_t44_test_plan.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage5_eval2_conditions.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage5_result.md,전문 읽음,일부는 뒤에서 줄 번호로 다시 확인
+docs/work/working/task_22_stage6_hk_conditions.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage6_result.md,전문 읽음,일부는 뒤에서 줄 번호로 다시 확인
+docs/work/working/task_22_stage6_var_conditions.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage7_4_제작결과.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage7_4_제작안내.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_stage7_result.md,전문 읽음,일부는 뒤에서 줄 번호로 다시 확인
+docs/work/working/task_22_stage8_result.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task_22_synthetic_intake_2026-11-28.md,스크립트로 요약,숫자가 있는 줄만 추려 읽음(hash·외부 링크 목록·unit test 줄 제외)
+docs/work/working/task22/.gitignore,건너뜀,cache·설정 파일
+docs/work/working/task22/answer_schema.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/answer_schema_b.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/apply_class_threshold.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/apply_normal_confirmation.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/apply_synth_user_confirmation.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/audit_girl_v1.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/audit_synth_v1.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/b_side_core.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/b_side_labels_human_2026-11-29.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/b_side_targets_v1.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/b_side_targets_v2.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/baseline_cell.txt,전문 읽음,
+docs/work/working/task22/build_b_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_blind_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_e2e_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_hk_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_sft_inputs.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_sheet_synth_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_synth_sft.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_t44_eval_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_t44_v2_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_training_manifest.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/build_val_v2.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/check_74_pairs.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/class_balanced_loss.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/class_threshold_policy.json,전문 읽음,
+docs/work/working/task22/decision_weighted_loss.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/diagnose_lora_bias.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/diagnose_lora_field_loss.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/evaluate.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/f2_from_scores.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/fp_full_scope_confirmation_2026-11-27.json,전문 읽음,
+docs/work/working/task22/half_lr_drop_ids.json,전문 읽음,
+docs/work/working/task22/hk_lr_manual_picks.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/identity_5cases_human_2026-11-30.json,전문 읽음,
+docs/work/working/task22/input_crop.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/judge_v4.txt,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/judge_v4_b.txt,건너뜀,prompt 사본 등 열지 않음
+docs/work/working/task22/longtrain_metrics.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/lora_experiment_core.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/lr_verifier.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/lr_verifier_prompt.txt,건너뜀,prompt 사본 등 열지 않음
+docs/work/working/task22/make_bundle.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/make_e2e_rationale_check.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/make_identity_check.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/make_t44_rationale_check.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/normal_review_template.html,스크립트로 요약,tag를 뺀 본문의 끝부분만 확인. 성능 수치 없음
+docs/work/working/task22/output_protocol.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/overfit_subset.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/positive_target_assignments_v1.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/prepare_b_train_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_eval2_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_input_crop.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_seed3_hk_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_stage7_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_stage8_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_stage8b_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_t44_eval_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_val2_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/prepare_var_launch.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_baseline.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_e2e_base.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_input_crop.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_lora_balanced.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_lora_experiment.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_lora_longtrain.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_lora_weighted.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_lr_verifier.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_overfit12.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_sheet70_threshold.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_sheet_context.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_sheet_context_a10040.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_sheet_context_gpu_control.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_sheet_overfit12.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_sheet_prompt.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_sheet_train70.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_synth_train.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_synth_train_b.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_synth_train_var.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_t44_eval_v2.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_t44_lora_eval.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/run_threshold.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/score_blind.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/score_e2e.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/score_hk.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/score_t44_lora.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/score_val_v2.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/score_validation_local.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/select_half_real_lr.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/sft_dataset.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/sheet_context.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/sheet_overfit_subset.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/sheet_sft_core.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/stage7_4_review_human_2026-12-01.json,전문 읽음,
+docs/work/working/task22/stage7_4_기록_양식.csv,전문 읽음,
+docs/work/working/task22/synth_box_assignments_girl_v1.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/synth_box_assignments_v1.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/synth_box_assignments_v2.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/synth_box_assignments_val_v2.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/synth_side_labels_girl_2026-11-30.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/synth_side_labels_others_2026-11-30.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/t44_rationale_check_template.html,스크립트로 요약,tag를 뺀 본문의 끝부분만 확인. 성능 수치 없음
+docs/work/working/task22/test_class_balanced_loss.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_class_threshold.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_decision_weighted_loss.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_evaluate.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_input_crop.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_longtrain_metrics.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_lora_experiment.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_lr_verifier.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_normal_confirmation.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_output_protocol.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_overfit_subset.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_sft_inputs.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_sheet_context.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_sheet_overfit.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_sheet_sft_core.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_threshold_diagnostic.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/test_training_manifest.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/threshold_diagnostic.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/verify_h100_json1.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/verify_json1.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/verify_sft_inputs.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/재개_프롬프트.txt,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/research_notes/웹툰 작화 오류 검출 적용 연구/alternative_pipelines.md,스크립트로 요약,숫자가 있는 줄의 앞부분만 훑음. 줄 뒤쪽과 파일 뒤쪽 일부는 읽지 않음
+docs/work/working/task22/research_notes/웹툰 작화 오류 검출 적용 연구/difference_and_left_right.md,스크립트로 요약,숫자가 있는 줄의 앞부분만 훑음. 줄 뒤쪽과 파일 뒤쪽 일부는 읽지 않음
+docs/work/working/task22/research_notes/웹툰 작화 오류 검출 적용 연구/small_test_set_evaluation.md,스크립트로 요약,숫자가 있는 줄의 앞부분만 훑음. 줄 뒤쪽과 파일 뒤쪽 일부는 읽지 않음
+docs/work/working/task22/research_notes/웹툰 작화 오류 검출 적용 연구/synthetic_vs_real_small_data.md,스크립트로 요약,숫자가 있는 줄의 앞부분만 훑음. 줄 뒤쪽과 파일 뒤쪽 일부는 읽지 않음
+docs/work/working/task22/analysis/f2_t44_2026-12-01.md,전문 읽음,
+docs/work/working/task22/analysis/sheet70_lr_threshold_check.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/analysis/validation_fp_2026-11-27/case_predictions.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/analysis/validation_fp_2026-11-27/data_intake_template.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/analysis/validation_fp_2026-11-27/evidence.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/.pytest_cache/.gitignore,건너뜀,cache·설정 파일
+docs/work/working/task22/.pytest_cache/CACHEDIR.TAG,건너뜀,cache·설정 파일
+docs/work/working/task22/.pytest_cache/README.md,건너뜀,cache·설정 파일
+docs/work/working/task22/.pytest_cache/v/cache/lastfailed,건너뜀,cache·설정 파일
+docs/work/working/task22/.pytest_cache/v/cache/nodeids,건너뜀,cache·설정 파일
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/contract.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/launch_notes.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/paired_predictions.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/original_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/original_validation/input_audit.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/original_validation/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/original_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/crop_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/crop_validation/input_audit.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/crop_validation/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_crop25_e20_01/crop_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/execution.log,스크립트로 요약,tag를 뺀 본문의 끝부분만 확인. 성능 수치 없음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/launch_diagnosis.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/launch_field_loss.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/static_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/diagnose_lora_bias.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_base.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_epoch1.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_epoch2.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_epoch3.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/probe_manifest.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_matched_precision/diagnose_lora_field_loss.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_matched_precision/field_loss_base.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_matched_precision/field_loss_epoch1.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_matched_precision/field_loss_epoch2.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_matched_precision/field_loss_epoch3.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/field_loss_matched_precision/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/validation_epoch1/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/validation_epoch1/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/validation_epoch1/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/train_probe_epoch3/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/train_probe_epoch3/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/train_probe_epoch3/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/same_reference_base/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/same_reference_base/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/same_reference_base/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/same_reference_epoch3/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/same_reference_epoch3/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/same_reference_epoch3/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/validation_epoch2/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/validation_epoch2/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/diagnosis_bias_v1_01/gpu_run/validation_epoch2/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/comparison.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/decision_weight_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/epoch_metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/loss_mask_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/paired_predictions.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/paired_predictions.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/training_steps.jsonl,스크립트로 요약,줄 수·시간·GPU peak·loss 집계(같은 run의 로컬 사본 기준)
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/base_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/base_validation/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/base_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/lora_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/lora_validation/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/lora_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/same_reference_control/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/same_reference_control/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_01/same_reference_control/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/decision_weight_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch_metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/generation_metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/loss_mask_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/paired_predictions.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/paired_predictions.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/training_steps.jsonl,스크립트로 요약,줄 수·시간·GPU peak·loss 집계(같은 run의 로컬 사본 기준)
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch10_train/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch10_train/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch10_train/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch10_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch10_validation/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch10_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch03_train/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch03_train/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch03_train/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/reference_train/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/reference_train/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/reference_train/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch03_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch03_validation/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch03_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/reference_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/reference_validation/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/reference_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch20_train/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch20_train/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch20_train/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch20_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch20_validation/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_e20_01/epoch20_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/artifact_location.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/contract.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/decisions.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/final_summary.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/gpu_release.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/paired_verification.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/verified_class/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/verified_class/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/baseline_class/metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lrverify_e20_02/baseline_class/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_sheet_v1_overfit12_01/README.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_sheet_v1_overfit12_01/comparison.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_sheet_v1_overfit12_01/gpu_status.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_sheet_v1_overfit12_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_sheet_v1_overfit12_01/subset_manifest.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_sheet_v1_overfit12_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/checkpoints.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/loss_weight_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/selected_predictions.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/selected_predictions.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/subset_manifest.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/training_steps.jsonl,스크립트로 요약,줄 수·시간·GPU peak·loss 집계(같은 run의 로컬 사본 기준)
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/train_update030/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/train_update030/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/train_update030/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/base_train_probe/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/base_train_probe/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/base_train_probe/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/train_update060/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/train_update060/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_overfit12_01/train_update060/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_sheet_prompt_e20_01/contract.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_sheet_prompt_e20_01/gpu_status.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_sheet_prompt_e20_01/paired_changes.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_sheet_prompt_e20_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_sheet_prompt_e20_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/class_balance_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/comparison.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/decision_weight_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/epoch_metrics.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/execution_attempts.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/loss_mask_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/paired_predictions.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/paired_predictions.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/training_steps.jsonl,스크립트로 요약,줄 수·시간·GPU peak·loss 집계(같은 run의 로컬 사본 기준)
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/base_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/base_validation/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/base_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/lora_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/lora_validation/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/lora_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/same_reference_control/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/same_reference_control/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_w5_cb_01/same_reference_control/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a10040_sheet_context_e20_01/README.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a10040_sheet_context_e20_01/contract.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a10040_sheet_context_e20_01/gpu_release.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a10040_sheet_context_e20_01/paired_analysis.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a10040_sheet_context_e20_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a10040_sheet_context_e20_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/comparison.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/epoch_metrics.json,전문 읽음,
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/loss_mask_audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/training_steps.jsonl,스크립트로 요약,줄 수·시간·GPU peak·loss 집계(같은 run의 로컬 사본 기준)
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/base_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/base_validation/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/base_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/lora_validation/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/lora_validation/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/experiments/sft_v1_a100_lora_r8_01/lora_validation/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/candidate_review_v1/artifact_location.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/candidate_review_v1/audit.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/candidate_review_v1/candidate_list.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/candidate_review_v1/manifest.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/candidate_review_v1/verification.json,전문 읽음,
+docs/work/working/task22/candidate_review_v1/source_snapshot/build.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/candidate_review_v1/source_snapshot/mine.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/candidate_review_v1/source_snapshot/mining_audit.json,전문 읽음,
+docs/work/working/task22/candidate_review_v1/source_snapshot/preview.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/candidate_review_v1/source_snapshot/preview_index.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/candidate_review_v1/source_snapshot/review.html,스크립트로 요약,tag를 뺀 본문의 끝부분만 확인. 성능 수치 없음
+docs/work/working/task22/candidate_review_v1/source_snapshot/romance.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/candidate_review_v1/source_snapshot/romance_panels.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/candidate_review_v1/source_snapshot/selection.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/candidate_review_v1/source_snapshot/test_review.cjs,스크립트로 요약,tag를 뺀 본문의 끝부분만 확인. 성능 수치 없음
+docs/work/working/task22/candidate_review_v1/source_snapshot/verify.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/data_v1/checksums.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/deferred_sheet_rows.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/excluded.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/normal_review_queue.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/pair_inventory.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/source_snapshot.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/split_groups.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/summary.json,전문 읽음,
+docs/work/working/task22/data_v1/train.provisional.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/train.ready.jsonl,스크립트로 요약,빈 파일(0건)
+docs/work/working/task22/data_v1/validation.provisional.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v1/validation.ready.jsonl,스크립트로 요약,빈 파일(0건)
+docs/work/working/task22/sft_v1/answer_schema.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/checksums.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/examples.metadata.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/held_targets.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/judge_v4.txt,건너뜀,prompt 사본 등 열지 않음
+docs/work/working/task22/sft_v1/metadata_checksums.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/positive_target_assignments_v1.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/processor_check.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/summary.json,전문 읽음,
+docs/work/working/task22/sft_v1/train.inference.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/train.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/validation.inference.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/sft_v1/validation.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/__pycache__/apply_class_threshold.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/apply_normal_confirmation.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/b_side_core.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/build_sft_inputs.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/build_t44_eval_bundle.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/build_training_manifest.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/build_val_v2.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/class_balanced_loss.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/decision_weighted_loss.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/decision_weighted_loss.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/diagnose_lora_bias.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/diagnose_lora_bias.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/diagnose_lora_field_loss.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/evaluate.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/evaluate.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/input_crop.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/input_crop.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/longtrain_metrics.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/lora_experiment_core.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/lora_experiment_core.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/lr_verifier.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/output_protocol.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/overfit_subset.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/prepare_input_crop.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/prepare_input_crop.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/prepare_t44_eval_launch.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/prepare_val2_launch.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_input_crop.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_lora_balanced.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_lora_experiment.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_lora_longtrain.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_lora_weighted.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_lora_weighted.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_lr_verifier.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_overfit12.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_sheet_overfit12.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_sheet_prompt.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_synth_train_b.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_t44_eval_v2.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_t44_lora_eval.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/run_threshold.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/score_t44_lora.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/score_val_v2.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/sft_dataset.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/sheet_context.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/sheet_overfit_subset.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/sheet_sft_core.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/sheet_sft_core.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_class_balanced_loss.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_class_threshold.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_decision_weighted_loss.cpython-313.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_decision_weighted_loss.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_input_crop.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_longtrain_metrics.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_lora_experiment.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_lr_verifier.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_normal_confirmation.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_overfit_subset.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_sft_inputs.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_sheet_context.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_sheet_overfit.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_sheet_sft_core.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_threshold_diagnostic.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/test_training_manifest.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/threshold_diagnostic.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/__pycache__/verify_sft_inputs.cpython-314.pyc,건너뜀,cache·설정 파일
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep005.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep015.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep027.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep040.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep068.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep080.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep093.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep120.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep132.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep144.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep156.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep168.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep180.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep192.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep204.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep216.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep228.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/hk_pairs/pairs_히어로킬러_ep240.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/a100_availability_checks.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/baseline_v4_executed.ipynb,스크립트로 요약,출력 셀만 확인
+docs/work/working/task22/results/v4_json1_a100_retry.json,전문 읽음,
+docs/work/working/task22/results/v4_json1_preflight.md,전문 읽음,
+docs/work/working/task22/results/v4_json1_tokenizer_check.json,전문 읽음,
+docs/work/working/task22/results/class_threshold_v1/comparison.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/class_threshold_v1/gpu_release.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/results/class_threshold_v1/paired_results.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/class_threshold_v1/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/results/class_threshold_v1/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/results/dev_smoke_v4_01/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/dev_smoke_v4_01/report.md,전문 읽음,
+docs/work/working/task22/results/dev_smoke_v4_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/results/dev_smoke_v4_01/smoke.json,전문 읽음,
+docs/work/working/task22/results/dev_smoke_v4_01/code/dev_smoke.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/dev_smoke_v4_01/code/evaluate.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/results/dev_smoke_v4_01/code/judge_v4.txt,건너뜀,prompt 사본 등 열지 않음
+docs/work/working/task22/results/dev_smoke_v4_01/code/run_baseline.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/contract.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/input_audit.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/likelihoods.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/pair_scores.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/pair_scores.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/thresholds.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/sft_v1_a100_threshold_e20_01/verification.json,스크립트로 요약,앞부분만 확인
+docs/work/working/task22/results/t44_a100_bf16_v4_01/answers.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/t44_a100_bf16_v4_01/evaluate.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/results/t44_a100_bf16_v4_01/inputs.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/t44_a100_bf16_v4_01/judge_v4.txt,건너뜀,prompt 사본 등 열지 않음
+docs/work/working/task22/results/t44_a100_bf16_v4_01/provenance.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/results/t44_a100_bf16_v4_01/report.md,스크립트로 요약,숫자가 있는 앞쪽 줄만 확인
+docs/work/working/task22/results/t44_a100_bf16_v4_01/run.json,스크립트로 요약,config·GPU·시각·parameter 수 추출
+docs/work/working/task22/results/t44_a100_bf16_v4_01/run_baseline.py,스크립트로 요약,설정값(rank·epoch·seed·pixel 등)만 정규식으로 추출. 전문은 읽지 않음
+docs/work/working/task22/results/t44_a100_bf16_v4_01/score.json,스크립트로 요약,TP/FP/FN·P/R/F1·구조 정답 추출
+docs/work/working/task22/data_v2/checksums.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/confirmed_negative_pairs.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/deferred_sheet_rows.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/excluded.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/normal_review_queue.jsonl,스크립트로 요약,빈 파일(0건)
+docs/work/working/task22/data_v2/normal_scope_confirmation.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/pair_inventory.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/source_snapshot.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/split_groups.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/summary.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/train.labeled.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/train.provisional.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/train.ready.jsonl,스크립트로 요약,빈 파일(0건)
+docs/work/working/task22/data_v2/validation.labeled.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/validation.provisional.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data_v2/validation.ready.jsonl,스크립트로 요약,빈 파일(0건)
+docs/work/working/task22/data/synthetic_intake_2026-11-28/counts.csv,전문 읽음,
+docs/work/working/task22/data/synthetic_intake_2026-11-28/file_inventory.json,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data/synthetic_intake_2026-11-28/manifest.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data/synthetic_intake_2026-11-28/manifest.jsonl,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data/synthetic_intake_2026-11-28/needs_review.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data/synthetic_intake_2026-11-28/normal_candidates_review.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data/synthetic_intake_2026-11-28/one_per_episode.csv,스크립트로 요약,구조(최상위 key·행 수)만 확인한 것이 많음
+docs/work/working/task22/data/synthetic_intake_2026-11-28/summary.json,전문 읽음,
+docs/work/working/task22/reports/웹툰 작화 오류 검출 적용 연구.md,스크립트로 요약,줄마다 앞부분을 읽음. 긴 줄 일부는 뒷부분을 다 읽지 못함
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_A_B.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_A_B_시트입력.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_base_B.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_control.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_sheet.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_sheet_시트입력.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_기준선.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/scores_local.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/score2/score_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score/score_control.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score/score_half_lr.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score/score_seed2.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score/scores_local.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_half/score_control.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_half/score_half_lr.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_half/scores_local.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_half_val/val_v2_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_val/val_v2_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score/score_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_half/score_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_half_val/val_v2_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/score_val/val_v2_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/hk/hk_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/t44/score_control.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/t44/score_half_lr.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/t44/score_seed2.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/t44/score_seed3.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/t44/scores_local.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/val/val_v2_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/hk/hk_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/t44/score_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/score/val/val_v2_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/blind/blind_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/blind_t70/blind_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/hk/hk_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/score_control.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/score_seed2.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/score_seed3.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/score_t70_s1.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/score_t70_s2.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/score_t70_s3.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/scores_local.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/val/val_v2_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/blind/blind_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/blind_t70/blind_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/hk/hk_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/t44/score_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/score/val/val_v2_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/val_v2/score/val_v2_scores.json,스크립트로 요약,score 값 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/val_v2/score/val_v2_table.md,스크립트로 요약,집계 표 확인
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run/control/t44/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run/sheet/t44/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run2/A_B/t44_b_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run2/A_B/t44_b_sheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run2/base_B/t44_b_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run2/sheet/t44_v4_sheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/half_lr/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/run/seed3/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s1/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s2/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s3/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/blind/control/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/blind/seed2/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/blind/seed3/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/blind/t70_s1/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/blind/t70_s2/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/blind/t70_s3/t44_v4_nosheet/answers.jsonl,스크립트로 요약,직접 재채점
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/run/seed3/validation_repro/answers.jsonl,스크립트로 요약,실제 좌우 10쌍 적중 재계산
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s1/validation_repro/answers.jsonl,스크립트로 요약,실제 좌우 10쌍 적중 재계산
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s2/validation_repro/answers.jsonl,스크립트로 요약,실제 좌우 10쌍 적중 재계산
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s3/validation_repro/answers.jsonl,스크립트로 요약,실제 좌우 10쌍 적중 재계산
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/half_lr/validation_repro/answers.jsonl,스크립트로 요약,실제 좌우 10쌍 적중 재계산
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/validation_repro/answers.jsonl,스크립트로 요약,실제 좌우 10쌍 적중 재계산
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run/control/validation_repro/answers.jsonl,스크립트로 요약,실제 좌우 10쌍 적중 재계산
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/run/seed3/train/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s1/train/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s2/train/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s3/train/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/half_lr/train/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/train/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/b_side_train_a100_v1/A_B/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/b_side_train_a100_v1/base_B/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/control/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/sheet/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/control/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/sheet/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_train70_v1/control/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_train70_v1/sheet/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_balanced_v1/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_experiment_v1/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_longtrain_v1/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_overfit12_v1/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_weighted_v1/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_overfit12_v1/run.json,스크립트로 요약,설정·학습 시각 추출
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/run/seed3/train/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s1/train/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s2/train/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/t70_s3/train/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/half_lr/train/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/seed2/train/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/control/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/sheet/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/control/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/sheet/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_train70_v1/control/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_train70_v1/sheet/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_balanced_v1/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_experiment_v1/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_longtrain_v1/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_overfit12_v1/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/lora_weighted_v1/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_overfit12_v1/training_steps.jsonl,스크립트로 요약,loss·lr·시간 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/rationale_check/human_answers_2026-12-01.json,스크립트로 요약,모델별 사람 확인 수 재집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/rationale_check/human_answers_2026-11-30.json,스크립트로 요약,모델별 사람 확인 수 재집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/rationale_check/rationale_check_stage7_key.json,스크립트로 요약,화면 ID와 모델 연결
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v1/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v1_token_check/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2_token_check/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/synth_audit_v2/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/synth_audit_v3/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/girl_audit_v1/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/val_v2/bundle/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/hk_eval_v1/bundle/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_blind_v1/bundle/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/bundle/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/bundle_v2/summary.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sft_synth_v2/examples.metadata.jsonl,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_train70_v1/scores.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_a100_v1/scores_local.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/scores_local.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet70_lr_threshold_check_v1/result.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet70_threshold_v1/result.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/score_v4_base.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/score_v4_lora_seed2.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/score_v4_t70_s2.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/compare_base_vs_t70_s2.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/compare_seed2_vs_base.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/e2e_t44_v1/compare_seed2_vs_t70_s2.json,스크립트로 요약,지정 목록 밖 보조 확인 또는 bundle 구성 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v1/folds.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v2/folds.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3/folds.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3_s6_mark/folds.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3_s6_roi/folds.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3_s6n_mark/folds.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v2/train_bundle/fold3_manifest.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3/train_bundle/fold3_manifest.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3_s6_mark/s6_stats.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3_s6_roi/s6_stats.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3_s6n_mark/s6_stats.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3_s7crop_matched/s7_crop_stats.json,스크립트로 요약,쌍 수 집계
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_*/ 의 run.json·score json,건너뜀,해당 파일이 폴더에 없음. fold별 성능은 이 폴더로 확인할 수 없음
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/b_side_train_a100_v1/ 의 나머지 log·추론 run.json·validation 파일,건너뜀,위에 적힌 파일 말고는 열지 않았거나 OOM 문구만 검색함
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/val_v2/run/ 의 나머지 log·추론 run.json·validation 파일,건너뜀,위에 적힌 파일 말고는 열지 않았거나 OOM 문구만 검색함
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/t44_lora_eval_v1/run/ 의 나머지 log·추론 run.json·validation 파일,건너뜀,위에 적힌 파일 말고는 열지 않았거나 OOM 문구만 검색함
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/seed3_hk_a100_v1/run/ 의 나머지 log·추론 run.json·validation 파일,건너뜀,위에 적힌 파일 말고는 열지 않았거나 OOM 문구만 검색함
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/stage7_a100_v1/run/ 의 나머지 log·추론 run.json·validation 파일,건너뜀,위에 적힌 파일 말고는 열지 않았거나 OOM 문구만 검색함
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/var_runs_a100_v1/run/ 의 나머지 log·추론 run.json·validation 파일,건너뜀,위에 적힌 파일 말고는 열지 않았거나 OOM 문구만 검색함
+/Users/a/Documents/Codex/2026-11-26/lo/outputs/그림·bundle 이미지,건너뜀,지시에 따라 제외
+Google Drive 학습 전 기준선 answers.jsonl,건너뜀,Drive 파일은 열지 않음. 로컬 score json만 사용
+docs/work/report/task_28_report.md,전문 읽음,
+docs/work/report/task_미정_*.md,전문 읽음,2개. 
+docs/work/plans/task_28_*.md,전문 읽음,
+docs/work/plans/task_미정_end2end기준선_plan.md,전문 읽음,
+docs/work/plans/task_미정_첫학습_plan.md,전문 읽음,
+docs/work/plans/task_미정_CCIP측정_plan.md,전문 읽음,
+docs/work/plans/task_미정_탐지확대_plan.md,전문 읽음,
+docs/work/plans/task_미정_캐릭터시트_plan.md,전문 읽음,
+docs/work/plans/task_*.md,전문 읽음,4개. task_22_* 제외. 멘토링반영·좌우분해질문·task_13·task_15 계획서. 700~900자를 넘는 줄은 뒷부분이 잘린 채 읽음
+docs/work/orders/*.md,전문 읽음,5개. 
+docs/work/feedback/*.md,전문 읽음,2개. 
+docs/work/meeting/*.md,전문 읽음,
+docs/work/mentoring/*.md,전문 읽음,
+docs/work/*.md,전문 읽음,4개. 이메일 주소는 가리고 읽음
+docs/work/*.html,스크립트로 요약,"3개. 태그를 뺀 본문 중 숫자가 있는 줄만, 파일마다 약 4,500자까지 봄"
+docs/work/캐릭터시트_양식.xlsx,스크립트로 요약,시트마다 앞 8행만 봄. 가상 예시 값
+docs/adr/*.md,전문 읽음,22개. 
+docs/tech/AIHub_095_작품목록.md,스크립트로 요약,앞 20줄과 끝 5줄만 봄
+docs/tech/*.md,전문 읽음,8개. 
+docs/tech/*.html,스크립트로 요약,태그를 뺀 본문 전체
+docs/manual/*.md,전문 읽음,2개. 
+docs/manual/templates/*.md,전문 읽음,"3개. 빈 양식, 수치 없음"
+README.md,전문 읽음,
+AGENTS.md,전문 읽음,
+HANDOFF_prompt.txt,전문 읽음,긴 줄 일부 잘림
+handoff.used.md,스크립트로 요약,줄 앞 420~520자씩 읽음. 내용은 task 22
+handoff.history.md,스크립트로 요약,GPU·시간·비용 낱말이 든 줄만 검색해 앞 90줄을 봄. 내용은 task 22
+docs/work/working/task_28_*.md,전문 읽음,6개. 
+docs/work/working/task_미정_end2end기준선_*.md,전문 읽음,"5개. stage3은 1,500자를 넘는 줄이 있으면 잘림"
+docs/work/working/task_미정_탐지확대_stage1.md,전문 읽음,
+docs/work/working/task_*.md,스크립트로 요약,"14개. task_13·15, 좌우분해질문, 동작확인 문서. 숫자가 있는 줄만 앞 240~520자씩 읽음"
+docs/work/working/ccip_eval/result_*규칙전.json,건너뜀,2개. 규칙을 바꾸기 전 결과. 값은 보고서에서 봄
+docs/work/working/ccip_eval/*.json,스크립트로 요약,4개. 
+docs/work/working/ccip_eval/*.csv,스크립트로 요약,8개. 줄 수·인물 수만 셈(ids는 263화만)
+docs/work/working/ccip_eval/*.jsonl,스크립트로 요약,4개. 줄 수만 셈
+docs/work/working/ccip_eval/*.py,스크립트로 요약,6개. 설정 상수만 검색
+docs/work/working/detect_sweep/result_tune.json,스크립트로 요약,조건 22개 모두 봄
+docs/work/working/detect_sweep/run_tune.log,전문 읽음,
+docs/work/working/detect_sweep/*.jsonl,건너뜀,44개. box별 점수. result_tune.json으로 대신함
+docs/work/working/detect_sweep/*.py,스크립트로 요약,2개. 설정 상수만 검색
+docs/work/working/end2end/make_pairs.py,전문 읽음,
+docs/work/working/end2end/*.py,스크립트로 요약,6개. 설정 상수만 검색
+docs/work/working/end2end/pairs_*.jsonl,스크립트로 요약,60개. 조각 거리·CCIP 거리 집계
+docs/work/working/end2end/out/*,스크립트로 요약,16개. score·result 값과 답 파일의 쌍당 시간. 개별 답은 일부만 봄. score_v1·v2는 보고서 값으로 대신함
+docs/work/working/end2end/*.json,스크립트로 요약,12개. 
+docs/work/working/end2end/*.ipynb,스크립트로 요약,7개. 출력 셀 0개라 코드만 있음
+docs/work/working/end2end/질문판*.html,스크립트로 요약,숫자가 있는 줄만
+docs/work/working/end2end/*.html,건너뜀,3개. 원고 그림이 든 확인 페이지와 틀
+docs/work/working/end2end/pipeline_diagram.png,전문 읽음,그림 직접 봄
+docs/work/working/end2end/pipeline_diagram_src/*,건너뜀,3개. 
+docs/work/working/end2end/prompts/*,건너뜀,3개. 질문 요지는 비교 html로 봄
+docs/work/working/episode_size/cut_distance.jsonl,스크립트로 요약,59개 거리 집계
+docs/work/working/episode_size/error_y.jsonl,스크립트로 요약,앞부분만 봄
+docs/work/working/episode_size/*.py,스크립트로 요약,"4개. measure_cut_distance는 110줄까지, 나머지는 앞부분·상수"
+docs/work/working/feature_viz/README.md,전문 읽음,
+docs/work/working/feature_viz/ccip_stats.json,스크립트로 요약,
+docs/work/working/feature_viz/ccip_feat_distance.png,전문 읽음,그림 직접 봄
+docs/work/working/feature_viz/ccip_feat_norm_visibility.png,전문 읽음,그림 직접 봄
+docs/work/working/feature_viz/*.png,건너뜀,5개. 수치 표가 없는 필터·군집 그림. README 설명으로 대신함
+docs/work/working/feature_viz/*.py,스크립트로 요약,3개. 설정 상수만 검색
+docs/work/working/fold3/README.md,전문 읽음,
+docs/work/working/fold3/데이터_한장표.md,전문 읽음,
+docs/work/working/fold3/s1_failure/README.md,전문 읽음,
+docs/work/working/fold3/judge_strict.json,건너뜀,judge_base_v1로 대신함
+docs/work/working/fold3/judge_lenient.json,건너뜀,judge_base_v1로 대신함
+docs/work/working/fold3/s6n_box_labels.json,건너뜀,실행하지 않은 실험의 좌표
+docs/work/working/fold3/*.judge_todo.json,건너뜀,판정 전 목록
+docs/work/working/fold3/s3_prompts/*/*,건너뜀,6개. 이전 판 질문
+docs/work/working/fold3/s3_prompts/manifest.json,스크립트로 요약,앞부분만 봄
+docs/work/working/fold3/s3_prompts/*,건너뜀,7개. 질문 글. 단계 보고서의 요약으로 대신함
+docs/work/working/fold3/s1_failure/*.json,스크립트로 요약,8개. 
+docs/work/working/fold3/review/*.json,스크립트로 요약,3개. 일치율·kappa를 다시 계산
+docs/work/working/fold3/e2e_*/pairs_summary.json,스크립트로 요약,2개. 
+docs/work/working/fold3/e2e_*/*.jsonl,건너뜀,26개. 요약 파일로 대신함
+docs/work/working/fold3/*.json,스크립트로 요약,32개. 
+docs/work/working/fold3/*.html,건너뜀,4개. 원고 그림이 든 큰 페이지와 틀
+docs/work/working/fold3/s1_failure/*.py,스크립트로 요약,설정 상수만 검색
+docs/work/working/fold3/*.py,스크립트로 요약,31개. 설정 상수만 검색
+docs/work/working/fp_context_count/README.md,전문 읽음,
+docs/work/working/fp_context_count/labels.json,스크립트로 요약,분류 수를 다시 셈
+docs/work/working/fp_context_count/*.py,스크립트로 요약,설정 상수만 검색
+docs/work/working/hand_only/*.md,전문 읽음,2개. 
+docs/work/working/hand_only/*.txt,전문 읽음,2개. 
+docs/work/working/hand_only/run.log,전문 읽음,
+docs/work/working/hand_only/sheets*/*,건너뜀,"46개. 모음 그림 46장, 원고 그림"
+docs/work/working/hand_only/out/*,건너뜀,원고 그림이 든 큰 html
+docs/work/working/hand_only/face_only*.json,스크립트로 요약,2개. 
+docs/work/working/hand_only/zoom_check_scores.json,스크립트로 요약,
+docs/work/working/hand_only/review_queue.json,스크립트로 요약,개수만 셈
+docs/work/working/hand_only/*.jsonl,스크립트로 요약,2개. 개수 집계
+docs/work/working/hand_only/*.json,건너뜀,5개. 그림 번호 대응표·중간 판정
+docs/work/working/hand_only/*.py,스크립트로 요약,9개. 설정 상수만 검색
+docs/work/working/hand_test/detect_*.jsonl,스크립트로 요약,27개. 인물 수 합계
+docs/work/working/hand_test/labels/human_279.json,스크립트로 요약,
+docs/work/working/hand_test/labels/human_final*.json,스크립트로 요약,2개. 
+docs/work/working/hand_test/labels/review_plan.json,스크립트로 요약,
+docs/work/working/hand_test/labels/*,건너뜀,14개. 단계 보고서 값으로 대신함
+docs/work/working/hand_test/*.py,스크립트로 요약,3개. 설정 상수만 검색
+docs/work/working/hand_test/*.html,건너뜀,확인 페이지
+docs/work/working/lr_decompose/out/*,스크립트로 요약,11개. 줄 수만 셈
+docs/work/working/lr_decompose/checks/*,스크립트로 요약,3개. 일부만 봄
+docs/work/working/lr_decompose/oracle/key.json,스크립트로 요약,개수만 셈
+docs/work/working/lr_decompose/oracle/*,건너뜀,3개. oracle_check.csv로 대신함
+docs/work/working/lr_decompose/scored_dev_v1.csv,건너뜀,
+docs/work/working/lr_decompose/*.csv,스크립트로 요약,6개. 
+docs/work/working/lr_decompose/prompts_*.json,건너뜀,3개. 질문 글
+docs/work/working/lr_decompose/*.json,스크립트로 요약,2개. 개수만 셈
+docs/work/working/lr_decompose/*.py,스크립트로 요약,10개. 설정 상수만 검색
+docs/work/working/mask_smoke/*,스크립트로 요약,4개. 설정 상수만 검색
+docs/work/working/person_smoke/*.py,스크립트로 요약,3개. 설정 상수만 검색
+docs/work/working/person_smoke/*,스크립트로 요약,3개. 줄 수·앞부분만 봄
+docs/work/working/sheet_smoke/main.jsonl,스크립트로 요약,개수·최대 메모리
+docs/work/working/sheet_smoke/smoke.py,스크립트로 요약,설정 상수만 검색
+docs/work/working/sheet_smoke/*,건너뜀,3개. 재실행·요약 파일
+docs/work/working/sheet_make/subagent_prompt.md,스크립트로 요약,숫자 줄 일부
+docs/work/working/sheet_make/repeat.json,스크립트로 요약,개수만 셈
+docs/work/working/sheet_make/detect_*.jsonl,스크립트로 요약,30개. 2개만 줄 수 확인
+docs/work/working/sheet_make/sheet_*.json,스크립트로 요약,16개. 2개만 구조 확인
+docs/work/working/sheet_make/*.py,스크립트로 요약,4개. 설정 상수만 검색
+docs/work/working/sheet_make/*,스크립트로 요약,2개. 개수만 셈
+docs/work/working/testset/*.json,스크립트로 요약,14개. 개수·확인 결과 집계
+docs/work/working/testset/t44_judge_only.jsonl,스크립트로 요약,줄 수만 셈
+docs/work/working/testset/*.ipynb,스크립트로 요약,출력 셀 0개
+docs/work/working/testset/*.html,건너뜀,8개. 원고 그림이 든 큰 페이지와 틀
+docs/work/working/testset/*.py,스크립트로 요약,9개. 설정 상수만 검색
+docs/work/working/demo_preview/녹화_대본.md,전문 읽음,
+docs/work/working/demo_preview/astra_review/요청2.md,스크립트로 요약,조사 중 새로 생긴 파일. 숫자 줄만
+docs/work/working/demo_preview/astra_review/*,전문 읽음,3개. 긴 줄 일부 잘림
+docs/work/working/demo_preview/astra_review/첫인상/*,건너뜀,조사 중 새로 생긴 파일
+docs/work/working/demo_preview/검토_문제장면.png,전문 읽음,그림 직접 봄
+docs/work/working/demo_preview/*.png,건너뜀,
+docs/work/working/demo_preview/*.mp4,건너뜀,3개. 영상은 재생하지 않음
+docs/work/working/demo_preview/*.py,스크립트로 요약,3개. 설정 상수만 검색
+docs/work/working/demo_preview/*.html,건너뜀,10개. 원고 그림이 든 페이지와 틀. demo_template.html만 숫자 검색
+docs/work/working/.pytest_cache/*,건너뜀,4개. 캐시
+*__pycache__*,건너뜀,10개. 캐시
+*.DS_Store,건너뜀,4개. 시스템 파일
+*.gitkeep,건너뜀,4개. 빈 파일
+docs/tech/VLM_대_직접학습_비교.md,읽기 실패,같은 이름 html이 근거 파일로 가리키지만 레포에 없음

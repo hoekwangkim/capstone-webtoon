@@ -1,0 +1,29 @@
+{
+ "bundle": "/Users/a/Documents/Codex/2026-11-26/lo/outputs/fold3_v3",
+ "canonical": {
+  "file": "canonical.txt",
+  "text_sha256": "1b5970dcab02423f4b31eb967d812d178c645c4a1672c303a199b67bb611fdbe",
+  "prompt_sha256": "59e0ea131136ea196f3155ca4a15e86bb21eb6eeb5d94c48131e4883935fb9b0"
+ },
+ "edits_sha256": "dc00ba789d78457866a7cbab47329d3b744758a6025c60c96ec5ad86cdb61f84",
+ "candidates": {
+  "cand1_order": {
+   "file": "cand1_order.txt",
+   "aim": "「차이 없음」(LoRA 67/111, zero-shot 70/111)을 겨냥: 「없음」 쪽으로 미는 문장을 중립으로, 부위별로 차례로 대조",
+   "edits": 2,
+   "text_sha256": "dc4ef6a81f6befd4d64ed3f09ef39684f9731162345939eff8128506e84dcb40",
+   "prompt_sha256": "c94cd9fcf92323db2f60f4ee29de5467d602ef42f4c5bc9f93ba12b24abecbb7",
+   "diff": "cand1_order.diff",
+   "chars_added": 243
+  },
+  "cand2_same_spot": {
+   "file": "cand2_same_spot.txt",
+   "aim": "zero-shot 「있음」 답의 엉뚱한 근거를 겨냥: 표정·시선·얼굴 방향·손 자세를 좌우로 봄(정상 오탐 59 중 좌우 49, 부위 틀림 29 중 좌우←생성소멸 14). 같은 물건·특징을 양쪽에서 짚을 때만 좌우",
+   "edits": 2,
+   "text_sha256": "2774bf68375e7985854abb5ce11bd2ec1e50635d514abc7a761d90bced6bdff4",
+   "prompt_sha256": "0cd5fd414907d53610083a0c3f9f1378ef3f9f833225ad44155f9f72ed79c190",
+   "diff": "cand2_same_spot.diff",
+   "chars_added": 223
+  }
+ }
+}

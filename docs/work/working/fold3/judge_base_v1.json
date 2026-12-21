@@ -1,0 +1,377 @@
+{
+ "format": "judge_v2",
+ "reviewer": "Claude(사람 확인 아님)",
+ "rule": "그림을 보지 않고 정답 근거 글과 답 근거 글만 비교. 같은 물건·같은 자리를 가리키면 true(방향·개수 서술이 틀려도). 그림 없이 같은 물건인지 가릴 수 없는 것은 ambiguous에 따로 두고 judgments에서는 false.",
+ "condition": "fold3_base_v1(LoRA r8·20 epoch, 3-fold)",
+ "converted_from": {
+  "judge_strict.json": "9c4a0ba5ea4b54e34e3c3863e1676b8641cf99ef0166be5c8ac4672c7871f4d7",
+  "judge_lenient.json": "67148830c1b64e6c0ad100c82040c3f7efb6dea77a697bce401119225c49d610",
+  "fold3_scores.json": "2a419fcc72dca981c2005bc5e984a6045f09a01536d39ced35194794a15e3903"
+ },
+ "skipped_dropped": [
+  "C|t44_error_93",
+  "C|t44_error_94"
+ ],
+ "judgments": {
+  "A|synth_S132_E": {
+   "answer_sha256": "f449bff923671b3d314d1e0ed2fff52fce7fe9226edda3b98641a65f92c73c33",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S139_E": {
+   "answer_sha256": "9b6d2b998363c50ba1d2b77a6032be7160a4ef58b61c70429afe516947844050",
+   "hit": true,
+   "ambiguous": false
+  },
+  "A|synth_S140_E": {
+   "answer_sha256": "ce15a17e51f9fa9ffb096a441a0ea2a6ce1f5772f4914247ea78786d7c958dad",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S143_E": {
+   "answer_sha256": "d3458d63bc3a9738d3b250b8174c984c596759d6df6f7fa635c3eaad50f4dc7c",
+   "hit": true,
+   "ambiguous": false
+  },
+  "A|synth_S144_E": {
+   "answer_sha256": "c99cc9b87971f5779b191083ced09f0c4d8367c2c0fbadccef3187c8943f23ba",
+   "hit": true,
+   "ambiguous": false
+  },
+  "A|synth_S150_E": {
+   "answer_sha256": "d885847f6350c3fb9869a102b219255707c4fd91957898179a74c42f51cc281e",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S156_E": {
+   "answer_sha256": "ba3964ab91c02d121bd1237662f2b4d46f7d2c38fb4b75108d0613ea7855dcc4",
+   "hit": true,
+   "ambiguous": false
+  },
+  "A|synth_S157_E": {
+   "answer_sha256": "f829f68acab36716a893afa8bde24ee248ec0ec84768d7f7bfcb8b1206a85476",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S160_E": {
+   "answer_sha256": "a6dba7d1635b08edae6c98c537bbd0cf6c4e0e62c4eb4d0a710572cb8c4cb64d",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S167_E": {
+   "answer_sha256": "0cbb97318c15874f68e1ebe0d3f4ac4f337058e7feb47c60a075d5aaf76cff17",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S169_E": {
+   "answer_sha256": "401ca2b4b0e999cb175a19c4803f09a7670fa8aeeba02390b3e389333119761e",
+   "hit": false,
+   "ambiguous": true
+  },
+  "A|synth_S172_E": {
+   "answer_sha256": "09ffe95860b7b9f79676e5fe0fa1c3c91a7eeedf2498d3d027bbef1da96d9a77",
+   "hit": true,
+   "ambiguous": false
+  },
+  "A|synth_S173_E": {
+   "answer_sha256": "2ec1dfd92de5bdf9e2f0b154776b466c7bfc82d0cfc0af06782f40709a2d2658",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S177_E": {
+   "answer_sha256": "82668afdb62ec5173dcc4e5095acc29c7ff5171cfcb5d36fb464a5fdb52933fb",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S179_E": {
+   "answer_sha256": "d0f23e627cbe0d166e162a91f2f5257183f44919796611a1eaf3308940b548a1",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S181_E": {
+   "answer_sha256": "7b3cd081d0606632c370c8820c561943098c4cde5c7d55165cdf5cf4ee008232",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S183_E": {
+   "answer_sha256": "7e9367e71aa2f6b61b4147e2e3f66b9b5951f49cef31136c455bfa00a94b7e1e",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S186_E": {
+   "answer_sha256": "17a5c993f0c101d1b226774f0bdc8596503259610368c116a0801491d9e14281",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S193_E": {
+   "answer_sha256": "86d21186906bedf4a570173d9121aaa59ce953e3122c2481c9379ac9080ea278",
+   "hit": false,
+   "ambiguous": false
+  },
+  "A|synth_S213_E": {
+   "answer_sha256": "b2f33e7c137aa461e5bf9d647f80ac9dd5efccc34bcf77948ada3f2993fe0688",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|err_24a77f36a9cea2e5_r34": {
+   "answer_sha256": "217cfc6c49753c2a9934b7916370ee1c9d21e49b7c766c0dca982adf2fae0ae5",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|err_6625680611d49559_r51": {
+   "answer_sha256": "872b0c8a322f18e16792ecd51fd6b098f4cac71a546f5520d67ea420f953a6a6",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|err_c87d11a5dcae9c7b_r72": {
+   "answer_sha256": "f1483d0ea354e76beca0bdf3115992132c83dbc322b1189f3cc333b388a05cbe",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S001_E": {
+   "answer_sha256": "de5f1a7fc90ce33a63fb61ac34866205e1be122c9a9c10188fbee3ab7d09dfcd",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|synth_S002_E": {
+   "answer_sha256": "cd070bb0f501cf9c6ea7093f7df675358fb6ea037b874d25e479d8f51fb322bf",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S010_E": {
+   "answer_sha256": "37d3f26acabb2b9d263c69f1d78153f17a122f0c901f42056168ecea7ee64717",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|synth_S016_E": {
+   "answer_sha256": "4776bb4dfad292c8ba011f196bcadb0d7d45e69b94ccbfc3f7872fe9d91971ba",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|synth_S017_E": {
+   "answer_sha256": "6f7ce2d9cf063346e520043365e62c30079556f6baacc3a73bf9004daa7fa050",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S018_E": {
+   "answer_sha256": "2a9094648ccae045ef3ffa44c39dd94f077f835c583f57ed8a49750d5e8f0c2e",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S019_E": {
+   "answer_sha256": "ea9008611bfb699bbc797efe17d25cbfeb879af0cf211d9b6f7ff8b6e008bf45",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S020_E": {
+   "answer_sha256": "b65ccfb717624d0fc2579a38c20d1da76ea493e50f1ecabc20926598161b92f5",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S021_E": {
+   "answer_sha256": "79780c26f225700950297fa62b60eb4b2182210ba32fdd2e340d65d7d14cdf55",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S089_E": {
+   "answer_sha256": "a827b9c8382dcb354d1e9e57f1dcd3e0c0fb08311adce85b4e2aebad13b20d31",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S091_E": {
+   "answer_sha256": "18fb1eff94c708f634e23af723c05d7ffdbfd2d057ac6e4b41655bfe0404c880",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S095_E": {
+   "answer_sha256": "0b2d53db17a11bc9c39c97635ca818bd895e5d894e2afa8a0d1606699c4856d5",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S096_E": {
+   "answer_sha256": "d2345e3b6d1e648e31c7c9c5fed4a1c0e374eef69382847c8f8086f5de820ff4",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|synth_S097_E": {
+   "answer_sha256": "02e99ad3949a6cac9db342f16420b3ee2820720a1747133deb1ada9f753f553e",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S098_E": {
+   "answer_sha256": "11bab6df8b667b7ac6a124c4db20ba4d90d7c028261835176db0a88f24b333cc",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|synth_S101_E": {
+   "answer_sha256": "5a2bc386cd4114e1b14a92837eeb17017ba6c70f2b2b66c0b761baefae0c35d3",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S104_E": {
+   "answer_sha256": "6ca3e0804c42a84b741bbc086fa3763921904f803f836c0841da4f23eee5836c",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S106_E": {
+   "answer_sha256": "b73bd1f233134b34019a1c49d426d7d7b64a6ac02673562c2b94777b11d0ef9b",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S107_E": {
+   "answer_sha256": "f2d95eb201d014adb41db94c23254c53c07a2a560372738df6c463c01da941e0",
+   "hit": true,
+   "ambiguous": false
+  },
+  "B|synth_S111_E": {
+   "answer_sha256": "cd04523376f809539c26eb7161e5195ccffebb003b9ebd8b3819a05712d67dfc",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S112_E": {
+   "answer_sha256": "aa4d8dbe43b7b9ad586d233566f23e250a25ddd6ab5fb32a35dc19fd5d9edfe8",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S113_E": {
+   "answer_sha256": "cefac30022d0e9f1272b0d97cff8e1084090cf2b6b8af051d03b90ae8eb7f40d",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S115_E": {
+   "answer_sha256": "f8f70d159e916682ce1b2a64bab5c28858937b90a5fed78161d4760d857e0008",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|synth_S118_E": {
+   "answer_sha256": "b5a96378f2ec88af89a2b8285db2161b7b4f682f32ff2458d87844fd73249efd",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S119_E": {
+   "answer_sha256": "3978bb3e8e84889e85b19ff243a6304d073c925c5200450ea69ce9a39ae04544",
+   "hit": false,
+   "ambiguous": false
+  },
+  "B|synth_S120_E": {
+   "answer_sha256": "419a39d2d073d0083d56346e937139e48d85b0ad96f76da574f7d4bff731384b",
+   "hit": false,
+   "ambiguous": true
+  },
+  "B|synth_S131_E": {
+   "answer_sha256": "979e77540e1f2dcf0e056be65f675b579fb8cebcb2522f98d86e96bdfe4f834b",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep005_syn": {
+   "answer_sha256": "ab82e2984963605d34ede9c49a511e816d5a2b008671a957b2439ee96ee06f1b",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep015_syn": {
+   "answer_sha256": "42d4c2c8bf35824d7666a5d5ff7e5c91cb6330e1b1d5626dad8fccac12ef5faf",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep040_syn": {
+   "answer_sha256": "1872bc973e1cc29e8ecb8712d935bb87cab0045a19ec077af5989f4cc6764faf",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep056_syn": {
+   "answer_sha256": "b9dbb4829118671a7ae90a907bf047403903d8f3a1658843aaf7f93033aeda28",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep144_syn": {
+   "answer_sha256": "9e8029c3196ba07affa3f075ed3244043b0c0badbb1ca4522400845f63684f61",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep180_syn": {
+   "answer_sha256": "73494a6b44a05c4ac02d30d46bcb9971f4d6a8f859ed757de889c71f7049c4be",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep204_syn": {
+   "answer_sha256": "f0a7e81698a3601234776fa2ba581e37f674943a592012dbfa67f4a3e15aa72c",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep216_syn": {
+   "answer_sha256": "006663c21c95c805594b03ec032dfeab30cc0fc4af03ffda793baa1d7a877605",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|hk_ep228_syn": {
+   "answer_sha256": "c4b60812555cd3fc57c4f3c5acd64f6cfd03272b4f91b2728ac8d35ed7c5f9bb",
+   "hit": true,
+   "ambiguous": false
+  },
+  "C|synth_S040_E": {
+   "answer_sha256": "8c44c7c090a17778973721a114728dac5ef08c2c9d52f3798c3aa9c6c88aef17",
+   "hit": true,
+   "ambiguous": false
+  },
+  "C|synth_S043_E": {
+   "answer_sha256": "e93170b1ad3148963c2e0893dac0db18e4e5df06019ffc09ad312bb780e36880",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|synth_S045_E": {
+   "answer_sha256": "56a366b507cb167485046a97f278f5120a55bb5c5f00c39d294b0ddcbc7cbf0f",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|synth_S048_E": {
+   "answer_sha256": "b302edac6aea495410297e3e487c554351c2192a0f90af09b2b533681b57a790",
+   "hit": false,
+   "ambiguous": true
+  },
+  "C|synth_S050_E": {
+   "answer_sha256": "9bcbcda7e7eb2900f0c8fb8fa5e6cc2929f205f81ada9639959d01347c007f0a",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|synth_S056_E": {
+   "answer_sha256": "6c36695acd17bf8491845c4da02c8b5bf02d517c046011392a75bc2ab55c50da",
+   "hit": true,
+   "ambiguous": false
+  },
+  "C|synth_S058_E": {
+   "answer_sha256": "0e3de765cd5b2578b039c29b79042c0eb3a3d8361ebee557fc01dd7ca578d26b",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|synth_S060_E": {
+   "answer_sha256": "62e9cb6742134658e5f1accdf2f6bb6a5cf51cc7a0e1cb7e5dc00a115490f597",
+   "hit": true,
+   "ambiguous": false
+  },
+  "C|synth_S064_E": {
+   "answer_sha256": "e1d20a68d5608b6ad3fe80494bec5c2e226be2ee8df61fa1f3865dfb76b7da50",
+   "hit": true,
+   "ambiguous": false
+  },
+  "C|synth_S068_E": {
+   "answer_sha256": "4a18a112a8f0880adf220a55e162046db9cca2b95c6f7a8951860de30fa8e3ba",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|synth_S077_E": {
+   "answer_sha256": "c35cc674e5d8347b3f3de15a9a6e295ef8e8244df2a3d10f08f3a284bde4e5d6",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|synth_S079_E": {
+   "answer_sha256": "dafc8d0ba5652a674de27ef1e59800154b2cfc7ee8acf539e5c7ca3a48492f37",
+   "hit": false,
+   "ambiguous": false
+  },
+  "C|t44_error_84": {
+   "answer_sha256": "53620b3ab31fb9887a1636db3b134579b9da701ac6254ed2cac5905d26ae5677",
+   "hit": false,
+   "ambiguous": false
+  }
+ }
+}

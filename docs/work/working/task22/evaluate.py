@@ -56,6 +56,7 @@ def metrics(tp, fp, fn, tn=None):
     r = tp / (tp + fn) if tp + fn else 0.0
     return {"tp": tp, "fp": fp, "fn": fn, "tn": tn,
             "precision": p, "recall": r, "f1": 2 * p * r / (p + r) if p + r else 0.0,
+            "f2": 5 * p * r / (4 * p + r) if 4 * p + r else 0.0,  # β=2, 2026-12-01 멘토링에서 추가
             "precision_fraction": f"{tp}/{tp + fp}", "recall_fraction": f"{tp}/{tp + fn}"}
 
 

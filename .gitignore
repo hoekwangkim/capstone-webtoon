@@ -6,3 +6,34 @@ docs/work/working/end2end/fp_check_page.html
 docs/work/working/testset/check_44_page.html
 docs/work/working/testset/nodiff_44_page.html
 docs/work/working/testset/train_check_page.html
+docs/work/working/testset/label2_44_page.html
+docs/work/working/testset/hk_check_page.html
+docs/work/working/fold3/fold3_review_page.html
+docs/work/working/fold3/dropped_view_page.html
+
+# 실제 원고 그림이 든 생성물(레포에 그림을 넣지 않음). 그래프만 있는 그림은 추적함
+docs/work/final_report/out/
+docs/work/final_report/fig/fig01_real_lr.png
+docs/work/final_report/fig/fig02_real_gs.png
+docs/work/final_report/fig/fig03_synth.png
+docs/work/final_report/fig/fig04_pipeline.png
+docs/work/final_report/fig/fig12_demo_episode.png
+docs/work/final_report/fig/fig13_demo_pair.png
+docs/work/working/end2end/pipeline_diagram.png
+docs/work/working/end2end/pipeline_diagram_src/
+docs/work/working/end2end/t44_answer_pair_check*.html
+docs/work/working/feature_viz/ccip_stem_activation.png
+docs/work/working/hand_only/sheets*/
+docs/work/working/hand_only/out/
+docs/work/working/hand_only/run.log
+# 데모: 만드는 코드만 추적하고, 실제 컷이 든 demo.html·영상·원본 컷은 넣지 않음
+docs/work/working/demo_preview/*
+!docs/work/working/demo_preview/make_demo.py
+!docs/work/working/demo_preview/make_video.py
+!docs/work/working/demo_preview/make_sound.py
+!docs/work/working/demo_preview/make_stages.py
+!docs/work/working/demo_preview/demo_template.html
+
+__pycache__/
+*.pyc
+.pytest_cache/

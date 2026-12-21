@@ -1,0 +1,27 @@
+/Users/a/capstone-webtoon에서 웹툰 작화 오류 판정 LoRA 작업(Issue #22)을 이어받아 주세요.
+
+1. 먼저 다음 네 가지를 읽고 현재 상태를 확인해 주세요.
+   - AGENTS.md
+   - CLAUDE.md
+   - docs/work/working/task_22_claude_handoff_2026-11-29.md
+   - 레포 루트 handoff.md 상단 「Claude 세션 결과 · 2026-11-29 run2」 절
+2. 아래 상태를 확인해 주세요. 어느 것도 고치거나 실행하지 말고 확인만 합니다.
+   - git: `git status --short`, `git branch --show-current`, `git log --oneline -3 feat/task22-lora-sft`
+   - 남은 백그라운드 브라우저 작업: `pgrep -fl "aside exec"`
+   - 최신 결과 폴더 /Users/a/Documents/Codex/2026-11-26/lo/outputs/sheet_synth_train_v2e/ 가 있는지와, 그 안의 scores_local.json 수치가 인수인계서 표와 같은지
+3. 확인 결과를 짧게 보고해 주세요. 인수인계서와 다른 점이 있으면 실제 상태를 기준으로 적어 주세요. 그다음 인수인계서 6절 「다음 후보」 중 무엇을 할지 제게 물어봐 주세요. 제가 고르기 전에는 학습·GPU 연결·데이터 재처리·커밋을 시작하지 말아 주세요.
+
+지켜야 할 조건:
+- 결과는 팀원 PR approve 전 잠정치로 표기합니다.
+- validation 16쌍은 반복 사용한 개발용입니다. 독립 시험 성능으로 말하지 않습니다.
+- 시트 포함 vs 미포함 비교와 train70 vs train422 비교는 같은 validation 16쌍에서 같은 지표 정의로 합니다. 지표는 다음 다섯 가지입니다.
+  - 구조 정답: 다섯 항목 모두 일치
+  - 같은 인물 정상 오탐 /3
+  - 다른 인물 오탐 /1
+  - 좌우 recall /10
+  - 생성소멸 recall /2
+- GPU는 필요할 때만 연결하고 끝나면 해제합니다. 시도 순서는 A100 → H100 → G4입니다. T4·L4가 배정되면 바로 삭제합니다.
+- 브라우저는 Aside를 씁니다. aside exec가 OAuth 오류를 내면 aside repl로 조작합니다. Drive 권한 팝업은 제가 승인합니다.
+- 새 Colab 런타임에서는 lm-format-enforcer를 GitHub 커밋 817f944로 강제 재설치해야 합니다. PyPI 0.11.3은 transformers 5.x와 호환되지 않습니다.
+- 팀이 수정한 tracked 파일 6개와 docs/t44-baseline 작업 트리는 그대로 둡니다. task 22 커밋은 임시 index 방식으로 feat/task22-lora-sft에 합니다(인수인계서 5절). 커밋은 제 진행 신호 뒤에만 하고, push·PR·merge·Issue close는 제가 지시할 때만 합니다.
+- 실험을 하면 상세 보고서와 누적 보고서 두 곳(docs/work/working/task_22_stage3_experiment_history.md, outputs/lora_experiment_history_2026-11-27.md)을 함께 갱신해 주세요.
